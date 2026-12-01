@@ -1,0 +1,555 @@
+/* O bloco do limite da Meta que falta (LimiteMeta.tsx), no alto da gaveta da verificação. Arquivo
+   próprio, fora do Ligacoes.module.css compartilhado. Sem caixa própria: a gaveta já é o painel
+   branco (conselho de 23/11/2026). */
+
+.bloco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-6);
+  color: var(--sb-tinta);
+  font-size: var(--sb-fs-corpo);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.bloco p {
+  margin: 0;
+}
+
+/* o recado, uma vez só: o que a Meta exige e o limite de hoje */
+.resumo {
+  font-size: var(--sb-fs-cartao);
+  line-height: 1.45;
+}
+
+.resumo strong {
+  color: var(--sb-atencao);
+  font-weight: var(--sb-peso-forte);
+}
+
+.enquanto {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 6px !important;
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-apoio);
+}
+
+.enquanto svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--sb-sucesso);
+}
+
+/* a pergunta do caso: dois botões lado a lado, da mesma largura */
+.pergunta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.perguntaH {
+  padding: 0;
+  margin-bottom: var(--sb-esp-3);
+  font-weight: var(--sb-peso-forte);
+}
+
+.opcoes {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--sb-r-pilula);
+  background: var(--sb-canvas);
+  box-shadow: inset 0 0 0 1px var(--sb-linha-forte);
+}
+
+/* antes da escolha, as duas opções em tinta cheia e um traço no meio: dois botões, não uma barra */
+.opcoes:not(:has([data-marcada])) .opcao {
+  color: var(--sb-tinta);
+}
+
+.opcoes:not(:has([data-marcada]))::after {
+  content: "";
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  left: 50%;
+  width: 1px;
+  background: var(--sb-linha-forte);
+}
+
+.opcao {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: var(--sb-r-pilula);
+  color: var(--sb-tinta-2);
+  font-weight: var(--sb-peso-medio);
+  cursor: pointer;
+  transition:
+    color var(--app-motion-state) var(--via-ease-out),
+    transform var(--app-motion-state) var(--via-ease-out);
+}
+
+.opcao:active {
+  transform: scale(0.98);
+}
+
+/* a peça branca da opção escolhida: aparece no lado escolhido e desliza na troca */
+.trilho {
+  position: absolute;
+  z-index: 0;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 6px);
+  border-radius: var(--sb-r-pilula);
+  background: var(--sb-branco);
+  box-shadow:
+    0 1px 3px rgb(14 21 49 / 0.12),
+    0 0 0 1px var(--sb-linha);
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    transform var(--app-motion-reveal) var(--sb-ease-assentar),
+    opacity var(--app-motion-state) var(--via-ease-out);
+}
+
+.opcoes[data-caso] .trilho {
+  opacity: 1;
+  transform: none;
+}
+
+.opcoes[data-caso="verificada"] .trilho {
+  transform: translateX(calc(100% + 4px));
+}
+
+.opcao:hover {
+  color: var(--sb-tinta);
+}
+
+/* o rádio fica (teclado e leitor de tela), mas some da vista: o botão inteiro é o rótulo */
+.opcao input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.opcao[data-marcada] {
+  color: var(--sb-tinta);
+}
+
+.opcao:has(input:focus-visible) {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: var(--sb-anel);
+}
+
+/* "Não sabe?" junto do 1º link; no celular, os dois links descem juntos, na mesma margem */
+.naoSabe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--sb-esp-2);
+  margin-top: -4px !important;
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-apoio);
+}
+
+/* antes dos passos: o que vale para todos (computador, administrador, a empresa certa) */
+.antes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: var(--sb-esp-5);
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-apoio);
+}
+
+/* os passos: número leve, título curto em negrito, a explicação e as ações em texto */
+/* o caso escolhido entra (e entra de novo na troca: a chave remonta o bloco) */
+.caso {
+  animation: entrar var(--app-motion-reveal) var(--via-ease-out) both;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.passos {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passo {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sb-esp-3);
+  padding-bottom: var(--sb-esp-5);
+  animation: entrar var(--app-motion-reveal) var(--via-ease-out) both;
+  animation-delay: calc(var(--i, 0) * 45ms + 60ms);
+}
+
+/* as ações já têm respiro embaixo (o alvo de toque): o vão entre os passos fica igual */
+.passo:has(.acoes) {
+  padding-bottom: var(--sb-esp-4);
+}
+
+.passo:last-child {
+  padding-bottom: 0;
+}
+
+/* a linha que liga os números */
+.passo:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  bottom: 4px;
+  left: 11.5px;
+  width: 1px;
+  background: var(--sb-linha);
+}
+
+.passoNum {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--sb-azul-claro);
+  color: var(--sb-azul-texto);
+  font-size: var(--sb-fs-meta);
+  font-weight: var(--sb-peso-forte);
+  font-variant-numeric: tabular-nums;
+}
+
+.passoCorpo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.passoTitulo {
+  font-weight: var(--sb-peso-forte);
+}
+
+.passoTexto {
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-apoio);
+}
+
+.acoes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  column-gap: var(--sb-esp-4);
+  row-gap: 2px;
+  margin-top: 2px;
+}
+
+/* o atalho para a Meta e o "Ver onde clicar": texto azul, sem pílula */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sb-azul-texto);
+  font: inherit;
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-medio);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.link:active {
+  opacity: 0.7;
+}
+
+.link svg {
+  transition: transform var(--app-motion-state) var(--via-ease-out);
+}
+
+.link:hover svg {
+  transform: translateX(2px);
+}
+
+.link:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: var(--sb-anel);
+}
+
+.link svg {
+  flex: none;
+}
+
+/* o triângulo do play tem ar à esquerda no desenho: compensa, para alinhar com a margem do texto */
+.play {
+  margin-left: -3px;
+}
+
+/* o fim dos passos, na coluna do texto deles (24 px do número + 12 px do vão) */
+.fechamento {
+  margin-top: var(--sb-esp-5) !important;
+  margin-left: 36px !important;
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-apoio);
+}
+
+/* a dica do outro portfólio: uma linha que abre, igual à dos requisitos (GavetaVerificacao) */
+.dica {
+  padding-top: var(--sb-esp-3);
+  border-top: 1px solid var(--sb-linha);
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-apoio);
+}
+
+.dica > summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  line-height: 1.5;
+  /* a seta na coluna das setas dos cartões da lista (16 px de recuo) */
+  padding: 6px var(--sb-esp-4) 6px 0;
+  color: var(--sb-tinta-2);
+  font-weight: var(--sb-peso-medio);
+  list-style: none;
+  cursor: pointer;
+}
+
+.dica > summary::-webkit-details-marker {
+  display: none;
+}
+
+.dica > summary svg {
+  flex: none;
+  color: var(--sb-tinta-3);
+  margin-top: 2px;
+}
+
+.dica > summary:hover {
+  color: var(--sb-tinta);
+}
+
+.seta {
+  margin-left: auto;
+  transition: transform var(--app-motion-touch) var(--via-ease-out);
+}
+
+.dica[open] > summary .seta {
+  transform: rotate(90deg);
+}
+
+.dica > summary:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid transparent;
+  box-shadow: var(--sb-anel);
+}
+
+.dica > p {
+  margin-top: 4px !important;
+  padding: 0 0 6px 24px;
+}
+
+/* o clipe grande, numa janela por cima da gaveta */
+.janelaVeu {
+  animation: veu-entra var(--app-motion-touch) var(--via-ease-out) both;
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--via-z-modal) + 1);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--sb-veu);
+}
+
+.janela {
+  animation: janela-entra var(--app-motion-reveal) var(--sb-ease-assentar) both;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(1100px, 100%);
+  max-height: 100%;
+  padding: 16px;
+  border-radius: var(--sb-r-card);
+  background: var(--sb-branco);
+  box-shadow: var(--sb-sombra-flutuante);
+}
+
+.janelaCab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.janelaTitulo {
+  margin: 0;
+  color: var(--sb-tinta);
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-forte);
+}
+
+.janelaFechar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sb-canvas);
+  color: var(--sb-tinta);
+  cursor: pointer;
+}
+
+.janelaFechar:hover {
+  background: var(--sb-linha);
+}
+
+.janelaFechar:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: var(--sb-anel);
+}
+
+.janelaVideo {
+  display: block;
+  width: 100%;
+  max-height: calc(100vh - 140px);
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--sb-linha);
+  border-radius: 12px;
+  background: var(--sb-canvas);
+  object-fit: contain;
+}
+
+/* no celular, o vídeo ganha a largura toda */
+@media (max-width: 640px) {
+  .janelaVeu {
+    padding: 8px;
+  }
+
+  .janela {
+    padding: 10px;
+    gap: 8px;
+  }
+}
+
+/* alto contraste: o contorno do foco aparece no lugar da sombra */
+@media (forced-colors: active) {
+  .opcao[data-marcada] {
+    outline: 2px solid Highlight;
+  }
+
+  .opcao:has(input:focus-visible),
+  .link:focus-visible,
+  .janelaFechar:focus-visible,
+  .dica > summary:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* a janela do vídeo: o véu aparece e a janela sobe e cresce; na saída, o contrário, mais rápido */
+.janelaVeu[data-saindo] {
+  animation: veu-sai 160ms var(--via-ease) both;
+}
+
+.janelaVeu[data-saindo] .janela {
+  animation: janela-sai 160ms var(--via-ease) both;
+}
+
+@keyframes veu-entra {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes veu-sai {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes janela-entra {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+}
+
+@keyframes janela-sai {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+/* a dica abre e fecha com a altura animada, onde o navegador anima até "auto" */
+.dica {
+  interpolate-size: allow-keywords;
+}
+
+.dica::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size var(--app-motion-touch) var(--via-ease-out),
+    content-visibility var(--app-motion-touch) allow-discrete;
+}
+
+.dica[open]::details-content {
+  block-size: auto;
+}
+
+/* movimento reduzido: nada desliza, nada entra; as trocas viram cortes */
+@media (prefers-reduced-motion: reduce) {
+  .opcao,
+  .trilho,
+  .caso,
+  .passo,
+  .link svg,
+  .seta,
+  .janelaVeu,
+  .janela,
+  .dica::details-content {
+    animation: none !important;
+    transition: none !important;
+  }
+}

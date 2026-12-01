@@ -1,0 +1,76 @@
+/* O cartão do modo teste (spec, seção 5): a lista e o campo de incluir. O resto
+   (o cartão, o cabeçalho, o interruptor, o apoio) vem do Configuracao.module.css. */
+.lista {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--sb-linha);
+  border-radius: var(--sb-r-item);
+}
+
+.linha {
+  display: flex;
+  align-items: center;
+  gap: var(--sb-esp-3);
+  min-height: 52px;
+  padding: var(--sb-esp-2) var(--sb-esp-3);
+}
+
+.linha + .linha {
+  border-top: 1px solid var(--sb-linha);
+}
+
+.linhaTexto {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.numero {
+  overflow: hidden;
+  color: var(--sb-tinta);
+  font-family: var(--sb-fonte-mono);
+  font-size: var(--sb-fs-corpo);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nome {
+  overflow: hidden;
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-apoio);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vazia {
+  margin: 0;
+  padding: var(--sb-esp-3);
+  border: 1px dashed var(--sb-linha-forte);
+  border-radius: var(--sb-r-item);
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-apoio);
+}
+
+.incluir {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: var(--sb-esp-3);
+  align-items: end;
+}
+
+.conta {
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-apoio);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767px) {
+  .incluir {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

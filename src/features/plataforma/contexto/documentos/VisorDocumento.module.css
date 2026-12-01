@@ -1,0 +1,225 @@
+/* Ver o documento (spec, "Ver o documento"): a barra e a área das
+   páginas. O painel, o véu, o foco e a tela cheia no celular são da `comum/Gaveta`. */
+
+.barra {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sb-esp-3);
+  padding: var(--sb-esp-3) var(--sb-esp-3) var(--sb-esp-3) var(--sb-esp-5);
+  border-bottom: 1px solid var(--sb-linha);
+  background: var(--sb-branco);
+}
+
+.barraTexto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nome {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-forte);
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.nome:focus {
+  outline: none;
+}
+
+.meta {
+  margin: 0;
+  color: var(--sb-tinta-3);
+  font-size: var(--sb-fs-meta);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.acoes {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+}
+
+.separador {
+  width: 1px;
+  height: 20px;
+  margin: 0 var(--sb-esp-1);
+  background: var(--sb-linha);
+}
+
+/* a área das páginas ocupa o resto da gaveta e rola sozinha */
+.area {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--sb-canvas);
+}
+
+.estado {
+  padding: var(--sb-esp-6);
+}
+
+.avisoBaixar {
+  flex: none;
+  padding: var(--sb-esp-3) var(--sb-esp-4) 0;
+}
+
+/* no celular, o nome ganha a linha de cima e os botões descem */
+@media (max-width: 640px) {
+  .barra {
+    flex-wrap: wrap;
+    padding: var(--sb-esp-3) var(--sb-esp-3) var(--sb-esp-2) var(--sb-esp-4);
+  }
+
+  .barraTexto {
+    flex-basis: calc(100% - 48px);
+  }
+
+  .acoes {
+    flex-basis: 100%;
+    justify-content: flex-end;
+  }
+}
+
+.pdfArea {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* o PDFViewer exige o contêiner com posição absoluta (spec) */
+.pdfRolagem {
+  position: absolute;
+  /* as camadas do pdf.js (texto, anotações, o ícone de carregando) têm z-index próprio: aqui elas
+     ficam presas dentro da rolagem, sempre por baixo do carregando */
+  isolation: isolate;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--sb-esp-4) 0;
+}
+
+/* o carregando cobre as páginas até a 1ª aparecer; o visor continua medindo a área por baixo */
+.pdfCarregando {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  padding: var(--sb-esp-6);
+  background: var(--sb-canvas);
+}
+
+.pdfRolagem:focus-visible {
+  outline: 2px solid var(--sb-anel);
+  outline-offset: -2px;
+}
+
+/* as páginas: papel branco, sombra suave, com espaço entre elas */
+.pdfRolagem :global(.pdfViewer .page) {
+  margin: 0 auto var(--sb-esp-4);
+  border: 0;
+  border-radius: 4px;
+  box-shadow: var(--sb-sombra-card);
+}
+
+.texto,
+.markdown {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  overflow: auto;
+  padding: var(--sb-esp-6) max(var(--sb-esp-6), calc((100% - 72ch) / 2));
+  background: var(--sb-branco);
+  color: var(--sb-tinta);
+  font-size: var(--sb-fs-leitura, var(--sb-fs-corpo));
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.texto {
+  font-family: var(--sb-fonte-mono);
+  font-size: var(--sb-fs-apoio);
+  white-space: pre-wrap;
+}
+
+.markdown :global(h1),
+.markdown :global(h2),
+.markdown :global(h3) {
+  margin: 1.4em 0 0.5em;
+  line-height: 1.25;
+}
+
+.markdown :global(h1) {
+  font-size: 1.5em;
+}
+
+.markdown :global(h2) {
+  font-size: 1.25em;
+}
+
+.markdown :global(ul),
+.markdown :global(ol) {
+  padding-left: 1.5em;
+}
+
+.markdown :global(ul) {
+  list-style: disc;
+}
+
+.markdown :global(ol) {
+  list-style: decimal;
+}
+
+.markdown :global(li + li) {
+  margin-top: 0.25em;
+}
+
+.markdown :global(p),
+.markdown :global(ul),
+.markdown :global(ol),
+.markdown :global(table),
+.markdown :global(pre) {
+  margin: 0 0 1em;
+}
+
+.markdown :global(table) {
+  border-collapse: collapse;
+}
+
+.markdown :global(th),
+.markdown :global(td) {
+  padding: 6px 10px;
+  border: 1px solid var(--sb-linha);
+}
+
+.markdown :global(code) {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--sb-canvas);
+  font-family: var(--sb-fonte-mono);
+  font-size: 0.9em;
+}
+
+.markdown :global(pre) {
+  overflow: auto;
+  padding: var(--sb-esp-3);
+  border-radius: var(--sb-r-item);
+  background: var(--sb-canvas);
+}
+
+.markdown :global(pre code) {
+  padding: 0;
+  background: none;
+}
+
+.markdown :global(a) {
+  color: var(--sb-azul-texto);
+}

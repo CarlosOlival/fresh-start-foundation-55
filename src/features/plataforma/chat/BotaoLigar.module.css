@@ -1,0 +1,764 @@
+/* O botão "Ligar" da conversa (spec-ligacao-saida, seção 6): uma pílula de 36 px com o contorno do
+   botão da ficha. A janela (spec-ligar-com-agente) tem três faixas:
+   - o topo fixo: o título, o Fechar e o "Como ligar" em dois segmentos;
+   - o corpo, que rola: o estado da permissão de relance (uma faixa com a cor do estado), quem liga
+     (cartões de rádio, como os do convite da Equipe) e o objetivo;
+   - o pé fixo, com a ação: o "Ligar agora" nunca fica escondido pela rolagem.
+   No computador, a janela fica presa ao botão (ou ao cabeçalho, quando ele é estreito); no celular,
+   vira uma folha que sobe de baixo, com o véu atrás. */
+.lgrRaiz {
+  position: relative;
+  flex: none;
+}
+
+.lgrBotao {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px 0 12px;
+  border: 0;
+  border-radius: var(--sb-r-pilula);
+  background: var(--sb-branco);
+  box-shadow: inset 0 0 0 1px var(--sb-linha);
+  color: var(--sb-tinta);
+  font: inherit;
+  font-size: var(--sb-fs-apoio);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--app-t-state),
+    color var(--app-t-state);
+}
+
+/* O modo teste ligado e o contato fora da lista: o Ligar fica apagado (o clique só explica). */
+.lgrBotao[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.lgrBotao:hover {
+  background: var(--sb-azul-nevoa);
+}
+
+.lgrBotao[data-aberto] {
+  background: var(--sb-azul-claro);
+  box-shadow: none;
+  color: var(--sb-azul-texto);
+}
+
+.lgrBotao:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: var(--sb-anel);
+}
+
+/* o véu só existe na folha do celular */
+.lgrVeu {
+  display: none;
+}
+
+/* ---------- a janela ---------- */
+
+.lgrPainel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, calc(100vw - 32px));
+  /* A janela começa logo abaixo do cabeçalho da conversa (no computador, a ~146 px do alto) e a
+     coluna da conversa, que corta o que passa dela, termina 20 px antes do fim da tela: com menos
+     que isto, o pé (a ação) ficava cortado nas telas baixas (1280 × 800, notebook de 768 px). */
+  max-height: min(680px, calc(100dvh - 184px));
+  overflow: hidden;
+  border-radius: var(--sb-r-card);
+  background: var(--sb-branco);
+  box-shadow:
+    0 0 0 1px var(--sb-linha),
+    var(--sb-sombra-flutuante);
+  color: var(--sb-tinta);
+  text-align: left;
+  animation: lgr-surge 180ms var(--via-ease-out);
+  transform-origin: top right;
+}
+
+@keyframes lgr-surge {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+.lgrTopo {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--sb-esp-3);
+  padding: var(--sb-esp-4) var(--sb-esp-4) var(--sb-esp-3) var(--sb-esp-5);
+  border-bottom: 1px solid var(--sb-linha);
+}
+
+.lgrAlca {
+  display: none;
+}
+
+.lgrTopoLinha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sb-esp-3);
+  min-width: 0;
+}
+
+.lgrH {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--sb-fs-cartao);
+  font-weight: var(--sb-peso-forte);
+  line-height: var(--sb-lh-cartao);
+  letter-spacing: var(--sb-ls-secao);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lgrFechar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin: -4px -4px -4px 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sb-tinta-2);
+  cursor: pointer;
+  transition:
+    background-color var(--app-t-state),
+    color var(--app-t-state);
+}
+
+.lgrFechar:hover {
+  background: var(--sb-canvas);
+  color: var(--sb-tinta);
+}
+
+.lgrFechar:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--sb-anel);
+}
+
+/* "Como ligar": dois segmentos numa trilha cinza; o escolhido sobe em branco, com o ícone azul.
+   Quando a largura não comporta o rótulo numa linha (a folha de 320 px), ele quebra dentro do
+   segmento, centrado, sem passar da borda. */
+.lgrModo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--sb-r-pilula);
+  background: var(--sb-canvas);
+}
+
+.lgrSeg {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 36px;
+  padding: 4px var(--sb-esp-3);
+  border-radius: var(--sb-r-pilula);
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-medio);
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--app-t-state),
+    color var(--app-t-state);
+}
+
+.lgrSeg svg {
+  flex: none;
+}
+
+.lgrSeg input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.lgrSeg:hover {
+  color: var(--sb-tinta);
+}
+
+.lgrSeg:has(input:checked) {
+  background: var(--sb-branco);
+  box-shadow:
+    0 0 0 1px var(--sb-linha-forte),
+    var(--sb-sombra-card);
+  color: var(--sb-tinta);
+  font-weight: var(--sb-peso-forte);
+}
+
+.lgrSeg:has(input:checked) svg {
+  color: var(--sb-azul-texto);
+}
+
+.lgrSeg:has(input:focus-visible) {
+  box-shadow: var(--sb-anel);
+}
+
+.lgrSeg:has(input:disabled) {
+  color: var(--sb-tinta-3);
+  cursor: not-allowed;
+}
+
+.lgrSr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lgrNota {
+  margin: -4px 0 0;
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-meta);
+  text-align: right;
+}
+
+.lgrCorpo {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--sb-esp-5);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--sb-esp-4) var(--sb-esp-5) var(--sb-esp-5);
+}
+
+/* ---------- o estado da permissão, de relance ---------- */
+
+.lgrEstado {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: var(--sb-esp-3);
+  align-items: start;
+  padding: 14px var(--sb-esp-4);
+  border-radius: var(--sb-r-item);
+  background: var(--sb-canvas);
+  --lgr-tom: var(--sb-tinta-2);
+}
+
+.lgrEstado[data-tom="ok"] {
+  background: var(--sb-menta);
+  --lgr-tom: var(--sb-sucesso);
+}
+
+.lgrEstado[data-tom="espera"] {
+  background: var(--sb-azul-nevoa);
+  box-shadow: inset 0 0 0 1px var(--sb-azul-claro);
+  --lgr-tom: var(--sb-azul-texto);
+}
+
+.lgrEstado[data-tom="atencao"] {
+  background: var(--sb-areia);
+  --lgr-tom: var(--sb-atencao);
+}
+
+.lgrEstado[data-tom="lendo"] {
+  display: flex;
+}
+
+/* depois de pedir, o foco vem para o estado (o botão do pedido sumiu): o anel, só pelo teclado */
+.lgrEstado:focus {
+  outline: none;
+}
+
+.lgrEstado:focus-visible {
+  outline: 2px solid var(--sb-azul);
+  outline-offset: 2px;
+}
+
+.lgrEstadoIcone {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--sb-branco);
+  color: var(--lgr-tom);
+}
+
+/* aguardando o lead: um anel que respira (a janela relê sozinha) */
+.lgrEstado[data-tom="espera"] .lgrEstadoIcone::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 2px solid var(--sb-azul);
+  border-radius: 50%;
+  opacity: 0;
+  animation: lgr-respira 2.4s var(--via-ease-out) infinite;
+}
+
+@keyframes lgr-respira {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+.lgrEstadoTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding-top: 5px;
+}
+
+.lgrEstadoH {
+  margin: 0;
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-forte);
+  line-height: var(--sb-lh-ui);
+}
+
+.lgrTexto,
+.lgrDetalhe,
+.lgrFalha {
+  margin: 0;
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.lgrTexto {
+  color: var(--sb-tinta-2);
+}
+
+.lgrDetalhe {
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-meta);
+}
+
+.lgrEstado .lgrDetalhe {
+  margin-top: 2px;
+  color: var(--sb-tinta);
+  font-weight: var(--sb-peso-medio);
+}
+
+.lgrFalha {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--sb-erro);
+}
+
+.lgrFalha svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* o pedido que o lead recebe, como um balão do WhatsApp */
+.lgrCitacao {
+  align-self: flex-start;
+  max-width: 100%;
+  margin: 4px 0 2px;
+  padding: 8px 12px;
+  border-radius: 14px 14px 14px 4px;
+  background: var(--sb-branco);
+  box-shadow: var(--sb-sombra-card);
+  color: var(--sb-tinta);
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- quem liga ---------- */
+
+.lgrGrupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* a legenda flutuando vira uma caixa comum: fica dentro do grupo e entra no gap */
+.lgrGrupo > legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+}
+
+.lgrLegenda {
+  color: var(--sb-tinta);
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-forte);
+}
+
+.lgrOpcoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-2);
+}
+
+/* o cartão de rádio do convite da Equipe: o rádio à esquerda, o nome e o selo na mesma linha */
+.lgrOpcao {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sb-esp-3);
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--sb-linha-forte);
+  border-radius: var(--sb-r-item);
+  background: var(--sb-branco);
+  cursor: pointer;
+  transition:
+    border-color var(--app-t-state),
+    box-shadow var(--app-t-state),
+    background-color var(--app-t-state);
+}
+
+.lgrOpcao:hover {
+  border-color: var(--sb-tinta-3);
+}
+
+.lgrOpcao:has(input:checked) {
+  border-color: var(--sb-navy);
+  box-shadow: inset 0 0 0 1px var(--sb-navy);
+}
+
+.lgrOpcao:has(input:focus-visible) {
+  box-shadow:
+    inset 0 0 0 1px var(--sb-navy),
+    var(--sb-anel);
+}
+
+/* a opção que não dá para escolher: o motivo fica escrito, não só a cor */
+.lgrOpcao:has(input:disabled) {
+  border-color: var(--sb-linha);
+  background: var(--sb-canvas);
+  cursor: not-allowed;
+}
+
+.lgrOpcao:has(input:disabled:not(:checked)) .lgrOpcaoNome {
+  color: var(--sb-tinta-2);
+}
+
+.lgrOpcao input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--sb-navy);
+  cursor: inherit;
+}
+
+/* o anel fica no cartão inteiro, não no rádio */
+.lgrOpcao input:focus-visible {
+  outline: none;
+}
+
+.lgrOpcaoTexto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.4;
+}
+
+.lgrOpcaoLinha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px var(--sb-esp-2);
+  min-height: 22px;
+}
+
+.lgrOpcaoNome {
+  color: var(--sb-tinta);
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-forte);
+  overflow-wrap: anywhere;
+}
+
+.lgrOpcaoMotivo {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-meta);
+  line-height: 1.45;
+}
+
+.lgrOpcaoMotivo svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.lgrOpcaoMotivo[data-tom="atencao"] {
+  color: var(--sb-atencao);
+  font-weight: var(--sb-peso-medio);
+}
+
+/* a dica do objetivo, com o contador à direita */
+.lgrDica {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sb-esp-3);
+  width: 100%;
+}
+
+.lgrConta {
+  flex: none;
+  font-family: var(--sb-fonte-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.lgrLendo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-apoio);
+}
+
+/* ---------- pelo meu WhatsApp ---------- */
+
+.lgrEu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-3);
+}
+
+.lgrEuLista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-2);
+  margin: 0;
+  padding: var(--sb-esp-3) var(--sb-esp-4);
+  border-radius: var(--sb-r-item);
+  background: var(--sb-canvas);
+  list-style: none;
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.5;
+}
+
+.lgrEuLista li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.lgrEuLista li::before {
+  content: "";
+  position: absolute;
+  top: 0.6em;
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sb-azul);
+}
+
+/* ---------- o pé, com a ação ---------- */
+
+.lgrPe {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--sb-esp-2);
+  padding: var(--sb-esp-3) var(--sb-esp-5) var(--sb-esp-4);
+  border-top: 1px solid var(--sb-linha);
+  background: var(--sb-branco);
+}
+
+.lgrPeAcoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sb-esp-2);
+}
+
+/* Abaixo de 900 px, a conversa ocupa a tela inteira e o cabeçalho fica no alto (a janela começa a
+   ~56 px): sobra mais altura, o que conta no celular deitado. Abaixo de 600, a folha (mais abaixo). */
+@media (max-width: 899px) {
+  .lgrPainel {
+    max-height: min(680px, calc(100dvh - 96px));
+  }
+}
+
+/* Cabeçalho estreito (a coluna média, com a ficha aberta): só o telefone, e a janela ocupa a
+   largura do cabeçalho (o .cvCab é o bloco que a posiciona); presa ao botão, ela sairia da coluna. */
+@container (max-width: 500px) {
+  .lgrBotaoTexto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .lgrBotao {
+    justify-content: center;
+    width: 36px;
+    padding: 0;
+  }
+
+  .lgrRaiz {
+    position: static;
+  }
+
+  .lgrPainel {
+    top: calc(100% + 4px);
+    right: 8px;
+    left: 8px;
+    width: auto;
+    margin-left: auto;
+    max-width: 420px;
+  }
+}
+
+/* Celular: a folha que sobe de baixo, por cima do dock, com o véu atrás. */
+@media (max-width: 599px) {
+  .lgrVeu {
+    position: fixed;
+    inset: 0;
+    z-index: var(--via-z-modal);
+    display: block;
+    background: var(--sb-veu);
+    animation: lgr-veu 200ms var(--via-ease-out);
+  }
+
+  .lgrPainel {
+    position: fixed;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: calc(var(--via-z-modal) + 1);
+    width: auto;
+    max-width: none;
+    max-height: 88dvh;
+    margin: 0;
+    border-radius: var(--sb-r-card) var(--sb-r-card) 0 0;
+    box-shadow: var(--sb-sombra-flutuante);
+    animation: lgr-sobe 260ms var(--via-ease-out);
+  }
+
+  .lgrAlca {
+    display: block;
+    align-self: center;
+    width: 40px;
+    height: 4px;
+    margin: -6px 0 -2px;
+    border-radius: var(--sb-r-pilula);
+    background: var(--sb-linha-forte);
+  }
+
+  .lgrTopo {
+    padding-top: var(--sb-esp-3);
+  }
+
+  .lgrPe {
+    padding-bottom: max(var(--sb-esp-4), env(safe-area-inset-bottom));
+  }
+
+  .lgrPeAcoes > * {
+    flex: 1;
+  }
+}
+
+/* Tela baixa (o celular deitado, a janela pequena do computador): com o topo e o pé fixos, não
+   sobrava altura para o meio, e o pé saía da janela. Aqui a janela inteira rola, e o pé fica preso
+   embaixo, sempre à vista. */
+@media (max-height: 520px) {
+  .lgrPainel {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .lgrCorpo {
+    flex: none;
+    overflow: visible;
+  }
+
+  .lgrPe {
+    position: sticky;
+    bottom: 0;
+  }
+}
+
+@keyframes lgr-veu {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes lgr-sobe {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (pointer: coarse) {
+  .lgrBotao {
+    height: 44px;
+  }
+
+  .lgrSeg {
+    min-height: 44px;
+  }
+
+  .lgrFechar {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lgrPainel,
+  .lgrVeu {
+    animation: none;
+  }
+
+  .lgrEstado[data-tom="espera"] .lgrEstadoIcone::after {
+    display: none;
+  }
+}
+
+/* a mensagem do pedido, ajustável só para este lead (dentro das 24 h; spec,
+   seção 6) */
+.lgrPedido {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}

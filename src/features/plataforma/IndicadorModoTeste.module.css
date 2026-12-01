@@ -1,0 +1,110 @@
+/* O indicador do modo teste (spec, seção 5): pequeno e sempre no mesmo lugar,
+   perto do nome da Nina, no menu (computador) e no topo (celular). Discreto, mas sem sumir: a pílula
+   em navy-10 com o tubo de ensaio e o texto. Atenção na VIA é navy: quem informa é o texto e o ícone. */
+.indicador {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  max-width: 100%;
+  padding: 2px 10px 2px 8px;
+  border: 1px solid var(--sb-linha-forte);
+  border-radius: var(--sb-r-pilula);
+  background: var(--via-navy-10);
+  color: var(--sb-tinta);
+  font-size: var(--sb-fs-micro);
+  font-weight: var(--sb-peso-medio);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+a.indicador {
+  cursor: pointer;
+  transition: border-color var(--via-dur-base) var(--via-ease-snap);
+}
+
+a.indicador:hover {
+  border-color: var(--sb-tinta-2);
+}
+
+a.indicador:focus-visible {
+  outline: none;
+  box-shadow: var(--sb-anel);
+}
+
+.icone {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+}
+
+.texto {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* O lugar no menu do computador: uma linha própria, logo abaixo do nome da Nina. */
+.noMenu {
+  display: flex;
+  padding: 0 0 0 12px;
+  margin-top: -8px;
+}
+
+.curto {
+  display: none;
+}
+
+/* Nas telas cheias do celular (IndicadorModoTesteCheia): sempre o texto curto, no cabeçalho delas,
+   do tamanho do texto (numa coluna que estica, como a do editor do Contexto, não ocupa a largura). */
+.cheia {
+  width: fit-content;
+  justify-self: start;
+}
+
+.cheia .longo {
+  display: none;
+}
+
+.cheia .curto {
+  display: inline;
+}
+
+/* Acima de onde a tela é cheia, o indicador do menu ou do topo está à vista: este some. */
+@media (min-width: 900px) {
+  .ateCelular {
+    display: none;
+  }
+}
+
+@media (min-width: 600px) {
+  .ateTelefone {
+    display: none;
+  }
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 899px) {
+  /* no celular, o menu vira o dock: o indicador do menu some e fica o do topo */
+  .noMenu {
+    display: none;
+  }
+
+  .longo {
+    display: none;
+  }
+
+  .curto {
+    display: inline;
+  }
+}

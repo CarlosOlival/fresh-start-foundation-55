@@ -1,0 +1,408 @@
+/* A gaveta dos documentos do Contexto (spec). O painel, o véu e a tela
+   cheia no celular são da `comum/Gaveta`; aqui fica o conteúdo: o cabeçalho, a área de soltar, a
+   lista compacta com miniatura e o aviso de sucesso que some sozinho. */
+
+/* o conteúdo da gaveta: inerte enquanto o visor está aberto por cima (sem caixa própria) */
+.conteudo {
+  display: contents;
+}
+
+.cab {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: var(--sb-esp-3);
+  padding: var(--sb-esp-5) var(--sb-esp-4) var(--sb-esp-3) var(--sb-esp-6);
+}
+
+.cabTexto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sb-esp-1);
+  min-width: 0;
+  padding-top: var(--sb-esp-1);
+}
+
+.tituloLinha {
+  display: flex;
+  align-items: center;
+  gap: var(--sb-esp-2);
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--sb-fs-secao);
+  font-weight: var(--sb-peso-forte);
+  line-height: 1.25;
+  letter-spacing: var(--sb-ls-secao);
+}
+
+.titulo:focus {
+  outline: none;
+}
+
+.contagem {
+  padding: 2px 9px;
+  border-radius: var(--sb-r-pilula);
+  background: var(--sb-canvas);
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-micro, 12px);
+  font-weight: var(--sb-peso-medio);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+.apoio {
+  margin: 0;
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.corpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sb-esp-3);
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--sb-esp-2) var(--sb-esp-4) var(--sb-esp-6);
+}
+
+/* subir: a área de soltar, com o "escolha no computador" */
+.soltar {
+  display: flex;
+  align-items: center;
+  gap: var(--sb-esp-3);
+  margin: 0 var(--sb-esp-2);
+  padding: var(--sb-esp-4);
+  border: 1.5px dashed var(--sb-linha-forte);
+  border-radius: var(--sb-r-card);
+  background: var(--sb-canvas);
+  transition:
+    border-color var(--app-t-state, 150ms),
+    background-color var(--app-t-state, 150ms);
+}
+
+.soltar[data-arrastando] {
+  border-color: var(--sb-azul);
+  background: var(--sb-azul-claro);
+}
+
+.soltar[data-desligado] {
+  opacity: 0.6;
+}
+
+.soltarIc {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--sb-r-item);
+  background: var(--sb-azul-claro);
+  color: var(--sb-azul-texto);
+}
+
+.soltarTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.45;
+}
+
+.escolher {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sb-azul-texto);
+  font: inherit;
+  font-weight: var(--sb-peso-forte);
+  cursor: pointer;
+}
+
+.escolher:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.escolher:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--sb-anel);
+  outline-offset: 2px;
+}
+
+.escolher:disabled {
+  cursor: default;
+}
+
+.regra {
+  color: var(--sb-tinta-3);
+  font-size: var(--sb-fs-meta);
+}
+
+/* a lista: uma linha por documento */
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  border-radius: var(--sb-r-card);
+  transition: background-color var(--app-t-state, 150ms);
+}
+
+.item:hover,
+.item:focus-within {
+  background: var(--sb-canvas);
+}
+
+.abrir {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sb-esp-3);
+  min-width: 0;
+  padding: var(--sb-esp-2) var(--sb-esp-2) var(--sb-esp-2) var(--sb-esp-2);
+  border: 0;
+  border-radius: var(--sb-r-card);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+button.abrir {
+  cursor: pointer;
+}
+
+button.abrir:focus-visible {
+  outline: 2px solid var(--sb-anel);
+  outline-offset: -2px;
+}
+
+.item[data-subindo] .abrir {
+  grid-column: 1 / -1;
+}
+
+/* a miniatura: a 1ª página do PDF, ou o ícone do tipo */
+.miniatura {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 58px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--sb-branco);
+  box-shadow:
+    0 0 0 1px var(--sb-linha),
+    var(--sb-sombra-card);
+  color: var(--sb-tinta-3);
+}
+
+.miniatura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.sigla {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 1px 0;
+  background: var(--sb-tinta-2);
+  color: var(--sb-tinta-inversa);
+  font-size: 9px;
+  font-weight: var(--sb-peso-forte);
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.miniatura[data-tipo="PDF"] .sigla {
+  background: var(--sb-erro);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.nome {
+  overflow: hidden;
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-forte);
+  line-height: 1.35;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.meta {
+  overflow: hidden;
+  color: var(--sb-tinta-3);
+  font-size: var(--sb-fs-meta);
+  line-height: 1.4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.descricao {
+  display: -webkit-box;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-meta);
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.andamento {
+  color: var(--sb-azul-texto);
+  font-size: var(--sb-fs-meta);
+  line-height: 1.45;
+}
+
+/* a barra do envio em andamento: indeterminada, sem número */
+.barra {
+  position: relative;
+  height: 4px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--sb-azul-claro);
+}
+
+.barra::after {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  border-radius: 4px;
+  background: var(--sb-azul);
+  animation: andar 1.4s var(--sb-ease-travessia, ease-in-out) infinite;
+  content: "";
+}
+
+@keyframes andar {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+/* baixar e remover: aparecem ao passar o mouse ou com o foco; no toque, sempre */
+.acoes {
+  display: flex;
+  gap: 2px;
+  padding-right: var(--sb-esp-2);
+  opacity: 0;
+  transition: opacity var(--app-t-state, 150ms);
+}
+
+.item:hover .acoes,
+.item:focus-within .acoes {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .acoes {
+    opacity: 1;
+  }
+}
+
+/* a confirmação de remover, embaixo da linha */
+.confirma {
+  display: flex;
+  flex-direction: column;
+  grid-column: 1 / -1;
+  gap: var(--sb-esp-2);
+  margin: 0 var(--sb-esp-2) var(--sb-esp-2);
+  padding: var(--sb-esp-3);
+  border-radius: var(--sb-r-item);
+  background: var(--sb-branco);
+  box-shadow: inset 0 0 0 1px var(--sb-linha);
+}
+
+.confirma p {
+  margin: 0;
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.45;
+}
+
+.confirmaAcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sb-esp-2);
+}
+
+/* o aviso de sucesso: embaixo, some sozinho */
+.toast {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sb-esp-2);
+  margin: 0 var(--sb-esp-4) var(--sb-esp-4);
+  padding: var(--sb-esp-3) var(--sb-esp-4);
+  border-radius: var(--sb-r-item);
+  background: var(--sb-navy);
+  color: var(--sb-tinta-inversa);
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  animation: subir 220ms var(--sb-ease-assentar, ease-out);
+}
+
+.toastIc {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--sb-sucesso);
+  color: var(--sb-branco);
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barra::after,
+  .toast {
+    animation: none;
+  }
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

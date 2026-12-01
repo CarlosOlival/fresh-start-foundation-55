@@ -1,0 +1,152 @@
+/* A gaveta da verificação das ligações rola por dentro do painel. O cabeçalho e o rodapé
+   (.lgEditorCab e .lgEditorPe) já são sticky, mas o painel da Gaveta corta o que passa da altura
+   (overflow: hidden), e o bloco do limite passa. A classe dobrada ganha da .gvPainel sem depender da
+   ordem em que os arquivos de estilo carregam. */
+
+.painel.painel {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* o foco do Tab não para atrás do cabeçalho nem do rodapé fixos (medido em 1280×800 e 390×844) */
+  scroll-padding-top: 130px;
+  scroll-padding-bottom: 110px;
+}
+
+/* no celular, o cabeçalho quebra em mais linhas e o rodapé empilha os botões */
+@media (max-width: 640px) {
+  .painel.painel {
+    scroll-padding-top: 160px;
+    scroll-padding-bottom: 200px;
+  }
+}
+
+/* O conteúdo (.lgEditor) não encolhe até a altura do painel: encolhido, ele vira a caixa do sticky e
+   o cabeçalho sobe junto com o corpo no fim da rolagem (medido em 1280×800 e 375×812). */
+.painel.painel > * {
+  flex-shrink: 0;
+}
+
+/* a lista de verificação recolhida numa linha, quando o limite é a única coisa que falta */
+.demais {
+  border-top: 1px solid var(--sb-linha);
+  padding-top: var(--sb-esp-3);
+}
+
+.demais > summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  line-height: 1.5;
+  /* a seta na coluna das setas dos cartões da lista (16 px de recuo) */
+  padding: 6px var(--sb-esp-4) 6px 0;
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-medio);
+  list-style: none;
+  cursor: pointer;
+}
+
+.demais > summary::-webkit-details-marker {
+  display: none;
+}
+
+.demais > summary:hover {
+  color: var(--sb-tinta);
+}
+
+.seta {
+  margin-left: auto;
+  color: var(--sb-tinta-3);
+  transition: transform var(--app-motion-touch) var(--via-ease-out);
+}
+
+/* a lista abre e fecha com a altura animada, onde o navegador anima até "auto" */
+.demais {
+  interpolate-size: allow-keywords;
+}
+
+.demais::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size var(--app-motion-touch) var(--via-ease-out),
+    content-visibility var(--app-motion-touch) allow-discrete;
+}
+
+.demais[open]::details-content {
+  block-size: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seta,
+  .demais::details-content {
+    transition: none !important;
+  }
+}
+
+.demais[open] > summary .seta {
+  transform: rotate(90deg);
+}
+
+.demais > summary svg {
+  flex: none;
+  color: var(--sb-sucesso);
+  margin-top: 2px;
+}
+
+.demais > summary svg.seta {
+  color: var(--sb-tinta-3);
+}
+
+.demais > summary:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid transparent;
+  box-shadow: var(--sb-anel);
+}
+
+.demaisLista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-4);
+  margin-top: var(--sb-esp-4);
+}
+
+/* os rótulos dos grupos na margem dos cartões */
+.demaisLista h3 {
+  padding-inline: 0;
+}
+
+/* o horário da verificação, no rodapé, à esquerda dos botões */
+.conferido {
+  color: var(--sb-tinta-3);
+  font-size: var(--sb-fs-meta);
+}
+
+/* a caixa "Simular" da demo: fora do rodapé, para ele ficar numa linha como no app de verdade */
+.demo {
+  padding: 8px 12px;
+  border: 1px dashed var(--sb-linha-forte);
+  border-radius: var(--sb-r-mini);
+}
+
+/* o rodapé numa linha: "Fechar" e "Verificar de novo" lado a lado, também no celular */
+.pe.pe > :last-child {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 640px) {
+  .conferido {
+    flex-basis: 100%;
+  }
+
+  /* o "Fechar" sem fundo: o texto na margem do "Conferido em", e não 20 px para dentro */
+  .pe.pe .fechar {
+    margin-left: 0;
+    padding-left: 0;
+    padding-right: var(--sb-esp-4);
+  }
+
+  .pe.pe > :last-child {
+    flex: 1 1 auto;
+  }
+}
