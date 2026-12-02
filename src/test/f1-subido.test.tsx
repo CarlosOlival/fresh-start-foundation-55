@@ -87,7 +87,7 @@ describe("componentes Subido", () => {
   it("cx junta classes e iniciais deriva do nome", () => {
     expect(cx("a", false, undefined, "b")).toBe("a b");
     expect(iniciais("Ana Ribeiro")).toBe("AR");
-    expect(iniciais("Ciranda")).toBe("NI");
+    expect(iniciais("Ciranda")).toBe("CI");
     expect(iniciais("")).toBe("?");
   });
 

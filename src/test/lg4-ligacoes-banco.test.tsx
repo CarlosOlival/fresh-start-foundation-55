@@ -377,7 +377,7 @@ describe("Histórico no banco", () => {
     await carregar();
     const detalhe = document.querySelector('[data-lg-detalhe="lg-1"]') as HTMLElement;
     expect(detalhe).toHaveTextContent("Ricardo Lima");
-    expect(detalhe).toHaveTextContent("Quem atendeNina");
+    expect(detalhe).toHaveTextContent("Quem atendeCiranda");
     const tempo = within(detalhe).getByRole("timer");
     expect(tempo).toHaveTextContent("1 min 5 s até agora");
     await andar(3000);

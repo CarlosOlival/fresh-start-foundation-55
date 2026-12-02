@@ -405,7 +405,7 @@ describe("o Histórico", () => {
       within(detalhe).getByRole("list", { name: "Falas da ligação" }),
     ).getAllByRole("listitem");
     expect(falas).toHaveLength(7);
-    expect(falas[0]).toHaveTextContent("0:01NinaOi, Ricardo! Aqui é a Ciranda. Como posso te ajudar?");
+    expect(falas[0]).toHaveTextContent("0:01CirandaOi, Ricardo! Aqui é a Ciranda. Como posso te ajudar?");
     expect(falas[1]).toHaveTextContent("0:06Ricardo");
     expect(falas[6]).toHaveTextContent("2:48");
   });

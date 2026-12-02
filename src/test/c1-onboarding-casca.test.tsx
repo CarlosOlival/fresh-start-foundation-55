@@ -110,7 +110,7 @@ describe("casca do onboarding", () => {
     expect(itens.map((li) => li.textContent)).toEqual([
       "Passo 1 de 7, WhatsApp (atual)01WhatsApp",
       "Passo 2 de 7, Cérebro02Cérebro",
-      "Passo 3 de 7, Nina03Nina",
+      "Passo 3 de 7, Ciranda03Ciranda",
       "Passo 4 de 7, Voz04Voz",
       "Passo 5 de 7, Conversa05Conversa",
       "Passo 6 de 7, Preparo06Preparo",
