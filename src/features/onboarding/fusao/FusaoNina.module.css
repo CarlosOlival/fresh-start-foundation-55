@@ -1,13 +1,13 @@
 /* =============================================================================
-   2d · A fusão do cérebro com a Nina (spec).
+   2d · A fusão do cérebro com a Ciranda (spec).
    O check (o disco da validação) vira de novo o logo da IA, como a moeda da validação; o logo
-   vai para a esquerda e de trás dele a Nina em preto e branco ("dormindo") vai para a direita;
-   os dois voltam ao centro, o logo some dentro da Nina e ela ganha cor ("acordada").
+   vai para a esquerda e de trás dele a Ciranda em preto e branco ("dormindo") vai para a direita;
+   os dois voltam ao centro, o logo some dentro da Ciranda e ela ganha cor ("acordada").
 
    As fases são `data-fase` na raiz (check → vira → separa → junta → acorda → fim); os tempos
    estão em FusaoNina.tsx (INICIO_FUSAO). Curvas só dos tokens (--via-ease-*, --sb-ease-*).
    A cena fica em posição fixa, por cima da tela e logo abaixo do símbolo em voo (z 80), que
-   assume o lugar da Nina quando a cena termina.
+   assume o lugar da Ciranda quando a cena termina.
    ============================================================================= */
 
 .cena {
@@ -94,7 +94,7 @@
   object-fit: contain;
 }
 
-/* ---------- a Nina ---------- */
+/* ---------- a Ciranda ---------- */
 
 .nina {
   z-index: 1;
@@ -117,7 +117,7 @@
   transform: rotateY(180deg);
 }
 
-/* separa: o logo vai para a esquerda; a Nina sai de trás dele e vai para a direita */
+/* separa: o logo vai para a esquerda; a Ciranda sai de trás dele e vai para a direita */
 .cena[data-fase='separa'] .logo {
   transform: translateX(calc(var(--afasta) * -1)) scale(0.84);
 }
@@ -127,7 +127,7 @@
   transform: translateX(var(--afasta)) scale(0.84);
 }
 
-/* junta: os dois voltam ao centro; a Nina passa à frente e o logo some dentro dela */
+/* junta: os dois voltam ao centro; a Ciranda passa à frente e o logo some dentro dela */
 .cena[data-fase='junta'] .nina,
 .cena[data-fase='acorda'] .nina,
 .cena[data-fase='fim'] .nina {
@@ -149,7 +149,7 @@
     opacity 0.2s var(--via-ease-snap) 0.34s;
 }
 
-/* acorda: a Nina ganha cor (a transição do próprio símbolo) com um pulso curto de mola */
+/* acorda: a Ciranda ganha cor (a transição do próprio símbolo) com um pulso curto de mola */
 .cena[data-fase='acorda'] .nina {
   animation: acende 0.5s var(--via-ease-spring);
 }

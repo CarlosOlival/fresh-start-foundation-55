@@ -426,7 +426,7 @@ describe("Contatos no banco: o perfil", () => {
       rpc: (nome) => (nome === "custo_das_conversas" ? { data: [{ conversa_id: CV, custo_usd: 1.5 }], error: null } : undefined),
     });
     expect(await screen.findByRole("heading", { level: 1, name: "Ricardo Alves" })).toBeInTheDocument();
-    const fatos = screen.getByLabelText("O que a Nina anotou sobre Ricardo");
+    const fatos = screen.getByLabelText("O que a Ciranda anotou sobre Ricardo");
     expect(within(fatos).getByText("Orçamento")).toBeInTheDocument();
     expect(within(fatos).getByText("março")).toBeInTheDocument();
     // só para ler (decisão 12): nada de editar nos fatos
@@ -573,8 +573,8 @@ describe("Contatos no banco: o perfil", () => {
     const log = await screen.findByRole("log");
     await within(log).findByRole("button", { name: "Carregar mensagens mais antigas" });
     // a de 30/10 (antes das 50 carregadas) não aparece no alto; a do meio delas, sim
-    expect(within(log).getAllByText(/A Nina moveu para/)).toHaveLength(1);
-    expect(within(log).getByText("A Nina moveu para Novo")).toBeInTheDocument();
+    expect(within(log).getAllByText(/A Ciranda moveu para/)).toHaveLength(1);
+    expect(within(log).getByText("A Ciranda moveu para Novo")).toBeInTheDocument();
   });
 
   it("a aba Mídias no banco: a miniatura é o link assinado, e a mídia que não veio do WhatsApp diz a situação", async () => {
@@ -675,7 +675,7 @@ describe("Contatos no banco: formatos e regras", () => {
     expect(p.etapas).toEqual([ET_NOVO, ET_GANHO]);
   });
 
-  it("ao vivo numa linha do banco: com a Nina, etapa aberta e fala nos últimos 5 minutos", () => {
+  it("ao vivo numa linha do banco: com a Ciranda, etapa aberta e fala nos últimos 5 minutos", () => {
     const conversa = { modo: "nina" as const, ultima_do_lead_em: new Date(T - 4 * 60_000).toISOString(), ultima_da_nina_em: null };
     expect(aoVivoNaLinha(conversa, { tipo: "aberta" }, T)).toBe(true);
     expect(aoVivoNaLinha(conversa, { tipo: "ganho" }, T)).toBe(false);

@@ -32,7 +32,7 @@ const etapaFalsa = vi.hoisted(() => (titulo: string, ultima = false) => {
 });
 vi.mock("@/features/onboarding/conexao", () => ({ EtapaConexao: etapaFalsa("WhatsApp") }));
 vi.mock("@/features/onboarding/cerebro", () => ({ EtapaCerebro: etapaFalsa("Cérebro") }));
-vi.mock("@/features/onboarding/despertar", () => ({ EtapaDespertar: etapaFalsa("Nina") }));
+vi.mock("@/features/onboarding/despertar", () => ({ EtapaDespertar: etapaFalsa("Ciranda") }));
 vi.mock("@/features/onboarding/voz", () => ({ EtapaVoz: etapaFalsa("Voz") }));
 vi.mock("@/features/onboarding/conversa", () => ({ EtapaConversa: etapaFalsa("Conversa") }));
 vi.mock("@/features/onboarding/preparando", () => ({ EtapaPreparando: etapaFalsa("Preparo", true) }));
@@ -59,7 +59,7 @@ describe("Onboarding (orquestrador)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Voltar" }));
     expect(titulo()).toBe("WhatsApp");
 
-    for (const esperado of ["Cérebro", "Nina", "Voz", "Conversa", "Preparo"]) {
+    for (const esperado of ["Cérebro", "Ciranda", "Voz", "Conversa", "Preparo"]) {
       avancar();
       expect(titulo()).toBe(esperado);
     }

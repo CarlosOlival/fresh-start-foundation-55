@@ -5,13 +5,13 @@ import { DURACAO_VOO_LONGO_MS, medirNina, movimentoReduzido, rolarAteEMedir, use
 
 import { ID_PAINEL } from "../../../PainelNina";
 
-// A Nina entrando e saindo do Dashboard (spec, seção 6).
+// A Ciranda entrando e saindo do Dashboard (spec, seção 6).
 //
 // Entrada: o símbolo sai do botão do canto (#nina-gatilho), voa até o lugar dela na composição
 // ([data-dash="nina"], um invólucro do tamanho exato do símbolo) e o símbolo da página aparece no
 // pouso. Enquanto ela mora aqui, o botão do canto fica vazio (visibility hidden + aria-hidden); um
 // MutationObserver esconde o botão de novo sempre que a casca o recria (o fim do tour, o fechar do
-// painel "Fale com a Nina").
+// painel "Fale com a Ciranda").
 //
 // Saída: na limpeza do layout effect, com o nó ainda na tela, o símbolo do voo pousa onde ela está
 // (no mesmo commit, para ela não piscar no lugar) e um setTimeout(0) faz o voo de volta até o botão do
@@ -21,7 +21,7 @@ import { ID_PAINEL } from "../../../PainelNina";
 //
 // Casos que a saída trata:
 // - a entrada ainda em voo (sair no 1º segundo): o voo é redirecionado para o canto, nunca fica órfão;
-// - outro lugar da Nina já na tela quando o timer corre (uma remontagem, ou a volta ao Dashboard antes
+// - outro lugar da Ciranda já na tela quando o timer corre (uma remontagem, ou a volta ao Dashboard antes
 //   de o voo de volta terminar): não voa nem devolve o botão; quem chegou cuida dele;
 // - um voo ativo que não é nosso (a chegada do onboarding): só devolve o botão;
 // - a devolução acontece SEMPRE que o botão fica sem dono, mesmo que o voo falhe.
@@ -29,7 +29,7 @@ import { ID_PAINEL } from "../../../PainelNina";
 // Guardas da entrada: sem voo com movimento reduzido, com um voo já ativo que não é nosso ou com o tour
 // ativo (#tour-ponto). Nesses casos o símbolo já está no lugar e o botão fica escondido do mesmo jeito.
 //
-// Foco: ao fechar o "Fale com a Nina" aberto pelo símbolo da página, a casca foca o #nina-gatilho,
+// Foco: ao fechar o "Fale com a Ciranda" aberto pelo símbolo da página, a casca foca o #nina-gatilho,
 // que está escondido (o foco cairia no body). O observador nota a saída do painel e, 400 ms depois
 // (a casca fecha em 360), devolve o foco ao botão do lugar quando o foco está no body. Fica anotado o
 // pedido de uma API no Layout para isto.
@@ -76,7 +76,7 @@ function naTela(el: Element): boolean {
 }
 
 /**
- * De onde o voo de volta parte: da Nina que a pessoa está vendo. Com a página rolada, é a do centro da
+ * De onde o voo de volta parte: da Ciranda que a pessoa está vendo. Com a página rolada, é a do centro da
  * faixa das etapas (no palco, só depois que a faixa real assumiu: data-troca); senão, a do anel, se ela
  * estiver na tela. Nenhuma na tela: não há voo (o botão do canto só volta), em vez de o símbolo cruzar
  * a tela vindo de 2.000 px acima.
@@ -94,7 +94,7 @@ function origemDaSaida(): Element | null {
   return l && naTela(l) ? l : null;
 }
 
-/* ---------- o estado do módulo (um lugar da Nina por página) ---------- */
+/* ---------- o estado do módulo (um lugar da Ciranda por página) ---------- */
 
 /** Quantas instâncias do lugar estão montadas (o reforço do seletor no DOM). */
 let montagens = 0;
@@ -106,9 +106,9 @@ let pousouNaSaida = false;
 let entrada: { emVoo: boolean; cancelado: boolean } | null = null;
 /** O `mostrar` da montagem corrente (a cadeia do voo chama o atual, não o da montagem que o começou). */
 let mostrarAtual: ((comPouso: boolean) => void) | null = null;
-/** O último "Fale com a Nina" foi aberto pelo símbolo da página. */
+/** O último "Fale com a Ciranda" foi aberto pelo símbolo da página. */
 let abriuPeloLugar = false;
-/** O botão que abriu o "Fale com a Nina" (o do anel ou o da faixa das etapas): o foco volta a ele. */
+/** O botão que abriu o "Fale com a Ciranda" (o do anel ou o da faixa das etapas): o foco volta a ele. */
 let voltarFocoPara: HTMLElement | null = null;
 
 /**
@@ -120,7 +120,7 @@ export function marcarAberturaPeloLugar(botao?: HTMLElement | null) {
   voltarFocoPara = botao ?? null;
 }
 
-/** Abre o "Fale com a Nina" da casca a partir de um símbolo da página. */
+/** Abre o "Fale com a Ciranda" da casca a partir de um símbolo da página. */
 export function abrirFaleComANina(botao?: HTMLElement | null) {
   marcarAberturaPeloLugar(botao);
   document.getElementById(ID_GATILHO)?.click();
@@ -146,7 +146,7 @@ export interface EstadoDoVoo {
 }
 
 /**
- * Cuida do voo da Nina enquanto o Dashboard está montado. `reduzido` vem de quem monta (a mesma
+ * Cuida do voo da Ciranda enquanto o Dashboard está montado. `reduzido` vem de quem monta (a mesma
  * decisão que desliga o palco), para a entrada e a saída concordarem.
  */
 export function useVooDaNina(estado: EstadoNina, reduzido: boolean): EstadoDoVoo {
@@ -246,13 +246,13 @@ export function useVooDaNina(estado: EstadoNina, reduzido: boolean): EstadoDoVoo
       vigia.disconnect();
       if (mostrarAtual === mostrar) mostrarAtual = null;
       const c = vooRef.current;
-      // medido agora, com o nó ainda na tela (a limpeza de layout roda antes de o DOM sair), na Nina que
+      // medido agora, com o nó ainda na tela (a limpeza de layout roda antes de o DOM sair), na Ciranda que
       // a pessoa está vendo (a da faixa, com a página rolada; nenhuma na tela, nenhum voo)
       const atual = medirNina(origemDaSaida());
       const destino = medirNina(ID_GATILHO);
       const nossaEntradaEmVoo = !!entrada?.emVoo && !entrada.cancelado;
       const semMovimento = reduzido || movimentoReduzido();
-      // o pouso no mesmo commit: a Nina não pisca no lugar antes de voltar (a remontagem solta)
+      // o pouso no mesmo commit: a Ciranda não pisca no lugar antes de voltar (a remontagem solta)
       if (!nossaEntradaEmVoo && !semMovimento && atual && destino && !c.ativo) {
         try {
           c.pousar(atual, estadoRef.current);
@@ -266,7 +266,7 @@ export function useVooDaNina(estado: EstadoNina, reduzido: boolean): EstadoDoVoo
         const pousado = pousouNaSaida;
         pousouNaSaida = false;
         const fim = () => {
-          // outro lugar chegou enquanto a Nina voltava: quem chegou cuida do botão
+          // outro lugar chegou enquanto a Ciranda voltava: quem chegou cuida do botão
           if (montagens > 0 || lugar()) {
             c.soltar();
             return;
@@ -275,7 +275,7 @@ export function useVooDaNina(estado: EstadoNina, reduzido: boolean): EstadoDoVoo
           c.soltar();
         };
         if (montagens > 0 || lugar()) {
-          // outro lugar da Nina (uma remontagem, ou a volta ao Dashboard) já está na tela: não voa nem devolve o botão
+          // outro lugar da Ciranda (uma remontagem, ou a volta ao Dashboard) já está na tela: não voa nem devolve o botão
           if (pousado) c.soltar();
           return;
         }

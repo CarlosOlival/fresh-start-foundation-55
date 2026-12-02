@@ -12,14 +12,14 @@
 --   brasileiro válido. Nulo = inválido;
 -- - numero_teste_do_contato(p_contato): a linha da lista que inclui o contato (pelo contato_id, ou
 --   pela chave de um telefone dele: os identificadores 'telefone' e contatos.telefone). Nula = fora;
--- - nina_atende(p_conversa): a Nina pode atender esta conversa agora (o modo desligado, ou o
+-- - nina_atende(p_conversa): a Ciranda pode atender esta conversa agora (o modo desligado, ou o
 --   contato dela na lista). A regra única de "pode responder" do modo teste;
 -- - nina_atende_ids(p_ids): a mesma regra para quem liga, com a mesma resolução de identidade da
 --   contato_por_ids (base 0002): o contato do identificador de maior prioridade e o telefone que
 --   fica com ele (o de outro contato não conta). Também antes de existir contato;
 -- - modo_teste_da_conversa(p_conversa): o que a tela da conversa mostra (membro);
 -- - modo_teste_fora(p_conversas): das conversas dadas, as de quem está fora do teste (membro): as
---   listas do Chat e do Kanban mostram "Fora do teste" no lugar de "Nina atendendo", pela mesma
+--   listas do Chat e do Kanban mostram "Fora do teste" no lugar de "Ciranda atendendo", pela mesma
 --   regra, numa leitura só.
 -- 2. Transições internas (o modo ligado; quem chama já decidiu):
 -- - modo_teste_registrar_entradas(p_conversa): o registro "sem direito a resposta": as entradas
@@ -28,7 +28,7 @@
 --   rodada e não armam a conversa de novo sozinhas (nem pelo devolver_para_nina);
 -- - tg_mensagens_sem_resposta(): a função do gatilho mensagens_sem_resposta (o gatilho é criado no
 --   4º envio): a entrada de quem está fora do teste é registrada na chegada, qualquer que seja o
---   modo da conversa (com a Nina ou com a equipe);
+--   modo da conversa (com a Ciranda ou com a equipe);
 -- - tg_mensagens_trava_modo_teste(): a função do gatilho mensagens_trava_modo_teste (criado no 4º
 --   envio): antes de inserir uma mensagem da equipe, a trava compartilhada do modo teste;
 -- - modo_teste_suprimir(p_max, p_so_vencidas): o mesmo registro para a conversa armada de quem está
@@ -37,7 +37,7 @@
 -- - retornos_fora_do_teste(p_max): o retorno e o lembrete pendentes e vencidos de quem está fora
 --   viram 'nao_enviado', 'fora_do_teste' (a varredura dos retornos chama; skip locked);
 -- - modo_teste_fechar(): a troca de estado consistente, na transação de quem muda o modo ou a lista,
---   com a trava exclusiva do modo teste e sem pular linha: para todo contato fora do teste, as bolhas da Nina na fila viram
+--   com a trava exclusiva do modo teste e sem pular linha: para todo contato fora do teste, as bolhas da Ciranda na fila viram
 --   canceladas ('fora_do_teste'), as rodadas rodando são canceladas (as entradas delas registradas
 --   sem resposta, o retorno ou lembrete que levavam não enviado), as armadas são registradas e os
 --   retornos e lembretes vencidos fecham.
@@ -179,7 +179,7 @@ $$;
 revoke execute on function public.numero_teste_do_contato(uuid) from public, anon, authenticated, service_role;
 grant execute on function public.numero_teste_do_contato(uuid) to postgres;
 
--- A regra única do modo teste: a Nina pode atender esta conversa agora (o modo desligado, ou o
+-- A regra única do modo teste: a Ciranda pode atender esta conversa agora (o modo desligado, ou o
 -- contato dela na lista). Conversa que não existe, com o modo ligado: não atende.
 create or replace function public.nina_atende(p_conversa uuid)
 returns boolean
@@ -231,7 +231,7 @@ revoke execute on function public.nina_atende_ids(jsonb) from public, anon, auth
 grant execute on function public.nina_atende_ids(jsonb) to service_role;
 
 -- O que a tela da conversa mostra (o selo "Fora do teste", o "Incluir no teste", o "Tirar do teste"
--- e o Ligar): o modo, se o contato está na lista e se a Nina atende.
+-- e o Ligar): o modo, se o contato está na lista e se a Ciranda atende.
 create or replace function public.modo_teste_da_conversa(p_conversa uuid)
 returns jsonb
 language plpgsql
@@ -347,7 +347,7 @@ grant execute on function public.modo_teste_registrar_entradas(uuid) to postgres
 
 -- O gatilho mensagens_sem_resposta (criado no 4º envio, depois do mensagens_apos_inserir pela ordem
 -- do nome): com o modo ligado, a entrada de quem está fora do teste é registrada sem direito a
--- resposta na chegada, com a conversa com a Nina ou com a equipe. Protegido: um defeito aqui não
+-- resposta na chegada, com a conversa com a Ciranda ou com a equipe. Protegido: um defeito aqui não
 -- derruba a gravação da mensagem (a pegar_rodadas não pega quem está fora e consome o armado).
 create or replace function public.tg_mensagens_sem_resposta()
 returns trigger
@@ -373,7 +373,7 @@ grant execute on function public.tg_mensagens_sem_resposta() to postgres;
 
 -- O gatilho mensagens_trava_modo_teste (criado no 4º envio): antes de inserir uma mensagem da equipe
 -- (pela tela, que grava direto, ou pelo celular), a trava compartilhada do modo teste, antes de o
--- mensagens_apos_inserir travar a conversa e cancelar as bolhas e a rodada da Nina (a ordem inversa
+-- mensagens_apos_inserir travar a conversa e cancelar as bolhas e a rodada da Ciranda (a ordem inversa
 -- da troca de estado, que trava a rodada antes da conversa).
 create or replace function public.tg_mensagens_trava_modo_teste()
 returns trigger
@@ -478,7 +478,7 @@ grant execute on function public.retornos_fora_do_teste(integer) to postgres;
 --    falha dela não arma nada); as entradas dela são registradas sem resposta; o retorno ou o
 --    lembrete que ela levava fica não enviado, fora do teste. Vem antes das bolhas: espera a
 --    concluir_rodada que está gravando a resposta (ela trava a rodada primeiro);
--- 2. a bolha da Nina na fila vira 'cancelada', erro 'fora_do_teste' (o gatilho das bolhas fecha o
+-- 2. a bolha da Ciranda na fila vira 'cancelada', erro 'fora_do_teste' (o gatilho das bolhas fecha o
 --    retorno ou o lembrete que saía nela com o mesmo motivo);
 -- 3. a conversa armada (vencida ou não) é registrada sem resposta;
 -- 4. o retorno e o lembrete pendentes e vencidos fecham, fora do teste.
@@ -520,7 +520,7 @@ begin
     perform public.modo_teste_registrar_entradas(v_item.conversa_id);
   end loop;
 
-  -- 2. as bolhas da Nina na fila
+  -- 2. as bolhas da Ciranda na fila
   update public.mensagens m
      set status = 'cancelada', erro = 'fora_do_teste', status_em = now()
     from (select m2.id

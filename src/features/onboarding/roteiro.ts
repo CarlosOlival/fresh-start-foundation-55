@@ -1,5 +1,5 @@
 // Roteiro fixo da conversa de onboarding (spec do onboarding, decisão 2): 8 perguntas, uma por
-// campo do Contexto, e as reações fixas da Nina. Na onda 1 não há IA na conversa.
+// campo do Contexto, e as reações fixas da Ciranda. Na onda 1 não há IA na conversa.
 // Textos do F (F-Final.dc.html: QUESTOES, INTRO, RESUMO_ABRE, PERGUNTA_FINAL). O F pergunta
 // "empresa" e "o que vende" em duas vezes; aqui as duas viram uma pergunta só, porque o
 // Contexto tem um campo só (empresa_oferta, spec).
@@ -19,7 +19,7 @@ export type CampoContexto = (typeof CAMPOS_CONTEXTO)[number];
 
 export type RespostasContexto = Record<CampoContexto, string>;
 
-/** Um chip acima da caixa: o rótulo curto e o texto que ele põe na caixa (uma instrução para a Nina). */
+/** Um chip acima da caixa: o rótulo curto e o texto que ele põe na caixa (uma instrução para a Ciranda). */
 export type SugestaoRoteiro = { rotulo: string; texto: string };
 
 export type PerguntaRoteiro = {
@@ -27,7 +27,7 @@ export type PerguntaRoteiro = {
   /** nome curto do campo no painel "O que eu já sei" */
   rotulo: string;
   pergunta: string;
-  /** frase fixa da Nina depois da resposta */
+  /** frase fixa da Ciranda depois da resposta */
   reagir: (resposta: string) => string;
   /**
    * Sugestões clicáveis, de escolha única. Só no tom e no horário (decisão do dono do produto,
@@ -114,16 +114,16 @@ export const ROTEIRO: readonly PerguntaRoteiro[] = [
 
 export const TOTAL_PERGUNTAS = ROTEIRO.length;
 
-/** Primeiras falas da Nina, antes da 1ª pergunta. */
+/** Primeiras falas da Ciranda, antes da 1ª pergunta. */
 export const INTRO: readonly string[] = [
-  "Oi. Eu sou a Nina e vou atender os leads da sua empresa no WhatsApp.",
+  "Oi. Eu sou a Ciranda e vou atender os leads da sua empresa no WhatsApp.",
   `Antes de falar com alguém, preciso conhecer o seu negócio. São ${TOTAL_PERGUNTAS} perguntas rápidas, e você pode responder do seu jeito.`,
 ];
 
 /** Depois da última reação, antes do resumo editável. */
 export const RESUMO_ABRE = "Pronto, aprendi o essencial. Veja como ficou:";
 
-/** Depois do resumo: a Nina avisa que dá para alterar qualquer linha dele (decisão 3b da rodada 2). */
+/** Depois do resumo: a Ciranda avisa que dá para alterar qualquer linha dele (decisão 3b da rodada 2). */
 export const FALA_EDITAR = "Se você quiser alterar algum campo, clique nele e altere.";
 
 /** Depois do resumo e do aviso de editar, antes do botão de confirmar. */
@@ -143,7 +143,7 @@ export function respostasVazias(): RespostasContexto {
 }
 
 /**
- * Grava a resposta da pergunta `indice` e devolve as falas seguintes da Nina: a reação e a
+ * Grava a resposta da pergunta `indice` e devolve as falas seguintes da Ciranda: a reação e a
  * próxima pergunta, ou, na última, a reação, a abertura do resumo, o aviso de editar e a pergunta
  * final. O app usa `falasDepoisDaResposta` (conversa/historico.ts), que põe o cartão do resumo
  * entre a abertura e o aviso; as falas de texto são as mesmas.

@@ -1,4 +1,4 @@
-// As sugestões rápidas do painel "Fale com a Nina" (spec, seção 5): por regra, sem
+// As sugestões rápidas do painel "Fale com a Ciranda" (spec, seção 5): por regra, sem
 // IA e sem custo, com os dados que a casca já lê. Uma sugestão de regra responde na hora, com uma
 // frase do código e o botão da tela; as perguntas prontas (só com a consultora) põem o texto no
 // campo, sem enviar. Sem a consultora, o recheio são os atalhos de hoje (sem o "Pause o
@@ -26,7 +26,7 @@ export type MotivoParada =
   | "sem_chave"
   | "problema_ia";
 
-/** A situação da Nina, pelas regras do Dashboard (estaParada, soAtrasada). */
+/** A situação da Ciranda, pelas regras do Dashboard (estaParada, soAtrasada). */
 export interface SituacaoPainel {
   estado: "atendendo" | "atrasada" | "parada";
   /** O 1º motivo da parada (nulo se não parou). */
@@ -91,16 +91,16 @@ function porQueParou(s: SituacaoPainel, papel: PapelMembro): SugestaoPainel {
   const admin = papel === "admin";
   const desde = s.desde !== null ? ` desde ${horaCurta(s.desde)}` : "";
   const r = (texto: string, area: AreaId) =>
-    resposta("parada", "Por que a Nina parou?", texto, area);
+    resposta("parada", "Por que a Ciranda parou?", texto, area);
   switch (s.motivo) {
     case "onboarding_aberto":
       return admin
         ? r(
-            "A Nina ainda não atende porque o onboarding não foi concluído. Termine a configuração para ela começar.",
+            "A Ciranda ainda não atende porque o onboarding não foi concluído. Termine a configuração para ela começar.",
             "configuracao",
           )
         : r(
-            "O admin ainda está configurando a Nina. Ela começa a atender quando ele terminar.",
+            "O admin ainda está configurando a Ciranda. Ela começa a atender quando ele terminar.",
             "dashboard",
           );
     case "whatsapp_caiu":
@@ -125,11 +125,11 @@ function porQueParou(s: SituacaoPainel, papel: PapelMembro): SugestaoPainel {
       );
     case "sem_chave":
       return r(
-        "A Nina está sem a chave de IA. Cadastre a chave no cartão Cérebro da Configuração.",
+        "A Ciranda está sem a chave de IA. Cadastre a chave no cartão Cérebro da Configuração.",
         "configuracao",
       );
     default:
-      return r("A Nina está com um problema técnico; o admin já pode ver.", "dashboard");
+      return r("A Ciranda está com um problema técnico; o admin já pode ver.", "dashboard");
   }
 }
 
@@ -138,7 +138,7 @@ export function sugestoesDoPainel(e: EntradaSugestoes): SugestaoPainel[] {
   const admin = e.papel === "admin";
   const lista: SugestaoPainel[] = [];
   const s = e.situacao;
-  // 1. a Nina parada
+  // 1. a Ciranda parada
   if (s?.estado === "parada") lista.push(porQueParou(s, e.papel));
   // 2. as conversas esperando a equipe
   if (e.aguardando.total > 0) {
@@ -171,13 +171,13 @@ export function sugestoesDoPainel(e: EntradaSugestoes): SugestaoPainel[] {
       ),
     );
   }
-  // 4. a Nina atrasada
+  // 4. a Ciranda atrasada
   if (s?.estado === "atrasada") {
     const desde = s.desde !== null ? ` O trabalho dela espera desde ${horaCurta(s.desde)}.` : "";
     lista.push(
       resposta(
         "atrasada",
-        "A Nina está atrasada?",
+        "A Ciranda está atrasada?",
         `Sim, um pouco.${desde} Ela segue respondendo, com demora.`,
         "dashboard",
       ),
@@ -194,7 +194,7 @@ export function sugestoesDoPainel(e: EntradaSugestoes): SugestaoPainel[] {
       resposta(
         "retornos",
         "Retornos de hoje",
-        `Hoje a Nina tem ${contagem(n, "retorno marcado", "retornos marcados")}.${proximo}`,
+        `Hoje a Ciranda tem ${contagem(n, "retorno marcado", "retornos marcados")}.${proximo}`,
         "chat",
       ),
     );
@@ -204,8 +204,8 @@ export function sugestoesDoPainel(e: EntradaSugestoes): SugestaoPainel[] {
     const nome = NOME_CAMPO[e.campoVazio];
     const texto =
       e.campoVazio === "preco"
-        ? "Sem o preço, a Nina não diz quanto custa e passa a conversa para a equipe."
-        : `Sem ${nome}, a Nina responde com menos certeza e passa mais conversas para a equipe.`;
+        ? "Sem o preço, a Ciranda não diz quanto custa e passa a conversa para a equipe."
+        : `Sem ${nome}, a Ciranda responde com menos certeza e passa mais conversas para a equipe.`;
     lista.push(resposta("contexto", `Falta ${nome} no Contexto`, texto, "contexto"));
   }
   // o recheio

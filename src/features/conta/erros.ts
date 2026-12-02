@@ -32,7 +32,7 @@ export const ERRO_EMAIL_JA_CADASTRADO: ErroConta = {
  * para a 1ª conta não nascer sem admin.
  */
 export const ERRO_PREPARO: ErroConta = {
-  mensagem: "A Nina ainda está se preparando, e a conta não foi criada. Tente de novo em instantes.",
+  mensagem: "A Ciranda ainda está se preparando, e a conta não foi criada. Tente de novo em instantes.",
 };
 
 export const SEM_INTERNET: ErroConta = {
@@ -95,10 +95,10 @@ export function traduzirErroConta(erro: unknown, onde: "criar" | "entrar"): Erro
     };
   }
   if (codigo === "signup_disabled" || codigo === "email_provider_disabled") {
-    return { mensagem: "A criação de contas novas está fechada. Fale com quem administra a Nina." };
+    return { mensagem: "A criação de contas novas está fechada. Fale com quem administra a Ciranda." };
   }
   if (codigo === "user_banned") {
-    return { mensagem: "Esta conta está bloqueada. Fale com quem administra a Nina." };
+    return { mensagem: "Esta conta está bloqueada. Fale com quem administra a Ciranda." };
   }
   if (onde === "entrar") {
     return { mensagem: "Não deu para entrar agora. Tente de novo em instantes." };

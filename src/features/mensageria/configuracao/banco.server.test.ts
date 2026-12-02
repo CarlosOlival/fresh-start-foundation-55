@@ -87,7 +87,7 @@ describe("banco da Configuração", () => {
     await expect(desativarConexao("c1")).rejects.toThrow("banco_desativar_conexao");
   });
 
-  it("cancelarBolhasDaNinaNaFila: só as da Nina na fila daquela conexão; 0 linhas não é falha", async () => {
+  it("cancelarBolhasDaNinaNaFila: só as da Ciranda na fila daquela conexão; 0 linhas não é falha", async () => {
     estado.respostas.push(NENHUMA);
     await cancelarBolhasDaNinaNaFila("c1");
     expect(estado.chamadas[0]?.tabela).toBe("mensagens");

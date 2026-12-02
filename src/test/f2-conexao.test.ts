@@ -403,7 +403,7 @@ describe("validarConexao: Zernio", () => {
     expect(res).toEqual({
       ok: false,
       erro: "escolher_conta",
-      mensagem: "Essa chave tem 2 números de WhatsApp. Escolha qual a Nina vai atender.",
+      mensagem: "Essa chave tem 2 números de WhatsApp. Escolha qual a Ciranda vai atender.",
       contas: [
         { id: LOJA._id, rotulo: "+55 47 9999-0000", nome: "Loja Exemplo" },
         { id: FILIAL._id, rotulo: "+55 47 8888-0000", nome: "Filial Exemplo" },

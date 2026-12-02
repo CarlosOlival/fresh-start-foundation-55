@@ -11,7 +11,7 @@ import {
 } from "@/features/plataforma/dados/configuracao";
 import type { ChaveIA } from "@/features/plataforma/exemplo";
 
-// V1: a voz da Nina (ElevenLabs) na camada de dados da Configuração (spec,
+// V1: a voz da Ciranda (ElevenLabs) na camada de dados da Configuração (spec,
 // seção 2, "Front, dados"). O servidor é falso: nada vai à rede nem ao banco.
 
 /** O mesmo molde do servidorFalso de c5-configuracao-banco.test.tsx: toda ação responde ok. */

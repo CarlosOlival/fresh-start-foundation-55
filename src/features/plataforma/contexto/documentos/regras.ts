@@ -96,20 +96,20 @@ export function textoDaFalha(falha: FalhaDocumento, nome: string): string {
 
 /**
  * A recusa do servidor ao registrar o documento (descreverDocumentoContexto, que chama o modelo da
- * Nina): o código vem em `detalhe`.
+ * Ciranda): o código vem em `detalhe`.
  */
 export function textoDaRecusaDoServidor(codigo: string | undefined, nome: string): string {
   switch (codigo) {
     case "sem_ia":
-      return "A Nina ainda não tem uma IA configurada. Configure a IA na Configuração e suba de novo.";
+      return "A Ciranda ainda não tem uma IA configurada. Configure a IA na Configuração e suba de novo.";
     case "chave_invalida":
-      return "O provedor recusou a chave de IA da Nina. Confira a chave na Configuração e suba de novo.";
+      return "O provedor recusou a chave de IA da Ciranda. Confira a chave na Configuração e suba de novo.";
     case "sem_credito":
-      return "A conta de IA da Nina está sem crédito. Recarregue e suba de novo.";
+      return "A conta de IA da Ciranda está sem crédito. Recarregue e suba de novo.";
     case "grande":
-      return `${nome} passa do tamanho que a IA da Nina aceita (até ${(MAX_TOKENS_DOCUMENTO / 1000).toLocaleString("pt-BR")} mil tokens). Divida o documento e suba as partes.`;
+      return `${nome} passa do tamanho que a IA da Ciranda aceita (até ${(MAX_TOKENS_DOCUMENTO / 1000).toLocaleString("pt-BR")} mil tokens). Divida o documento e suba as partes.`;
     case "modelo_recusou":
-      return `A IA da Nina não conseguiu ler ${nome}. Confira se o arquivo abre no computador, ou escolha na Configuração um modelo que leia PDF.`;
+      return `A IA da Ciranda não conseguiu ler ${nome}. Confira se o arquivo abre no computador, ou escolha na Configuração um modelo que leia PDF.`;
     case "demorou":
       return `A IA demorou demais para ler ${nome}. Tente de novo.`;
     default:

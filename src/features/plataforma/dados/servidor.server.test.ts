@@ -581,7 +581,7 @@ describe("descreverDocumentoContextoLogica", () => {
     estado.registrarCusto.mockReset().mockResolvedValue(undefined);
   });
 
-  it("admin: chama o modelo da Nina com o documento, grava descrição e tokens e o custo sem passo", async () => {
+  it("admin: chama o modelo da Ciranda com o documento, grava descrição e tokens e o custo sem passo", async () => {
     const { inseridos } = adminDocumentos();
     const r = await descreverDocumentoContextoLogica(contexto().ctx, {
       documentoId: DOC,

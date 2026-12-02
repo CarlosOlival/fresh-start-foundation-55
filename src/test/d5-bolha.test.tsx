@@ -41,7 +41,7 @@ function msg(campos: Partial<MensagemBolha> = {}): MensagemBolha {
 }
 
 const LEAD: AutorBolha = { nome: "Ricardo", nomeCompleto: "Ricardo Alves" };
-const NINA: AutorBolha = { nome: "Nina" };
+const NINA: AutorBolha = { nome: "Ciranda" };
 const MARINA: AutorBolha = { nome: "Marina", papel: "Atendente" };
 const artigo = () => screen.getByRole("article");
 
@@ -102,7 +102,7 @@ describe("podeTentarDeNovo: a mesma regra do reenviar_mensagem", () => {
 });
 
 describe("Bolha: o Tentar de novo com a regra da decisão 8", () => {
-  it("a da Nina que falhou mostra só 'Não enviada'", () => {
+  it("a da Ciranda que falhou mostra só 'Não enviada'", () => {
     const aoTentarDeNovo = vi.fn();
     render(
       <Bolha
@@ -223,9 +223,9 @@ describe("Bolha: a citação pelo id citado", () => {
 
   it("citaId do exemplo também; a citada fora da página vira 'Mensagem anterior'", () => {
     const { rerender } = render(
-      <Bolha mensagem={msg({ id: "m2", citaId: "m0" })} autor={LEAD} resolverCitacao={() => ({ de: "Nina", texto: "Oi" })} />,
+      <Bolha mensagem={msg({ id: "m2", citaId: "m0" })} autor={LEAD} resolverCitacao={() => ({ de: "Ciranda", texto: "Oi" })} />,
     );
-    expect(screen.getByText("Nina")).toBeInTheDocument();
+    expect(screen.getByText("Ciranda")).toBeInTheDocument();
     rerender(<Bolha mensagem={msg({ id: "m2", responde_a_id: "sumiu" })} autor={LEAD} resolverCitacao={() => null} />);
     expect(screen.getByText(CITACAO_FORA.de)).toBeInTheDocument();
     expect(screen.getByText(CITACAO_FORA.texto)).toBeInTheDocument();
@@ -295,7 +295,7 @@ describe("Bolha: a mídia que ainda não abre", () => {
     );
     expect(screen.getByText("Baixando o áudio do WhatsApp…")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Ouvir o áudio/ })).toBeNull();
-    expect(screen.getByRole("button", { name: /Transcrição da Nina/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Transcrição da Ciranda/ })).toBeInTheDocument();
   });
 
   it("documento expirado: o cartão fica, sem o Baixar, com o aviso", () => {

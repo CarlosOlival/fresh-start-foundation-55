@@ -11,7 +11,7 @@ import type { AjusteLembrete, Leitura, Resultado, RetornoDados } from "./tipos";
 import { useExemplo } from "../exemplo/ProvedorExemplo";
 import type { ResultadoExemplo } from "../exemplo/tipos";
 
-// Os retornos e os lembretes da Nina vistos pelas telas (spec;
+// Os retornos e os lembretes da Ciranda vistos pelas telas (spec;
 // spec, 3.4 e 3.5). A tela lê e age só por aqui:
 // - `useRetornos(conversaId)`: as linhas da conversa, em duas consultas (o retorno combinado, em
 //   qualquer estado; o lembrete, só pendente e enviado). A tabela `retornos` NÃO está no tempo real:

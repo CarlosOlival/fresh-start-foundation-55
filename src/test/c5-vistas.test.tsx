@@ -121,7 +121,7 @@ describe("conta dentro da plataforma", () => {
 describe("textos dos atalhos que não podem prometer o que a tela não faz", () => {
   const atalho = (pergunta: string) => ATALHOS_NINA.find((a) => a.pergunta === pergunta)!;
 
-  it("'Quero te ensinar algo novo' diz só onde fica o que a Nina sabe", () => {
+  it("'Quero te ensinar algo novo' diz só onde fica o que a Ciranda sabe", () => {
     const a = atalho("Quero te ensinar algo novo sobre a empresa");
     expect(a.resposta({})).toBe("Tudo o que eu sei sobre a sua empresa fica no Contexto.");
     expect(a.area).toBe("contexto");

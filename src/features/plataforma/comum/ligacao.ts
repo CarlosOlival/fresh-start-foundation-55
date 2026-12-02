@@ -89,13 +89,13 @@ export function previaLegivel(
 
 export type FalaLigacao = { quem: string; fala: string };
 
-/** A transcrição gravada ("Lead: …" / "Nina: …", uma fala por linha) em falas; linha sem quem vai inteira. */
+/** A transcrição gravada ("Lead: …" / "Ciranda: …", uma fala por linha) em falas; linha sem quem vai inteira. */
 export function falasDaTranscricao(transcricao: string): FalaLigacao[] {
   const falas: FalaLigacao[] = [];
   for (const linha of transcricao.split("\n")) {
     const t = linha.trim();
     if (!t) continue;
-    const m = /^(Lead|Nina):\s*(.*)$/.exec(t);
+    const m = /^(Lead|Ciranda):\s*(.*)$/.exec(t);
     falas.push(m ? { quem: m[1]!, fala: m[2]! } : { quem: "", fala: t });
   }
   return falas;

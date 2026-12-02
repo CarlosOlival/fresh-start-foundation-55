@@ -1,4 +1,4 @@
-// Os botões de tela da resposta da Nina consultora (spec, decisão 20): as telas de
+// Os botões de tela da resposta da Ciranda consultora (spec, decisão 20): as telas de
 // origem das ferramentas usadas e as que o modelo marcou com [[tela:<id>]], sem o que o papel não
 // vê, no máximo 2. Puro.
 import { AREAS, areaVisivelPara, type AreaId } from "../areas";

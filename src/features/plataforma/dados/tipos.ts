@@ -41,7 +41,7 @@ export type Erro =
 
 /**
  * O resultado de toda ação. Nunca lança: a recusada devolve o erro.
- * `id` é o da linha criada (a mensagem enviada); `assumiu` diz que a ação tirou a conversa da Nina,
+ * `id` é o da linha criada (a mensagem enviada); `assumiu` diz que a ação tirou a conversa da Ciranda,
  * da espera ou do celular; `valor` é o que a função devolveu (o "visto em" de `marcarVisto`).
  */
 export type Resultado<T = undefined> =
@@ -85,7 +85,7 @@ export type ConfiguracaoDados = Configuracao & { worker_visto_em: string | null 
 
 /**
  * A regra dos 3 min (spec-motor-acordado, decisão 3): trabalho esperando há mais que isto (o
- * `atrasado_desde` do motor_pendencias), a Saúde avisa que a Nina está atrasada. Um lugar só para a
+ * `atrasado_desde` do motor_pendencias), a Saúde avisa que a Ciranda está atrasada. Um lugar só para a
  * Configuração e o Dashboard contarem igual.
  */
 export const MOTOR_ATRASADO_APOS_MS = 3 * 60_000;
@@ -159,20 +159,20 @@ export type ConversaDados = Conversa & Partial<Pick<Tables<"conversas">, "ultima
  * Uma mensagem, com o que a Bolha usa: `id_externo` e `id_gateway` (o "Tentar de novo"),
  * `responde_a_id` (a citação) e `midia_duracao_s` (o tempo do áudio). No modo exemplo, a citação e a
  * duração vêm nos extras `citaId` e `duracaoS`, e as colunas novas, preenchidas a partir deles.
- * `rodada_id` é a rodada da Nina que escreveu a bolha (só o banco a traz; no exemplo fica ausente).
+ * `rodada_id` é a rodada da Ciranda que escreveu a bolha (só o banco a traz; no exemplo fica ausente).
  */
 export type MensagemDados = Mensagem &
   Pick<Tables<"mensagens">, "responde_a_id" | "midia_duracao_s"> &
   Partial<Pick<Tables<"mensagens">, "id_externo" | "id_gateway" | "rodada_id">>;
 
 /**
- * Um contato, com o resumo da Nina datado e as anotações dela. No modo banco, `fatosNina` e
+ * Um contato, com o resumo da Ciranda datado e as anotações dela. No modo banco, `fatosNina` e
  * `proximoPasso` (os extras de tela do exemplo) saem de `anotacoes_nina`, para a tela ler igual nos
  * dois modos (decisão 12: só para ler).
  */
 export type ContatoDados = Contato & Partial<Pick<Tables<"contatos">, "resumo_nina_em" | "anotacoes_nina">>;
 
-/** Uma linha do histórico de etapas, com a rodada da Nina que moveu (nula quando foi uma pessoa ou o sistema). */
+/** Uma linha do histórico de etapas, com a rodada da Ciranda que moveu (nula quando foi uma pessoa ou o sistema). */
 export type HistoricoContato = HistoricoEtapa & { rodada_id: string | null };
 
 /** Uma linha de `conversa_eventos` (as passagens do bastão, decisão 8), com as colunas que a tela usa. */
@@ -187,7 +187,7 @@ export type EventoConversaDados = Pick<
  * `enviado`, `dispensado`, `cancelado` e `nao_enviado`; só `pendente` mostra faixa e cartão.
  * Derivações: a rodada de fim é `fechado_por_rodada ?? rodada_id`; cancelado pela equipe é
  * `cancelado_por` preenchido (se o membro foi apagado, `status = "cancelado"` com `fechado_por_rodada`
- * nulo: a tela diz "A equipe cancelou"); cancelado pela Nina é `cancelado` sem `cancelado_por` e com
+ * nulo: a tela diz "A equipe cancelou"); cancelado pela Ciranda é `cancelado` sem `cancelado_por` e com
  * `fechado_por_rodada`.
  */
 export type RetornoDados = Pick<

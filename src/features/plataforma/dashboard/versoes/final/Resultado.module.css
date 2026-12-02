@@ -1,6 +1,6 @@
 /* =============================================================================
    O resultado do período (spec 9), vindo da versão D: os 5 números grandes num cartão só, separados
-   por fios verticais, com o encerramento embaixo; "Nina × equipe" e o custo detalhado (admin) em
+   por fios verticais, com o encerramento embaixo; "Ciranda × equipe" e o custo detalhado (admin) em
    cartões. O título segue o mesmo desenho dos capítulos ("O resultado do período · nos últimos 30
    dias"), para a página fechar na mesma linguagem.
    ============================================================================= */
@@ -156,10 +156,10 @@
   text-wrap: balance;
 }
 
-/* ---------- Nina × equipe e o custo ---------- */
+/* ---------- Ciranda × equipe e o custo ---------- */
 
-/* colunas explícitas: o atendente tem "Nina × equipe" na largura inteira (4 colunas dentro); o admin,
-   2 colunas (Nina × equipe à esquerda; o Custo e o Por modelo empilhados à direita) */
+/* colunas explícitas: o atendente tem "Ciranda × equipe" na largura inteira (4 colunas dentro); o admin,
+   2 colunas (Ciranda × equipe à esquerda; o Custo e o Por modelo empilhados à direita) */
 .resultadoBlocos {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

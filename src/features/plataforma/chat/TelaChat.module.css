@@ -5,7 +5,7 @@
    ~300 px em 1280); de 900 a 1279, lista | conversa e a ficha vira gaveta; abaixo de 900, a lista é a
    1ª tela e a conversa abre em tela cheia. */
 
-/* A VistaArea dá o h1 da área (alvo do tour e dos atalhos da Nina). No Chat, o título visível é o
+/* A VistaArea dá o h1 da área (alvo do tour e dos atalhos da Ciranda). No Chat, o título visível é o
    da lista, como no protótipo: o cabeçalho da vista fica só para o leitor de tela. */
 .tcRaiz > section {
   gap: 0;
@@ -22,7 +22,7 @@
 }
 
 /* A torre ocupa a altura da tela, menos o topo (76 px) e as margens; a sobra de baixo da casca
-   (140 px, para a página rolar acima do canto da Nina) não vale aqui: a torre não rola, as colunas sim.
+   (140 px, para a página rolar acima do canto da Ciranda) não vale aqui: a torre não rola, as colunas sim.
    A conta fecha em 100dvh: 76 + 4 (padding) + (100dvh - 100) - 120 + 140 (padding) = 100dvh. */
 /* A lista: 248 px em 900 (a conversa não encolhe), ~272 px em 1024 e 300 px um pouco antes de 1280,
    emendando com a faixa de 1280 a 1359. */

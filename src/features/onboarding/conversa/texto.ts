@@ -1,6 +1,6 @@
 // O texto das respostas de várias linhas: o que se normaliza ao enviar e como ele aparece no painel
 // "O que eu já sei" e no resumo. A resposta gravada guarda as quebras que a pessoa pôs: elas chegam
-// ao prompt da Nina.
+// ao prompt da Ciranda.
 
 /** Ao enviar: só CRLF (ou CR) vira LF e saem os espaços das pontas. As quebras de dentro ficam. */
 export function normalizarResposta(texto: string): string {

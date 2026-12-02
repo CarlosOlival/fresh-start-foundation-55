@@ -1,7 +1,7 @@
 import type { AjusteLembrete, Resultado, RetornoDados } from "../dados/tipos";
 import { diaComSemana, diaRelativo, horaCurta, type Instante } from "./tempo";
 
-// As regras e os textos dos retornos da Nina nas telas (spec; spec,
+// As regras e os textos dos retornos da Ciranda nas telas (spec; spec,
 // 3.4). Tudo puro: o instante entra por parâmetro, e os dias e horas saem sempre no fuso de Brasília
 // (nunca `toISOString()` para dia local). Quem usa: a faixa e as linhas do Chat (T7), o cartão do perfil
 // e as linhas da aba Conversa e da gaveta do Kanban (T8).
@@ -105,15 +105,15 @@ export interface CondicoesLembrete {
   podeEnviar: boolean;
   /** `conversas.ultima_do_lead_em`. */
   ultimaDoLeadEm: string | null;
-  /** `conversas.devolvida_em`: devolver à Nina depois de armado apaga o lembrete (regra A5). */
+  /** `conversas.devolvida_em`: devolver à Ciranda depois de armado apaga o lembrete (regra A5). */
   devolvidaEm: string | null;
   agora: number;
 }
 
 /**
  * O lembrete que vai mesmo sair, para o cartão do perfil: pendente, antes do `expira_em`, com o ajuste
- * ligado, a Nina na conversa, a etapa aberta, o WhatsApp enviando e o lead calado desde que a Nina
- * armou, sem a conversa ter sido devolvida à Nina depois disso (A5). Com um retorno visível, nenhum
+ * ligado, a Ciranda na conversa, a etapa aberta, o WhatsApp enviando e o lead calado desde que a Ciranda
+ * armou, sem a conversa ter sido devolvida à Ciranda depois disso (A5). Com um retorno visível, nenhum
  * (o retorno ganha). A expiração vem da própria linha: a tela não recalcula as 3 h nem as 20:00.
  */
 export function lembreteVisivel(
@@ -144,7 +144,7 @@ export const MOTIVOS_NAO_ENVIADO: Readonly<Record<string, string>> = {
   desconectado: "o WhatsApp estava desconectado",
   passou_do_prazo: "passou mais de 3 h da hora marcada",
   envio_recusado: "o WhatsApp recusou o envio",
-  nina_falhou: "a Nina não conseguiu responder",
+  nina_falhou: "a Ciranda não conseguiu responder",
   fora_do_teste: "o contato estava fora do teste",
 };
 
@@ -170,15 +170,15 @@ export interface LinhaRetorno {
   /** O trecho em negrito, ou `null`. */
   forte: string | null;
   tom: "normal" | "falha";
-  /** Onde a linha se encaixa: perto das bolhas da rodada da Nina que fez o fato. */
+  /** Onde a linha se encaixa: perto das bolhas da rodada da Ciranda que fez o fato. */
   ancora: { rodadaId: string; lado: "antes" | "depois" } | null;
 }
 
-/** A rodada em que a linha saiu de aberta pela mão da Nina: `fechado_por_rodada ?? rodada_id`. */
+/** A rodada em que a linha saiu de aberta pela mão da Ciranda: `fechado_por_rodada ?? rodada_id`. */
 const rodadaDeFim = (r: RetornoDados): string | null =>
   r.fechado_por_rodada ?? r.rodada_id ?? SEM_RODADA;
 
-/** O porquê que a Nina anotou, sem o ponto final (ele entra depois de "…: "); `null` se vazio. */
+/** O porquê que a Ciranda anotou, sem o ponto final (ele entra depois de "…: "); `null` se vazio. */
 function porque(nota: string | null): string | null {
   const t = (nota ?? "").trim().replace(/[\s.]+$/, "");
   return t || null;
@@ -217,7 +217,7 @@ export function linhasDosRetornos(
     linhas.push({
       id: `${r.id}:inicio`,
       momento: r.marcado_em,
-      antes: r.substitui_id ? "A Nina remarcou o retorno para " : "A Nina marcou um retorno para ",
+      antes: r.substitui_id ? "A Ciranda remarcou o retorno para " : "A Ciranda marcou um retorno para ",
       forte: diaEHora(r.vence_em, r.marcado_em),
       tom: "normal",
       ancora: r.rodada_origem_id ? { rodadaId: r.rodada_origem_id, lado: "depois" } : null,
@@ -232,7 +232,7 @@ export function linhasDosRetornos(
         linhas.push({
           id: `${r.id}:fim`,
           momento: r.enviado_em ?? fim,
-          antes: "Retorno combinado: a Nina voltou a falar com o lead",
+          antes: "Retorno combinado: a Ciranda voltou a falar com o lead",
           forte: null,
           tom: "normal",
           ancora: rodada ? { rodadaId: rodada, lado: "antes" } : null,
@@ -247,7 +247,7 @@ export function linhasDosRetornos(
         if (r.cancelado_por) {
           antes = `${nomeDe(r.cancelado_por) || "Alguém da equipe"} cancelou o retorno de ${dia}`;
         } else if (r.fechado_por_rodada) {
-          antes = `A Nina cancelou o retorno de ${dia}${nota ? `: ${nota}` : ""}`;
+          antes = `A Ciranda cancelou o retorno de ${dia}${nota ? `: ${nota}` : ""}`;
           ancora = { rodadaId: r.fechado_por_rodada, lado: "depois" };
         } else {
           // o membro que cancelou foi apagado depois: ninguém para nomear
@@ -261,8 +261,8 @@ export function linhasDosRetornos(
           id: `${r.id}:fim`,
           momento: fim,
           antes: nota
-            ? `A Nina dispensou o retorno ${referencia(r.vence_em, fim)}: ${nota}`
-            : `A Nina releu a conversa e não mandou o retorno ${referencia(r.vence_em, fim)}`,
+            ? `A Ciranda dispensou o retorno ${referencia(r.vence_em, fim)}: ${nota}`
+            : `A Ciranda releu a conversa e não mandou o retorno ${referencia(r.vence_em, fim)}`,
           forte: null,
           tom: "normal",
           ancora: null,
@@ -332,16 +332,16 @@ export function ancorar(
    A faixa do Chat e o cartão do perfil
    ============================================================================= */
 
-/** Quando a conversa não está com a Nina: ela só envia se voltar antes da hora. */
-const NOTA_FORA_DA_NINA = "A Nina só envia se a conversa voltar para ela antes da hora.";
+/** Quando a conversa não está com a Ciranda: ela só envia se voltar antes da hora. */
+const NOTA_FORA_DA_NINA = "A Ciranda só envia se a conversa voltar para ela antes da hora.";
 
 export interface ConteudoFaixaRetorno {
   id: string;
   /** "Retorno marcado para amanhã, 09:00" (em negrito). */
   forte: string;
-  /** Com a Nina: o motivo, na mesma linha, depois de " · ". */
+  /** Com a Ciranda: o motivo, na mesma linha, depois de " · ". */
   motivo: string | null;
-  /** Fora da Nina: a nota, em linha própria, no lugar do motivo. */
+  /** Fora da Ciranda: a nota, em linha própria, no lugar do motivo. */
   nota: string | null;
   /** O texto inteiro, para o `title` (a faixa corta em 2 linhas). */
   frase: string;
@@ -415,7 +415,7 @@ export function cartaoDoRetorno(p: {
       tipo: "retorno",
       id: r.id,
       titulo: "Retorno marcado",
-      quem: `pela Nina, ${quandoPassado(r.marcado_em, p.agora)}`,
+      quem: `pela Ciranda, ${quandoPassado(r.marcado_em, p.agora)}`,
       sub: null,
       quando: quandoMarcado(r.vence_em, p.agora, true),
       texto: (r.motivo ?? "").trim(),
@@ -432,7 +432,7 @@ export function cartaoDoRetorno(p: {
       quem: null,
       sub: "se o lead não responder",
       quando: quandoMarcado(l.vence_em, p.agora, true),
-      texto: `A Nina espera a resposta do lead ${desde(l.marcado_em, p.agora)}.`,
+      texto: `A Ciranda espera a resposta do lead ${desde(l.marcado_em, p.agora)}.`,
       nota: null,
       botao: "Cancelar lembrete",
     };
@@ -457,8 +457,8 @@ export function avisoDoCancelar(
     return {
       texto:
         tipo === "retorno"
-          ? "Retorno cancelado. A Nina não vai chamar o lead."
-          : "Lembrete cancelado. A Nina não vai mandar o lembrete.",
+          ? "Retorno cancelado. A Ciranda não vai chamar o lead."
+          : "Lembrete cancelado. A Ciranda não vai mandar o lembrete.",
       tom: "ok",
       some: true,
     };

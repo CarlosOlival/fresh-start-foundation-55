@@ -1,7 +1,7 @@
--- Voz em uso (a Nina fala e ouve com a ElevenLabs): colunas novas e duas funções recriadas com a
+-- Voz em uso (a Ciranda fala e ouve com a ElevenLabs): colunas novas e duas funções recriadas com a
 -- mesma assinatura. Só acrescenta. Depende da migration dos enums (chamada_tipo 'fala').
 
--- configuracao: quando a Nina responde em áudio e com qual voz.
+-- configuracao: quando a Ciranda responde em áudio e com qual voz.
 --   voz_resposta: 'quando_audio' (padrão: quando há um áudio do lead na rodada), 'sempre' ou 'nunca'.
 --   voz_id / voz_nome: a voz da ElevenLabs escolhida (os dois juntos, ou nenhum). Sem voz, a
 --   resposta vai em texto.
@@ -35,14 +35,14 @@ alter table public.ia_chamadas
 -- concluir_rodada (recriada, mesma assinatura). Cada item de p_respostas é um objeto:
 --   {"texto": "..."}: mensagem de texto, como antes (um "tipo" que não seja 'audio' também conta
 --   como texto);
---   {"tipo": "audio", "id": "<uuid>", "transcricao": "<o que a Nina falou>",
+--   {"tipo": "audio", "id": "<uuid>", "transcricao": "<o que a Ciranda falou>",
 --    "midia_caminho": "<conversa_id>/<id>", "midia_mime": "audio/...", "midia_tamanho": <bytes>,
---    "midia_duracao_s": <segundos>}: áudio da Nina. O servidor já gravou o arquivo no bucket
+--    "midia_duracao_s": <segundos>}: áudio da Ciranda. O servidor já gravou o arquivo no bucket
 --   midias com esse caminho; a mensagem nasce com esse id, texto nulo, o texto falado em
 --   transcricao e midia_status = 'copiada'. Áudio fora do formato (id que não é uuid, caminho de
 --   outra conversa, sem transcrição, mime que não é de áudio) é ignorado, como o texto vazio.
 -- O resto não muda: ordem 1..n, enviar_apos = now() + (ordem-1) * 2 s, e as respostas entram como
--- 'cancelada' quando a conversa saiu do modo nina durante a rodada (exceção: a própria Nina passou
+-- 'cancelada' quando a conversa saiu do modo nina durante a rodada (exceção: a própria Ciranda passou
 -- para humano e nenhum humano escreveu desde o início da rodada). Para o worker: 'sem_conexao_ativa'
 -- ou 'janela_fechada' vindos daqui (gatilho do insert) não são passageiros.
 -- ---------------------------------------------------------------------------
@@ -142,12 +142,12 @@ revoke execute on function public.concluir_rodada(uuid, jsonb, jsonb, int) from 
 grant execute on function public.concluir_rodada(uuid, jsonb, jsonb, int) to service_role;
 
 -- ---------------------------------------------------------------------------
--- dashboard_custo (recriada, mesma assinatura): porTipo ganha 'fala' (a voz da Nina, uma linha
+-- dashboard_custo (recriada, mesma assinatura): porTipo ganha 'fala' (a voz da Ciranda, uma linha
 -- própria). total e porModelo já somavam todas as chamadas; porConversaUsd e foraDaCoorteUsd
 -- continuam só com a resposta (o custo por conversa e o custo por etapa não contam a fala).
 -- total = todas as chamadas com preço, inclusive o onboarding (9d), que vem
 -- numa linha própria em porTipo. porConversaUsd = custo de resposta ÷ conversas
--- em que uma mensagem da Nina saiu na janela (null sem nenhuma).
+-- em que uma mensagem da Ciranda saiu na janela (null sem nenhuma).
 -- foraDaCoorteUsd = o custo de resposta que não entra no custo por etapa do
 -- funil (leads de fora da coorte, contatos apagados, tempo em Perdido ou em
 -- etapa arquivada): Σ custoUsd das etapas + foraDaCoorteUsd = porTipo.resposta.

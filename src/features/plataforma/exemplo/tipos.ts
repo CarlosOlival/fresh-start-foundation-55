@@ -52,14 +52,14 @@ export type Contato = Pick<
   | "criado_em"
   | "atualizado_em"
 > & {
-  /** Extra de tela (o banco ainda não guarda): os fatos que a Nina anotou na conversa. */
+  /** Extra de tela (o banco ainda não guarda): os fatos que a Ciranda anotou na conversa. */
   fatosNina?: readonly FatoNina[] | undefined;
-  /** Extra de tela: o próximo passo que a Nina sugere (nulo = nenhum). */
+  /** Extra de tela: o próximo passo que a Ciranda sugere (nulo = nenhum). */
   proximoPasso?: ProximoPasso | null | undefined;
 };
 
 /**
- * Um fato que a Nina anotou sobre o contato (interesse, orçamento, prazo, quem decide...), com o
+ * Um fato que a Ciranda anotou sobre o contato (interesse, orçamento, prazo, quem decide...), com o
  * valor do jeito que o lead falou. Extra de tela: o banco ainda não guarda (spec de Contatos, "Fica
  * para quando ligarmos ao banco"). `mensagemId` é a mensagem de onde o fato saiu; nulo = só no resumo.
  */
@@ -69,7 +69,7 @@ export interface FatoNina {
   mensagemId?: string | null | undefined;
 }
 
-/** O próximo passo que a Nina sugere para o contato. Extra de tela: o banco ainda não guarda. */
+/** O próximo passo que a Ciranda sugere para o contato. Extra de tela: o banco ainda não guarda. */
 export interface ProximoPasso {
   titulo: string;
   texto: string;
@@ -186,8 +186,8 @@ export type Auditoria = Pick<Tables<"auditoria">, "id" | "acao" | "alvo" | "ator
 /* ---------- o que o banco não guarda como linha ---------- */
 
 /**
- * A passagem do bastão numa conversa (os cartões "A Nina passou", "Você assumiu", "Devolveu para a
- * Nina", "Respondida pelo celular" do Chat final). O banco guarda só o estado atual da conversa;
+ * A passagem do bastão numa conversa (os cartões "A Ciranda passou", "Você assumiu", "Devolveu para a
+ * Ciranda", "Respondida pelo celular" do Chat final). O banco guarda só o estado atual da conversa;
  * o exemplo guarda o momento de cada troca para a tela mostrar na linha do tempo. A mudança de etapa
  * não entra aqui: ela vem do histórico (`HistoricoEtapa`).
  */
@@ -197,7 +197,7 @@ export interface EventoPassagem {
   tipo: "passou" | "assumiu" | "devolveu" | "celular";
   /** Quem assumiu ou devolveu (nulo em "passou" e "celular"). */
   membro_id: string | null;
-  /** Em "passou": por que a Nina saiu (nina_passou ou uma falha). */
+  /** Em "passou": por que a Ciranda saiu (nina_passou ou uma falha). */
   motivo: MotivoHumano | null;
   /** Em "assumiu": de onde a conversa veio. */
   de: OrigemPassagem | null;
@@ -208,7 +208,7 @@ export interface EventoPassagem {
   criado_em: string;
 }
 
-/** De onde vem uma conversa assumida: da Nina, da espera, de outra pessoa ou do celular. */
+/** De onde vem uma conversa assumida: da Ciranda, da espera, de outra pessoa ou do celular. */
 export type OrigemPassagem = "nina" | "espera" | "outro" | "celular";
 
 /**
@@ -247,7 +247,7 @@ export interface EstadoBase {
   configuracao: Configuracao;
   /** Extra: as passagens do bastão (ver `EventoPassagem`). */
   eventos: EventoPassagem[];
-  /** Extra: as conversas em que a Nina está digitando agora (ids de conversa). */
+  /** Extra: as conversas em que a Ciranda está digitando agora (ids de conversa). */
   digitando: string[];
   /** Extra: o gasto de IA por conversa (só o admin vê). */
   custos: CustoIA[];
@@ -270,7 +270,7 @@ export interface EstadoBase {
   /** Extra: os limites das ligações (no banco, colunas novas de `configuracao`). Ausente = os padrões. */
   limitesLigacoes?: LimitesLigacoes | undefined;
   /**
-   * Extra: os retornos e lembretes da Nina (no banco, `retornos`). Ausente = nenhum: o exemplo NÃO
+   * Extra: os retornos e lembretes da Ciranda (no banco, `retornos`). Ausente = nenhum: o exemplo NÃO
    * semeia (só os testes põem). As telas leem igual nos dois modos.
    */
   retornos?: RetornoDados[] | undefined;
@@ -287,7 +287,7 @@ export interface EstadoBase {
 export interface EstadoExemplo extends EstadoBase {
   eu: Membro;
   /**
-   * Extra (só do modo exemplo): a pausa da simulação (o botão do topo saiu em 30/10). Pausada, a Nina simulada do Kanban
+   * Extra (só do modo exemplo): a pausa da simulação (o botão do topo saiu em 30/10). Pausada, a Ciranda simulada do Kanban
    * para de dar passos; ao retomar, continua de onde estava. Fica no provedor para não se perder ao
    * trocar de área. Ausente conta como rodando.
    */
@@ -327,7 +327,7 @@ export type ErroExemplo =
 
 /**
  * O resultado de toda ação. Nunca lança: a recusada devolve o erro e não muda nada.
- * `id` é o da linha criada (a mensagem enviada); `assumiu` diz que a ação tirou a conversa da Nina,
+ * `id` é o da linha criada (a mensagem enviada); `assumiu` diz que a ação tirou a conversa da Ciranda,
  * da espera ou do celular (a tela avisa "Você assumiu a conversa").
  */
 export type ResultadoExemplo =
@@ -375,8 +375,8 @@ export interface NovaChaveIA {
 }
 
 /**
- * O que as telas simulam (o "Simular" do Chat, a "Nina ao vivo" do Kanban). Não passa pelo papel:
- * é o mundo acontecendo (a Nina, o lead, o celular da empresa, o provedor).
+ * O que as telas simulam (o "Simular" do Chat, a "Ciranda ao vivo" do Kanban). Não passa pelo papel:
+ * é o mundo acontecendo (a Ciranda, o lead, o celular da empresa, o provedor).
  */
 export type EventoSimulado =
   | { tipo: "lead_mensagem"; conversaId: string; mensagem: NovaMensagem }
@@ -402,7 +402,7 @@ export interface AcoesExemplo {
   editarContato: (contatoId: string, campos: CamposContato) => ResultadoExemplo;
   /**
    * Só o admin (policy etapas_admin_altera). Renomeia (aparado, até 32 caracteres), troca a cor,
-   * liga ou desliga o "Nina pode mover", arquiva e restaura. Recusa: `nome_vazio`,
+   * liga ou desliga o "Ciranda pode mover", arquiva e restaura. Recusa: `nome_vazio`,
    * `etapa_com_leads` (arquivar com contato) e `sem_etapa_de_entrada` (arquivar a última aberta).
    */
   editarEtapa: (etapaId: string, campos: CamposEtapa) => ResultadoExemplo;
@@ -428,7 +428,7 @@ export interface AcoesExemplo {
   cancelarRetorno: (retornoId: string) => ResultadoExemplo;
   /** Só o admin. Grava a voz escolhida (e limpa o erro da voz). Id fora do formato: `nao_encontrado`. */
   escolherVoz: (voz: VozEscolhida) => ResultadoExemplo;
-  /** Só o admin. Quando a Nina responde em áudio. Modo fora da lista: `nao_encontrado`. */
+  /** Só o admin. Quando a Ciranda responde em áudio. Modo fora da lista: `nao_encontrado`. */
   salvarModoVoz: (modo: ModoVoz) => ResultadoExemplo;
   /** Só o admin. Liga (só com a conexão ativa da Meta) ou desliga as ligações da demo. */
   trocarLigacoes: (ativas: boolean) => ResultadoExemplo;
@@ -451,7 +451,7 @@ export interface AcoesExemplo {
    * contatos, com as recusas das funções do banco. Opcional para os dublês antigos.
    */
   modoTeste?: ((op: OperacaoModoTeste) => ResultadoModoTeste) | undefined;
-  /** Pausa ou retoma a simulação da Nina (só no modo exemplo; sem botão desde 30/10, usada nos testes). */
+  /** Pausa ou retoma a simulação da Ciranda (só no modo exemplo; sem botão desde 30/10, usada nos testes). */
   alternarSimulacao?: (() => void) | undefined;
   /** Só o admin (spec da Equipe, F2). Recusa: `email_invalido`, `email_em_uso`. O `id` é o do convite. */
   convidarMembro: (email: string, papel: PapelMembro) => ResultadoExemplo;

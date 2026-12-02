@@ -21,7 +21,7 @@
 //   banco; antes era 503, e a ElevenLabs atendia muda (vitrine, 18/11/2026). Nada é gravado: só
 //   o pós-chamada assinado põe essa ligação no histórico (as presas só conferem linhas que
 //   existem). Depois de autenticar, nunca 4xx: a ElevenLabs atende de qualquer jeito, e sem o nina_saudacao a ligação
-//   fica muda (medido na Nina vitrine em 13/11/2026). Recusa vira despedida (200, com a saudação
+//   fica muda (medido na Ciranda vitrine em 13/11/2026). Recusa vira despedida (200, com a saudação
 //   de despedida e o contexto que manda encerrar). Falha do banco ou o teto estourado depois de
 //   autenticar responde 200 com a saudação genérica, contexto e lead vazios e uma sessão pelo id
 //   da conversa da ElevenLabs: o trabalho de banco segue depois da resposta (lib/segundo-plano.ts)
@@ -101,8 +101,8 @@ export const MAX_CORPO_POS_CHAMADA = 8 * 1024 * 1024;
 /**
  * A despedida da ligação recusada depois de autenticar (agente de outra conta, ligações desligadas,
  * corpo sem identidade): a ElevenLabs atende de qualquer jeito e, sem o nina_saudacao, a ligação
- * fica muda. A Nina atende, diz numa frase que continua pelo WhatsApp e encerra. O contexto vai no
- * nina_contexto, que vale no lugar do contexto da empresa. Sem nome da empresa nem da Nina: vale
+ * fica muda. A Ciranda atende, diz numa frase que continua pelo WhatsApp e encerra. O contexto vai no
+ * nina_contexto, que vale no lugar do contexto da empresa. Sem nome da empresa nem da Ciranda: vale
  * para qualquer cópia.
  */
 export const SAUDACAO_RECUSADA =
@@ -114,7 +114,7 @@ export const CONTEXTO_ENCERRAR =
   "Esta ligação não continua. Você já se despediu na saudação. Não converse nem responda perguntas: se a pessoa falar, diga numa frase que vocês continuam pelo WhatsApp, por mensagem, e use end_call na mesma hora.";
 /**
  * A despedida neutra do modo teste (spec, seção 7): sem "te respondo por
- * mensagem" nem "continuamos pelo WhatsApp", porque com o modo ligado a Nina não responde quem está
+ * mensagem" nem "continuamos pelo WhatsApp", porque com o modo ligado a Ciranda não responde quem está
  * fora da lista. Vale para toda recusa e toda resposta degradada do início sempre que não der para
  * confirmar que o modo está desligado (o modo lido como ligado, ou sem conseguir lê-lo).
  */
@@ -122,7 +122,7 @@ export const SAUDACAO_NEUTRA = "Oi! Agora não consigo seguir por ligação. At�
 export const CONTEXTO_ENCERRAR_NEUTRO =
   "Esta ligação não continua. Você já se despediu na saudação. Não converse nem responda perguntas: se a pessoa falar, diga numa frase que agora não dá para seguir por ligação, sem prometer resposta nem contato, e use end_call na mesma hora.";
 /**
- * A conversa da Nina ainda desconhecida na sessão da resposta degradada (o teto estourou antes de
+ * A conversa da Ciranda ainda desconhecida na sessão da resposta degradada (o teto estourou antes de
  * a ligação ser gravada). A ferramenta da equipe acha a ligação pelo id da conversa da ElevenLabs,
  * que vai na sessão; este campo nunca é usado para escolher a conversa.
  */
@@ -132,7 +132,7 @@ export const MENSAGEM_EQUIPE =
   "Avisei a equipe. Alguém continua com você por mensagem neste WhatsApp.";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-/** BSUID da Meta (o formato que a Nina Subido aceita em produção). */
+/** BSUID da Meta (o formato que a Ciranda Subido aceita em produção). */
 const BSUID = /^[A-Z]{2}\.[A-Za-z0-9.]{1,132}$/;
 /** Um id de agente da ElevenLabs, antes de ir ao banco. */
 const ID_AGENTE = /^[A-Za-z0-9_-]{1,128}$/;
@@ -737,7 +737,7 @@ async function posTranscricao(
     // quem ligou): sem a linha dela, nada
     if (saida) return ignorado();
     // a que o início recusou e se despediu (os limites da conta, o por contato): não vira histórico
-    // nem arma a Nina depois (Opus, PR #26)
+    // nem arma a Ciranda depois (Opus, PR #26)
     if (foiDespedida(data)) return ignorado();
     const agenteEleven = data["agent_id"];
     if (typeof agenteEleven !== "string" || !ID_AGENTE.test(agenteEleven)) return ignorado();
@@ -763,7 +763,7 @@ async function posTranscricao(
     if (!gravada) throw new ErroBanco("ligacao_pos_chamada", "sem_ligacao");
   }
   // a que não completou vira mensagem no chat (o banco decide se ainda serve); a concluída solta a
-  // rodada que esperava a ligação (uma Nina por vez): ela manda o que a voz combinou por escrito
+  // rodada que esperava a ligação (uma Ciranda por vez): ela manda o que a voz combinou por escrito
   if (fim.status === "nao_completada") await avisarEAcordar(gravada, destino);
   else {
     // o rearme que falha no banco: 500, para o reenvio repetir (o fechamento é idempotente)

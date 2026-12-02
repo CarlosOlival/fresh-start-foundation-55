@@ -1,4 +1,4 @@
-// A ligação presa em "em andamento" (spec, "Porte da vitrine"; trazido da Nina
+// A ligação presa em "em andamento" (spec, "Porte da vitrine"; trazido da Ciranda
 // vitrine em 17/11/2026). Quando a ElevenLabs põe a ligação na fila (o limite de simultâneas) e a
 // pessoa desiste, recusa a ligação sem mandar o call_initiation_failure, ou o pós-chamada se perde
 // (as ligações foram desativadas no meio, e a rota já não tem o segredo para conferir a
@@ -35,7 +35,7 @@ export const MAX_CONSULTAS_POR_CHAMADA = 5;
 export const PRAZO_CONSULTA_MS = 5_000;
 /**
  * Passado isto do início, a conversa que a ElevenLabs ainda não deu como terminada sem durar nada
- * morreu lá (na Nina vitrine, conversas ficaram "initiated" e "in-progress" por dias): a duração
+ * morreu lá (na Ciranda vitrine, conversas ficaram "initiated" e "in-progress" por dias): a duração
  * máxima de um agente mais a folga, o mesmo prazo da sessão da ligação.
  */
 export const INICIADA_MORTA_MS = SESSAO_VALIDA_S * 1000;

@@ -4,12 +4,12 @@
 // alguém abre um PDF (VisorDocumento.tsx, só no navegador).
 // O CSS do pdf.js entra como texto (?raw) e vai para um <style> na 1ª abertura, com as regras de
 // :root trocadas por .nina-pdf (a área do visor): assim as variáveis e o color-scheme dele não vão
-// para a raiz da Nina. Só isso fica restrito à área: as outras regras continuam globais, presas às
+// para a raiz da Ciranda. Só isso fica restrito à área: as outras regras continuam globais, presas às
 // classes do pdf.js (.pdfViewer, .page, .textLayer, .annotationLayer, .dialog, .spread...), que a
-// Nina não usa (os módulos de CSS dela têm nomes próprios). A área segue o tema da Nina
+// Ciranda não usa (os módulos de CSS dela têm nomes próprios). A área segue o tema da Ciranda
 // (color-scheme herdado), não o do sistema, e as imagens do CSS vêm de public/pdfjs/images. Pelo
 // build, o processador de CSS recusa o url() relativo dentro de variável que o arquivo tem (os
-// ícones da barra de mensagens, que o visor da Nina não usa).
+// ícones da barra de mensagens, que o visor da Ciranda não usa).
 import cssDoPdfJs from "pdfjs-dist/legacy/web/pdf_viewer.css?raw";
 
 import { arquivosDoPdfJs, carregarPdfJs, imagensDoPdfJs } from "./pdfjs";
@@ -27,7 +27,7 @@ function aplicarEstilo(): void {
     cssDoPdfJs
       .replaceAll(":root", `.${CLASSE_AREA_PDF}`)
       .replace(/url\((["']?)images\//g, "url($1/pdfjs/images/") +
-    // o pdf.js pede "light dark", que segue o sistema: com a Nina clara e o sistema escuro, a barra de
+    // o pdf.js pede "light dark", que segue o sistema: com a Ciranda clara e o sistema escuro, a barra de
     // rolagem e as cores do pdf.js sairiam escuras
     `\n.${CLASSE_AREA_PDF} { color-scheme: inherit; }\n`;
   document.head.append(estilo);
@@ -105,7 +105,7 @@ export async function montarVisorPdf(p: {
 
   const fim = new AbortController();
   const eventBus = new EventBus();
-  // link de fora abre em outra aba, sem levar a Nina junto
+  // link de fora abre em outra aba, sem levar a Ciranda junto
   const linkService = new PDFLinkService({
     eventBus,
     externalLinkTarget: LinkTarget.BLANK,

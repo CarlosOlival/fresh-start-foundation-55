@@ -761,7 +761,7 @@
   background: var(--sb-branco);
   transition: box-shadow var(--app-t-state);
 }
-/* rádio em navy: o ponto azul dentro do navy fica só para a Nina */
+/* rádio em navy: o ponto azul dentro do navy fica só para a Ciranda */
 .radio::after {
   content: '';
   position: absolute;
@@ -1184,7 +1184,7 @@
   animation-delay: 0.54s;
 }
 
-/* a saída para o despertar: o texto some com o check virando a Nina */
+/* a saída para o despertar: o texto some com o check virando a Ciranda */
 .secao.saindo .valTexto {
   pointer-events: none;
 }

@@ -23,7 +23,7 @@
 -- ---------------------------------------------------------------------
 -- Trava: sem o L1, este envio para aqui. O plpgsql só confere o valor do enum
 -- quando a função roda; sem a trava, o L2 entraria sem erro e, na 1ª bolha da
--- Nina que falhasse, o gatilho daria 22P02 e travaria o pegar_envios (nenhuma
+-- Ciranda que falhasse, o gatilho daria 22P02 e travaria o pegar_envios (nenhuma
 -- mensagem sairia mais) e o dashboard_periodo. A trava só lê o catálogo e não
 -- usa o valor novo, por isso passa também com o L1 e o L2 na mesma transação.
 -- ---------------------------------------------------------------------
@@ -118,7 +118,7 @@ grant execute on function public.reenviar_mensagem(uuid) to authenticated, servi
 
 -- ---------------------------------------------------------------------
 -- dashboard_periodo (texto da 0008). Único acréscimo: 'envio_falhou' nas
--- duas listas de falha do bloco 4 (conta como falha, não como "a Nina
+-- duas listas de falha do bloco 4 (conta como falha, não como "a Ciranda
 -- decidiu passar").
 -- Devolve:
 --   {conversas, leadsNovos, recebidas, enviadas,
@@ -178,7 +178,7 @@ begin
      group by x.conversa_id
   ),
   passou as (
-    -- passagem: a Nina passou ou alguém assumiu (pelo botão ou mandando mensagem)
+    -- passagem: a Ciranda passou ou alguém assumiu (pelo botão ou mandando mensagem)
     select distinct e.conversa_id
       from public.conversa_eventos e
      where e.tipo in ('passou', 'assumiu') and e.criado_em >= p_de and e.criado_em < p_ate
@@ -217,7 +217,7 @@ begin
   v_conversas := (v_msg ->> 'conversas')::bigint;
   v_autonomas := (v_msg ->> 'conversasAutonomas')::bigint;
 
-  -- 2. Respostas da Nina: por rodada, a 1ª bolha que saiu (na janela) menos a
+  -- 2. Respostas da Ciranda: por rodada, a 1ª bolha que saiu (na janela) menos a
   --    última mensagem do lead que a rodada leu (ou, sem ela, a última do lead
   --    antes da bolha). Mediana, p90 (posição mais próxima) e a mediana por dia.
   with bolhas as (

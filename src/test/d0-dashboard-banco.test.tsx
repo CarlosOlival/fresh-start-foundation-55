@@ -276,7 +276,7 @@ const configuracao = (workerVistoEm: string | null): ConfiguracaoDados => ({
 
 /** Nada pendente no motor (motor_pendencias, spec-motor-acordado). */
 const MOTOR_VAZIO: PendenciasMotor = { proximoEm: null, vencidoDesde: null, atrasadoDesde: null };
-/** O trabalho da Nina esperando desde `ms` antes do relógio. */
+/** O trabalho da Ciranda esperando desde `ms` antes do relógio. */
 const atrasadoHa = (ms: number): PendenciasMotor => ({
   proximoEm: null,
   vencidoDesde: AGORA_MS - ms,
@@ -502,21 +502,21 @@ describe("C4 · o painel montado com o que o banco devolve", () => {
     expect(p.agora.saude.itens.map((i) => i.id)).toEqual(["whatsapp", "motor", "contexto", "problemas"]);
   });
 
-  it("decisão 3 do motor: trabalho esperando há mais de 3 min → 'A Nina está atrasada há X'", () => {
+  it("decisão 3 do motor: trabalho esperando há mais de 3 min → 'A Ciranda está atrasada há X'", () => {
     const p = painel({ motor: atrasadoHa(5 * MIN) });
-    // o atraso não é parada (decisão do Davi, 03/11): atenção, e a Nina segue ativa
+    // o atraso não é parada (decisão do Davi, 03/11): atenção, e a Ciranda segue ativa
     expect(item(p, "motor")).toMatchObject({
       estado: "atencao",
-      detalhe: "A Nina está atrasada há 5 min",
+      detalhe: "A Ciranda está atrasada há 5 min",
       acao: { para: "/app/configuracao" },
     });
-    expect(p.agora.saude).toMatchObject({ geral: "atencao", frase: "A Nina está atrasada" });
+    expect(p.agora.saude).toMatchObject({ geral: "atencao", frase: "A Ciranda está atrasada" });
     expect(p.estadoNina).toBe("acordada");
-    expect(p.textos.resumo).toBe("A Nina está atrasada há 5 min");
+    expect(p.textos.resumo).toBe("A Ciranda está atrasada há 5 min");
     expect(p.agora.ninaAtiva).toEqual({ conversas: 3, digitando: "Zé" });
     // o X no formato do haQuanto: em horas depois de 1 h
     expect(item(painel({ motor: atrasadoHa(125 * MIN) }), "motor")!.detalhe).toBe(
-      "A Nina está atrasada há 2 h",
+      "A Ciranda está atrasada há 2 h",
     );
     // a atendente também vê o aviso, sem o atalho da Configuração
     expect(
@@ -524,20 +524,20 @@ describe("C4 · o painel montado com o que o banco devolve", () => {
     ).toBeUndefined();
   });
 
-  it("o atraso sozinho não para a Nina: a Saúde diz 'atrasada' mesmo com outros pontos de atenção", () => {
-    // a atendente vê o mesmo: atenção, a Nina ativa e o 'digitando'
+  it("o atraso sozinho não para a Ciranda: a Saúde diz 'atrasada' mesmo com outros pontos de atenção", () => {
+    // a atendente vê o mesmo: atenção, a Ciranda ativa e o 'digitando'
     const at = painel({ papel: "atendente", motor: atrasadoHa(5 * MIN) });
     expect(item(at, "motor")).toMatchObject({
       estado: "atencao",
-      detalhe: "A Nina está atrasada há 5 min",
+      detalhe: "A Ciranda está atrasada há 5 min",
     });
-    expect(at.agora.saude).toMatchObject({ geral: "atencao", frase: "A Nina está atrasada" });
+    expect(at.agora.saude).toMatchObject({ geral: "atencao", frase: "A Ciranda está atrasada" });
     expect(at.estadoNina).toBe("acordada");
     expect(at.agora.ninaAtiva).toEqual({ conversas: 3, digitando: "Zé" });
     // sem o atraso, a mesma conta tem só os outros pontos de atenção
     expect(painel().agora.saude.frase).not.toMatch(/atrasada/);
     expect(JSON.stringify(painel({ motor: atrasadoHa(5 * MIN) }).agora.saude)).not.toMatch(
-      /A Nina parou/,
+      /A Ciranda parou/,
     );
   });
 
@@ -545,15 +545,15 @@ describe("C4 · o painel montado com o que o banco devolve", () => {
     const comWhats = painel({ conexao: null, motor: atrasadoHa(5 * MIN) });
     expect(item(comWhats, "motor")).toMatchObject({
       estado: "parado",
-      detalhe: "A Nina está atrasada há 5 min",
+      detalhe: "A Ciranda está atrasada há 5 min",
     });
-    expect(comWhats.agora.saude).toMatchObject({ geral: "parado", frase: "A Nina parou" });
+    expect(comWhats.agora.saude).toMatchObject({ geral: "parado", frase: "A Ciranda parou" });
     expect(comWhats.estadoNina).toBe("dormindo");
     expect(comWhats.agora.ninaAtiva).toEqual({ conversas: 0, digitando: null });
 
     const semChave = painel({ chaves: [], motor: atrasadoHa(5 * MIN) });
     expect(item(semChave, "motor")!.estado).toBe("parado");
-    expect(semChave.agora.saude).toMatchObject({ geral: "parado", frase: "A Nina parou" });
+    expect(semChave.agora.saude).toMatchObject({ geral: "parado", frase: "A Ciranda parou" });
     expect(semChave.estadoNina).toBe("dormindo");
     expect(semChave.agora.ninaAtiva).toEqual({ conversas: 0, digitando: null });
 
@@ -563,9 +563,9 @@ describe("C4 · o painel montado com o que o banco devolve", () => {
     });
     expect(item(aberto, "motor")).toMatchObject({
       estado: "parado",
-      detalhe: "A Nina começa a responder quando o onboarding terminar",
+      detalhe: "A Ciranda começa a responder quando o onboarding terminar",
     });
-    expect(aberto.agora.saude).toMatchObject({ geral: "parado", frase: "A Nina parou" });
+    expect(aberto.agora.saude).toMatchObject({ geral: "parado", frase: "A Ciranda parou" });
     expect(aberto.estadoNina).toBe("dormindo");
     expect(aberto.agora.ninaAtiva).toEqual({ conversas: 0, digitando: null });
   });
@@ -581,7 +581,7 @@ describe("C4 · o painel montado com o que o banco devolve", () => {
     });
     expect(item(painel({ motor: depois }), "motor")).toMatchObject({
       estado: "atencao",
-      detalhe: "A Nina está atrasada há 3 min",
+      detalhe: "A Ciranda está atrasada há 3 min",
     });
     // um evento do webhook vencido (vencido sem atrasado) não avisa
     expect(
@@ -608,7 +608,7 @@ describe("C4 · o painel montado com o que o banco devolve", () => {
     const pb = painel({ periodo: comAudio }).resumo.problemas[0]!;
     expect(pb).toMatchObject({
       titulo: "3 áudios foram para a equipe sem transcrição",
-      causa: "A Nina não conseguiu transcrever os áudios. Confira a Escuta de áudio na Configuração.",
+      causa: "A Ciranda não conseguiu transcrever os áudios. Confira a Escuta de áudio na Configuração.",
       acao: { rotulo: "Abrir a Configuração", para: "/app/configuracao" },
     });
     expect(`${pb.titulo} ${pb.causa}`).not.toMatch(/provedor de IA/);
@@ -645,7 +645,7 @@ describe("C4 · o painel montado com o que o banco devolve", () => {
     const nova = painel({ configuracao: configuracao(null) });
     expect(item(nova, "motor")).toMatchObject({
       estado: "ok",
-      detalhe: "A Nina liga sozinha quando chegar a primeira mensagem",
+      detalhe: "A Ciranda liga sozinha quando chegar a primeira mensagem",
     });
     expect(nova.agora.saude.geral).not.toBe("parado");
     expect(nova.textos.resumo).not.toMatch(/atrasada|liga sozinha/);
@@ -672,7 +672,7 @@ describe("C4 · o painel montado com o que o banco devolve", () => {
       motor: atrasadoHa(10 * MIN),
     });
     expect(item(atrasada, "motor")).toMatchObject({ estado: "atencao" });
-    expect(item(atrasada, "motor")!.detalhe).toMatch(/^A Nina está atrasada/);
+    expect(item(atrasada, "motor")!.detalhe).toMatch(/^A Ciranda está atrasada/);
     // a última conhecida com o onboarding aberto não afirma nada (ele pode ter sido concluído)
     const aberta = { ...conhecida, onboarding_concluido_em: null };
     const comAberta = painel({
@@ -702,10 +702,10 @@ describe("C4 · o painel montado com o que o banco devolve", () => {
     }
   });
 
-  it("com o onboarding aberto, a Saúde diz que a Nina começa quando ele terminar, sem mandar para a Configuração", () => {
+  it("com o onboarding aberto, a Saúde diz que a Ciranda começa quando ele terminar, sem mandar para a Configuração", () => {
     const aberto = { ...configuracao(null), onboarding_concluido_em: null };
     const motor = item(painel({ configuracao: aberto }), "motor")!;
-    expect(motor).toMatchObject({ estado: "parado", detalhe: "A Nina começa a responder quando o onboarding terminar" });
+    expect(motor).toMatchObject({ estado: "parado", detalhe: "A Ciranda começa a responder quando o onboarding terminar" });
     expect(motor.acao).toBeUndefined();
   });
 
@@ -714,7 +714,7 @@ describe("C4 · o painel montado com o que o banco devolve", () => {
     expect(item(painel({ chaves: [chave({ provedor: "openrouter", modelo: "x" })] }), "escuta")!.detalhe).toBe("Ativa, usando a chave do cérebro");
     expect(item(painel({ chaves: [chave({ provedor: "anthropic", modelo: "claude-haiku-5-5" })] }), "escuta")).toMatchObject({
       estado: "atencao",
-      detalhe: "Não configurada · a Nina pede texto",
+      detalhe: "Não configurada · a Ciranda pede texto",
     });
     const propria = painel({ chaves: [chave({ provedor: "anthropic" }), chave({ id: "k-2", finalidade: "transcricao", provedor: "groq", modelo: "whisper-large-v3-turbo" })] });
     expect(item(propria, "escuta")).toMatchObject({ estado: "ok", detalhe: "Groq · transcrevendo os áudios" });
@@ -732,18 +732,18 @@ describe("C4 · o painel montado com o que o banco devolve", () => {
     expect(item(painel({ chaves: [chave(), voz("ativa")] }), "escuta")!.detalhe).toBe("Ativa, usando a chave do cérebro");
   });
 
-  it("a chave do cérebro sem crédito para a Nina (admin), com a hora", () => {
+  it("a chave do cérebro sem crédito para a Ciranda (admin), com a hora", () => {
     const p = painel({ chaves: [chave({ status: "sem_credito", atualizada_em: antes(17 * MIN) })] });
     expect(item(p, "motor")).toMatchObject({ estado: "parado", detalhe: "Parada às 14:28 · a chave da IA ficou sem crédito" });
     expect(item(p, "cerebro")!.estado).toBe("parado");
-    expect(p.textos.resumo).toBe("A Nina parou às 14:28: a chave da IA ficou sem crédito");
+    expect(p.textos.resumo).toBe("A Ciranda parou às 14:28: a chave da IA ficou sem crédito");
   });
 
-  it("a atendente vê a Nina parada quando há conversa parada pela chave depois da última resposta dela", () => {
+  it("a atendente vê a Ciranda parada quando há conversa parada pela chave depois da última resposta dela", () => {
     const ag = lerAgoraBanco(agoraJson({ ultimaDaNinaEm: antes(40 * MIN) }));
     const p = painel({ papel: "atendente", agoraBanco: ag });
     expect(item(p, "motor")!.detalhe).toBe("Problema na IA: o admin precisa olhar");
-    expect(p.textos.resumo).toBe("A Nina está com um problema técnico · o admin já pode ver");
+    expect(p.textos.resumo).toBe("A Ciranda está com um problema técnico · o admin já pode ver");
   });
 
   it("sem conexão ativa, o WhatsApp aparece desconectado", () => {
@@ -761,11 +761,11 @@ describe("C4 · o painel montado com o que o banco devolve", () => {
 
   it("os problemas: a conexão que ainda não voltou e a falha de um instante só", () => {
     const p = painel();
-    expect(p.resumo.problemas.map((x) => x.titulo)).toEqual(["O WhatsApp está desconectado há 105 min", "A Nina parou: a chave ficou sem crédito"]);
+    expect(p.resumo.problemas.map((x) => x.titulo)).toEqual(["O WhatsApp está desconectado há 105 min", "A Ciranda parou: a chave ficou sem crédito"]);
     expect(p.resumo.problemas[0]).toMatchObject({ causa: "A sessão caiu no provedor e ainda não voltou.", acao: { para: "/app/configuracao" } });
     expect(p.resumo.problemas[1]!.causa).toBe("O saldo da conta de IA acabou até a recarga. 1 conversa foi para a equipe.");
     const at = painel({ papel: "atendente" });
-    expect(at.resumo.problemas[1]).toMatchObject({ titulo: "A Nina parou: problema na IA", acao: { para: "/app/chat" } });
+    expect(at.resumo.problemas[1]).toMatchObject({ titulo: "A Ciranda parou: problema na IA", acao: { para: "/app/chat" } });
     expect(at.resumo.problemas[0]!.acao).toBeUndefined();
     expect(item(p, "problemas")).toMatchObject({ estado: "atencao", detalhe: "2 problemas nos últimos 30 dias" });
   });
@@ -784,7 +784,7 @@ describe("C4 · o painel montado com o que o banco devolve", () => {
     expect(p.textos.resumo).toBe("9 conversas desde ontem · 2 precisam de você");
   });
 
-  it("a voz da Nina (fala) tem linha própria: a soma das linhas dá o total", () => {
+  it("a voz da Ciranda (fala) tem linha própria: a soma das linhas dá o total", () => {
     const comFala = {
       ...custoJson(1.6),
       porTipo: { resposta: 1.0, transcricao: 0.3, onboarding: 0.2, fala: 0.1 },
@@ -836,7 +836,7 @@ describe("C4 · o painel montado com o que o banco devolve", () => {
     expect(p.custo!.porConversaUsd).toBeNull();
   });
 
-  it("custo zero com conversas da Nina e vendas: os custos unitários existem (zero), não somem com o vazio dos custos (S3)", () => {
+  it("custo zero com conversas da Ciranda e vendas: os custos unitários existem (zero), não somem com o vazio dos custos (S3)", () => {
     const custoZero = {
       total: 0,
       porTipo: {},
@@ -861,7 +861,7 @@ describe("C4 · o painel montado com o que o banco devolve", () => {
     expect([q.custo!.porConversaUsd, q.custo!.porGanhoUsd]).toEqual([null, null]);
   });
 
-  it("carregando (o período de antes na tela) deixa a Nina em 'carregando'", () => {
+  it("carregando (o período de antes na tela) deixa a Ciranda em 'carregando'", () => {
     expect(painel({ carregando: true }).estadoNina).toBe("carregando");
   });
 });
@@ -956,7 +956,7 @@ describe("C4 · a tela no modo banco: carregando, erro e pronto", () => {
     await waitFor(() => expect(f.rpcs.filter((c) => c.nome === "dashboard_agora").length).toBeGreaterThan(antesDoClique));
   });
 
-  it("o custo na tela de verdade: a linha 'voz da Nina' com o valor do banco e o provedor 'ElevenLabs'", async () => {
+  it("o custo na tela de verdade: a linha 'voz da Ciranda' com o valor do banco e o provedor 'ElevenLabs'", async () => {
     const comFala = {
       ...custoJson(1.6),
       porTipo: { resposta: 1.0, transcricao: 0.3, onboarding: 0.2, fala: 0.1 },
@@ -975,13 +975,13 @@ describe("C4 · a tela no modo banco: carregando, erro e pronto", () => {
       </ProvedorPainel>,
     );
     const porTipo = await screen.findByRole("table", { name: "Por tipo" });
-    const linhaVoz = within(porTipo).getByRole("rowheader", { name: "voz da Nina" }).closest("tr")!;
+    const linhaVoz = within(porTipo).getByRole("rowheader", { name: "voz da Ciranda" }).closest("tr")!;
     expect(linhaVoz).toHaveTextContent(/US\$\s?0,10/);
     const modelo = screen.getByRole("rowheader", { name: "eleven_multilingual_v2" }).closest("tr")!;
     expect(within(modelo).getByText("ElevenLabs")).toBeInTheDocument();
   });
 
-  it("no exemplo, a linha 'voz da Nina' aparece sempre, com US$ 0,00 (P18 e P19)", async () => {
+  it("no exemplo, a linha 'voz da Ciranda' aparece sempre, com US$ 0,00 (P18 e P19)", async () => {
     render(
       <ProvedorPapel papel="admin">
         <ProvedorDados progredirEnvios={false} relogio={() => new Date(AGORA)} exemplo={() => criarEstadoInicial(AGORA)}>
@@ -992,7 +992,7 @@ describe("C4 · a tela no modo banco: carregando, erro e pronto", () => {
       </ProvedorPapel>,
     );
     const porTipo = await screen.findByRole("table", { name: "Por tipo" });
-    const linhaVoz = within(porTipo).getByRole("rowheader", { name: "voz da Nina" }).closest("tr")!;
+    const linhaVoz = within(porTipo).getByRole("rowheader", { name: "voz da Ciranda" }).closest("tr")!;
     expect(linhaVoz).toHaveTextContent(/US\$\s?0,00/);
   });
 
@@ -1080,7 +1080,7 @@ describe("C4 · a tela no modo banco: carregando, erro e pronto", () => {
     expect(valorDaTelaFalsa()!.idPeriodo).toBe("7d");
   });
 
-  it("o motor é relido: 4 min com a tela aberta e nada pendente não viram 'A Nina está atrasada'", async () => {
+  it("o motor é relido: 4 min com a tela aberta e nada pendente não viram 'A Ciranda está atrasada'", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true, now: AGORA });
     const f = montarBanco(
       (nome) =>
@@ -1095,7 +1095,7 @@ describe("C4 · a tela no modo banco: carregando, erro e pronto", () => {
       });
     }
     expect(f.rpcs.filter((c) => c.nome === "motor_pendencias_com_retornos").length).toBeGreaterThan(lidasAntes);
-    expect(screen.queryByText(/A Nina está atrasada/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/A Ciranda está atrasada/)).not.toBeInTheDocument();
     expect(screen.getByText(/conversas desde ontem/)).toBeInTheDocument();
   });
 
@@ -1108,16 +1108,16 @@ describe("C4 · a tela no modo banco: carregando, erro e pronto", () => {
       <TelaDashboard relogio={() => new Date()} />,
     );
     expect(await screen.findByText("Tela de mentira")).toBeInTheDocument();
-    expect(screen.queryByText(/A Nina está atrasada/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/A Ciranda está atrasada/)).not.toBeInTheDocument();
     for (let i = 0; i < 2; i++) {
       await act(async () => {
         await vi.advanceTimersByTimeAsync(60_000);
       });
     }
-    expect(await screen.findByText(/^A Nina está atrasada há \d+ min$/)).toBeInTheDocument();
+    expect(await screen.findByText(/^A Ciranda está atrasada há \d+ min$/)).toBeInTheDocument();
   });
 
-  it("se a releitura do motor falha, o dado velho não vira 'A Nina está atrasada' (não afirma nada)", async () => {
+  it("se a releitura do motor falha, o dado velho não vira 'A Ciranda está atrasada' (não afirma nada)", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true, now: AGORA });
     let falhar = false;
     montarBanco(
@@ -1130,14 +1130,14 @@ describe("C4 · a tela no modo banco: carregando, erro e pronto", () => {
       <TelaDashboard relogio={() => new Date()} />,
     );
     expect(await screen.findByText("Tela de mentira")).toBeInTheDocument();
-    expect(await screen.findByText(/^A Nina está atrasada há \d+ min$/)).toBeInTheDocument();
+    expect(await screen.findByText(/^A Ciranda está atrasada há \d+ min$/)).toBeInTheDocument();
     falhar = true;
     for (let i = 0; i < 2; i++) {
       await act(async () => {
         await vi.advanceTimersByTimeAsync(60_000);
       });
     }
-    expect(screen.queryByText(/A Nina está atrasada/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/A Ciranda está atrasada/)).not.toBeInTheDocument();
     expect(screen.getByText(/conversas desde ontem/)).toBeInTheDocument();
   });
 
@@ -1159,7 +1159,7 @@ describe("C4 · a tela no modo banco: carregando, erro e pronto", () => {
     expect(await screen.findByText("Tela de mentira")).toBeInTheDocument();
     const detalhe = () =>
       valorDaTelaFalsa()!.painel.agora.saude.itens.find((i) => i.id === "motor")!.detalhe;
-    expect(detalhe()).toBe("A Nina liga sozinha quando chegar a primeira mensagem");
+    expect(detalhe()).toBe("A Ciranda liga sozinha quando chegar a primeira mensagem");
     falhar = true;
     for (let i = 0; i < 4; i++) {
       await act(async () => {
@@ -1188,14 +1188,14 @@ describe("C4 · a tela no modo banco: carregando, erro e pronto", () => {
           : consultaPadrao(c),
     );
     expect(await screen.findByText("Tela de mentira")).toBeInTheDocument();
-    expect(await screen.findByText(/^A Nina está atrasada há \d+ min$/)).toBeInTheDocument();
+    expect(await screen.findByText(/^A Ciranda está atrasada há \d+ min$/)).toBeInTheDocument();
     falhar = true;
     for (let i = 0; i < 4; i++) {
       await act(async () => {
         await vi.advanceTimersByTimeAsync(60_000);
       });
     }
-    expect(screen.getByText(/^A Nina está atrasada há \d+ min$/)).toBeInTheDocument();
+    expect(screen.getByText(/^A Ciranda está atrasada há \d+ min$/)).toBeInTheDocument();
   });
 
   it("erro de rede (depois das 3 novas tentativas): 'Verifique a internet e tente de novo.'", async () => {

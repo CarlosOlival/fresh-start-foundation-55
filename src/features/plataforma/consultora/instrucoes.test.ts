@@ -1,4 +1,4 @@
-// As instruções, o histórico, as telas e a entrada da função de servidor da Nina consultora
+// As instruções, o histórico, as telas e a entrada da função de servidor da Ciranda consultora
 // (spec, seções 4, 7 e 8).
 import { describe, expect, it, vi } from "vitest";
 
@@ -45,7 +45,7 @@ describe("consultora: as instruções", () => {
       // o exemplo serve a qualquer quantidade: sem verbo no plural colado à referência ("chegaram
       // 1 lead novo"), e o zero também vem da métrica (ensaio de 30/11/2026)
       expect(t).toContain(
-        "Hoje a Nina recebeu {{m:c1.leads_novos}}, {{m:c1.leads_novos_variacao}}.",
+        "Hoje a Ciranda recebeu {{m:c1.leads_novos}}, {{m:c1.leads_novos_variacao}}.",
       );
       expect(t).toContain("Agora há {{m:c2.aguardando}}.");
       expect(t).not.toContain("chegaram {{m:");
@@ -63,7 +63,7 @@ describe("consultora: as instruções", () => {
         'Errado: "leads novos: {{m:c1.leads_novos}}", "{{m:c1.leads_novos}} leads" e "{{m:c2.aguardando}} conversas esperando a equipe".',
       );
       // a lista sem o nome em volta
-      expect(t).toContain('"Hoje a Nina teve {{m:c1.conversas}} e {{m:c1.recebidas}}."');
+      expect(t).toContain('"Hoje a Ciranda teve {{m:c1.conversas}} e {{m:c1.recebidas}}."');
       // a tela na frase é pelo nome; o marcador vai no fim
       expect(t).toContain(
         "No fim, depois do texto, se ajudar, indique até duas telas com [[tela:<id>]]",

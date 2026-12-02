@@ -78,7 +78,7 @@ export function PontoEtapa({ etapa, className }: { etapa: EtapaDoPonto; classNam
 
 /* ---------- quem atende ---------- */
 
-/** A conversa espera a equipe (inclusive quando a Nina parou por falha). */
+/** A conversa espera a equipe (inclusive quando a Ciranda parou por falha). */
 export const estaEsperando = (quem: QuemAtende) => quem.tipo === "aguardando" || quem.tipo === "falha";
 
 /**
@@ -93,7 +93,7 @@ export function esperaEhLonga(quem: QuemAtende, agora: number): boolean {
 const semQuebra = (texto: string) => texto.replace(/ /g, " ");
 
 /**
- * O texto de quem atende: "A Nina" (com a bolinha verde quando ela está ao vivo), "Esperando a
+ * O texto de quem atende: "A Ciranda" (com a bolinha verde quando ela está ao vivo), "Esperando a
  * equipe · 12 min", "Você", "Marina", "Celular da empresa". O leitor de tela ouve a espera por
  * extenso ("há 12 min") e o "ao vivo" em palavras.
  *

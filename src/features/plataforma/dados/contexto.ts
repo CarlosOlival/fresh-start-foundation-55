@@ -13,7 +13,7 @@ import { useClienteDados } from "./ProvedorDados";
 import type { Leitura, Resultado, VersaoContextoBanco } from "./tipos";
 
 // As leituras e as ações do Contexto (task C6; spec 2.3, "33-equipe-contexto.sql", e decisão 11):
-//   - a versão atual vem de `useDados().useContextoAtual()` (a de maior id, a mesma que a Nina usa);
+//   - a versão atual vem de `useDados().useContextoAtual()` (a de maior id, a mesma que a Ciranda usa);
 //   - o histórico é paginado: as 30 mais recentes e "Ver mais antigas" (premissa do bloco 3);
 //   - uma versão qualquer, por id (a que está na tela, vendo uma antiga);
 //   - salvar pela rpc `contexto_salvar(p_base, p_mudancas)`, só com os campos mudados: o banco junta
@@ -46,7 +46,7 @@ export const CAMPOS_TEXTO_CONTEXTO = [
 
 export type CampoTextoContexto = (typeof CAMPOS_TEXTO_CONTEXTO)[number];
 
-/** Um item de `contexto_versoes.itens` (o formato que a Nina lê). */
+/** Um item de `contexto_versoes.itens` (o formato que a Ciranda lê). */
 export interface ItemContextoBanco {
   pergunta: string;
   resposta: string;

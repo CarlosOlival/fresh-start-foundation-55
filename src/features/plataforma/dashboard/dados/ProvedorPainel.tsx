@@ -224,7 +224,7 @@ function ProvedorPainelBanco({ children, ...opcoes }: Props) {
   // A configuração (o onboarding e o sinal do motor) relida a cada 60 s e no foco, pela leitura do Dashboard.
   const configuracao = lido.configuracao;
   // Só afirma algo do motor com uma leitura sem erro e recente: o dado velho que o React Query mantém
-  // depois de uma releitura que falhou (ou que não chegou) não serve para dizer "a Nina está atrasada".
+  // depois de uma releitura que falhou (ou que não chegou) não serve para dizer "a Ciranda está atrasada".
   // Avaliado a cada render (o relógio do painel anda de minuto em minuto).
   const configuracaoValida =
     configuracao.dados && configuracao.erro === null && Date.now() - configuracao.chegouEm < CONFIGURACAO_VALE_MS ? configuracao.dados : undefined;

@@ -54,7 +54,7 @@ const s = estilos as Classes<
 >;
 
 // A coluna 1 do Chat (rodada 2): a busca com UM botão de filtro dentro dela e uma lista só, pela
-// mensagem mais recente. Os antigos blocos ("Precisam de você", "Com a equipe", "Com a Nina") viraram
+// mensagem mais recente. Os antigos blocos ("Precisam de você", "Com a equipe", "Com a Ciranda") viraram
 // opções do filtro. Quando alguém espera, o botão do filtro ganha um ponto amarelo (menos de 10 min)
 // ou vermelho (10 min ou mais). Sem título visível: a seção leva o h2 "Conversas" para o leitor de tela.
 //
@@ -71,16 +71,16 @@ const NOME_FILTRO: Record<FiltroLista, string> = {
   nao_lidas: "Não lidas",
   comigo: "Comigo",
   equipe: "Com a equipe",
-  nina: "Com a Nina",
+  nina: "Com a Ciranda",
 };
 
 const VAZIO_FILTRO: Record<FiltroLista, readonly [string, string]> = {
   todas: ["Nenhuma conversa", "As conversas aparecem aqui quando os leads escreverem."],
-  aguardando: ["Ninguém esperando", "A Nina está dando conta de todas as conversas agora."],
+  aguardando: ["Ninguém esperando", "A Ciranda está dando conta de todas as conversas agora."],
   nao_lidas: ["Tudo lido", "Nenhuma conversa com mensagem nova agora."],
   comigo: ["Nenhuma conversa com você", "Quando você assumir ou responder uma conversa, ela aparece aqui."],
   equipe: ["Ninguém da equipe atendendo agora", "As conversas com uma pessoa da equipe aparecem aqui."],
-  nina: ["A Nina não está em nenhuma conversa", "Todas as conversas estão com a equipe."],
+  nina: ["A Ciranda não está em nenhuma conversa", "Todas as conversas estão com a equipe."],
 };
 
 /** A ordem das conversas na lista, sem busca nem filtro: a mais recente primeiro (só o exemplo e os testes usam). */
@@ -395,7 +395,7 @@ export function Lista({ selecionadaId, aoAbrir, agora, className }: Props) {
 
   return (
     <section className={cx(s.liCol, className)} aria-labelledby={idTitulo}>
-      {/* O h1 da área é o da VistaArea (o tour e os atalhos da Nina focam nele); este dá nome à coluna. */}
+      {/* O h1 da área é o da VistaArea (o tour e os atalhos da Ciranda focam nele); este dá nome à coluna. */}
       <h2 id={idTitulo} className={s.liSr}>
         Conversas
       </h2>
@@ -510,7 +510,7 @@ function LinhaDaLista({
   const pessoas = { membros: [...(membros ?? [])], eu };
   const etapa = etapas?.find((e) => e.id === contato.etapa_id);
   const responsavel = conversa.responsavel_id ? pessoas.membros.find((m) => m.id === conversa.responsavel_id) : undefined;
-  // o pedido de permissão para ligar é da equipe (quem pediu), mesmo gravado como da Nina
+  // o pedido de permissão para ligar é da equipe (quem pediu), mesmo gravado como da Ciranda
   const autorUltima = ultima && origemVisivel(ultima) === "humano_tela" ? nomeDoMembro(pessoas, ultima.autor_membro_id) : undefined;
   const estavaCom = conversa.estavaCom ? nomeDoMembro(pessoas, conversa.estavaCom) || null : null;
   return (

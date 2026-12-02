@@ -12,15 +12,15 @@ import { Icone } from "./pecas";
 export type EntradaCartao = "espera" | "nascendo" | "desdobrando" | null;
 
 export interface PropsCartaoLista {
-  /** O que vai em cima do título: o selo do WhatsApp ou o olho "O cérebro da Nina". */
+  /** O que vai em cima do título: o selo do WhatsApp ou o olho "O cérebro da Ciranda". */
   topo: ReactNode;
   titulo: string;
   subtitulo: string;
   fase: Fase;
-  /** A Nina está no palco (fechando, verificando, ok, erro): o cabeçalho sai de cena. */
+  /** A Ciranda está no palco (fechando, verificando, ok, erro): o cabeçalho sai de cena. */
   validando: boolean;
   entrada: EntradaCartao;
-  /** O check virando a Nina, antes de ir para o despertar. */
+  /** O check virando a Ciranda, antes de ir para o despertar. */
   saindo?: boolean;
   /** A página está rolando até o disco antes de o cartão dobrar (useValidacao): a lista fica inert. */
   preparando?: boolean;
@@ -146,7 +146,7 @@ export interface PropsPalco {
 
 /**
  * O palco da validação (E4): grande e no centro, sem cabeçalho em cima. O cartão vira o logo real,
- * a moeda gira, pousa reta e vira o check (ou o alerta). No cérebro, o check ainda vira a Nina.
+ * a moeda gira, pousa reta e vira o check (ou o alerta). No cérebro, o check ainda vira a Ciranda.
  * O disco tem o id `val-disco` (de onde o símbolo sai para o despertar).
  */
 export function PalcoValidacao({

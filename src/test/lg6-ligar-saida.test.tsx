@@ -184,7 +184,7 @@ describe("Como ligar (exemplo)", () => {
     expect(document.activeElement).toBe(comAgente);
     expect(
       agentesNaJanela().map((a) => a.querySelector("[class*='lgrOpcaoNome']")!.textContent),
-    ).toEqual(["Vendas – retorno", "Nina", "Suporte"]);
+    ).toEqual(["Vendas – retorno", "Ciranda", "Suporte"]);
     expect(agentesNaJanela()[0]!.querySelector("[data-selo-uso]")).toHaveTextContent(
       "Ativa: faz ligações",
     );
@@ -232,7 +232,7 @@ describe("Como ligar (exemplo)", () => {
     fireEvent.click(botaoLigar());
     await esperar();
     expect(radioDoAgente("Vendas – retorno")).toBeDisabled();
-    expect(radioDoAgente("Nina")).toBeChecked();
+    expect(radioDoAgente("Ciranda")).toBeChecked();
   });
 
   it('"Pelo meu WhatsApp": o link wa.me com os dígitos do lead, numa aba nova, sem o servidor', async () => {
@@ -240,7 +240,7 @@ describe("Como ligar (exemplo)", () => {
     fireEvent.click(botaoLigar());
     await esperar();
     fireEvent.click(within(painel()).getByRole("radio", { name: "Pelo meu WhatsApp" }));
-    // o painel de permissão e os agentes saem: esta ligação não passa pela Nina
+    // o painel de permissão e os agentes saem: esta ligação não passa pela Ciranda
     expect(painel().querySelector("[data-lgr-agentes]")).toBeNull();
     expect(painel().querySelector("[data-lgr-permissao]")).toBeNull();
     const link = within(painel()).getByRole("link", { name: "Abrir o WhatsApp" });
@@ -282,7 +282,7 @@ const PODE_LIGAR: EstadoPermissaoDeLigar = {
 const AGENTES: AgenteParaLigar[] = [
   {
     id: "ag-n",
-    nome: "Nina",
+    nome: "Ciranda",
     uso: "receber",
     objetivo: "vendas",
     atende: true,
@@ -367,10 +367,10 @@ describe("Ligar com um agente (banco)", () => {
     expect(servidor.agentes).toHaveBeenCalledTimes(1);
     expect(
       agentesNaJanela().map((a) => a.querySelector("[class*='lgrOpcaoNome']")!.textContent),
-    ).toEqual(["Antigo", "Retorno", "Nina"]);
+    ).toEqual(["Antigo", "Retorno", "Ciranda"]);
     expect(radioDoAgente("Antigo")).toBeDisabled();
     expect(radioDoAgente("Retorno")).toBeChecked();
-    fireEvent.click(radioDoAgente("Nina"));
+    fireEvent.click(radioDoAgente("Ciranda"));
     fireEvent.change(objetivoCampo(), { target: { value: "  Retomar o orçamento de ontem.  " } });
     expect(painel()).toHaveTextContent("29/500");
     fireEvent.click(ligarAgora());
@@ -381,7 +381,7 @@ describe("Ligar com um agente (banco)", () => {
     });
     expect(painel()).toBeNull();
     expect(avisar).toHaveBeenCalledWith(
-      "Nina está ligando para Juliana. A ligação aparece na conversa.",
+      "Ciranda está ligando para Juliana. A ligação aparece na conversa.",
     );
   });
 
@@ -493,13 +493,13 @@ describe("Ligar com um agente (banco)", () => {
     const ligar = () => screen.getByRole("button", { name: "Ligar para Juliana" });
     fireEvent.click(ligar());
     await esperar();
-    fireEvent.click(radioDoAgente("Nina"));
-    // fecha e abre de novo: relê, e a Nina deixou de estar pronta
+    fireEvent.click(radioDoAgente("Ciranda"));
+    // fecha e abre de novo: relê, e a Ciranda deixou de estar pronta
     fireEvent.click(ligar());
     fireEvent.click(ligar());
     await esperar();
     expect(agentes).toHaveBeenCalledTimes(2);
-    const nina = radioDoAgente("Nina");
+    const nina = radioDoAgente("Ciranda");
     expect(nina).toBeChecked();
     expect(nina).toBeDisabled();
     // o Retorno (o padrão) não é marcado sozinho
@@ -527,7 +527,7 @@ describe("Ligar com um agente (banco)", () => {
     fireEvent.click(ligar());
     fireEvent.click(ligar());
     await esperar();
-    expect(radioDoAgente("Nina")).not.toBeChecked();
+    expect(radioDoAgente("Ciranda")).not.toBeChecked();
     expect(ligarAgora()).toBeDisabled();
     expect(painel()).toHaveTextContent("O agente escolhido não está mais disponível.");
   });
@@ -559,12 +559,12 @@ describe("Ligar com um agente (banco)", () => {
     expect(radioDoAgente("Retorno")).toHaveAccessibleDescription(
       "Ainda não está pronto para ligar.",
     );
-    expect(radioDoAgente("Nina")).not.toBeChecked();
+    expect(radioDoAgente("Ciranda")).not.toBeChecked();
     expect(ligarAgora()).toBeDisabled();
     expect(painel()).toHaveTextContent(mensagem);
     expect(avisar).not.toHaveBeenCalled();
     // escolher outro agente tira a recusa do anterior da tela (Opus, PR #26)
-    fireEvent.click(radioDoAgente("Nina"));
+    fireEvent.click(radioDoAgente("Ciranda"));
     expect(painel()).not.toHaveTextContent(mensagem);
     expect(ligarAgora()).toBeEnabled();
   });
@@ -581,7 +581,7 @@ describe("Ligar com um agente (banco)", () => {
     fireEvent.click(ligarAgora());
     await esperar();
     expect(painel()).toHaveTextContent(mensagem);
-    fireEvent.click(radioDoAgente("Nina"));
+    fireEvent.click(radioDoAgente("Ciranda"));
     expect(painel()).toHaveTextContent(mensagem);
   });
 
@@ -2544,7 +2544,7 @@ describe("O texto do pedido na janela do Ligar (banco)", () => {
     const citacao = painel().querySelector("blockquote")!;
     expect(citacao).toHaveTextContent("Podemos te ligar pelo WhatsApp para falar do seu pedido?");
     expect(painel()).toHaveTextContent(
-      "Fora desse prazo, a Nina manda o modelo aprovado pela Meta",
+      "Fora desse prazo, a Ciranda manda o modelo aprovado pela Meta",
     );
     expect(painel()).toHaveTextContent("Texto aprovado pela Meta: não muda aqui.");
     expect(painel()).toHaveTextContent("Ligações → Ajustes");

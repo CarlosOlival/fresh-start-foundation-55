@@ -1,4 +1,4 @@
-// Os endereços das funções da Nina no Supabase da própria cópia (spec, §2 e
+// Os endereços das funções da Ciranda no Supabase da própria cópia (spec, §2 e
 // §4.1): o ref validado, as URLs canônicas e o reconhecimento, com rigor, das URLs de webhook que
 // são de uma conexão (o caminho antigo do site e o da edge). Puro: sem ambiente e sem nada do
 // pedido (Origin, Host, Referer). Quem usa passa o ref: o site lê do .env

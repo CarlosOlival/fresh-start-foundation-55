@@ -91,7 +91,7 @@ export interface PaginaTabela {
 
 /**
  * O que as leituras da tela usam do estado (o do exemplo inteiro, ou a "visão" do perfil montada com
- * as leituras do banco): as linhas, quem é você e quem a Nina está digitando agora.
+ * as leituras do banco): as linhas, quem é você e quem a Ciranda está digitando agora.
  */
 export type EstadoContatos = Pick<
   EstadoExemplo,
@@ -113,12 +113,12 @@ export type Contadores = Record<RecorteTabela, number>;
 export interface QuemAtende {
   /** De exemplo/regras: nina | aguardando | falha | membro | celular. */
   tipo: SituacaoConversa;
-  /** "A Nina", "Você", "Marina", "Esperando a equipe", "Celular da empresa". */
+  /** "A Ciranda", "Você", "Marina", "Esperando a equipe", "Celular da empresa". */
   nome: string;
   membroId: string | null;
   /** aguardando_humano_desde. */
   esperaDesde: string | null;
-  /** ninaAtivaAgora (só com a Nina). */
+  /** ninaAtivaAgora (só com a Ciranda). */
   aoVivo: boolean;
 }
 
@@ -175,7 +175,7 @@ export interface MidiaDoContato {
   status: Mensagem["midia_status"];
 }
 
-// Os fatos que a Nina anotou e o próximo passo que ela sugere: no banco, `contatos.anotacoes_nina`,
+// Os fatos que a Ciranda anotou e o próximo passo que ela sugere: no banco, `contatos.anotacoes_nina`,
 // lido pelo dados/conversa.ts (useContato) para os mesmos campos do exemplo. Só para ler (decisão 12).
 export type { FatoNina, ProximoPasso } from "../exemplo";
 

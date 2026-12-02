@@ -265,7 +265,7 @@ describe("dados/kanban.ts: o quadro no banco", () => {
     const f = falso();
     expect(opcoesQuadro(f.cliente, ETAPAS, AGORA.getTime()).queryKey[0]).toBe("quadro");
     for (const tabela of ["conversas", "mensagens", "contatos", "etapas"]) expect(raizesDaTabela(tabela)).toContain("quadro");
-    // as rodadas rodando e o motivo da Nina vêm de `rodadas`, que deixa velho o histórico
+    // as rodadas rodando e o motivo da Ciranda vêm de `rodadas`, que deixa velho o histórico
     expect(opcoesNinaTrabalhando(f.cliente).queryKey[0]).toBe("historico");
     expect(raizesDaTabela("rodadas")).toContain("historico");
     expect(opcoesHistoricoDesde(f.cliente, "x", ETAPAS).queryKey[0]).toBe("historico");
@@ -283,7 +283,7 @@ describe("dados/kanban.ts: o quadro no banco", () => {
     expect(inicioDoRecorte(Date.parse("2026-10-31T03:00:00.000Z"))).toBe("2026-10-01T00:00:00-03:00");
   });
 
-  it("o motivo da Nina sai da entrada do mover_etapa que deu certo (rodadas.ferramentas, decisão 13)", () => {
+  it("o motivo da Ciranda sai da entrada do mover_etapa que deu certo (rodadas.ferramentas, decisão 13)", () => {
     const ferramentas = [
       { passo: 1, ferramenta: "responder", entrada: { mensagens: ["Oi"] }, resultado: { ok: true } },
       { passo: 2, ferramenta: "mover_etapa", entrada: { etapa: "perdido", motivo: "Errou" }, resultado: { erro: "etapa_travada" } },
@@ -297,7 +297,7 @@ describe("dados/kanban.ts: o quadro no banco", () => {
     expect(motivoDaRodada({ nao: "lista" }, "x")).toBeNull();
   });
 
-  it("o motivo é lido pela rodada_id do histórico, em lotes, só para os movimentos da Nina", async () => {
+  it("o motivo é lido pela rodada_id do histórico, em lotes, só para os movimentos da Ciranda", async () => {
     const hist: HistoricoContato[] = [
       { id: "h-1", contato_id: "k-bia", de_etapa_id: "e-novo", para_etapa_id: "e-qual", ator: "nina", membro_id: null, criado_em: "2026-10-30T15:00:00.000Z", rodada_id: "r-1" },
       { id: "h-2", contato_id: "k-ana", de_etapa_id: "e-qual", para_etapa_id: "e-novo", ator: "membro", membro_id: "m-1", criado_em: "2026-10-30T15:10:00.000Z", rodada_id: null },
@@ -320,13 +320,13 @@ describe("dados/kanban.ts: o quadro no banco", () => {
     expect(passo(f.consultas.find((c) => c.tabela === "contato_etapa_historico")!, "gte", "criado_em")?.[2]).toBe("2026-10-30T11:12:00.000Z");
   });
 
-  it("respostas da Nina desde a saída: só conta (head) as que saíram", async () => {
+  it("respostas da Ciranda desde a saída: só conta (head) as que saíram", async () => {
     const f = falso();
     expect(await opcoesRespostasDesde(f.cliente, "2026-10-30T11:12:00.000Z").queryFn!({} as never)).toBe(3);
     const c = f.consultas.find((x) => x.tabela === "mensagens")!;
     expect(passo(c, "eq", "origem")?.[2]).toBe("nina");
     expect(passo(c, "in", "status")?.[2]).toEqual(["enviada", "entregue", "lida"]);
-    // o pedido de permissão para ligar é gravado como da Nina, mas é da equipe: não é resposta
+    // o pedido de permissão para ligar é gravado como da Ciranda, mas é da equipe: não é resposta
     expect(passo(c, "neq", "tipo")?.[2]).toBe("permissao_ligacao");
   });
 
@@ -339,7 +339,7 @@ describe("dados/kanban.ts: o quadro no banco", () => {
     expect(buscaDoExemplo(e, "")).toEqual([]);
   });
 
-  it("'a Nina ativa agora' usa as colunas do banco (ultima_da_nina_em, ultima_do_lead_em) e as rodadas rodando", () => {
+  it("'a Ciranda ativa agora' usa as colunas do banco (ultima_da_nina_em, ultima_do_lead_em) e as rodadas rodando", () => {
     const agora = AGORA.getTime();
     const l = (extra: Partial<ConversaDados>, etapa = "e-novo"): LinhaQuadro => ({
       contato: contato("k", "K", etapa),
@@ -350,7 +350,7 @@ describe("dados/kanban.ts: o quadro no banco", () => {
     expect(ninaAtivaNoQuadro(l({ ultima_da_nina_em: "2026-10-30T17:42:00.000Z" }), ETAPAS, [], agora)).toBe(true);
     expect(ninaAtivaNoQuadro(l({ ultima_do_lead_em: "2026-10-30T17:41:00.000Z" }), ETAPAS, [], agora)).toBe(true);
     expect(ninaAtivaNoQuadro(l({}), ETAPAS, ["c"], agora)).toBe(true);
-    // com uma pessoa, ou em Ganho, não é "a Nina ativa"
+    // com uma pessoa, ou em Ganho, não é "a Ciranda ativa"
     expect(ninaAtivaNoQuadro(l({ modo: "humano", ultima_da_nina_em: "2026-10-30T17:42:00.000Z" }), ETAPAS, [], agora)).toBe(false);
     expect(ninaAtivaNoQuadro(l({ ultima_da_nina_em: "2026-10-30T17:42:00.000Z" }, "e-ganho"), ETAPAS, [], agora)).toBe(false);
   });
@@ -473,11 +473,11 @@ describe("TelaKanban no modo banco", () => {
     await waitFor(() => expect(f.rpcs).toContainEqual({ nome: "reordenar_etapas", args: { p_ids: ["e-perdido", "e-ganho"] } }));
     // o UPDATE que a RLS não deixa atingir nenhuma linha: o mesmo texto de "sem permissão" (spec 2.6)
     const linhaNovo = dlg.querySelector('[data-etapa="e-novo"]') as HTMLElement;
-    fireEvent.click(within(linhaNovo).getByRole("switch", { name: /A Nina pode mover para cá/ }));
+    fireEvent.click(within(linhaNovo).getByRole("switch", { name: /A Ciranda pode mover para cá/ }));
     expect(await within(dlg).findByRole("alert")).toHaveTextContent("Só o admin edita as etapas.");
   });
 
-  it("'Desde que você saiu' mostra o movimento da Nina com o motivo dela (rodadas.ferramentas)", async () => {
+  it("'Desde que você saiu' mostra o movimento da Ciranda com o motivo dela (rodadas.ferramentas)", async () => {
     vi.useFakeTimers({ now: AGORA, shouldAdvanceTime: true });
     montar({
       consulta: (c) => {
@@ -495,7 +495,7 @@ describe("TelaKanban no modo banco", () => {
     });
     const botao = await screen.findByRole("button", { name: "Desde que você saiu: 1 novidade" });
     fireEvent.click(botao);
-    const caixa = screen.getByRole("dialog", { name: "O que a Nina fez por você" });
+    const caixa = screen.getByRole("dialog", { name: "O que a Ciranda fez por você" });
     expect(within(caixa).getByText(/Moveu Bia Lopes para Qualificado/)).toBeInTheDocument();
     expect(within(caixa).getByText("Topou a visita na sexta.")).toBeInTheDocument();
   });
@@ -509,10 +509,10 @@ describe("TelaKanban no modo banco", () => {
     });
     await screen.findByRole("region", { name: "Novo" });
     fireEvent.click(screen.getByRole("button", { name: /^Desde que você saiu/ }));
-    const caixa = screen.getByRole("dialog", { name: "O que a Nina fez por você" });
-    expect(await within(caixa).findByText("Não deu para ver o que a Nina fez")).toBeInTheDocument();
-    // nada de "0 respostas" nem de "a Nina ainda não mexeu em nada", que seriam falsos
-    expect(within(caixa).queryByText(/A Nina ainda não mexeu em nada/)).toBeNull();
+    const caixa = screen.getByRole("dialog", { name: "O que a Ciranda fez por você" });
+    expect(await within(caixa).findByText("Não deu para ver o que a Ciranda fez")).toBeInTheDocument();
+    // nada de "0 respostas" nem de "a Ciranda ainda não mexeu em nada", que seriam falsos
+    expect(within(caixa).queryByText(/A Ciranda ainda não mexeu em nada/)).toBeNull();
     expect(within(caixa).queryByText(/respostas?/)).toBeNull();
     // sem os dados, marcar como visto perderia o período: o botão some (e o rever também)
     expect(within(caixa).queryByRole("button", { name: "Marcar como visto" })).toBeNull();
@@ -521,7 +521,7 @@ describe("TelaKanban no modo banco", () => {
     // o Tentar de novo lê de novo, e o painel volta com o resumo
     falhar = false;
     fireEvent.click(within(caixa).getByRole("button", { name: "Tentar de novo" }));
-    expect(await within(caixa).findByText(/A Nina ainda não mexeu em nada/)).toBeInTheDocument();
+    expect(await within(caixa).findByText(/A Ciranda ainda não mexeu em nada/)).toBeInTheDocument();
     expect(within(caixa).getByRole("button", { name: "Marcar como visto" })).toBeInTheDocument();
   });
 
@@ -532,9 +532,9 @@ describe("TelaKanban no modo banco", () => {
     });
     await screen.findByRole("region", { name: "Novo" });
     fireEvent.click(screen.getByRole("button", { name: /^Desde que você saiu/ }));
-    const caixa = screen.getByRole("dialog", { name: "O que a Nina fez por você" });
-    expect(within(caixa).getByRole("status", { name: "Carregando o que a Nina fez" })).toBeInTheDocument();
-    expect(within(caixa).queryByText(/A Nina ainda não mexeu em nada/)).toBeNull();
+    const caixa = screen.getByRole("dialog", { name: "O que a Ciranda fez por você" });
+    expect(within(caixa).getByRole("status", { name: "Carregando o que a Ciranda fez" })).toBeInTheDocument();
+    expect(within(caixa).queryByText(/A Ciranda ainda não mexeu em nada/)).toBeNull();
     expect(within(caixa).queryByRole("button", { name: "Marcar como visto" })).toBeNull();
   });
 

@@ -3,7 +3,7 @@
 //
 // - lerModeloDoPedido: o modelo gravado desta conta (WABA) e o que a Meta diz dele agora (status,
 //   motivo da recusa, categoria e texto). Sem o ID da conta na conexão, "sem_waba"; sem modelo
-//   gravado nesta conta, "sem_modelo"; mudado fora da Nina (variável, cabeçalho, rodapé ou botão),
+//   gravado nesta conta, "sem_modelo"; mudado fora da Ciranda (variável, cabeçalho, rodapé ou botão),
 //   "incompativel". Só lê.
 // - modeloParaPedir: o que a janela do Ligar precisa fora das 24 h (o nome, o idioma e o texto do
 //   modelo aprovado, ou por que ele não serve).
@@ -15,7 +15,7 @@
 //   desativado ou o incompatível, que a Meta não edita), cria outro na conta do número (confere antes
 //   que o número está no WABA); com o nome ocupado, adota o modelo compatível em pt_BR que já está lá,
 //   ou tenta o nome seguinte. Com o texto diferente, edita (a Meta manda de novo para a análise): o
-//   aprovado, 1 edição por dia e 10 por mês, que a Nina confere antes pelas edições que ela fez; o em
+//   aprovado, 1 edição por dia e 10 por mês, que a Ciranda confere antes pelas edições que ela fez; o em
 //   análise, nunca. Cada criação ou edição sobe a revisão do modelo.
 // - As funções do cartão (só admin): ler, salvar o texto (vale na hora dentro das 24 h e vai ao
 //   modelo) e criar ou mandar de novo o modelo.
@@ -139,7 +139,7 @@ export async function lerModeloDoPedido(
   // recusa do duplicado (3ª conferência do Sol, PR #40, item 2)
   const estado = estadoDoModeloMeta(meta.status);
   if (estado === "sem_modelo") return { estado, gravado, meta: null, falha: null, sumiu: true };
-  // mudado fora da Nina (variável, cabeçalho, rodapé, botão): não sai como a Nina o manda (achado 4)
+  // mudado fora da Ciranda (variável, cabeçalho, rodapé, botão): não sai como a Ciranda o manda (achado 4)
   if (!meta.compativel) return { estado: "incompativel", gravado, meta, falha: null };
   return { estado, gravado, meta, falha: null };
 }
@@ -371,7 +371,7 @@ function phoneDa(c: ConexaoServidor): string {
  * nomes (reconferência do Sol, PR #40, item 4: recomeçar no nome base religava um modelo antigo, com o
  * texto antigo). O nome ocupado só é adotado se o modelo de lá é compatível (só o corpo fixo e o pedido
  * de permissão, em pt_BR), não é o trocado, não está desativado nem apagado, e tem o texto pretendido
- * (de uma criação anterior que não ficou gravada, ou que estourou o prazo); senão, a Nina tenta o
+ * (de uma criação anterior que não ficou gravada, ou que estourou o prazo); senão, a Ciranda tenta o
  * seguinte. `antesDeCriar` confere e renova a trava antes de cada criação (item 1). O prazo total
  * (PRAZO_CRIACAO_MS) é medido depois de cada renovação e antes de cada chamada à Meta, e cada chamada
  * só ganha o que sobra dele (4ª conferência do Sol, PR #40, item 2).
@@ -451,7 +451,7 @@ async function criarOuAdotar(
 /**
  * O modelo que está sendo trocado na conta: o gravado (com o id, que não se adota de novo) e, para
  * começar a busca, o nome mais alto entre o dele e o último da conta (4ª conferência do Sol, PR #40,
- * item 2). null = a conta nunca teve modelo da Nina: começa no nome base.
+ * item 2). null = a conta nunca teve modelo da Ciranda: começa no nome base.
  */
 function trocadoNaConta(
   gravado: ModeloGravado | null,
@@ -520,12 +520,12 @@ const msgModeloSemRegistro = (): FalhaPedidoDeLigacao => ({
   ok: false,
   erro: "erro_ao_gravar",
   mensagem:
-    "O modelo foi criado na Meta, mas não conseguimos guardá-lo aqui. Tente de novo: a Nina acha o modelo que já está lá.",
+    "O modelo foi criado na Meta, mas não conseguimos guardá-lo aqui. Tente de novo: a Ciranda acha o modelo que já está lá.",
 });
 
 /**
  * Leva o texto padrão ao modelo da conta: cria, se não há (ou se o que há foi desativado ou mudado
- * fora da Nina); edita, se o texto é outro. Uma de cada vez por conexão, e nunca com um envio pelo
+ * fora da Ciranda); edita, se o texto é outro. Uma de cada vez por conexão, e nunca com um envio pelo
  * modelo em andamento (a trava "edicao", achado 3 da revisão do Sol, PR #40): com a trava ocupada,
  * nada vai à Meta. O texto e o modelo são os do gravado de quando a trava foi pega. Antes de cada
  * escrita na Meta, a trava é conferida e renovada (item 1 da reconferência). Nunca lança. A falha diz

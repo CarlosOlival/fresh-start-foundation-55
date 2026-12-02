@@ -11,9 +11,9 @@ import estilos from "./FusaoNina.module.css";
 const s = estilos as Classes<"cena" | "peca" | "logo" | "moeda" | "face" | "check" | "verso" | "escura" | "nina">;
 
 // A cena do 2d (spec): depois do "Próximo" no cérebro, o check vira de
-// novo o logo da IA escolhida, o logo vai para a esquerda e de trás dele surge a Nina em preto e branco
-// (estado "dormindo"), indo para a direita; os dois se fundem, a Nina ganha cor e a cena entrega o
-// ponto onde ela ficou, para o voo até o "Oi, eu sou a Nina".
+// novo o logo da IA escolhida, o logo vai para a esquerda e de trás dele surge a Ciranda em preto e branco
+// (estado "dormindo"), indo para a direita; os dois se fundem, a Ciranda ganha cor e a cena entrega o
+// ponto onde ela ficou, para o voo até o "Oi, eu sou a Ciranda".
 //
 // Quem chama: mede o disco da validação com rolarAteEMedir (a origem), esconde o disco dele enquanto a
 // cena roda (a cena fica por cima, mas o logo sai do lugar e o disco de baixo apareceria) e, em
@@ -31,13 +31,13 @@ export interface PropsFusaoNina {
   logo: LogoFusao;
   /** centro e lado do disco da validação (o check), na tela: a cena começa ali */
   origem: PontoNina;
-  /** no fim, o ponto da Nina já colorida: quem chama faz voo.pousar(ponto, "acordada") e avança */
+  /** no fim, o ponto da Ciranda já colorida: quem chama faz voo.pousar(ponto, "acordada") e avança */
   aoTerminar: (ponto: PontoNina) => void;
 }
 
 /**
  * check (o disco como a validação deixou) → vira (meia volta da moeda: aparece o logo) → separa (o
- * logo à esquerda, a Nina dormindo à direita) → junta (os dois no centro, o logo some dentro dela) →
+ * logo à esquerda, a Ciranda dormindo à direita) → junta (os dois no centro, o logo some dentro dela) →
  * acorda (ela ganha cor) → fim (aoTerminar).
  */
 export type FaseFusao = "check" | "vira" | "separa" | "junta" | "acorda" | "fim";
@@ -54,9 +54,9 @@ export const INICIO_FUSAO = {
 export const DURACAO_FUSAO_MS = INICIO_FUSAO.fim;
 
 /** Texto para o leitor de tela (a cena é aria-hidden). */
-export const ANUNCIO_FUSAO = "Cérebro conectado. A Nina está acordando.";
+export const ANUNCIO_FUSAO = "Cérebro conectado. A Ciranda está acordando.";
 
-/** Escala das duas peças enquanto estão separadas (a Nina sai de trás do logo, menor que ele). */
+/** Escala das duas peças enquanto estão separadas (a Ciranda sai de trás do logo, menor que ele). */
 const ESCALA_SEPARADA = 0.84;
 /** Folga mínima até a borda da tela, como o gutter das telas (16 px). */
 const BORDA = 16;
@@ -76,7 +76,7 @@ export function FusaoNina({ logo, origem, aoTerminar }: PropsFusaoNina) {
   const { anunciar } = usePalco();
   const [reduzido] = useState(movimentoReduzido);
   const [fase, setFase] = useState<FaseFusao>("check");
-  // A Nina termina no lugar do disco, com o lado dele: é ali que o símbolo em voo pousa.
+  // A Ciranda termina no lugar do disco, com o lado dele: é ali que o símbolo em voo pousa.
   const [ponto] = useState<PontoNina>(() => ({ x: origem.x, y: origem.y, tamanho: origem.tamanho }));
   const [afasta] = useState(() =>
     afastamento(origem, typeof window !== "undefined" ? window.innerWidth : origem.x * 2),

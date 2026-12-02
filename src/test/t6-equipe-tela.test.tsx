@@ -100,7 +100,7 @@ describe("TelaEquipe", () => {
     const h1 = screen.getByRole("heading", { level: 1, name: "Equipe" });
     expect(h1.id).toBe(idTituloArea("equipe"));
     expect(h1.getAttribute("tabindex")).toBe("-1");
-    expect(screen.getByText("Quem recebe os leads quando a Nina passa a vez.")).toBeTruthy();
+    expect(screen.getByText("Quem recebe os leads quando a Ciranda passa a vez.")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Convidar pessoa" })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "Quem atende" })).toBeTruthy();
     expect(screen.queryByText("Só um admin convida pessoas, troca o papel e desativa.")).toBeNull();

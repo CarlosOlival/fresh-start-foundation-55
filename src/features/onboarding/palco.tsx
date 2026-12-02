@@ -5,7 +5,7 @@ import { createContext, useContext, useEffect } from "react";
  * Quem fornece é o Onboarding.tsx; uma etapa renderizada sozinha (teste) recebe funções vazias.
  */
 export interface Palco {
-  /** A Nina está no palco desta etapa (validação, despertar): a barra esconde a marca dela. Uma marca só. */
+  /** A Ciranda está no palco desta etapa (validação, despertar): a barra esconde a marca dela. Uma marca só. */
   ninaNoPalco: (sim: boolean) => void;
   /** Texto para o leitor de tela (região `aria-live="polite"` da casca). */
   anunciar: (texto: string) => void;
@@ -23,7 +23,7 @@ export function usePalco(): Palco {
   return useContext(PalcoContexto);
 }
 
-/** Enquanto `ativo` for true, a marca da Nina sai da barra. Ao desmontar, volta. */
+/** Enquanto `ativo` for true, a marca da Ciranda sai da barra. Ao desmontar, volta. */
 export function useNinaNoPalco(ativo: boolean) {
   const { ninaNoPalco } = usePalco();
   useEffect(() => {

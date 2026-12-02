@@ -302,7 +302,7 @@ export function FaixaVersaoAntiga({ agora, aoRestaurar, devolverFocoPara = "ctx-
         <span>
           {origemDaVersao(v)}, por {v.quem}. {v.resumo}
         </span>
-        <span>Só leitura. A Nina continua usando a versão {atual.numero}.</span>
+        <span>Só leitura. A Ciranda continua usando a versão {atual.numero}.</span>
         {erro ? <span role="alert">{erro}</span> : null}
       </div>
       <div className={s.faixaAcoes}>
@@ -400,7 +400,7 @@ function ConfirmarRestauro({
           Restaurar a versão {n}?
         </h2>
         <p id="dlg-txt" className={s.dlgTxt}>
-          A Nina passa a usar o Contexto de {alvo ? quando(alvo.criadoEm, agora) : ""}. Nada se perde: nasce a versão {atual.numero + 1}, igual à{" "}
+          A Ciranda passa a usar o Contexto de {alvo ? quando(alvo.criadoEm, agora) : ""}. Nada se perde: nasce a versão {atual.numero + 1}, igual à{" "}
           {n}, e a versão {atual.numero} continua no histórico.
           {temRascunho ? " As mudanças ainda não salvas serão descartadas." : ""}
         </p>

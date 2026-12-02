@@ -22,7 +22,7 @@
 // - Limites: grava configuracao.ligacoes_* e aplica call_limits a todos os agentes.
 // - A voz do cartão Voz mudou (L37): os agentes sem voz própria recebem a voz nova.
 // - As ligações da primeira versão (L43): ativas, com o agente no tronco e sem nenhuma linha. Ao
-//   abrir a área, o admin chama adotarAgenteDoTronco: nasce a linha "Nina", que adota o agente do
+//   abrir a área, o admin chama adotarAgenteDoTronco: nasce a linha "Ciranda", que adota o agente do
 //   tronco e o leva para a configuração nova. Sem desativar e ativar de novo.
 // - Os endereços (spec, §5): o início que vai no agente sai do estado gravado
 //   (urlDoCallbackGravado): com viaEdge, a edge do ref desta cópia; sem o marcador, a origem legada,
@@ -121,7 +121,7 @@ export const msgAgentes = {
   ficouNaEleven: () =>
     falha(
       "provedor_fora",
-      "O agente saiu da Nina, mas não deu para apagá-lo na ElevenLabs. Apague o agente por lá, em Agents.",
+      "O agente saiu da Ciranda, mas não deu para apagá-lo na ElevenLabs. Apague o agente por lá, em Agents.",
     ),
   emLigacao: () =>
     falha(
@@ -143,7 +143,7 @@ export const msgAgentes = {
       "provedor_fora",
       "Não deu para apagar o agente na ElevenLabs agora. Tente de novo em alguns minutos.",
     ),
-  /** O que ficou salvo na Nina e não chegou à ElevenLabs. */
+  /** O que ficou salvo na Ciranda e não chegou à ElevenLabs. */
   salvoSemSincronia: (f: { erro: ErroAgentes; mensagem: string }) =>
     falha(f.erro, `A mudança ficou salva, mas não chegou ao agente de voz. ${f.mensagem}`),
   /** A linha mudou a cada tentativa: a sincronia desistiu (o agente fica marcado como atrás). */
@@ -813,7 +813,7 @@ export async function sincronizarVozLigacaoLogica(
 
 /**
  * As ligações da primeira versão, ativadas antes de existir ligacao_agentes (L43): estão ativas, o
- * agente está no tronco (eleven.agenteId), e nenhuma linha. Nasce a linha "Nina" (AGENTE_PADRAO,
+ * agente está no tronco (eleven.agenteId), e nenhuma linha. Nasce a linha "Ciranda" (AGENTE_PADRAO,
  * atende, sem voz própria: a do cartão Voz, L37), que adota o agente do tronco (L34): o PATCH leva a
  * configuração nova e o Contexto, e o id_externo dela passa a ser o agente do tronco. Também conserta
  * a linha que atende sem id_externo (o passo 8 que não gravou).

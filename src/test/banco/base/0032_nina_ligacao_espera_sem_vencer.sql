@@ -73,7 +73,7 @@ begin
              (select max(m.criado_em) + interval '2 minutes' from public.mensagens m
                where m.conversa_id = c.id and m.direcao = 'entrada'
                  and m.midia_status = 'pendente'),
-             -- novo (uma Nina por vez): o teto da ligação que passou dele sem pós-chamada
+             -- novo (uma Ciranda por vez): o teto da ligação que passou dele sem pós-chamada
              (select max(public.ligacao_teto(l.iniciada_em, l.agente_id)) from public.ligacoes l
                where l.conversa_id = c.id and l.status = 'em_andamento')
            ) as pronto,
@@ -81,7 +81,7 @@ begin
     from public.conversas c
     where c.responder_apos is not null
       and c.modo = 'nina'
-      -- novo (uma Nina por vez): como no pegar_rodadas
+      -- novo (uma Ciranda por vez): como no pegar_rodadas
       and not exists (select 1 from public.ligacoes l
                       where l.conversa_id = c.id and l.status = 'em_andamento'
                         and public.ligacao_teto(l.iniciada_em, l.agente_id) > now())
@@ -94,7 +94,7 @@ begin
                              and c.ultima_do_lead_em + interval '24 hours' > now())))
 
     union all
-    -- uma Nina por vez (0031), corrigido na 0032: a conversa armada que espera uma ligação em
+    -- uma Ciranda por vez (0031), corrigido na 0032: a conversa armada que espera uma ligação em
     -- andamento acorda o worker a cada 2 min desde o começo da ligação, para conferir as presas
     -- (ligacoes/presas.server.ts). Sempre no próximo marco, nunca vencido: o item vencido ficava
     -- como o menor vencido_desde e, passados 10 min, escondia o trabalho novo de outra conversa (a

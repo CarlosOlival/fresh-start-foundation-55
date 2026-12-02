@@ -1,5 +1,5 @@
 -- nina_permissao_no_chat_funcoes (18/11/2026): o pedido de permissão para ligar e a resposta do lead
--- viram mensagens do chat (tipo 'permissao_ligacao'), sem tirar a conversa da Nina nem armar a Nina
+-- viram mensagens do chat (tipo 'permissao_ligacao'), sem tirar a conversa da Ciranda nem armar a Ciranda
 -- de texto (a decisão de 17/11/2026 continua).
 -- - ligacao_permissoes.mensagem_id e resposta_mensagem_id: as mensagens do pedido e da resposta.
 -- - ligacao_permissao_registrar: grava o pedido (o que o servidor fazia por insert) e a mensagem
@@ -7,7 +7,7 @@
 --   'nina': não tira a conversa de ninguém; quem pediu fica em autor_membro_id. Idempotente.
 -- - ligacao_permissao_responder: grava a resposta no pedido e a mensagem do lead, uma vez só. A
 --   mensagem conta como não lida e abre a janela de 24 h (é uma resposta do lead), mas não arma a
---   Nina: o responder_apos volta ao que era. Devolve quantos pedidos casaram (0 = o pedido ainda não
+--   Ciranda: o responder_apos volta ao que era. Devolve quantos pedidos casaram (0 = o pedido ainda não
 --   está gravado: o webhook repete).
 -- Depende de: nina_permissao_no_chat_tipo (1º envio) e nina_ligacao_saida_tabela (0034). Ordem: 2º
 -- envio. Nada é semeado: a preparar_copia() não muda. Pode rodar duas vezes. Sem BEGIN/COMMIT.
@@ -72,7 +72,7 @@ begin
 
   -- a mensagem do pedido: de saída e já enviada (o gatilho não a põe na fila nem confere a janela);
   -- origem 'nina' não muda o modo da conversa; o status da Meta casa pelo id_gateway. A mensagem da
-  -- Nina exige rodada (mensagens_nina_rodada): uma rodada já concluída, sem passos, como a do aviso
+  -- Ciranda exige rodada (mensagens_nina_rodada): uma rodada já concluída, sem passos, como a do aviso
   -- de ligação não completada (base 0028)
   insert into public.rodadas (conversa_id, status, contexto_versao_id, provedor, modelo,
                               passos, tentativa, passou_humano, iniciada_em, terminada_em)
@@ -136,7 +136,7 @@ begin
     return 1;
   end if;
 
-  -- o responder_apos de antes: a resposta ao pedido não arma a Nina de texto
+  -- o responder_apos de antes: a resposta ao pedido não arma a Ciranda de texto
   select c.responder_apos into v_armado from public.conversas c
    where c.id = v_p.conversa_id
    for update;

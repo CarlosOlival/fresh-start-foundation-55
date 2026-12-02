@@ -8,11 +8,11 @@ import { ProvedorDados } from "@/features/plataforma/dados/ProvedorDados";
 import { criarEstadoInicial, idContato, useExemplo, type EstadoBase, type EstadoExemplo } from "@/features/plataforma/exemplo";
 import { ProvedorPapel } from "@/features/plataforma/papel";
 
-// Task C5 da spec do uso da voz (spec): o rótulo do áudio que a Nina falou.
+// Task C5 da spec do uso da voz (spec): o rótulo do áudio que a Ciranda falou.
 
 const AGORA = new Date("2026-10-30T17:45:00.000Z");
 const RICARDO = idContato("ricardo");
-const NINA: AutorBolha = { nome: "Nina" };
+const NINA: AutorBolha = { nome: "Ciranda" };
 const LEAD: AutorBolha = { nome: "Ricardo", nomeCompleto: "Ricardo Alves" };
 
 function audio(campos: Partial<MensagemBolha> = {}): MensagemBolha {
@@ -29,23 +29,23 @@ function audio(campos: Partial<MensagemBolha> = {}): MensagemBolha {
   };
 }
 
-describe("Bolha: o áudio da Nina", () => {
+describe("Bolha: o áudio da Ciranda", () => {
   afterEach(cleanup);
 
-  it("com origem nina o rótulo é 'O que a Nina falou' e o prefixo de leitor é 'Texto falado: '", () => {
+  it("com origem nina o rótulo é 'O que a Ciranda falou' e o prefixo de leitor é 'Texto falado: '", () => {
     render(<Bolha mensagem={audio()} autor={NINA} />);
-    expect(screen.queryByRole("button", { name: "Transcrição da Nina" })).toBeNull();
-    const botao = screen.getByRole("button", { name: "O que a Nina falou" });
+    expect(screen.queryByRole("button", { name: "Transcrição da Ciranda" })).toBeNull();
+    const botao = screen.getByRole("button", { name: "O que a Ciranda falou" });
     fireEvent.click(botao);
     const texto = screen.getByText("Te mando o orçamento agora.");
     expect(within(texto.closest("p")!).getByText("Texto falado:")).toBeInTheDocument();
     expect(within(texto.closest("p")!).queryByText("Transcrição:")).toBeNull();
   });
 
-  it("o áudio do lead continua com 'Transcrição da Nina' e 'Transcrição: '", () => {
+  it("o áudio do lead continua com 'Transcrição da Ciranda' e 'Transcrição: '", () => {
     render(<Bolha mensagem={audio({ origem: "lead", status: "recebida" })} autor={LEAD} />);
-    expect(screen.queryByRole("button", { name: "O que a Nina falou" })).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Transcrição da Nina" }));
+    expect(screen.queryByRole("button", { name: "O que a Ciranda falou" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Transcrição da Ciranda" }));
     const p = screen.getByText("Te mando o orçamento agora.").closest("p")!;
     expect(within(p).getByText("Transcrição:")).toBeInTheDocument();
     expect(within(p).queryByText("Texto falado:")).toBeNull();
@@ -68,7 +68,7 @@ function comAudioDaNina(): EstadoBase {
   };
 }
 
-describe("AbaMidias: o áudio da Nina", () => {
+describe("AbaMidias: o áudio da Ciranda", () => {
   beforeEach(() => {
     vi.useFakeTimers();
     vi.setSystemTime(AGORA);
@@ -101,7 +101,7 @@ describe("AbaMidias: o áudio da Nina", () => {
   it("a origem nina troca o prefixo de leitor; a do lead segue com 'Transcrição: '", () => {
     montar(comAudioDaNina);
     const daNina = midiasDoContato(espiao.estado!, RICARDO).find((m) => m.tipo === "audio")!;
-    expect(daNina.autor).toBe("Nina");
+    expect(daNina.autor).toBe("Ciranda");
     const card = screen.getAllByRole("listitem").find((c) => c.getAttribute("data-tipo") === "audio")!;
     expect(within(card).getByText("Texto falado:")).toBeInTheDocument();
     expect(within(card).queryByText("Transcrição:")).toBeNull();
@@ -113,14 +113,14 @@ describe("AbaMidias: o áudio da Nina", () => {
     expect(within(doLead).queryByText("Texto falado:")).toBeNull();
   });
 
-  it("um lead chamado 'Nina ...' segue com 'Transcrição: ' (o prefixo vem da origem, não do nome)", () => {
+  it("um lead chamado 'Ciranda ...' segue com 'Transcrição: ' (o prefixo vem da origem, não do nome)", () => {
     montar(() => {
       const base = criarEstadoInicial(AGORA);
-      return { ...base, contatos: base.contatos.map((c) => (c.id === RICARDO ? { ...c, nome: "Nina Souza" } : c)) };
+      return { ...base, contatos: base.contatos.map((c) => (c.id === RICARDO ? { ...c, nome: "Ciranda Souza" } : c)) };
     });
     const doLead = midiasDoContato(espiao.estado!, RICARDO).find((m) => m.tipo === "audio")!;
-    // o autor é o primeiro nome do lead: "Nina", igual ao da Nina
-    expect(doLead.autor).toBe("Nina");
+    // o autor é o primeiro nome do lead: "Ciranda", igual ao da Ciranda
+    expect(doLead.autor).toBe("Ciranda");
     const card = screen.getAllByRole("listitem").find((c) => c.getAttribute("data-tipo") === "audio")!;
     expect(within(card).getByText("Transcrição:")).toBeInTheDocument();
     expect(within(card).queryByText("Texto falado:")).toBeNull();

@@ -261,7 +261,7 @@ describe("salvarConexao: Zernio", () => {
     expect(r).toEqual({
       ok: false,
       erro: "escolher_conta",
-      mensagem: "Essa chave tem 2 números de WhatsApp. Escolha qual a Nina vai atender.",
+      mensagem: "Essa chave tem 2 números de WhatsApp. Escolha qual a Ciranda vai atender.",
       contas: [
         { id: LOJA._id, rotulo: "+55 47 9999-0000", nome: "Loja Exemplo" },
         { id: FILIAL._id, rotulo: "+55 47 8888-0000", nome: "Loja Exemplo" },
@@ -956,22 +956,22 @@ describe("salvarConexao: a posse do webhook (§4.1 e §4.2)", () => {
   it("Zernio: duas cópias com a mesma chave e a mesma conta; salvar esta não toca a outra", async () => {
     const ID_OUTRA = "c0ffee00-9999-4999-8999-0000000000aa";
     const daOutra = [
-      // o nome igual ("Nina c0ffee00"), a mesma conta, o caminho e a edge da outra cópia
+      // o nome igual ("Ciranda c0ffee00"), a mesma conta, o caminho e a edge da outra cópia
       {
         _id: "b1",
-        name: "Nina c0ffee00",
+        name: "Ciranda c0ffee00",
         url: `https://copia-b.lovable.app/api/public/whatsapp/zernio/${ID_OUTRA}`,
         accountIds: ["acc_7"],
         isActive: true,
       },
       {
         _id: "b2",
-        name: "Nina c0ffee00",
+        name: "Ciranda c0ffee00",
         url: `https://zzzzzzzzzz9876543210.supabase.co/functions/v1/nina-whatsapp/zernio/${CONEXAO}`,
         accountIds: ["acc_7"],
         isActive: true,
       },
-      { _id: "b3", name: "Nina c0ffee00", accountIds: ["acc_7"], isActive: true },
+      { _id: "b3", name: "Ciranda c0ffee00", accountIds: ["acc_7"], isActive: true },
     ];
     const pedidos: { metodo: string; corpo: unknown }[] = [];
     vi.stubGlobal(
@@ -1996,7 +1996,7 @@ describe("salvarChaveIA", () => {
       expect(voz).toEqual({
         ok: false,
         erro: "provedor_nao_permitido",
-        mensagem: "A voz da Nina usa uma chave da ElevenLabs.",
+        mensagem: "A voz da Ciranda usa uma chave da ElevenLabs.",
       });
       expect(chamadas).toHaveLength(0);
       expect(dubles.gravarChaveIA).not.toHaveBeenCalled();

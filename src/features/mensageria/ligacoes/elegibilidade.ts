@@ -1,5 +1,5 @@
 // A verificação antes de ativar as ligações (spec, seção 21): monta a lista de
-// itens a partir dos requisitos da Nina e do que a Meta e a ElevenLabs responderam, e diz qual
+// itens a partir dos requisitos da Ciranda e do que a Meta e a ElevenLabs responderam, e diz qual
 // falha o ativar devolve. Puro: quem chama os provedores é ligacoes.server.ts.
 import { msgLigacoes } from "./mensagens";
 import {

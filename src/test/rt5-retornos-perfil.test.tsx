@@ -18,7 +18,7 @@ import { ProvedorPapel, type Papel } from "@/features/plataforma/papel";
 
 import { AGORA_TESTE, emBrasilia, lembreteDeTeste, retornoDeTeste } from "./retornos-fabrica";
 
-// Retornos da Nina no perfil do contato (spec; mockup, quadros 17 a 19): o cartão
+// Retornos da Ciranda no perfil do contato (spec; mockup, quadros 17 a 19): o cartão
 // "Retorno marcado" ou "Lembrete automático" na coluna da direita, entre "Quem atende" e "Próximo passo",
 // com o "Cancelar" para qualquer membro. O perfil roda no modo exemplo, com os retornos postos no estado,
 // o relógio fixo na quarta 18/11/2026 16:10 e o cancelar trocado por um dublê (a ação de verdade é
@@ -95,7 +95,7 @@ afterEach(() => {
 type Ajuste = (e: EstadoBase) => EstadoBase;
 
 /**
- * O estado em que o lembrete pode aparecer: a Nina com a conversa, o lead calado desde as 08:50, a
+ * O estado em que o lembrete pode aparecer: a Ciranda com a conversa, o lead calado desde as 08:50, a
  * etapa aberta, o WhatsApp conectado. `ajustar` muda o que o caso precisa.
  */
 const base =
@@ -151,7 +151,7 @@ describe("quadro 17: o perfil com o retorno marcado", () => {
     const c = cartaoRetorno()!;
     expect(c).toBeInTheDocument();
     expect(within(c).getByText("Retorno marcado")).toBeInTheDocument();
-    expect(within(c).getByText("pela Nina, hoje às 16:09")).toBeInTheDocument();
+    expect(within(c).getByText("pela Ciranda, hoje às 16:09")).toBeInTheDocument();
     expect(within(c).getByText("Amanhã, 09:00")).toBeInTheDocument();
     expect(
       within(c).getByText("Retomar a proposta do plano anual, depois da conversa dela com o sócio"),
@@ -181,7 +181,7 @@ describe("quadro 17: o perfil com o retorno marcado", () => {
     expect(within(cartaoRetorno()!).getByText("Hoje, 09:00")).toBeInTheDocument();
   });
 
-  it("fora da Nina, o cartão diz que ela só envia se a conversa voltar antes da hora", () => {
+  it("fora da Ciranda, o cartão diz que ela só envia se a conversa voltar antes da hora", () => {
     montar([retornoDeTeste()], {
       ajustar: (e) => ({
         ...e,
@@ -192,7 +192,7 @@ describe("quadro 17: o perfil com o retorno marcado", () => {
     });
     expect(
       within(cartaoRetorno()!).getByText(
-        "A Nina só envia se a conversa voltar para ela antes da hora.",
+        "A Ciranda só envia se a conversa voltar para ela antes da hora.",
       ),
     ).toBeInTheDocument();
   });
@@ -213,7 +213,7 @@ describe("quadro 17: o perfil com o retorno marcado", () => {
 });
 
 describe("quadro 18: o perfil com o lembrete automático", () => {
-  it("mostra o lembrete, a hora e desde quando a Nina espera", () => {
+  it("mostra o lembrete, a hora e desde quando a Ciranda espera", () => {
     montar([lembreteDeTeste()]);
     expect(cartaoRetorno()).toBeNull();
     const c = cartaoLembrete()!;
@@ -221,7 +221,7 @@ describe("quadro 18: o perfil com o lembrete automático", () => {
     expect(within(c).getByText("se o lead não responder")).toBeInTheDocument();
     expect(within(c).getByText("Hoje, 12:00")).toBeInTheDocument();
     expect(
-      within(c).getByText("A Nina espera a resposta do lead desde as 09:00."),
+      within(c).getByText("A Ciranda espera a resposta do lead desde as 09:00."),
     ).toBeInTheDocument();
     expect(within(c).getByRole("button", { name: "Cancelar lembrete" })).toBeInTheDocument();
     expect(
@@ -281,7 +281,7 @@ describe("quadro 18: o perfil com o lembrete automático", () => {
       }),
     ],
     [
-      "o lead escreveu depois de a Nina armar o lembrete",
+      "o lead escreveu depois de a Ciranda armar o lembrete",
       {},
       (e: EstadoBase) => ({
         ...e,
@@ -291,7 +291,7 @@ describe("quadro 18: o perfil com o lembrete automático", () => {
       }),
     ],
     [
-      "a conversa foi devolvida à Nina depois de a Nina armar o lembrete (A5)",
+      "a conversa foi devolvida à Ciranda depois de a Ciranda armar o lembrete (A5)",
       {},
       (e: EstadoBase) => ({
         ...e,
@@ -306,7 +306,7 @@ describe("quadro 18: o perfil com o lembrete automático", () => {
     expect(cartaoLembrete()).toBeNull();
   });
 
-  it("devolvida à Nina antes de a Nina armar o lembrete, o cartão aparece", () => {
+  it("devolvida à Ciranda antes de a Ciranda armar o lembrete, o cartão aparece", () => {
     montar([lembreteDeTeste()], {
       ajustar: (e: EstadoBase) => ({
         ...e,
@@ -376,7 +376,7 @@ describe("cancelar pelo cartão", () => {
     fireEvent.click(within(cartaoRetorno()!).getByRole("button", { name: "Cancelar retorno" }));
     await esperar();
     expect(cartaoRetorno()).toBeNull();
-    expect(avisar).toHaveBeenCalledWith("Retorno cancelado. A Nina não vai chamar o lead.", "ok");
+    expect(avisar).toHaveBeenCalledWith("Retorno cancelado. A Ciranda não vai chamar o lead.", "ok");
     expect(document.activeElement).toBe(lado());
     expect(foco).toHaveBeenCalledWith({ preventScroll: true });
     foco.mockRestore();
@@ -390,7 +390,7 @@ describe("cancelar pelo cartão", () => {
     expect(cancelar).toHaveBeenCalledWith(l.id);
     expect(cartaoLembrete()).toBeNull();
     expect(avisar).toHaveBeenCalledWith(
-      "Lembrete cancelado. A Nina não vai mandar o lembrete.",
+      "Lembrete cancelado. A Ciranda não vai mandar o lembrete.",
       "ok",
     );
   });

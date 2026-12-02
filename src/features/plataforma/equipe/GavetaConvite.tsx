@@ -48,7 +48,7 @@ const PAPEIS: { papel: PapelMembro; nome: string; texto: string }[] = [
   {
     papel: "atendente",
     nome: "Atendente",
-    texto: "Atende as conversas que a Nina passa para a equipe, responde e move os leads. Não vê a Configuração.",
+    texto: "Atende as conversas que a Ciranda passa para a equipe, responde e move os leads. Não vê a Configuração.",
   },
   {
     papel: "admin",

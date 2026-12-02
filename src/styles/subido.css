@@ -1,11 +1,11 @@
 /* =============================================================================
    SUBIDO · tokens da identidade (copiados de /work/projeto-subido/src/styles/subido.css)
 
-   Fonte única do visual da Nina: branco e azul Subido, arredondado e plano. A marca
+   Fonte única do visual da Ciranda: branco e azul Subido, arredondado e plano. A marca
    Subido NÃO entra neste projeto; só os tokens, os componentes e as regras de uso.
 
    Este arquivo só declara. Nada aqui pinta a interface do shadcn/Tailwind que já
-   existe: as telas da Nina marcam a raiz com `data-identidade="subido"` (ou usam o
+   existe: as telas da Ciranda marcam a raiz com `data-identidade="subido"` (ou usam o
    componente `Pagina`), e só dentro delas a fonte, a cor e o corpo mudam.
 
    Diferenças em relação ao original:
@@ -45,7 +45,7 @@
   --via-z-toast: 1200;
   --via-z-tooltip: 1300;
 
-  /* Tempos, espaços, foco e véus que as telas novas da Nina usam (a caixa da conversa do
+  /* Tempos, espaços, foco e véus que as telas novas da Ciranda usam (a caixa da conversa do
      onboarding, a consultora, o indicador do modo teste): os valores da VIA, com as cores
      levadas para o navy e o azul do Subido. */
   --via-dur-quick: 160ms;
@@ -323,7 +323,7 @@
 /* =============================================================================
    Escopo da identidade
 
-   Toda tela da Nina marca a raiz com `data-identidade="subido"`. Fora dele o
+   Toda tela da Ciranda marca a raiz com `data-identidade="subido"`. Fora dele o
    shadcn/Tailwind continua como está.
    ============================================================================= */
 

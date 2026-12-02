@@ -145,7 +145,7 @@ export interface LeadSint {
   t0: number;
   movimentos: MovimentoSint[];
   mensagens: MensagemSint[];
-  /** Cada resposta da Nina a uma rodada do lead: quando a 1ª bolha saiu e o atraso. */
+  /** Cada resposta da Ciranda a uma rodada do lead: quando a 1ª bolha saiu e o atraso. */
   respostasNina: { t: number; atrasoS: number }[];
   /** A 1ª resposta ao lead, de qualquer origem. */
   primeiraResposta: { t: number; atrasoS: number } | null;
@@ -371,11 +371,11 @@ interface Intervalo {
 
 /** Lead com 1 chamada de resposta sem preço (a 1ª): ~3,5 a cada 30 dias. */
 const FRACAO_SEM_PRECO = 0.019;
-/** A Nina passa para a equipe logo no começo (Novo ou Em qualificação). */
+/** A Ciranda passa para a equipe logo no começo (Novo ou Em qualificação). */
 const PASSA_CEDO = 0.034;
 /** ... ou, de quem chegou a Qualificado, esta fração. */
 const PASSA_QUALIFICADO = 0.29;
-/** Custo mediano (US$) de uma resposta da Nina. */
+/** Custo mediano (US$) de uma resposta da Ciranda. */
 const CUSTO_RESPOSTA_MEDIANO = 0.0232;
 
 /** O começo do sorteio de um lead: o PRNG dele e a 1ª mensagem (os incidentes também leem a chegada). */
@@ -437,7 +437,7 @@ function gerarLead(dia: string, indice: number, global: number): LeadSint {
     break;
   }
 
-  /* 2. quem atende: a Nina passa para a equipe às vezes; na negociação a equipe costuma assumir */
+  /* 2. quem atende: a Ciranda passa para a equipe às vezes; na negociação a equipe costuma assumir */
   const chegouEm = (s: number) => intervalos.some((i) => i.etapa === s);
   let passarNa: { etapa: number; rodada: number } | null = null;
   if (uPassa < PASSA_CEDO) passarNa = { etapa: uPassa < PASSA_CEDO * 0.4 ? 0 : 1, rodada: 1 };
@@ -532,7 +532,7 @@ function gerarLead(dia: string, indice: number, global: number): LeadSint {
       }
     }
 
-    // quem sumiu recebe de 1 a 3 lembretes (da Nina, ou da equipe se ela já assumiu): 1 dia, 3 dias
+    // quem sumiu recebe de 1 a 3 lembretes (da Ciranda, ou da equipe se ela já assumiu): 1 dia, 3 dias
     // e, às vezes, uma última tentativa depois de 8 a 12 dias
     if (iv.fim === "parou") {
       const quando = [24, 72, entre(rng, 8, 12) * 24];
@@ -542,7 +542,7 @@ function gerarLead(dia: string, indice: number, global: number): LeadSint {
         if (comHumano(t)) {
           mensagens.push({ t, lado: "humano_tela", n: 1, etapa: iv.etapa });
         } else if (falhaIAEm(t)) {
-          // a Nina está parada (falha de IA): o lembrete não sai, e não há chamada de IA
+          // a Ciranda está parada (falha de IA): o lembrete não sai, e não há chamada de IA
           continue;
         } else {
           mensagens.push({ t, lado: "nina", n: 1, etapa: iv.etapa });
@@ -554,7 +554,7 @@ function gerarLead(dia: string, indice: number, global: number): LeadSint {
         const t = iv.ate + entre(rng, 12, 45) * DIA_MS;
         mensagens.push({ t, lado: "lead", n: 1, etapa: iv.etapa });
         ultimaDoLead = Math.max(ultimaDoLead, t);
-        // com a equipe, ou com a Nina parada por falha de IA: quem responde é a equipe
+        // com a equipe, ou com a Ciranda parada por falha de IA: quem responde é a equipe
         if (comHumano(t) || falhaIAEm(t)) {
           const atrasoS = Math.round(limitar(lognormal(rng, 540, 1.0), 30, 6 * 3600));
           mensagens.push({ t: t + atrasoS * 1000, lado: "humano_tela", n: 1, etapa: iv.etapa });
@@ -568,7 +568,7 @@ function gerarLead(dia: string, indice: number, global: number): LeadSint {
     }
   }
 
-  /* 4. quem moveu: a Nina só move para Em qualificação, Qualificado e Perdido, e só enquanto atende */
+  /* 4. quem moveu: a Ciranda só move para Em qualificação, Qualificado e Perdido, e só enquanto atende */
   const movimentos: MovimentoSint[] = destinos.map((d) => {
     let ator: "nina" | "equipe" = "equipe";
     if (!comHumano(d.t)) {
@@ -691,12 +691,12 @@ export interface NumerosJanela {
     transcricaoMicro: number;
     /** O custo da IA no onboarding (decisão 9d: entra no total, numa linha própria). O gerador não tem: 0. */
     onboardingMicro: number;
-    /** O custo da voz da Nina (ElevenLabs). O gerador não tem: 0, sem consumir o rng. */
+    /** O custo da voz da Ciranda (ElevenLabs). O gerador não tem: 0, sem consumir o rng. */
     falaMicro: number;
-    /** O custo das perguntas à Nina consultora. O gerador não tem: 0, sem consumir o rng. */
+    /** O custo das perguntas à Ciranda consultora. O gerador não tem: 0, sem consumir o rng. */
     consultoraMicro: number;
     semPreco: number;
-    /** Conversas em que a Nina respondeu (mandou ao menos 1 mensagem) na janela. */
+    /** Conversas em que a Ciranda respondeu (mandou ao menos 1 mensagem) na janela. */
     conversasComNina: number;
     /** Custo de resposta dos leads de fora da coorte. */
     foraDaCoorteMicro: number;
@@ -808,7 +808,7 @@ export function numerosDaJanela(
     }
     for (const d of diasComMsg) series.conversas[d]! += 1;
 
-    /* respostas da Nina e 1ª resposta */
+    /* respostas da Ciranda e 1ª resposta */
     for (const r of lead.respostasNina) {
       if (!dentro(r.t)) continue;
       respostas.push(r.atrasoS);

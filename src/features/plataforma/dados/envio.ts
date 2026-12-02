@@ -62,12 +62,12 @@ function duracaoInteira(s: number | null | undefined): number | null {
   return typeof s === "number" && Number.isFinite(s) && s >= 0 ? Math.round(s) : null;
 }
 
-/** O que a conversa era antes da ação: o bastão estava com a Nina, com alguém ou com ninguém. */
+/** O que a conversa era antes da ação: o bastão estava com a Ciranda, com alguém ou com ninguém. */
 export type ConversaAntes = Pick<Conversa, "modo" | "responsavel_id">;
 
 /**
  * Se a mensagem da tela "assume" a conversa (a mesma regra do gatilho tg_mensagens_apos_inserir e
- * do reducer): tira da Nina, da espera ou do celular. Com alguém da equipe (a própria pessoa ou
+ * do reducer): tira da Ciranda, da espera ou do celular. Com alguém da equipe (a própria pessoa ou
  * outra), o responsável não muda e não há evento (ajuste 2.6 da spec).
  */
 export function assumePorEnvio(antes: ConversaAntes): boolean {
@@ -120,7 +120,7 @@ export function criarEnviador(deps: DepsEnvio): Enviador {
   const enviarUma = async (conversaId: string, m: NovaMensagemDados): Promise<Resultado> => {
     const texto = m.texto?.trim() ? m.texto.trim() : null;
     const arquivo = m.arquivo;
-    // Nada para mandar (texto vazio e sem anexo): não grava nem tira a Nina.
+    // Nada para mandar (texto vazio e sem anexo): não grava nem tira a Ciranda.
     if (!texto && !arquivo && !m.midia) return { ok: true };
     if (m.midia && !arquivo) return { ok: false, erro: "falha", detalhe: "anexo sem o arquivo" };
 
@@ -158,7 +158,7 @@ export function criarEnviador(deps: DepsEnvio): Enviador {
         midia_duracao_s: duracaoInteira(m.midia?.duracaoS),
       } satisfies Omit<TablesInsert<"mensagens">, "conexao_id">;
       // O estado da conversa logo antes do insert (o mesmo que o gatilho lê): diz se a mensagem tira
-      // a conversa da Nina, da espera ou do celular. Lido dentro da fila, depois da anterior gravar.
+      // a conversa da Ciranda, da espera ou do celular. Lido dentro da fila, depois da anterior gravar.
       const antes = await lerAntes(conversaId);
       // Sem conexao_id de propósito: o gatilho põe a conexão ativa. O types.ts pede a coluna porque
       // ela é NOT NULL; daí o cast.

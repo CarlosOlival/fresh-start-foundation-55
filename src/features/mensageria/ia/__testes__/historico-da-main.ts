@@ -110,16 +110,16 @@ async function comRegistrosDaRodada(
 /**
  * As entradas desta rodada vão para o fim do histórico, na ordem delas. A que chega enquanto a
  * rodada anterior roda tem o momento anterior à resposta daquela rodada: pela ordem do momento, o
- * histórico terminava na Nina, ganhava o "[sem mensagem nova do lead]", e a Nina escrevia ao lead
- * que não havia mensagem nova (na Nina vitrine, 29 mensagens em 21 conversas, 13 a 15/11/2026).
- * Nada desta rodada foi respondido ainda: o que a Nina mandou depois delas responde a outra coisa.
+ * histórico terminava na Ciranda, ganhava o "[sem mensagem nova do lead]", e a Ciranda escrevia ao lead
+ * que não havia mensagem nova (na Ciranda vitrine, 29 mensagens em 21 conversas, 13 a 15/11/2026).
+ * Nada desta rodada foi respondido ainda: o que a Ciranda mandou depois delas responde a outra coisa.
  * Puro.
  */
 function entradasDaRodadaPorUltimo<
   T extends Pick<MensagemHistorico, "direcao" | "rodada_id" | "origem">,
 >(linhas: T[], rodadaId: string): T[] {
-  // só as que vêm depois da última resposta de fora da Nina (a equipe, pelo app ou pelo celular):
-  // as anteriores a ela a equipe já respondeu (a conversa devolvida à Nina traz para a rodada nova
+  // só as que vêm depois da última resposta de fora da Ciranda (a equipe, pelo app ou pelo celular):
+  // as anteriores a ela a equipe já respondeu (a conversa devolvida à Ciranda traz para a rodada nova
   // todas as entradas soltas do tempo com a equipe) e ficam no lugar delas
   let corte = -1;
   linhas.forEach((m, i) => {
@@ -134,7 +134,7 @@ function entradasDaRodadaPorUltimo<
 }
 
 /**
- * As mensagens do tipo "ligacao" ganham o resumo e as falas da linha de `ligacoes` (L16): a Nina de
+ * As mensagens do tipo "ligacao" ganham o resumo e as falas da linha de `ligacoes` (L16): a Ciranda de
  * texto continua sabendo o que foi dito na ligação (D3). Uma ida ao banco, só quando há ligação.
  */
 async function comLigacoes<T extends MensagemHistorico>(linhas: T[]): Promise<T[]> {

@@ -39,7 +39,7 @@ import { criarClienteFalso, type Consulta } from "@/features/plataforma/dados/te
 import { criarEstadoInicial, useExemplo, type EstadoBase } from "@/features/plataforma/exemplo";
 import { ProvedorPapel } from "@/features/plataforma/papel";
 
-// T6 da entrega "retornos da Nina" (spec; spec, 3.4 e 3.5):
+// T6 da entrega "retornos da Ciranda" (spec; spec, 3.4 e 3.5):
 // a camada de dados das telas. A lista fixa de colunas, as duas consultas por conversa e a releitura
 // quando `rodadas` ou `mensagens` mudam (a tabela `retornos` NÃO entra no tempo real), a leitura do
 // ajuste do lembrete, o cancelar da equipe (cancelando, erro e "já saiu": quadros 11, 12 e 13), o
@@ -532,7 +532,7 @@ describe("erros: retorno_nao_pendente", () => {
   });
 });
 
-describe("A Nina está atrasada: o motor lê motor_pendencias_com_retornos", () => {
+describe("A Ciranda está atrasada: o motor lê motor_pendencias_com_retornos", () => {
   it("chama a função nova (e só ela) e lê as 3 colunas de sempre", async () => {
     const f = criarClienteFalso({
       rpc: () => ({

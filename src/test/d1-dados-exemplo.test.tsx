@@ -122,7 +122,7 @@ describe("modo exemplo: as ações são as do reducer, assíncronas", () => {
     expect(semEstado(exemplo.estado)).toEqual(semEstado(esperado.estado));
   });
 
-  it("devolver para a Nina: o mesmo resultado e o mesmo estado", async () => {
+  it("devolver para a Ciranda: o mesmo resultado e o mesmo estado", async () => {
     const base = inicial();
     const cv = base.conversas.find((c) => c.modo === "humano")!;
     const esperado = doReducer({ tipo: "devolverParaNina", conversaId: cv.id });

@@ -92,7 +92,7 @@ export function DialogoApagar({ nome, mensagens, midias, aoCancelar, aoConfirmar
           </li>
           <li className={s.daItem}>
             <UserRound className={s.daIcone} size={16} strokeWidth={2} aria-hidden="true" />
-            <span>O perfil, o resumo da Nina e as observações da equipe</span>
+            <span>O perfil, o resumo da Ciranda e as observações da equipe</span>
           </li>
         </ul>
         {/* Decisão 12 (c): o número não fica bloqueado. */}

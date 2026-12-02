@@ -53,7 +53,7 @@ const etapaFalsa = vi.hoisted(() => (titulo: string, ultima = false) => {
 });
 vi.mock("@/features/onboarding/conexao", () => ({ EtapaConexao: etapaFalsa("WhatsApp") }));
 vi.mock("@/features/onboarding/cerebro", () => ({ EtapaCerebro: etapaFalsa("Cérebro") }));
-vi.mock("@/features/onboarding/despertar", () => ({ EtapaDespertar: etapaFalsa("Nina") }));
+vi.mock("@/features/onboarding/despertar", () => ({ EtapaDespertar: etapaFalsa("Ciranda") }));
 vi.mock("@/features/onboarding/voz", () => ({ EtapaVoz: etapaFalsa("Voz") }));
 vi.mock("@/features/onboarding/conversa", () => ({ EtapaConversa: etapaFalsa("Conversa") }));
 vi.mock("@/features/onboarding/preparando", () => ({

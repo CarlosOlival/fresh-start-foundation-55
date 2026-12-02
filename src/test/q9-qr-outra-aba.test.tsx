@@ -469,7 +469,7 @@ describe("outra aba e a aba recarregada mostram o QR", () => {
     expect(pendente()).not.toBeNull();
   });
 
-  it("a instância que não é da Nina recusa o token: o passo pede a chave, e 'Corrigir os dados' foca a chave e apaga o registro", async () => {
+  it("a instância que não é da Ciranda recusa o token: o passo pede a chave, e 'Corrigir os dados' foca a chave e apaga o registro", async () => {
     pedirQrRetomada.mockResolvedValue({
       ok: false,
       erro: "credencial_invalida",

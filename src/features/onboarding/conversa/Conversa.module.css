@@ -1,5 +1,5 @@
 /* =============================================================================
-   4 · Conversa (E4): duas colunas, o chat abre a partir do avatar onde a Nina pousou.
+   4 · Conversa (E4): duas colunas, o chat abre a partir do avatar onde a Ciranda pousou.
    Copiado de F-Final.dc.html (.pagina, .t4-grade, .chat*, .msg*, .resumo*, .pontos,
    .compositor, .entrada, .enviar, .montar, .saber*, .barra, .passo28 e
    os keyframes), com as curvas locais do F trocadas pelos tokens:
@@ -57,7 +57,7 @@
   animation: chat-abre 0.66s var(--via-ease-out) both;
 }
 
-/* "Pode montar" (E6): o chat se recolhe no avatar antes de a Nina partir para o preparo */
+/* "Pode montar" (E6): o chat se recolhe no avatar antes de a Ciranda partir para o preparo */
 .painel[data-chat="fechando"] {
   animation: chat-fecha 0.5s var(--sb-ease-travessia) both;
 }
@@ -78,7 +78,7 @@
   flex: none;
 }
 
-/* enquanto a Nina pousa, o avatar fica vazio; ao abrir, a troca é instantânea */
+/* enquanto a Ciranda pousa, o avatar fica vazio; ao abrir, a troca é instantânea */
 .avatar[data-oculto] {
   opacity: 0;
 }
@@ -125,7 +125,7 @@
   display: flex;
   flex-direction: column-reverse;
   padding: 24px 24px 16px;
-  /* o fundo do chat, como o papel de parede do WhatsApp: os balões brancos da Nina se destacam nele */
+  /* o fundo do chat, como o papel de parede do WhatsApp: os balões brancos da Ciranda se destacam nele */
   background: var(--sb-canvas);
 }
 
@@ -167,7 +167,7 @@
 }
 
 /* ---------- balões no formato do WhatsApp (decisão 3a) ----------
-   A Nina à esquerda, em branco com borda suave; a pessoa à direita, em azul-marinho.
+   A Ciranda à esquerda, em branco com borda suave; a pessoa à direita, em azul-marinho.
    Sem horário e sem "vistos". O primeiro balão de cada grupo (data-turno) tem a pontinha no
    canto de cima, do lado de quem fala; os seguintes, não. */
 
@@ -627,7 +627,7 @@
   cursor: progress;
 }
 
-/* sem resposta possível agora (a Nina falando, o resumo): apagado, como o enviar */
+/* sem resposta possível agora (a Ciranda falando, o resumo): apagado, como o enviar */
 .microfone[aria-disabled="true"]:not([aria-busy="true"]) {
   color: var(--sb-tinta-3);
   cursor: not-allowed;

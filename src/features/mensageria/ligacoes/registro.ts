@@ -90,8 +90,8 @@ export function respostaDaPermissao(
 
 /**
  * O pedido de permissão para ligar ou a resposta do lead (a mensagem do tipo "permissao_ligacao";
- * spec, seção 3). O chat mostra os dois, mas eles não são conversa da Nina nem
- * do lead: a resposta não decide o tipo da rodada, e o pedido não é fala da Nina.
+ * spec, seção 3). O chat mostra os dois, mas eles não são conversa da Ciranda nem
+ * do lead: a resposta não decide o tipo da rodada, e o pedido não é fala da Ciranda.
  */
 export function ehPermissaoDeLigar(m: { tipo: string | null | undefined }): boolean {
   return m.tipo === "permissao_ligacao";
@@ -392,7 +392,7 @@ export function motivoDoFim(motivo: unknown): string | null {
   return null;
 }
 
-/** Uma linha por fala ("Lead: …" ou "Nina: …"), sem falas vazias, cortada em MAX_TRANSCRICAO. */
+/** Uma linha por fala ("Lead: …" ou "Ciranda: …"), sem falas vazias, cortada em MAX_TRANSCRICAO. */
 export function transcricaoDaLigacao(transcript: unknown): string {
   if (!Array.isArray(transcript)) return "";
   const linhas: string[] = [];
@@ -401,7 +401,7 @@ export function transcricaoDaLigacao(transcript: unknown): string {
     const fala =
       typeof item.message === "string" ? semMarcasDeEmocao(item.message.replace(/\s+/g, " ")) : "";
     if (!fala) continue;
-    const quem = item.role === "agent" ? "Nina" : item.role === "user" ? "Lead" : null;
+    const quem = item.role === "agent" ? "Ciranda" : item.role === "user" ? "Lead" : null;
     if (!quem) continue;
     linhas.push(`${quem}: ${fala}`);
   }

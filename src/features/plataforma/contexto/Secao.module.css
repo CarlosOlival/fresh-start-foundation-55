@@ -385,7 +385,7 @@
 }
 
 /* ---------- o círculo do ícone: o contorno conta a situação ----------
-   contorno azul (a Nina sabe), cinza tracejado (ainda vazio) ou anel azul claro (não salvo) */
+   contorno azul (a Ciranda sabe), cinza tracejado (ainda vazio) ou anel azul claro (não salvo) */
 .ico {
   position: relative;
   display: grid;

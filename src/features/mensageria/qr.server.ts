@@ -95,7 +95,7 @@ export async function desconectarCelularConexaoLogica(
 // eles, o servidor refaz o token próprio da instância (token-evolution.server, o mesmo do "Conectar"
 // que criou a instância), pede o QR, confere a situação e salva. Não há desconectar por aqui: a aba
 // retomada nunca tira o celular da instância. O token nunca volta ao navegador, e a chave colada
-// nunca é pedida aqui. Só a instância que a Nina criou aceita o token: a que já existia recusa, e a
+// nunca é pedida aqui. Só a instância que a Ciranda criou aceita o token: a que já existia recusa, e a
 // tela pede a chave (MENSAGEM_SEM_CHAVE_AQUI).
 
 /** O que a aba retomada sabe da Evolution: nada de segredo. */
@@ -103,9 +103,9 @@ export type DadosEvolutionRetomada = { serverUrl: string; instanceName: string }
 export type EntradaPedirQrRetomada = DadosEvolutionRetomada & { pedir: PedidoQr };
 export type EntradaSalvarRetomada = DadosEvolutionRetomada & { numero: string };
 
-/** O token da instância não abriu: ela não foi criada pela Nina (ou o servidor quer a chave global). */
+/** O token da instância não abriu: ela não foi criada pela Ciranda (ou o servidor quer a chave global). */
 export const MENSAGEM_SEM_CHAVE_AQUI =
-  "Para ver o QR code nesta tela, cole a chave de API de novo. Esta instância não foi criada pela Nina, então só a chave dela, ou a chave global do servidor, abre a instância.";
+  "Para ver o QR code nesta tela, cole a chave de API de novo. Esta instância não foi criada pela Ciranda, então só a chave dela, ou a chave global do servidor, abre a instância.";
 
 const SEM_CIFRA = { ok: false, erro: "cifra_indisponivel" } as const;
 
@@ -161,7 +161,7 @@ export async function pedirQrRetomadaLogica(
 
 /**
  * O celular leu o QR na aba retomada: salva a conexão como o "Conectar" salvaria, com o token da
- * instância no lugar da chave colada (o mesmo que o salvar guardaria numa instância da Nina). As
+ * instância no lugar da chave colada (o mesmo que o salvar guardaria numa instância da Ciranda). As
  * recusas são as do salvarConexao (numero_diferente, instancia_desconectada…).
  */
 export async function salvarRetomadaLogica(

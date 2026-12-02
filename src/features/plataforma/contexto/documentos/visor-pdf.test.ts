@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-// O visor de PDF (visor-pdf.ts) com um pdf.js falso: o que a Nina faz em volta do PDFViewer. O
+// O visor de PDF (visor-pdf.ts) com um pdf.js falso: o que a Ciranda faz em volta do PDFViewer. O
 // pdf.js de verdade foi conferido no Chromium em 26/11/2026 (spec,
 // "Ver o documento"); aqui ficam as regressões da 2ª revisão do Sol: a falha de montar as páginas,
 // o aviso da 1ª página, o ajuste à largura que acompanha o contêiner e a ordem do desmonte.

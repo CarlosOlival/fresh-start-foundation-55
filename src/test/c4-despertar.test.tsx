@@ -69,7 +69,7 @@ afterEach(() => {
 describe("EtapaDespertar", () => {
   it("sem voo: acende, fala e no fim mostra o texto e o botão, com o foco nele", async () => {
     const { container } = render(<EtapaDespertar avancar={vi.fn()} voltar={vi.fn()} />);
-    expect(screen.getByRole("heading", { level: 1, name: "Oi! Eu sou a Nina." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Oi! Eu sou a Ciranda." })).toBeInTheDocument();
     expect(container.querySelector("[data-fase]")).toHaveAttribute("data-fase", "acende");
     expect(screen.queryByRole("button", { name: /Configurar a ElevenLabs/ })).toBeNull();
     expect(screen.getByRole("button", { name: "Pular animação" })).toBeInTheDocument();
@@ -144,7 +144,7 @@ describe("EtapaDespertar: sem chave de voz (a Voz vem a seguir)", () => {
     const avancar = vi.fn();
     const { container } = render(<EtapaDespertar avancar={avancar} voltar={vi.fn()} />);
     fireEvent.click(screen.getByRole("button", { name: "Pular animação" }));
-    expect(screen.queryByRole("button", { name: /Conversar com a Nina/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Conversar com a Ciranda/ })).toBeNull();
     fireEvent.click(botaoVoz());
     // o clique duplo não avança duas vezes
     fireEvent.click(botaoVoz());
@@ -190,7 +190,7 @@ describe("EtapaDespertar: com chave de voz (quem voltou)", () => {
     expect(screen.getByText(COM_VOZ)).toBeInTheDocument();
     expect(screen.queryByText(SEM_VOZ)).toBeNull();
     expect(screen.queryByRole("button", { name: /Configurar a ElevenLabs/ })).toBeNull();
-    const botao = screen.getByRole("button", { name: /Conversar com a Nina/ });
+    const botao = screen.getByRole("button", { name: /Conversar com a Ciranda/ });
     fireEvent.click(botao);
     fireEvent.click(botao);
 
@@ -215,7 +215,7 @@ describe("EtapaDespertar: com chave de voz (quem voltou)", () => {
     const avancar = vi.fn();
     render(<EtapaDespertar avancar={avancar} voltar={vi.fn()} />);
     await passar(40);
-    const botao = screen.getByRole("button", { name: /Conversar com a Nina/ });
+    const botao = screen.getByRole("button", { name: /Conversar com a Ciranda/ });
     fireEvent.click(botao);
     fireEvent.click(botao);
     expect(voo.pousar).not.toHaveBeenCalled();

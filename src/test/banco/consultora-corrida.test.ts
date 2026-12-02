@@ -1,5 +1,5 @@
 // @vitest-environment node
-// As corridas da Nina consultora (spec, seção 6): reservas ao mesmo tempo, em
+// As corridas da Ciranda consultora (spec, seção 6): reservas ao mesmo tempo, em
 // várias conexões, nunca passam do teto do dia nem dão duas perguntas no ar ao mesmo membro; dois
 // registros da mesma reserva gravam o custo uma vez só; a reserva espera a trava da instalação; e
 // a que esperou nasce com o relógio de depois da espera (o prazo inteiro e o dia da gravação).

@@ -78,7 +78,7 @@ describe("AssinanteTempoReal", () => {
   it("as tabelas do pacote do banco têm o mapa: etapas, histórico, rodadas, membros e eventos", () => {
     const { canal, raizes, invalidar } = montar();
     act(() => canal.emitir({ table: "rodadas", eventType: "UPDATE", new: { id: "r" } }));
-    // o custo, o Dashboard e o motivo do movimento da Nina (o histórico lê pela rodada)
+    // o custo, o Dashboard e o motivo do movimento da Ciranda (o histórico lê pela rodada)
     expect(raizes().sort()).toEqual(["custos", "dashboard", "historico", "retornos"]);
     invalidar.mockClear();
     act(() => canal.emitir({ table: "contato_etapa_historico", eventType: "INSERT", new: { id: "h" } }));

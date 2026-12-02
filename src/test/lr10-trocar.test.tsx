@@ -314,7 +314,7 @@ describe("webhook_em_conflito no sucesso do Conectar", () => {
     expect(servidor.salvarConexao).toHaveBeenCalledTimes(1);
     const fim = within(f).getByTestId("cfg-ok-conexao");
     expect(fim).toHaveTextContent(
-      "A Zernio já tem um webhook com o endereço desta conexão, mas sem ser só da conta deste número, e a Nina não mexeu nele.",
+      "A Zernio já tem um webhook com o endereço desta conexão, mas sem ser só da conta deste número, e a Ciranda não mexeu nele.",
     );
     expect(fim).toHaveTextContent("https://nina.lovable.app/api/public/whatsapp/zernio/cx-3");
     expect(within(fim).getAllByRole("button", { name: /^Copiar/ })).toHaveLength(1);

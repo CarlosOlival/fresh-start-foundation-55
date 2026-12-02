@@ -580,7 +580,7 @@ export function useSincronizarAgentesComContexto(): () => void {
 /**
  * As ligações da primeira versão (L43): ativas e sem o agente que atende na lista (nenhuma linha,
  * ou a que atende sem o agente lá). O admin, ao abrir a área, chama `adotarAgenteDoTronco` uma vez:
- * nasce a linha "Nina", ligada ao agente que já está no número. Devolve true enquanto prepara (a aba
+ * nasce a linha "Ciranda", ligada ao agente que já está no número. Devolve true enquanto prepara (a aba
  * Agentes mostra o carregando no lugar do "nenhum agente"). Uma vez por montagem: o que falhar fica
  * no cartão (erro_sincronia) e a próxima abertura tenta de novo. No exemplo, não faz nada.
  */

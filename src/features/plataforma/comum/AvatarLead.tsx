@@ -18,11 +18,11 @@ export type SeloLead = "nina" | "membro" | "celular" | "aguardando" | "falha";
 export type TamanhoAvatarLead = "p" | "m" | "g";
 
 const DESCRICAO_SELO: Record<SeloLead, string> = {
-  nina: "com a Nina",
+  nina: "com a Ciranda",
   membro: "com a equipe",
   celular: "respondida pelo celular da empresa",
   aguardando: "aguardando alguém",
-  falha: "a Nina parou por uma falha",
+  falha: "a Ciranda parou por uma falha",
 };
 
 /**
@@ -56,7 +56,7 @@ type Props = {
   style?: CSSProperties | undefined;
 };
 
-/** O símbolo da Nina, estático (a arte-mestre do F), para o selo. */
+/** O símbolo da Ciranda, estático (a arte-mestre do F), para o selo. */
 function MarcaNina() {
   return (
     <svg className={s.alSeloNina} viewBox="0 0 48 48" aria-hidden="true" focusable="false">

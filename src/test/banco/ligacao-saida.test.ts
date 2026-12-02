@@ -41,7 +41,7 @@ async function agente(t: Banco): Promise<string> {
   const [{ id }] = await t.sql(
     `with novo as (
        insert into public.ligacao_agentes (nome, atende, duracao_max_s)
-       select 'Nina', true, 600 where not exists (select 1 from public.ligacao_agentes where atende)
+       select 'Ciranda', true, 600 where not exists (select 1 from public.ligacao_agentes where atende)
        returning id)
      select id from novo union all select id from public.ligacao_agentes where atende limit 1`,
   );
@@ -138,14 +138,14 @@ describe.skipIf(!temEstrutura)("banco: a ligação de saída", { timeout: TEMPO_
     );
 
     const depois = await lerConversa(t, conv);
-    t.igual(depois["modo"], "nina", "continua com a Nina");
+    t.igual(depois["modo"], "nina", "continua com a Ciranda");
     t.igual(depois["nao_lidas"], antes["nao_lidas"], "não conta como não lida");
     t.igual(
       String(depois["ultima_do_lead_em"]),
       String(antes["ultima_do_lead_em"]),
       "a janela de 24 h não abre antes de o lead atender",
     );
-    t.ok(depois["responder_apos"], "a Nina de texto fica armada para depois da ligação");
+    t.ok(depois["responder_apos"], "a Ciranda de texto fica armada para depois da ligação");
     t.igual(depois["ultima_mensagem_preview"], "Ligação em andamento");
   });
 

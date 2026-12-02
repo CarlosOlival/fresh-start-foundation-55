@@ -7,7 +7,7 @@ import { AvatarLead } from "../comum/AvatarLead";
 import { tempoNaFila, tempoNaFilaPorExtenso, type ItemDaFila } from "./dados";
 import estilos from "./FilaEquipe.module.css";
 
-// A fila "Precisam de você" da Equipe (o `.fila` do protótipo B): as conversas que a Nina passou para
+// A fila "Precisam de você" da Equipe (o `.fila` do protótipo B): as conversas que a Ciranda passou para
 // a equipe e ninguém assumiu, a que espera há mais tempo em cima. Cada item abre a conversa no Chat.
 // Os números e a ordem vêm de `filaDaEquipe`; aqui só se desenha.
 
@@ -51,7 +51,7 @@ export function FilaEquipe({ itens, destacados }: Props) {
             {n}
           </span>
         </h2>
-        <p className={s.flApoio}>A Nina passou estas conversas para a equipe e ninguém assumiu ainda.</p>
+        <p className={s.flApoio}>A Ciranda passou estas conversas para a equipe e ninguém assumiu ainda.</p>
       </div>
 
       {n > 0 ? (
@@ -84,7 +84,7 @@ export function FilaEquipe({ itens, destacados }: Props) {
           ))}
         </ul>
       ) : (
-        <p className={s.flVazio}>Ninguém esperando. A Nina está dando conta de todas as conversas agora.</p>
+        <p className={s.flVazio}>Ninguém esperando. A Ciranda está dando conta de todas as conversas agora.</p>
       )}
     </section>
   );

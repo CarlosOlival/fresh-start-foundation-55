@@ -17,10 +17,10 @@ import estilos from "./VooNina.module.css";
 const s = estilos as Classes<"voo" | "legenda" | "sai" | "some">;
 
 /**
- * O símbolo da Nina em trânsito (o `.sobrevoo` do F): um símbolo só, fixo na tela, que viaja de um
+ * O símbolo da Ciranda em trânsito (o `.sobrevoo` do F): um símbolo só, fixo na tela, que viaja de um
  * ponto medido a outro. É ele que liga as telas sem corte:
  *   conta → conexão (o cartão vira o símbolo, que sobe e forma o contêiner da conexão),
- *   check da IA → "Oi, eu sou a Nina", "Oi" → avatar do chat, preparo → canto da plataforma.
+ *   check da IA → "Oi, eu sou a Ciranda", "Oi" → avatar do chat, preparo → canto da plataforma.
  *
  * O provedor fica no `__root.tsx`, acima das rotas: o símbolo continua na tela quando a rota troca
  * (de /criar-conta para /onboarding, de /onboarding para /app). Quem chega na tela nova olha

@@ -1,4 +1,4 @@
-// As linhas de custo da Nina consultora, para a consultora_registrar (spec, seção 6).
+// As linhas de custo da Ciranda consultora, para a consultora_registrar (spec, seção 6).
 // Montadas com o que mensageria/ia/custo.server.ts já exporta, sem mudar esse arquivo, que entra nos
 // pacotes da edge: a registrarCusto de lá grava sempre o tipo 'resposta'. Aqui o tipo, a rodada, a
 // conversa e o carimbo nem vão: a função do banco os põe. O preço é o do modelo que respondeu cada

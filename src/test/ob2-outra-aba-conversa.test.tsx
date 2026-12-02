@@ -58,7 +58,7 @@ async function passar(ms: number) {
 }
 
 const entrada = () =>
-  screen.getByRole("textbox", { name: "Sua resposta para a Nina" }) as HTMLTextAreaElement;
+  screen.getByRole("textbox", { name: "Sua resposta para a Ciranda" }) as HTMLTextAreaElement;
 const P = ROTEIRO.map((p) => p.campo);
 
 beforeEach(() => {

@@ -97,7 +97,7 @@ export function urlDaLigacao(origem: string, conexaoId: string, acao: AcaoLigaca
 /** Nome da ferramenta webhook no agente (D10). */
 export const FERRAMENTA_EQUIPE = "nina_passar_para_equipe";
 /** Cabeçalho que leva o token de sessão para a ferramenta (spec 2.4). */
-export const CABECALHO_SESSAO = "X-Nina-Sessao";
+export const CABECALHO_SESSAO = "X-Ciranda-Sessao";
 /** Variável dinâmica secreta com o token de sessão (a ElevenLabs não a mostra nem a devolve). */
 export const VARIAVEL_SESSAO = "secret__nina_sessao";
 /** Variável com o id da linha da ligação de saída (o pós-chamada confirma por ela). */
@@ -154,7 +154,7 @@ export type RequisitosLigacoes = {
 
 /**
  * Os itens da verificação, na ordem em que a tela mostra e o servidor confere. Os três primeiros
- * são os requisitos da Nina (RequisitosLigacoes); os de "meta_" e "chave_agentes" só se conferem
+ * são os requisitos da Ciranda (RequisitosLigacoes); os de "meta_" e "chave_agentes" só se conferem
  * com eles cumpridos (senão ficam "nao_conferido"). O item "endereco" (aberta pelo endereço
  * publicado) saiu com as ligações na edge (spec, §5): quem lê uma verificação
  * gravada antes só o descarta (elegibilidade.ts, lerElegibilidade).
@@ -326,7 +326,7 @@ export type UsoAgente = (typeof USOS_AGENTE)[number];
 export const PERFIS_AGENTE = ["recomendado", "rapido", "caprichado"] as const;
 export type PerfilAgente = (typeof PERFIS_AGENTE)[number];
 
-/** Um agente de voz da Nina (a linha de ligacao_agentes, sem o que é da sincronia). */
+/** Um agente de voz da Ciranda (a linha de ligacao_agentes, sem o que é da sincronia). */
 export type AgenteVoz = {
   nome: string;
   /** Receptivo ou Ativo (A1 de spec). */
@@ -354,14 +354,14 @@ export type AgenteVozPronto = AgenteVoz & { vozId: string };
  * apresenta. O agente Receptivo, quando liga, usa este mesmo texto no lugar da saudação dele.
  */
 export const SAUDACAO_AGENTE_LIGAR =
-  "Oi, {nome}! Aqui é a Nina, te ligando pelo WhatsApp. Tudo bem?";
+  "Oi, {nome}! Aqui é a Ciranda, te ligando pelo WhatsApp. Tudo bem?";
 
 /** O modelo de saudação padrão (L5). */
-export const SAUDACAO_AGENTE_PADRAO = "Oi, {nome}! Aqui é a Nina. Como posso te ajudar?";
+export const SAUDACAO_AGENTE_PADRAO = "Oi, {nome}! Aqui é a Ciranda. Como posso te ajudar?";
 
-/** O agente "Nina" que nasce na ativação e o ponto de partida do "Novo agente" (L2, L5). */
+/** O agente "Ciranda" que nasce na ativação e o ponto de partida do "Novo agente" (L2, L5). */
 export const AGENTE_PADRAO: AgenteVoz = {
-  nome: "Nina",
+  nome: "Ciranda",
   uso: "receber",
   objetivo: "vendas",
   instrucoes: "",

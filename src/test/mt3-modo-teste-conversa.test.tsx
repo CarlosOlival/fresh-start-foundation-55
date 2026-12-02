@@ -66,14 +66,14 @@ const ladoNina = () =>
   within(screen.getByRole("group", { name: "Quem conduz a conversa" }))
     .getAllByRole("button")
     .find((b) =>
-      /^(Nina atendendo|Fora do teste|Devolver à Nina)/.test(b.getAttribute("aria-label") ?? ""),
+      /^(Ciranda atendendo|Fora do teste|Devolver à Ciranda)/.test(b.getAttribute("aria-label") ?? ""),
     )!;
 const faixa = () => document.querySelector<HTMLElement>("[data-faixa-modo-teste]");
 
 describe("a conversa com o modo teste", () => {
   it("desligado: o bastão de sempre e nenhuma faixa", () => {
     montarConversa(comModo(false));
-    expect(ladoNina().getAttribute("aria-label")).toMatch(/^Nina atendendo/);
+    expect(ladoNina().getAttribute("aria-label")).toMatch(/^Ciranda atendendo/);
     expect(faixa()).toBeNull();
   });
 
@@ -87,19 +87,19 @@ describe("a conversa com o modo teste", () => {
       fireEvent.click(within(faixa()!).getByRole("button", { name: "Incluir no teste" }));
     });
     expect(faixa()).toHaveAttribute("data-faixa-modo-teste", "dentro");
-    expect(ladoNina().getAttribute("aria-label")).toMatch(/^Nina atendendo/);
+    expect(ladoNina().getAttribute("aria-label")).toMatch(/^Ciranda atendendo/);
     await act(async () => {
       fireEvent.click(within(faixa()!).getByRole("button", { name: "Tirar do teste" }));
     });
     expect(faixa()).toHaveAttribute("data-faixa-modo-teste", "fora");
   });
 
-  it("ligado e o contato na lista (pelo número, com ou sem o 9): a Nina atende, e a faixa diz", () => {
+  it("ligado e o contato na lista (pelo número, com ou sem o 9): a Ciranda atende, e a faixa diz", () => {
     montarConversa((e) => {
       const c = comModo(true, ["5511900000003"])(e);
       return c;
     });
-    expect(ladoNina().getAttribute("aria-label")).toMatch(/^Nina atendendo/);
+    expect(ladoNina().getAttribute("aria-label")).toMatch(/^Ciranda atendendo/);
     expect(faixa()).toHaveAttribute("data-faixa-modo-teste", "dentro");
   });
 
@@ -109,7 +109,7 @@ describe("a conversa com o modo teste", () => {
     expect(within(faixa()!).queryByRole("button")).toBeNull();
   });
 
-  it("a bolha da Nina cortada pelo modo teste: 'Envio cancelado · modo teste'", () => {
+  it("a bolha da Ciranda cortada pelo modo teste: 'Envio cancelado · modo teste'", () => {
     montarConversa((e) => {
       const base = comModo(true)(e);
       const conversaId = idConversa(LEAD);
@@ -144,14 +144,14 @@ describe("as peças", () => {
     );
     const nina = screen.getByRole("button", { name: /^Fora do teste/ });
     expect(nina).toHaveAccessibleName(
-      "Fora do teste. Com o modo teste ligado, a Nina não responde este contato",
+      "Fora do teste. Com o modo teste ligado, a Ciranda não responde este contato",
     );
     // com a conversa com uma pessoa, o "Devolver" de sempre
     cleanup();
     render(
       <Bastao estado="humano" comigo aoAssumir={() => {}} aoDevolver={() => {}} foraDoTeste />,
     );
-    expect(screen.getByRole("button", { name: /^Devolver à Nina/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Devolver à Ciranda/ })).toBeInTheDocument();
   });
 
   it("o Ligar de quem está fora: desabilitado com o aviso, o clique só avisa e não abre a janela", () => {
@@ -199,7 +199,7 @@ describe("as peças", () => {
     );
     expect(screen.getByText("Fora do teste")).toBeInTheDocument();
     expect(screen.getByRole("button").getAttribute("aria-label")).toContain("Fora do teste.");
-    expect(screen.getByRole("button").getAttribute("aria-label")).not.toContain("Nina atendendo");
+    expect(screen.getByRole("button").getAttribute("aria-label")).not.toContain("Ciranda atendendo");
   });
 
   it("o cartão do Kanban: a situação e a marca do fora do teste", () => {
@@ -224,9 +224,9 @@ describe("as peças", () => {
     );
     expect(dentro.foraDoTeste).toBe(false);
     expect(fora.foraDoTeste).toBe(true);
-    expect(dentro.situacao).toBe("Nina atendendo");
+    expect(dentro.situacao).toBe("Ciranda atendendo");
     expect(fora.situacao).toBe("Fora do teste");
-    // fora do teste, a Nina não aparece "conversando agora" nem digitando (sem o ponto verde)
+    // fora do teste, a Ciranda não aparece "conversando agora" nem digitando (sem o ponto verde)
     const foraAgora = montarCard(
       { ...ctx, foraDoTeste: new Set([conversa.id]), trabalhando: [conversa.id] },
       linha,
@@ -241,7 +241,7 @@ describe("as peças", () => {
   it("os textos: a faixa, o motivo do retorno", () => {
     expect(textoFaixaModoTeste({ ligado: false, incluido: false, atende: true }, "Ana")).toBeNull();
     expect(textoFaixaModoTeste({ ligado: true, incluido: true, atende: true }, "Ana")).toBe(
-      "Modo teste: Ana está na lista, e a Nina responde.",
+      "Modo teste: Ana está na lista, e a Ciranda responde.",
     );
     expect(textoFaixaModoTeste({ ligado: true, incluido: false, atende: false }, "Ana")).toMatch(
       /fora da lista/,
@@ -249,7 +249,7 @@ describe("as peças", () => {
     expect(textoDoMotivo("fora_do_teste")).toBe("o contato estava fora do teste");
   });
 
-  it("a Saúde diz que o modo teste está ligado e quantos números a Nina atende", () => {
+  it("a Saúde diz que o modo teste está ligado e quantos números a Ciranda atende", () => {
     vi.useFakeTimers();
     try {
       render(
@@ -263,7 +263,7 @@ describe("as peças", () => {
         </ProvedorPapel>,
       );
       expect(screen.getByTestId("cfg-saude-modo-teste")).toHaveTextContent(
-        "Modo teste ligado: a Nina só atende 1 número.",
+        "Modo teste ligado: a Ciranda só atende 1 número.",
       );
     } finally {
       vi.useRealTimers();

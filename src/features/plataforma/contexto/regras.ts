@@ -117,7 +117,7 @@ export function semVersao(estado: EstadoContexto): boolean {
   return estado.versoes.length === 0;
 }
 
-/** A versão que a Nina usa: a de maior id. Sem nenhuma, a VERSAO_VAZIA. */
+/** A versão que a Ciranda usa: a de maior id. Sem nenhuma, a VERSAO_VAZIA. */
 export function versaoAtual(estado: EstadoContexto): VersaoContexto {
   let atual = estado.versoes[0];
   for (const v of estado.versoes) if (!atual || v.id > atual.id) atual = v;
@@ -231,7 +231,7 @@ export type TextosDosCampos = Partial<Record<ChaveCampo, string | null>>;
 const FRACOS_SO_VAZIOS: ReadonlySet<ChaveCampo> = new Set<ChaveCampo>(["horario", "preco", "tom_voz"]);
 
 /**
- * Os campos de texto (dos 8) em que a Nina sabe pouco, na ordem da tela (CAMPOS). Horário, Preço e
+ * Os campos de texto (dos 8) em que a Ciranda sabe pouco, na ordem da tela (CAMPOS). Horário, Preço e
  * Tom de voz contam só quando estão vazios, sem contar espaços (decisão 12); os outros 5, quando têm
  * menos de LIMITE_CAMPO_FRACO letras, sem contar espaços (o emoji vale 1 letra, como no banco). Só
  * olha o que está salvo: rascunho e anexo não contam.
@@ -251,9 +251,9 @@ export function camposFracos(versao: { campos: TextosDosCampos } | TextosDosCamp
   });
 }
 
-/** "A Nina sabe pouco sobre: Preço, Diferenciais" (decisão 7), ou nada com todos os campos bons. */
+/** "A Ciranda sabe pouco sobre: Preço, Diferenciais" (decisão 7), ou nada com todos os campos bons. */
 export function avisoCamposFracos(fracos: readonly ChaveCampo[]): string | null {
-  return fracos.length ? `A Nina sabe pouco sobre: ${fracos.map((c) => infoCampo(c).rotulo).join(", ")}` : null;
+  return fracos.length ? `A Ciranda sabe pouco sobre: ${fracos.map((c) => infoCampo(c).rotulo).join(", ")}` : null;
 }
 
 /** Os números do cabeçalho: "6 de 8 campos · 3 itens livres · 3 anexos". */
@@ -375,7 +375,7 @@ export function tamanhoTexto(bytes: number): string {
   return `${(bytes / 1_048_576).toFixed(1).replace(".", ",")} MB`;
 }
 
-/** O "A Nina aprendeu" simulado de um arquivo, fixo por tipo (não há IA de verdade nesta tela). */
+/** O "A Ciranda aprendeu" simulado de um arquivo, fixo por tipo (não há IA de verdade nesta tela). */
 export function aprendeuDoArquivo(nome: string, campo: ChaveCampo): string {
   const rot = infoCampo(campo).rotulo;
   switch (tipoDoNome(nome)) {

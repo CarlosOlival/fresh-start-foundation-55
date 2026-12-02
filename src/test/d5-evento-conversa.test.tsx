@@ -43,21 +43,21 @@ afterEach(() => {
 describe("textoDoEvento", () => {
   it("passou: o motivo curto, a frase com o motivo e a falha em vermelho", () => {
     expect(textoDoEvento(ev({ motivo: "nina_passou" }))).toEqual({
-      curto: "A Nina pediu ajuda",
-      linha: "A Nina passou a conversa para a equipe",
-      frase: "A Nina passou para um humano às 14:32. Motivo: a Nina decidiu passar.",
+      curto: "A Ciranda pediu ajuda",
+      linha: "A Ciranda passou a conversa para a equipe",
+      frase: "A Ciranda passou para um humano às 14:32. Motivo: a Ciranda decidiu passar.",
       falha: false,
     });
     const falha = textoDoEvento(ev({ motivo: "chave_invalida" }));
     expect(falha.falha).toBe(true);
-    expect(falha.linha).toBe("A Nina parou: a chave de IA está inválida");
-    // Sem motivo gravado, vale o "a Nina decidiu".
-    expect(textoDoEvento(ev()).curto).toBe("A Nina pediu ajuda");
+    expect(falha.linha).toBe("A Ciranda parou: a chave de IA está inválida");
+    // Sem motivo gravado, vale o "a Ciranda decidiu".
+    expect(textoDoEvento(ev()).curto).toBe("A Ciranda pediu ajuda");
   });
 
   it("assumiu: de onde veio, e o 'ao enviar'", () => {
     expect(textoDoEvento(ev({ tipo: "assumiu", de: "nina" }), { nome: "Você" }).frase).toBe(
-      "Você assumiu a conversa às 14:32. A Nina saiu da conversa.",
+      "Você assumiu a conversa às 14:32. A Ciranda saiu da conversa.",
     );
     expect(textoDoEvento(ev({ tipo: "assumiu", de: "espera", por_envio: true }), { nome: "Marina" }).frase).toBe(
       "Marina assumiu a conversa às 14:32. Ao enviar uma mensagem. A conversa esperava atendimento.",
@@ -69,7 +69,7 @@ describe("textoDoEvento", () => {
   });
 
   it("devolveu, celular e voltou para a fila", () => {
-    expect(textoDoEvento(ev({ tipo: "devolveu" }), { nome: "Marina" }).curto).toBe("Marina devolveu para a Nina");
+    expect(textoDoEvento(ev({ tipo: "devolveu" }), { nome: "Marina" }).curto).toBe("Marina devolveu para a Ciranda");
     expect(textoDoEvento(ev({ tipo: "celular" })).linha).toBe("Alguém respondeu pelo celular da empresa");
     expect(textoDoEvento(ev({ tipo: "voltou_para_fila", de: "outro" }), { nomeDe: "Bruna" })).toEqual({
       curto: "Voltou para a fila",
@@ -82,15 +82,15 @@ describe("textoDoEvento", () => {
 });
 
 describe("PassagemConversa: a rota do Chat", () => {
-  it("passou: a Nina → quem espera, o texto curto e a hora; a frase inteira para o leitor de tela", () => {
+  it("passou: a Ciranda → quem espera, o texto curto e a hora; a frase inteira para o leitor de tela", () => {
     render(<PassagemConversa evento={ev({ motivo: "nina_passou" })} />);
     const nota = screen.getByRole("note");
     expect(nota).toHaveAttribute("data-evento", "passou");
     expect(nota).toHaveAttribute("data-forma", "rota");
     expect(nota).not.toHaveAttribute("data-tom");
-    expect(screen.getByText("A Nina pediu ajuda")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByText("A Ciranda pediu ajuda")).toHaveAttribute("aria-hidden", "true");
     expect(screen.getByText("· 14:32")).toBeInTheDocument();
-    expect(frase(nota)).toBe("A Nina passou para um humano às 14:32. Motivo: a Nina decidiu passar.");
+    expect(frase(nota)).toBe("A Ciranda passou para um humano às 14:32. Motivo: a Ciranda decidiu passar.");
   });
 
   it("passou por falha: o tom vermelho", () => {
@@ -119,7 +119,7 @@ describe("PassagemConversa: a rota do Chat", () => {
     expect(frase(nota)).toContain("A conta de Bruna Lima foi desativada");
   });
 
-  it("devolveu: quem devolve → a Nina; celular: a Nina → o celular", () => {
+  it("devolveu: quem devolve → a Ciranda; celular: a Ciranda → o celular", () => {
     const { rerender } = render(<PassagemConversa evento={ev({ tipo: "devolveu" })} nome="Marina Souza" />);
     expect(screen.getByRole("note").querySelector("[class*='evMembro']")!.textContent).toBe("MS");
     rerender(<PassagemConversa evento={ev({ tipo: "celular" })} />);

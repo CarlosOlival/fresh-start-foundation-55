@@ -1,6 +1,6 @@
 // @vitest-environment node
 // O comportamento de antes das funções recriadas na 0006 continua: os testes do banco de 28/10
-// que cobrem essas funções. O antigos/03-fila inteiro (entrada, rodadas, Nina, envios e membro,
+// que cobrem essas funções. O antigos/03-fila inteiro (entrada, rodadas, Ciranda, envios e membro,
 // ou seja, a 0002) e, do antigos/01-estrutura, os 11 dos gatilhos de mensagens e do histórico.
 //
 // Adaptações: antes de cada teste, o onboarding é dado por concluído, porque o
@@ -16,8 +16,8 @@ const t = usarBanco(base);
 const concluirOnboarding = () =>
   t.sql("update public.configuracao set onboarding_concluido_em = now() where id = 1");
 
-describe("banco: antigo 03-fila (entrada, fila, Nina e membro)", { timeout: TEMPO_TESTE }, () => {
-  // Do antigos/03-fila (T4, as funções da 0002): entrada, fila, Nina e membro.
+describe("banco: antigo 03-fila (entrada, fila, Ciranda e membro)", { timeout: TEMPO_TESTE }, () => {
+  // Do antigos/03-fila (T4, as funções da 0002): entrada, fila, Ciranda e membro.
   // Tudo com dado de teste dentro do banco isolado do PGlite.
 
   const TEL = "+55 (11) 90000-0001";
@@ -487,7 +487,7 @@ describe("banco: antigo 03-fila (entrada, fila, Nina e membro)", { timeout: TEMP
     ]);
     t.igual(r, { status: "falhou", motivo: "erro_provedor" }, "expirada");
     const cy = await conversa(t, y.conversa);
-    t.igual(cy.modo, "nina", "continua com a Nina");
+    t.igual(cy.modo, "nina", "continua com a Ciranda");
     t.ok(cy.responder_apos > new Date(), "re-armada");
     await vencer(t, y.conversa);
     const rs = await pegarRodadas(t);
@@ -544,7 +544,7 @@ describe("banco: antigo 03-fila (entrada, fila, Nina e membro)", { timeout: TEMP
     t.igual((await pegarEnvios(t)).length, 0, "nada para enviar");
   });
 
-  it("conversa sai e volta para a Nina durante a rodada: as respostas são canceladas", async () => {
+  it("conversa sai e volta para a Ciranda durante a rodada: as respostas são canceladas", async () => {
     const b = await preparar(t);
     const ex = await entrada(t, b.cx, ids(), msg("w-x"));
     const ey = await entrada(t, b.cx, ids("5511900000011"), msg("w-y"));
@@ -567,7 +567,7 @@ describe("banco: antigo 03-fila (entrada, fila, Nina e membro)", { timeout: TEMP
     await t.como("authenticated", b.uAtend, (q) =>
       q(`select public.devolver_para_nina($1)`, [x.conversa]),
     );
-    t.igual((await conversa(t, x.conversa)).modo, "nina", "de volta com a Nina");
+    t.igual((await conversa(t, x.conversa)).modo, "nina", "de volta com a Ciranda");
     await concluirRodada(t, x.rodada, ["resposta velha"]);
     const [m] = await t.sql(
       `select status::text from public.mensagens where conversa_id = $1 and origem = 'nina'`,
@@ -583,7 +583,7 @@ describe("banco: antigo 03-fila (entrada, fila, Nina e membro)", { timeout: TEMP
       "cancelada",
       "segue cancelada",
     );
-    // (b) humano respondeu pela tela e devolveu: a resposta velha da Nina não sai depois da dele
+    // (b) humano respondeu pela tela e devolveu: a resposta velha da Ciranda não sai depois da dele
     await t.como("authenticated", b.uAtend, (q) =>
       q(
         `insert into public.mensagens (conversa_id, direcao, origem, texto, status) values ($1, 'saida', 'humano_tela', 'respondi', 'na_fila')`,
@@ -599,7 +599,7 @@ describe("banco: antigo 03-fila (entrada, fila, Nina e membro)", { timeout: TEMP
       [y.conversa],
     );
     t.igual(my.status, "cancelada", "(b) cancelada");
-    // (a) devolveu com a mensagem do lead sem resposta: a Nina responde de novo, numa rodada nova;
+    // (a) devolveu com a mensagem do lead sem resposta: a Ciranda responde de novo, numa rodada nova;
     // (b) o humano já respondeu: nada
     const novas = await pegarRodadas(t);
     t.igual(
@@ -624,7 +624,7 @@ describe("banco: antigo 03-fila (entrada, fila, Nina e membro)", { timeout: TEMP
     t.igual(m.status, "na_fila", "despedida na fila");
   });
 
-  it("depois de 3 falhas e Devolver, a Nina volta a ter 2 novas tentativas", async () => {
+  it("depois de 3 falhas e Devolver, a Ciranda volta a ter 2 novas tentativas", async () => {
     const b = await preparar(t);
     const e = await entrada(t, b.cx, ids(), msg("w-1"));
     for (let i = 1; i <= 3; i++) {
@@ -640,7 +640,7 @@ describe("banco: antigo 03-fila (entrada, fila, Nina e membro)", { timeout: TEMP
     t.igual(r4.tentativa, 1, "tentativa recomeça");
     await t.sql(`select public.falhar_rodada($1, 'erro_provedor', true)`, [r4.id]);
     const c = await conversa(t, e.conversa_id);
-    t.igual(c.modo, "nina", "continua com a Nina");
+    t.igual(c.modo, "nina", "continua com a Ciranda");
     const [{ ok }] = await t.sql(
       `select responder_apos between now() + interval '25 seconds' and now() + interval '35 seconds' as ok
            from public.conversas where id = $1`,
@@ -683,7 +683,7 @@ describe("banco: antigo 03-fila (entrada, fila, Nina e membro)", { timeout: TEMP
     await t.como("authenticated", b.uAtend, (q) =>
       q(`select public.devolver_para_nina($1)`, [e.conversa_id]),
     );
-    t.igual((await pegarRodadas(t)).length, 1, "janela aberta: a Nina responde");
+    t.igual((await pegarRodadas(t)).length, 1, "janela aberta: a Ciranda responde");
   });
 
   it("nina_passar_para_humano: aguardando humano e a despedida ainda vai", async () => {
@@ -703,7 +703,7 @@ describe("banco: antigo 03-fila (entrada, fila, Nina e membro)", { timeout: TEMP
     t.igual(r.passou_humano, true, "passou_humano");
   });
 
-  // ---------------------------------------------------------------- Nina
+  // ---------------------------------------------------------------- Ciranda
   it("nina_mover_etapa: etapa_nao_permitida e histórico com ator nina", async () => {
     const b = await preparar(t);
     const x = await comRodada(t, b);
@@ -872,7 +872,7 @@ describe("banco: antigo 03-fila (entrada, fila, Nina e membro)", { timeout: TEMP
       `select count(*)::int as n from public.mensagens where origem = 'humano_celular'`,
     );
     t.igual(n, 0, "nenhuma humano_celular");
-    t.igual((await conversa(t, x.conversa)).modo, "nina", "continua com a Nina");
+    t.igual((await conversa(t, x.conversa)).modo, "nina", "continua com a Ciranda");
     const [mm] = await t.sql(`select id_externo from public.mensagens where id = $1`, [m.id]);
     t.igual(mm.id_externo, "wamid-eco", "ganhou o id_externo");
     // concluir_envio com o mesmo id não dá erro
@@ -910,17 +910,17 @@ describe("banco: antigo 03-fila (entrada, fila, Nina e membro)", { timeout: TEMP
   it("eco com espaço sobrando ou quebra de linha diferente ainda casa", async () => {
     const b = await preparar(t);
     const x = await comRodada(t, b);
-    await concluirRodada(t, x.rodada, ["Texto da Nina\nsegunda linha", "Outra parte"]);
+    await concluirRodada(t, x.rodada, ["Texto da Ciranda\nsegunda linha", "Outra parte"]);
     const [m] = await pegarEnvios(t);
     const eco = await saidaCelular(
       t,
       b.cx,
       ids(),
-      msg("wamid-esp", { texto: "  Texto da Nina\r\nsegunda   linha " }),
+      msg("wamid-esp", { texto: "  Texto da Ciranda\r\nsegunda   linha " }),
     );
     t.igual(eco, m.id, "casou com a nossa mensagem");
     const c = await conversa(t, x.conversa);
-    t.igual([c.modo, c.motivo_humano], ["nina", null], "continua com a Nina");
+    t.igual([c.modo, c.motivo_humano], ["nina", null], "continua com a Ciranda");
     const [{ n }] = await t.sql(
       `select count(*)::int as n from public.mensagens where origem = 'humano_celular'`,
     );
@@ -965,7 +965,7 @@ describe("banco: antigo 03-fila (entrada, fila, Nina e membro)", { timeout: TEMP
       `select count(*)::int as n from public.mensagens where origem = 'humano_celular'`,
     );
     t.igual(n, 0, "nenhuma humano_celular");
-    t.igual((await conversa(t, x.conversa)).modo, "nina", "continua com a Nina");
+    t.igual((await conversa(t, x.conversa)).modo, "nina", "continua com a Ciranda");
   });
 
   it("eco de mídia sem texto casa só com o mesmo tipo", async () => {
@@ -1007,10 +1007,10 @@ describe("banco: antigo 03-fila (entrada, fila, Nina e membro)", { timeout: TEMP
   it("concluir_envio nunca falha por id_externo repetido; a duplicata do eco é apagada e o efeito dela desfeito", async () => {
     const b = await preparar(t);
     const x = await comRodada(t, b);
-    await concluirRodada(t, x.rodada, ["Texto da Nina", "Segunda parte"]);
+    await concluirRodada(t, x.rodada, ["Texto da Ciranda", "Segunda parte"]);
     const [m] = await pegarEnvios(t);
     // eco com texto mudado pelo gateway (formatação): não casa e entra como humano_celular
-    const dup = await saidaCelular(t, b.cx, ids(), msg("wamid-dup", { texto: "*Texto* da Nina" }));
+    const dup = await saidaCelular(t, b.cx, ids(), msg("wamid-dup", { texto: "*Texto* da Ciranda" }));
     t.ok(dup !== m.id, "duplicata gravada");
     let c = await conversa(t, x.conversa);
     t.igual(
@@ -1032,7 +1032,7 @@ describe("banco: antigo 03-fila (entrada, fila, Nina e membro)", { timeout: TEMP
     ]);
     t.igual(n, 0, "duplicata apagada");
     c = await conversa(t, x.conversa);
-    t.igual([c.modo, c.motivo_humano], ["nina", null], "conversa volta para a Nina");
+    t.igual([c.modo, c.motivo_humano], ["nina", null], "conversa volta para a Ciranda");
     const [p3] = await t.sql(
       `select status::text from public.mensagens where texto = 'Segunda parte'`,
     );
@@ -1052,10 +1052,10 @@ describe("banco: antigo 03-fila (entrada, fila, Nina e membro)", { timeout: TEMP
     t.igual(k, 1, "a outra mensagem continua");
   });
 
-  it("duplicata do eco com humano de verdade no meio: concluir_envio não devolve para a Nina", async () => {
+  it("duplicata do eco com humano de verdade no meio: concluir_envio não devolve para a Ciranda", async () => {
     const b = await preparar(t);
     const x = await comRodada(t, b);
-    await concluirRodada(t, x.rodada, ["Texto da Nina", "Segunda parte"]);
+    await concluirRodada(t, x.rodada, ["Texto da Ciranda", "Segunda parte"]);
     const [m] = await pegarEnvios(t);
     await saidaCelular(t, b.cx, ids(), msg("wamid-real", { texto: "respondi eu mesmo" }));
     await saidaCelular(t, b.cx, ids(), msg("wamid-dup2", { texto: "_Texto da Nina_" }));
@@ -1071,18 +1071,18 @@ describe("banco: antigo 03-fila (entrada, fila, Nina e membro)", { timeout: TEMP
   it("duplicata do eco cancela a rodada rodando: concluir_envio a devolve a rodar e só revive o que a duplicata cancelou", async () => {
     const b = await preparar(t);
     const x = await comRodada(t, b);
-    await concluirRodada(t, x.rodada, ["Texto da Nina", "Segunda parte"]);
+    await concluirRodada(t, x.rodada, ["Texto da Ciranda", "Segunda parte"]);
     const [m] = await pegarEnvios(t);
     const e2 = await entrada(t, b.cx, ids(), msg("w-2"));
     await vencer(t, x.conversa);
     const [r2] = await pegarRodadas(t);
     t.ok(r2, "rodada 2 aberta");
-    await saidaCelular(t, b.cx, ids(), msg("wamid-dup3", { texto: "*Texto* da Nina" }));
+    await saidaCelular(t, b.cx, ids(), msg("wamid-dup3", { texto: "*Texto* da Ciranda" }));
     const [r2c] = await t.sql(`select status::text from public.rodadas where id = $1`, [r2.id]);
     t.igual(r2c.status, "cancelada", "a duplicata cancelou a rodada 2");
     // lead escreve com a conversa no modo humano: fica solta
     const e3 = await entrada(t, b.cx, ids(), msg("w-3"));
-    // resposta da Nina cancelada por outro motivo depois da duplicata
+    // resposta da Ciranda cancelada por outro motivo depois da duplicata
     await t.sql(
       `insert into public.mensagens (conversa_id, conexao_id, direcao, origem, tipo, texto, status, status_em, rodada_id, momento)
          values ($1, $2, 'saida', 'nina', 'texto', 'Cancelada por outro motivo', 'cancelada', now(), $3, now())`,
@@ -1090,7 +1090,7 @@ describe("banco: antigo 03-fila (entrada, fila, Nina e membro)", { timeout: TEMP
     );
     await t.sql(`select public.concluir_envio($1, 'wamid-dup3', null)`, [m.id]);
     const c = await conversa(t, x.conversa);
-    t.igual([c.modo, c.motivo_humano], ["nina", null], "conversa volta para a Nina");
+    t.igual([c.modo, c.motivo_humano], ["nina", null], "conversa volta para a Ciranda");
     const st = await t.sql(
       `select texto, status::text from public.mensagens
           where texto in ('Segunda parte', 'Cancelada por outro motivo') order by texto`,
@@ -1132,12 +1132,12 @@ describe("banco: antigo 03-fila (entrada, fila, Nina e membro)", { timeout: TEMP
   it("duplicata do eco cancela a rodada que o worker conclui antes do concluir_envio: as respostas dela voltam", async () => {
     const b = await preparar(t);
     const x = await comRodada(t, b);
-    await concluirRodada(t, x.rodada, ["Texto da Nina"]);
+    await concluirRodada(t, x.rodada, ["Texto da Ciranda"]);
     const [m] = await pegarEnvios(t);
     const e2 = await entrada(t, b.cx, ids(), msg("w-2"));
     await vencer(t, x.conversa);
     const [r2] = await pegarRodadas(t);
-    await saidaCelular(t, b.cx, ids(), msg("wamid-dup4", { texto: "*Texto* da Nina" }));
+    await saidaCelular(t, b.cx, ids(), msg("wamid-dup4", { texto: "*Texto* da Ciranda" }));
     await concluirRodada(t, r2.id, ["Resposta 2"]);
     const [antes] = await t.sql(
       `select status::text from public.mensagens where texto = 'Resposta 2'`,
@@ -1370,7 +1370,7 @@ describe("banco: antigo 03-fila (entrada, fila, Nina e membro)", { timeout: TEMP
     );
     t.ok(c.devolvida_em, "devolvida_em gravada");
     t.ok(c.responder_apos && c.responder_apos <= new Date(), "responder_apos armado");
-    t.igual((await pegarRodadas(t)).length, 1, "a Nina responde");
+    t.igual((await pegarRodadas(t)).length, 1, "a Ciranda responde");
   });
 
   it("devolver_para_nina com a última do lead já respondida não arma", async () => {
@@ -1610,7 +1610,7 @@ describe(
       const [c4] = await t.sql("select responder_apos from public.conversas where id = $1", [
         s.conv,
       ]);
-      t.igual(c4.responder_apos, null, "modo humano não arma a Nina");
+      t.igual(c4.responder_apos, null, "modo humano não arma a Ciranda");
     });
 
     it("entrada solta antiga (modo humano) não puxa o teto: a nova arma 8 s", async () => {
@@ -1713,13 +1713,13 @@ describe(
       t.igual(r2.status, "cancelada", "humano_celular cancela");
     });
 
-    it("humano_tela muda o modo e cancela a fila da Nina", async () => {
+    it("humano_tela muda o modo e cancela a fila da Ciranda", async () => {
       const s = await montar(t);
       await entrada(t, s, "wamid.h1");
       const rd = await rodada(t, s);
       const [nina] = await t.sql(
         `insert into public.mensagens (conversa_id, direcao, origem, texto, status, rodada_id, ordem)
-         values ($1, 'saida', 'nina', 'resposta da Nina', 'na_fila', $2, 1) returning id, conexao_id`,
+         values ($1, 'saida', 'nina', 'resposta da Ciranda', 'na_fila', $2, 1) returning id, conexao_id`,
         [s.conv, rd],
       );
       t.igual(nina.conexao_id, s.cx, "saída usa a conexão ativa");
@@ -1741,7 +1741,7 @@ describe(
       t.igual(c.responder_apos, null);
       t.igual(c.ultima_mensagem_preview, "olá pela tela");
       const [n] = await t.sql("select status from public.mensagens where id = $1", [nina.id]);
-      t.igual(n.status, "cancelada", "fila da Nina cancelada");
+      t.igual(n.status, "cancelada", "fila da Ciranda cancelada");
     });
 
     it("humano_celular passa para humano sem responsável e sem checar janela", async () => {
@@ -1896,7 +1896,7 @@ describe(
       t.igual(h2.rodada_id, rd);
       t.igual(h2.membro_id, null);
 
-      // fora da transação da Nina e sem login: sistema
+      // fora da transação da Ciranda e sem login: sistema
       await t.sql("update public.contatos set etapa_id = $1 where id = $2", [s.e2, s.contato]);
       const r = await t.sql(
         "select ator from public.contato_etapa_historico where contato_id = $1 order by criado_em, ator",

@@ -116,7 +116,7 @@ describe("Saúde: o aviso do Contexto fraco (decisão 7)", () => {
     // o banco guarda na ordem das colunas; a tela mostra Preço antes de Diferenciais
     contextoAtual = leitura({ dados: versao({ diferenciais: "curto", preco: "" }) });
     montarSaude();
-    expect(avisoFraco()).toHaveTextContent("A Nina sabe pouco sobre: Preço, Diferenciais.");
+    expect(avisoFraco()).toHaveTextContent("A Ciranda sabe pouco sobre: Preço, Diferenciais.");
     // o link leva ao Contexto
     expect(within(avisoFraco()!).getByRole("link", { name: "Completar o Contexto" })).toHaveAttribute("href", "/app/contexto");
   });
@@ -131,7 +131,7 @@ describe("Saúde: o aviso do Contexto fraco (decisão 7)", () => {
     contextoAtual = leitura({ dados: versao({ tom_voz: "  " }) });
     montarSaude();
     expect(avisoFraco()).toHaveAttribute("data-tom", "info");
-    expect(avisoFraco()).toHaveTextContent("A Nina sabe pouco sobre: Tom de voz.");
+    expect(avisoFraco()).toHaveTextContent("A Ciranda sabe pouco sobre: Tom de voz.");
     expect(nos()).toEqual(antes);
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(titulo!);
   });
@@ -143,14 +143,14 @@ describe("Saúde: o aviso do Contexto fraco (decisão 7)", () => {
     cleanup();
     contextoAtual = leitura({ dados: versao({ horario: "", preco: "R$ 97", tom_voz: " ", objecoes: "R$ 97" }) });
     montarSaude();
-    expect(avisoFraco()).toHaveTextContent("A Nina sabe pouco sobre: Tom de voz, Objeções, Horário.");
+    expect(avisoFraco()).toHaveTextContent("A Ciranda sabe pouco sobre: Tom de voz, Objeções, Horário.");
   });
 
   it("sem versão do Contexto, os 8 contam como fracos", () => {
     contextoAtual = leitura({ dados: null });
     montarSaude();
     expect(avisoFraco()).toHaveTextContent(
-      "A Nina sabe pouco sobre: Empresa e oferta, Cliente ideal, Preço, Diferenciais, Tom de voz, Passar para humano, Objeções, Horário.",
+      "A Ciranda sabe pouco sobre: Empresa e oferta, Cliente ideal, Preço, Diferenciais, Tom de voz, Passar para humano, Objeções, Horário.",
     );
   });
 
@@ -158,7 +158,7 @@ describe("Saúde: o aviso do Contexto fraco (decisão 7)", () => {
     contextoAtual = leitura({ dados: versao() });
     montarSaude();
     expect(avisoFraco()).not.toBeInTheDocument();
-    expect(screen.queryByText(/A Nina sabe pouco sobre/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/A Ciranda sabe pouco sobre/)).not.toBeInTheDocument();
   });
 
   it("não aparece carregando", () => {
@@ -212,7 +212,7 @@ describe("Saúde: o aviso do Contexto fraco (decisão 7)", () => {
   it("para a atendente: sem o link, com o aviso de chamar quem administra", () => {
     contextoAtual = leitura({ dados: versao({ preco: "" }) });
     montarSaude(false);
-    expect(avisoFraco()).toHaveTextContent("A Nina sabe pouco sobre: Preço. Avise quem administra a conta: só essa pessoa muda o Contexto.");
+    expect(avisoFraco()).toHaveTextContent("A Ciranda sabe pouco sobre: Preço. Avise quem administra a conta: só essa pessoa muda o Contexto.");
     expect(within(avisoFraco()!).queryByRole("link")).not.toBeInTheDocument();
   });
 });
@@ -246,7 +246,7 @@ const avisoAudio = () => screen.queryByText(AVISO_ANTHROPIC_SEM_ESCUTA);
 describe("CartaoCerebro: o aviso do áudio sem escuta (decisão 1)", () => {
   it("o texto é o da decisão", () => {
     expect(AVISO_ANTHROPIC_SEM_ESCUTA).toBe(
-      "Com a Anthropic, a Nina não entende áudio. Adicione uma chave de Escuta (OpenAI, Groq ou ElevenLabs) ou a da voz (ElevenLabs).",
+      "Com a Anthropic, a Ciranda não entende áudio. Adicione uma chave de Escuta (OpenAI, Groq ou ElevenLabs) ou a da voz (ElevenLabs).",
     );
   });
 
@@ -298,9 +298,9 @@ describe("CartaoCerebro: o aviso do áudio sem escuta (decisão 1)", () => {
     expect(avisoAudio()).not.toBeInTheDocument();
   });
 
-  it("sem chave de IA (removida): não aparece, o cartão já diz que a Nina não responde", () => {
+  it("sem chave de IA (removida): não aparece, o cartão já diz que a Ciranda não responde", () => {
     montarCartao([chave("resposta", "anthropic", "removida")]);
-    expect(screen.getByText("A Nina está sem chave de IA")).toBeInTheDocument();
+    expect(screen.getByText("A Ciranda está sem chave de IA")).toBeInTheDocument();
     expect(avisoAudio()).not.toBeInTheDocument();
   });
 });
@@ -331,7 +331,7 @@ describe("lerEscuta: a ordem do servidor (transcrever.server.ts)", () => {
     expect(lerEscuta({ chaves }, true)).toMatchObject({ viaCerebro: false, viaVoz: false, ok: false });
   });
 
-  it("Saúde: Groq recusada e a voz ativa diz 'Ativa · chave da voz', e não que a Nina pede texto", () => {
+  it("Saúde: Groq recusada e a voz ativa diz 'Ativa · chave da voz', e não que a Ciranda pede texto", () => {
     contextoAtual = leitura({ dados: versao() });
     montarSaude(true, [chave("resposta", "anthropic"), chave("transcricao", "groq", "invalida"), chave("voz", "elevenlabs")]);
     const escuta = document.querySelector("[data-peca='escuta']")!;
@@ -358,12 +358,12 @@ describe("lerEscuta: a ordem do servidor (transcrever.server.ts)", () => {
         aoConectar={() => {}}
       />,
     );
-    expect(document.getElementById("cfg-card-escuta")!).toHaveTextContent("Chave inválida · a Nina pede texto");
+    expect(document.getElementById("cfg-card-escuta")!).toHaveTextContent("Chave inválida · a Ciranda pede texto");
   });
 });
 
-describe("Configuração sem escuta: os textos dizem o que a Nina faz (decisão 1; T1 da revisão)", () => {
-  it("o cartão Escuta vazio: a Nina pede texto, e o áudio de novo vai para a equipe", () => {
+describe("Configuração sem escuta: os textos dizem o que a Ciranda faz (decisão 1; T1 da revisão)", () => {
+  it("o cartão Escuta vazio: a Ciranda pede texto, e o áudio de novo vai para a equipe", () => {
     render(
       <CartaoEscuta
         admin
@@ -376,9 +376,9 @@ describe("Configuração sem escuta: os textos dizem o que a Nina faz (decisão 
       />,
     );
     const cartao = document.getElementById("cfg-card-escuta")!;
-    expect(cartao).toHaveTextContent("Sem escuta · a Nina pede texto");
+    expect(cartao).toHaveTextContent("Sem escuta · a Ciranda pede texto");
     expect(cartao).toHaveTextContent(
-      "Quando um lead manda só áudio, a Nina não entende e pede para ele escrever. Se ele mandar áudio de novo, a conversa vai para a equipe.",
+      "Quando um lead manda só áudio, a Ciranda não entende e pede para ele escrever. Se ele mandar áudio de novo, a conversa vai para a equipe.",
     );
     // a ElevenLabs também entra no cartão Escuta (spec da escuta com a ElevenLabs, T7): uma frase só
     expect(cartao).toHaveTextContent(
@@ -410,7 +410,7 @@ describe("Configuração sem escuta: os textos dizem o que a Nina faz (decisão 
     expect(esc).toMatchObject({ viaVoz: false, cerebroTranscreve: false });
     expect(screen.getByRole("heading", { name: "Não configurada" })).toBeInTheDocument();
     expect(cartao).toHaveTextContent(FRASE_VAZIA);
-    expect(cartao.textContent).not.toMatch(/no cartão Voz da Nina/);
+    expect(cartao.textContent).not.toMatch(/no cartão Voz da Ciranda/);
   });
 
   it.each(["openai", "openrouter"] as const)(
@@ -420,7 +420,7 @@ describe("Configuração sem escuta: os textos dizem o que a Nina faz (decisão 
       expect(esc).toMatchObject({ viaCerebro: false, viaVoz: false, cerebroTranscreve: true });
       expect(screen.getByRole("heading", { name: "Não configurada" })).toBeInTheDocument();
       expect(cartao).toHaveTextContent(FRASE_VAZIA);
-      expect(cartao.textContent).not.toMatch(/no cartão Voz da Nina/);
+      expect(cartao.textContent).not.toMatch(/no cartão Voz da Ciranda/);
     },
   );
 
@@ -430,14 +430,14 @@ describe("Configuração sem escuta: os textos dizem o que a Nina faz (decisão 
     const saude = screen.getByTestId("cfg-saude");
     expect(document.querySelector("[data-peca='escuta']")).toHaveAttribute(
       "aria-label",
-      "Escuta, Áudios em texto: Não configurada · a Nina pede texto. Ver os detalhes.",
+      "Escuta, Áudios em texto: Não configurada · a Ciranda pede texto. Ver os detalhes.",
     );
     expect(saude.textContent).not.toMatch(/vão para a equipe/);
     // atendendo, sem escuta: a frase do topo
     const chaves = [chave("resposta", "anthropic")];
     const w = { ...lerWhats(null), prov: provDe("zapi"), situacao: "conectada" as const, ok: true };
     const { sub } = textosSaude({ w, cer: lerCerebro({ chaves }, true), esc: lerEscuta({ chaves }, true), teste: SEM_TESTE });
-    expect(sub).toContain("Os áudios ainda não viram texto: a Nina pede para o lead escrever.");
+    expect(sub).toContain("Os áudios ainda não viram texto: a Ciranda pede para o lead escrever.");
   });
 });
 
@@ -500,15 +500,15 @@ describe("EtapaCerebro: o aviso do áudio sem escuta (decisão 1)", () => {
     const cerebro = { provedor: "anthropic" as const, modelo: "claude-haiku-5-5", ultimos4: "wxyz" };
     gravarEstadoOnboarding({ ...ESTADO_INICIAL, etapa: "cerebro", cerebro });
     montarEtapa();
-    expect(screen.getByText("A Nina já tem cérebro.")).toBeInTheDocument();
+    expect(screen.getByText("A Ciranda já tem cérebro.")).toBeInTheDocument();
     // no bloco do resultado (o "Próximo" e o "Trocar chave" ficam nele)
-    const resultado = screen.getByText("A Nina já tem cérebro.").parentElement!;
+    const resultado = screen.getByText("A Ciranda já tem cérebro.").parentElement!;
     expect(within(resultado).getByText(AVISO_ANTHROPIC_SEM_ESCUTA)).toBeInTheDocument();
     cleanup();
     window.sessionStorage.clear();
     gravarEstadoOnboarding({ ...ESTADO_INICIAL, etapa: "cerebro", cerebro, voz: { ultimos4: "VOZ1", pulou: false } });
     montarEtapa();
-    expect(screen.getByText("A Nina já tem cérebro.")).toBeInTheDocument();
+    expect(screen.getByText("A Ciranda já tem cérebro.")).toBeInTheDocument();
     expect(avisoAudio()).not.toBeInTheDocument();
   });
 
@@ -534,7 +534,7 @@ describe("EtapaCerebro: o aviso do áudio sem escuta (decisão 1)", () => {
     const cerebro = { provedor: "anthropic" as const, modelo: "claude-haiku-5-5", ultimos4: "wxyz" };
     gravarEstadoOnboarding({ ...ESTADO_INICIAL, etapa: "cerebro", cerebro });
     const { anunciar } = montarEtapa();
-    expect(anunciar).toHaveBeenCalledWith(expect.stringMatching(/^Chave aceita\. .*Com a Anthropic, a Nina não entende áudio\./));
+    expect(anunciar).toHaveBeenCalledWith(expect.stringMatching(/^Chave aceita\. .*Com a Anthropic, a Ciranda não entende áudio\./));
     expect(anunciar.mock.calls.at(-1)![0]).toContain(AVISO_ANTHROPIC_SEM_ESCUTA);
     cleanup();
     window.sessionStorage.clear();
@@ -547,7 +547,7 @@ describe("EtapaCerebro: o aviso do áudio sem escuta (decisão 1)", () => {
   it("voltou já validada na OpenAI: não aparece", () => {
     gravarEstadoOnboarding({ ...ESTADO_INICIAL, etapa: "cerebro", cerebro: { provedor: "openai", modelo: "gpt-6-luna", ultimos4: "wxyz" } });
     montarEtapa();
-    expect(screen.getByText("A Nina já tem cérebro.")).toBeInTheDocument();
+    expect(screen.getByText("A Ciranda já tem cérebro.")).toBeInTheDocument();
     expect(avisoAudio()).not.toBeInTheDocument();
   });
 });

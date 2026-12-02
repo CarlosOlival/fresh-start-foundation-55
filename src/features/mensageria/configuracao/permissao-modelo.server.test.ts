@@ -372,7 +372,7 @@ describe("pedidoDeLigacao (o cartão)", () => {
     });
   });
 
-  it("o modelo sumiu da Meta (apagado no Gerenciador): sem_modelo, e a Nina o esquece", async () => {
+  it("o modelo sumiu da Meta (apagado no Gerenciador): sem_modelo, e a Ciranda o esquece", async () => {
     comPermissao({ modelo: gravado() });
     const { fetch } = rede({ [LER]: { status: 404, corpo: { error: { code: 803 } } } });
     const r = await pedidoDeLigacaoLogica(CTX, { fetch, agoraMs: AGORA });
@@ -474,7 +474,7 @@ describe("salvarTextoDoPedido", () => {
     expect(chamadas.map((c) => c.chave)).toEqual([LER]);
   });
 
-  it("a Meta recusa a edição pelo limite (2388039, uma edição fora da Nina): o texto fica, com o aviso", async () => {
+  it("a Meta recusa a edição pelo limite (2388039, uma edição fora da Ciranda): o texto fica, com o aviso", async () => {
     comPermissao({ modelo: gravado() });
     const { fetch } = rede({
       [LER]: modeloMeta(),
@@ -697,7 +697,7 @@ describe("revisão do Sol, PR #40", () => {
     }
   });
 
-  it("achado 4: o modelo gravado mudado fora da Nina (com variável) não serve: incompativel", async () => {
+  it("achado 4: o modelo gravado mudado fora da Ciranda (com variável) não serve: incompativel", async () => {
     comPermissao({ modelo: gravado() });
     const { fetch } = rede({
       [LER]: modeloMeta({
@@ -732,7 +732,7 @@ describe("revisão do Sol, PR #40", () => {
     });
   });
 
-  it("achado 5: desativado, a Nina cria outro com o texto novo e nunca edita o desativado", async () => {
+  it("achado 5: desativado, a Ciranda cria outro com o texto novo e nunca edita o desativado", async () => {
     comPermissao({ texto: "Texto novo", modelo: gravado() });
     const { fetch, chamadas } = rede({
       [LER]: modeloMeta({ status: "DISABLED" }),
@@ -1100,7 +1100,7 @@ describe("4ª conferência do Sol, PR #40", () => {
     comPermissao({ modelo: gravado({ nome: "pedido_permissao_ligacao_2" }) });
     let leitura = rede({ [LER]: { status: 404, corpo: { error: { code: 803 } } } });
     await pedidoDeLigacaoLogica(CTX, { fetch: leitura.fetch, agoraMs: AGORA });
-    // a conexão passa para a conta B, e a Nina cria lá
+    // a conexão passa para a conta B, e a Ciranda cria lá
     falso.parametros = { ...falso.parametros, wabaId: WABA_B };
     leitura = rede({
       [NUMEROS_B]: { status: 200, corpo: { data: [{ id: PHONE }] } },

@@ -55,7 +55,7 @@ export function linhaDoContato(
   );
 }
 
-/** A Nina pode atender esta conversa (a nina_atende): o modo desligado, ou o contato na lista. */
+/** A Ciranda pode atender esta conversa (a nina_atende): o modo desligado, ou o contato na lista. */
 export function ninaAtendeNoExemplo(
   estado: Pick<EstadoBase, "modoTeste" | "contatos" | "conversas">,
   conversaId: string,

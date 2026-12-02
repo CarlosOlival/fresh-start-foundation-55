@@ -1,5 +1,5 @@
 /* =============================================================================
-   5 · Preparando (E6): centralizado e calmo, a Nina no meio, um passo grande por vez e
+   5 · Preparando (E6): centralizado e calmo, a Ciranda no meio, um passo grande por vez e
    um fio curto de cinco nós (o `.prep*` e as `.conta-voo` do F-Final.dc.html).
    Curvas do F trocadas pelos tokens: --e-trav → --sb-ease-travessia, --e-out → --via-ease-out,
    --e-mola → --via-ease-spring.
@@ -134,7 +134,7 @@
   pointer-events: none;
 }
 
-/* mesma escala do "Oi! Eu sou a Nina." do despertar (o `.titulo` de Despertar.module.css) */
+/* mesma escala do "Oi! Eu sou a Ciranda." do despertar (o `.titulo` de Despertar.module.css) */
 .falaT {
   margin: 0;
   color: var(--sb-tinta);
@@ -244,7 +244,7 @@
   display: block;
 }
 
-/* a Nina puxa o fio: cada nó solta a sua conta, que vai até ela */
+/* a Ciranda puxa o fio: cada nó solta a sua conta, que vai até ela */
 .no[data-solto] .ponto {
   background: var(--sb-branco);
   box-shadow:
@@ -271,7 +271,7 @@
   letter-spacing: 0.01em;
 }
 
-/* as contas do fio voltando para a Nina */
+/* as contas do fio voltando para a Ciranda */
 .contaVoo {
   position: fixed;
   z-index: 81;

@@ -46,8 +46,8 @@ function textoCurto(n: number): string {
 
 /**
  * O indicador do modo teste (spec, seção 5, e a decisão do Alexandre de 29/11):
- * com o modo ligado, uma pílula pequena perto do nome da Nina, em toda tela, para quem ligou o modo
- * entender por que a Nina não responde todo mundo. O admin vai por ela ao cartão da Configuração; o
+ * com o modo ligado, uma pílula pequena perto do nome da Ciranda, em toda tela, para quem ligou o modo
+ * entender por que a Ciranda não responde todo mundo. O admin vai por ela ao cartão da Configuração; o
  * atendente só lê (a Configuração é do admin). Desligado, carregando ou com a leitura falhando: nada.
  */
 export function IndicadorModoTeste({ papel, lugar }: { papel: Papel; lugar: "menu" | "topo" }) {
@@ -57,7 +57,7 @@ export function IndicadorModoTeste({ papel, lugar }: { papel: Papel; lugar: "men
 
 /**
  * O mesmo indicador no cabeçalho de uma tela cheia do celular (a gaveta, a etapa expandida do
- * Kanban, a conversa, o painel da Nina, o fluxo da Configuração, o editor do Contexto, a folha do
+ * Kanban, a conversa, o painel da Ciranda, o fluxo da Configuração, o editor do Contexto, a folha do
  * Ligar): elas cobrem o topo, e o indicador tem de estar em toda tela (S5 da revisão da fase B).
  * Sempre o texto curto. `ate`: até onde a tela é cheia ("celular", abaixo de 900 px; "telefone",
  * abaixo de 600 px; "sempre"); acima, o do menu ou do topo continua à vista, e este some. O papel

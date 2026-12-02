@@ -9,7 +9,7 @@ import {
 } from "../roteiro";
 import type { Respostas } from "../estado";
 
-/** Uma linha do chat: fala da Nina, resposta da pessoa ou o cartão do resumo. */
+/** Uma linha do chat: fala da Ciranda, resposta da pessoa ou o cartão do resumo. */
 export interface Mensagem {
   id: number;
   de: "nina" | "eu" | "resumo";
@@ -19,7 +19,7 @@ export interface Mensagem {
 /** A fala de editar mora no roteiro, com as outras falas; continua exportada daqui para quem já a importa. */
 export { FALA_EDITAR };
 
-/** O que a Nina vai dizer em seguida: texto, ou o cartão "Meu jeito de trabalhar". */
+/** O que a Ciranda vai dizer em seguida: texto, ou o cartão "Meu jeito de trabalhar". */
 export type Fala = string | { resumo: true };
 
 function preenchida(respostas: Respostas, campo: CampoContexto): boolean {
@@ -59,13 +59,13 @@ export interface Retomada {
   fim: boolean;
   /** O campo aprendido por último (o destaque do painel). */
   ultimo: CampoContexto | null;
-  /** O que falta a Nina dizer, com a animação de digitando. */
+  /** O que falta a Ciranda dizer, com a animação de digitando. */
   falar: Fala[];
 }
 
 /**
  * Remonta o chat a partir das respostas gravadas (página recarregada no meio da conversa).
- * O histórico vai até a primeira pergunta sem resposta; essa pergunta a Nina volta a digitar.
+ * O histórico vai até a primeira pergunta sem resposta; essa pergunta a Ciranda volta a digitar.
  */
 export function retomarConversa(respostas: Respostas): Retomada {
   let id = 0;

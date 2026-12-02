@@ -24,7 +24,7 @@ async function falha(sql: string, params: unknown[] = []): Promise<string> {
 describe.skipIf(!temEstrutura)("banco: ligar com um agente", { timeout: TEMPO_TESTE }, () => {
   it("o agente nasce Receptivo; o Ativo não pode atender, e o que atende não vira Ativo", async () => {
     const [nina] = await t.sql(
-      `insert into public.ligacao_agentes (nome, atende) values ('Nina', true) returning id, uso`,
+      `insert into public.ligacao_agentes (nome, atende) values ('Ciranda', true) returning id, uso`,
     );
     expect(nina.uso).toBe("receber");
     const [ativo] = await t.sql(
@@ -177,7 +177,7 @@ describe("banco: a saída com o objetivo e os limites da conta", { timeout: TEMP
     // outro agente com uma ligação em andamento: a conta já está no limite de simultâneas
     const [{ id: outro }] = await t.sql(
       `insert into public.ligacao_agentes (nome, atende, duracao_max_s, id_externo)
-       values ('Nina', true, 600, 'agent_nina') returning id`,
+       values ('Ciranda', true, 600, 'agent_nina') returning id`,
     );
     const primeira = await iniciar(await conversa(), outro, null);
     expect(primeira.permitida).toBe(true);
@@ -243,7 +243,7 @@ describe("banco: as corridas da ligação com o agente", { timeout: TEMPO_TESTE 
     await t.sql(`update public.configuracao set ligacoes_simultaneas = 1 where id = 1`);
     expect((await iniciar(await conversa(), ag, null)).permitida).toBe(true);
     const [{ id: nina }] = await t.sql(
-      `insert into public.ligacao_agentes (nome, atende, id_externo) values ('Nina', true, 'agent_n') returning id`,
+      `insert into public.ligacao_agentes (nome, atende, id_externo) values ('Ciranda', true, 'agent_n') returning id`,
     );
     const recusada = await entrada(cx, "5511900000501", "conv_ent_1", nina, true);
     expect(recusada).toMatchObject({ permitida: false, motivo: "limite_simultaneas" });
@@ -258,7 +258,7 @@ describe("banco: as corridas da ligação com o agente", { timeout: TEMPO_TESTE 
     if (!(await temCorridas())) ctx.skip();
     const { ag, conversa } = await cenario();
     const [{ id: nina }] = await t.sql(
-      `insert into public.ligacao_agentes (nome, atende, id_externo) values ('Nina', true, 'agent_n2') returning id`,
+      `insert into public.ligacao_agentes (nome, atende, id_externo) values ('Ciranda', true, 'agent_n2') returning id`,
     );
     expect(await soltar(nina)).toEqual({ motivo: "atende", id_externo: null });
     const r = await iniciar(await conversa(), ag, null);

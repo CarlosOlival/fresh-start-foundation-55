@@ -75,7 +75,7 @@ describe("carregarHistorico", () => {
     expect(h.some((m) => m.id.startsWith("n"))).toBe(false);
   });
 
-  it("resposta da Nina depois da rodada fica antes das entradas dela; entrada de outra rodada depois, não", async () => {
+  it("resposta da Ciranda depois da rodada fica antes das entradas dela; entrada de outra rodada depois, não", async () => {
     banco.tabelas["mensagens"] = [
       msg("velha", 0),
       msg("r1_entrada", 1, { rodada_id: "r1" }),
@@ -139,7 +139,7 @@ describe("carregarHistorico", () => {
   });
 
   // o lead escreveu enquanto a rodada anterior rodava; a resposta daquela rodada saiu depois, e o
-  // histórico terminava na Nina ("[sem mensagem nova do lead]")
+  // histórico terminava na Ciranda ("[sem mensagem nova do lead]")
   it("a entrada que chegou durante a rodada anterior fecha o histórico, e o marcador não entra", async () => {
     banco.tabelas["mensagens"] = [
       msg("ok", 0, { rodada_id: "r0" }),
@@ -271,7 +271,7 @@ describe("carregarHistorico", () => {
   });
 
   it("entradasDaRodadaPorUltimo: as entradas que a equipe já respondeu ficam no lugar", () => {
-    // a conversa devolvida à Nina: a rodada nova traz as entradas do tempo com a equipe
+    // a conversa devolvida à Ciranda: a rodada nova traz as entradas do tempo com a equipe
     const l = [
       { id: "a", direcao: "entrada", rodada_id: "r1", origem: "lead" },
       { id: "b", direcao: "saida", rodada_id: null, origem: "humano_tela" },
@@ -411,7 +411,7 @@ describe("carregarHistorico", () => {
     });
 
     // 6ª revisão do Sol 6.2, achado 3: o aceite atrasado, com uma saída da equipe no meio (a conversa
-    // devolvida à Nina), ficava antes do corte e, por isso, antes da fala pendente
+    // devolvida à Ciranda), ficava antes do corte e, por isso, antes da fala pendente
     it("o aceite atrasado com uma saída da equipe no meio fica depois da fala, no fim", async () => {
       banco.tabelas["mensagens"] = [
         msg("aceite", 0, {
@@ -446,7 +446,7 @@ describe("carregarHistorico", () => {
 // congelada em __testes__/historico-da-main.ts (o carregarHistorico da 88538dd); a pura da main
 // recebia o começo da rodada como corte, e aqui o criado_em dela, que é o mesmo instante
 describe("carregarHistorico igual à main na conversa comum", () => {
-  /** n mensagens já respondidas: o lead (ra<i>) e a Nina, alternadas, a partir do minuto `de`. */
+  /** n mensagens já respondidas: o lead (ra<i>) e a Ciranda, alternadas, a partir do minuto `de`. */
   function anteriores(n: number, de = 0) {
     const rodadas = [] as Record<string, unknown>[];
     const mensagens = Array.from({ length: n }, (_, i) => {
@@ -707,7 +707,7 @@ describe("neutralizar e o falso [equipe]", () => {
 });
 
 describe("revisão final", () => {
-  it("bolha da Nina que falhou não entra no histórico; entrada continua", async () => {
+  it("bolha da Ciranda que falhou não entra no histórico; entrada continua", async () => {
     banco.tabelas["mensagens"] = [
       msg("lead", 1),
       msg("nina_ok", 2, { direcao: "saida", origem: "nina", status: "enviada" }),
@@ -763,7 +763,7 @@ describe("revisão final", () => {
   });
 });
 
-describe("áudio da Nina (a voz)", () => {
+describe("áudio da Ciranda (a voz)", () => {
   it("entra como o texto falado, sem [áudio]; o da equipe e o do lead continuam marcados", async () => {
     const audio = (id: string, minuto: number, extra: Record<string, unknown>) =>
       msg(id, minuto, {
@@ -803,7 +803,7 @@ describe("áudio da Nina (a voz)", () => {
       role: "assistant",
       content: [{ type: "text", text: "[equipe] [áudio] oi" }],
     });
-    // áudio da Nina sem texto falado não entra
+    // áudio da Ciranda sem texto falado não entra
     expect(JSON.stringify(r)).not.toContain("[áudio sem transcrição]");
     expect(midia.baixarArquivo).not.toHaveBeenCalled();
   });
@@ -953,7 +953,7 @@ describe("o pedido de permissão para ligar e a resposta do lead (tipo permissao
     );
   });
 
-  it("no histórico, o pedido é da equipe (e não fala da Nina) e a resposta é do lead", async () => {
+  it("no histórico, o pedido é da equipe (e não fala da Ciranda) e a resposta é do lead", async () => {
     const r = await montarHistorico([msg("oi", 0), pedido, resposta] as never);
     expect(r[1]).toEqual({
       role: "assistant",
@@ -993,7 +993,7 @@ describe("rodada pura de retorno e de lembrete (spec, S 4.6)", () => {
         rodada_id: "r0",
         momento: "2026-11-18T19:09:20Z",
       }),
-      // já estava no banco quando a rodada nasceu e não arma a Nina (a resposta ao pedido de
+      // já estava no banco quando a rodada nasceu e não arma a Ciranda (a resposta ao pedido de
       // permissão): a rodada pura não a liga, mas a lê
       msg("solta_antes", 0, {
         rodada_id: null,
@@ -1058,7 +1058,7 @@ describe("rodada pura de retorno e de lembrete (spec, S 4.6)", () => {
     );
   });
 
-  it("o histórico que termina na Nina fecha com o marcador próprio no lugar do de sempre", async () => {
+  it("o histórico que termina na Ciranda fecha com o marcador próprio no lugar do de sempre", async () => {
     const h = [
       msg("lead", 0),
       msg("nina", 1, { direcao: "saida", origem: "nina", rodada_id: "r0" }),

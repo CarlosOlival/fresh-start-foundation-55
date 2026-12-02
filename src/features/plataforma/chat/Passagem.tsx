@@ -36,7 +36,7 @@ function textoDeOnde(evento: EventoPassagem, nomeDe: string | undefined): string
     case "celular":
       return `${ao}Antes, respondida pelo celular da empresa.`;
     default:
-      return `${ao}A Nina saiu da conversa.`;
+      return `${ao}A Ciranda saiu da conversa.`;
   }
 }
 
@@ -79,13 +79,13 @@ export function Passagem({ evento, nome, iniciais, nomeDe, iniciaisDe, className
       const motivo = evento.motivo ?? "nina_passou";
       falha = MOTIVOS_FALHA.includes(motivo);
       texto = MOTIVO_CURTO[motivo];
-      frase = `A Nina passou para um humano${as}. Motivo: ${MOTIVO_LONGO[motivo]}.`;
+      frase = `A Ciranda passou para um humano${as}. Motivo: ${MOTIVO_LONGO[motivo]}.`;
       para = esperando;
       break;
     }
     case "celular":
       texto = "Respondida pelo celular";
-      frase = `A conversa foi respondida pelo celular da empresa${as}. A Nina saiu da conversa.`;
+      frase = `A conversa foi respondida pelo celular da empresa${as}. A Ciranda saiu da conversa.`;
       para = celular;
       break;
     case "assumiu":
@@ -101,8 +101,8 @@ export function Passagem({ evento, nome, iniciais, nomeDe, iniciaisDe, className
               : nina;
       break;
     default:
-      texto = `${nome} devolveu para a Nina`;
-      frase = `${nome} devolveu para a Nina${as}. A Nina voltou a atender.`;
+      texto = `${nome} devolveu para a Ciranda`;
+      frase = `${nome} devolveu para a Ciranda${as}. A Ciranda voltou a atender.`;
       de = membro(iniciais);
       para = nina;
   }

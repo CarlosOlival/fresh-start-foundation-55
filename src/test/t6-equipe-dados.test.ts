@@ -54,8 +54,8 @@ describe("filaDaEquipe", () => {
     const fila = filaDaEquipe(estadoDe("admin"), AGORA);
     expect(fila.map((i) => [i.nome, i.motivo, tempoNaFila(i.esperaS), i.longa])).toEqual([
       ["Thiago Nunes", "Sem crédito de IA", "38 min", true],
-      ["Rafael Albuquerque", "A Nina pediu ajuda", "24 min", true],
-      ["Ricardo Menezes", "A Nina pediu ajuda", "13 min", true],
+      ["Rafael Albuquerque", "A Ciranda pediu ajuda", "24 min", true],
+      ["Ricardo Menezes", "A Ciranda pediu ajuda", "13 min", true],
       ["Juliana Prado", "Sem crédito de IA", "4 min", false],
     ]);
   });
@@ -143,7 +143,7 @@ describe("conversasDoMembro", () => {
   it("devolve todas as conversas (o corte em 5 é da tela)", () => {
     const base = estadoDe("admin");
     const tem = new Set(conversasDoMembro(base, IDS.marina).map((c) => c.conversaId));
-    // Mais 4 conversas de outras pessoas (ou da Nina) passam para a Marina: 3 + 4 = 7.
+    // Mais 4 conversas de outras pessoas (ou da Ciranda) passam para a Marina: 3 + 4 = 7.
     const outras = base.conversas.filter((c) => !tem.has(c.id)).slice(0, 4);
     expect(outras).toHaveLength(4);
     const ids = new Set(outras.map((c) => c.id));

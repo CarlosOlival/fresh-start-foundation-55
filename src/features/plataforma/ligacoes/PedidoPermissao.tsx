@@ -43,7 +43,7 @@ export const ROTULO_MODELO: Record<ModeloPedidoTela["estado"], { rotulo: string;
     recusado: { rotulo: "Recusado pela Meta", tom: "erro" },
     pausado: { rotulo: "Pausado pela Meta", tom: "atencao" },
     desativado: { rotulo: "Desativado pela Meta", tom: "erro" },
-    incompativel: { rotulo: "Mudado fora da Nina", tom: "atencao" },
+    incompativel: { rotulo: "Mudado fora da Ciranda", tom: "atencao" },
     nao_conferido: { rotulo: "Não deu para conferir", tom: "atencao" },
   };
 
@@ -72,7 +72,7 @@ export function explicacaoDoModelo(m: ModeloPedidoTela, desatualizado = false): 
         ? "A Meta desativou o modelo de vez, e ele não sai mais nem se edita. Para criar outro, mude o texto padrão e salve: a Meta recusa um modelo novo com o mesmo texto."
         : "A Meta desativou o modelo de vez, e ele não sai mais nem se edita. Crie outro modelo com o texto atual: a Meta analisa em até 24 h.";
     case "incompativel":
-      return "Alguém mudou o modelo no Gerenciador do WhatsApp (com variável, cabeçalho, rodapé ou botão), e a Nina não consegue mandá-lo como está. Crie outro modelo com o texto atual: a Meta analisa em até 24 h.";
+      return "Alguém mudou o modelo no Gerenciador do WhatsApp (com variável, cabeçalho, rodapé ou botão), e a Ciranda não consegue mandá-lo como está. Crie outro modelo com o texto atual: a Meta analisa em até 24 h.";
     default:
       return "Não deu para ler o modelo na Meta agora. Confira de novo em alguns minutos.";
   }
@@ -188,7 +188,7 @@ export function PedidoPermissao({ avisar }: Props) {
               <span className={l.lgPedidoDica}>
                 <span>
                   {pedido.doProduto && rascunho === null
-                    ? "O texto que vem com a Nina. Salvar um texto novo manda o modelo de novo para a análise da Meta."
+                    ? "O texto que vem com a Ciranda. Salvar um texto novo manda o modelo de novo para a análise da Meta."
                     : "Salvar vale na hora dentro das 24 h e manda o modelo de novo para a análise da Meta."}
                 </span>
                 <span className={l.lgPedidoConta}>
@@ -251,7 +251,7 @@ function Modelo({
   const m = pedido.modelo;
   const r = ROTULO_MODELO[m.estado];
   // o botão do modelo: criar (sem modelo), criar outro (o desativado com outro texto e o mudado fora
-  // da Nina: a Meta não os edita, achados 4 e 5), ou mandar o texto atual (o modelo ficou com o
+  // da Ciranda: a Meta não os edita, achados 4 e 5), ou mandar o texto atual (o modelo ficou com o
   // anterior)
   const outro =
     m.estado === "incompativel" || (m.estado === "desativado" && pedido.modeloDesatualizado);

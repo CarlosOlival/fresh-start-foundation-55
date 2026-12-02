@@ -1,4 +1,4 @@
--- nina_edge_motor (a Nina na edge, PR 2; docs/spec-nina-na-edge.md, seção 3, "Motor: única
+-- nina_edge_motor (a Ciranda na edge, PR 2; docs/spec-nina-na-edge.md, seção 3, "Motor: única
 -- migration"). O toque do motor passa a poder ir para a função nina-worker do Supabase da própria
 -- cópia (https://<ref>.supabase.co/functions/v1/nina-worker), e a versão antiga do site, depois que
 -- a edge foi registrada, não consegue mais devolver o motor ao site.

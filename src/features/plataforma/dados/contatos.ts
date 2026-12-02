@@ -442,7 +442,7 @@ function usePerfilBanco(contatoId: string): LeituraPerfil {
       mensagens: juntarMensagens(mensagens.dados, extras.dados?.midias, extras.dados?.primeiraDoLead ? [extras.dados.primeiraDoLead] : []),
       historico: historico.dados ?? [],
       eventos: (eventos.dados ?? []).map(paraEventoContato),
-      // O banco não tem o "digitando" da Nina: o "ao vivo" sai das mensagens dos últimos 5 minutos.
+      // O banco não tem o "digitando" da Ciranda: o "ao vivo" sai das mensagens dos últimos 5 minutos.
       digitando: [],
       conexao: conexao.dados ?? null,
     };

@@ -49,7 +49,7 @@ import estilos from "./AbaConversa.module.css";
 // A aba Conversa do perfil (task C5 de spec). Segue o comportamento atual do Chat
 // (chat/Conversa.tsx e spec) com as peças de comum/, sem importar de chat/
 // nem de kanban/: as mesmas regras de assumir, devolver, sem conexão e janela de 24 h; a faixa só
-// com outra pessoa atendendo ou com a Nina parada por falha; sem aviso flutuante ao assumir ou
+// com outra pessoa atendendo ou com a Ciranda parada por falha; sem aviso flutuante ao assumir ou
 // devolver (decisão 11): quem enxerga vê a linha de passagem e o leitor de tela ouve a frase.
 
 const s = estilos as Classes<
@@ -82,7 +82,7 @@ const DESTAQUE_MS = 2000;
 
 /* A altura do cartão da conversa (ver o efeito que mede): o espaço que fica livre embaixo dele e o
    mínimo, para janela baixa, em que a página rola.
-   - No celular, a margem deixa livre a bolinha da Nina (fixa a 100 px do pé da tela, com 52 px de
+   - No celular, a margem deixa livre a bolinha da Ciranda (fixa a 100 px do pé da tela, com 52 px de
      altura) e uma folga de 8: a fileira de anexar e enviar não fica atrás dela.
    - Os mínimos cabem a caixa de escrever e umas 2 mensagens: no notebook de 1366 × 768 (uns 640 px
      úteis) e no celular, a caixa ainda aparece sem rolar a página. */
@@ -111,12 +111,12 @@ function iniciaisDoMembro(estado: Pick<EstadoContatos, "membros" | "eu">, id: st
 }
 
 function autorDa(m: Mensagem, estado: EstadoContatos, nomeLead: string, contatoId: string): AutorBolha {
-  // o pedido de permissão para ligar é da equipe (o membro que pediu), mesmo gravado como da Nina
+  // o pedido de permissão para ligar é da equipe (o membro que pediu), mesmo gravado como da Ciranda
   switch (origemVisivel(m)) {
     case "lead":
       return { nome: primeiroNome(nomeLead), nomeCompleto: nomeLead, cor: corDoLead(contatoId) };
     case "nina":
-      return { nome: "Nina" };
+      return { nome: "Ciranda" };
     case "humano_celular":
       return { nome: "Celular da empresa" };
     default: {
@@ -135,7 +135,7 @@ function autorDa(m: Mensagem, estado: EstadoContatos, nomeLead: string, contatoI
    hora. O nome acessível (role="note") traz a frase inteira. */
 
 /* ---------- a linha da conversa ----------
-   As mensagens, as passagens do bastão e as mudanças de etapa por pessoa ou pela Nina, na ordem do
+   As mensagens, as passagens do bastão e as mudanças de etapa por pessoa ou pela Ciranda, na ordem do
    tempo: a regra de linhaDaConversa (exemplo/regras), com as passagens do banco (que têm também o
    "voltou para a fila"). */
 
@@ -152,7 +152,7 @@ const tempoDe = (iso: string) => {
 
 /** Com mensagens mais antigas por carregar, as passagens e as etapas de antes da mais antiga carregada
     ficam para depois (comum/linhaDoTempo, a mesma regra do Chat e da gaveta do Kanban). As linhas dos
-    retornos (`linhasDosRetornos`) entram encaixadas na rodada da Nina que fez o fato (`ancorar`), só
+    retornos (`linhasDosRetornos`) entram encaixadas na rodada da Ciranda que fez o fato (`ancorar`), só
     como linhas: a faixa e o "Cancelar" são do Chat e do cartão do perfil. */
 export function linhaDaConversaContato(
   estado: EstadoContatos,
@@ -192,7 +192,7 @@ function textoDeOnde(evento: EventoContato, nomeDe: string | undefined): string 
     case "celular":
       return `${ao}Antes, respondida pelo celular da empresa.`;
     default:
-      return `${ao}A Nina saiu da conversa.`;
+      return `${ao}A Ciranda saiu da conversa.`;
   }
 }
 
@@ -238,13 +238,13 @@ function LinhaPassagem({
       const motivo = evento.motivo ?? "nina_passou";
       falha = MOTIVOS_FALHA.includes(motivo);
       texto = MOTIVO_CURTO[motivo];
-      frase = `A Nina passou para um humano${as}. Motivo: ${MOTIVO_LONGO[motivo]}.`;
+      frase = `A Ciranda passou para um humano${as}. Motivo: ${MOTIVO_LONGO[motivo]}.`;
       para = esperando;
       break;
     }
     case "celular":
       texto = "Respondida pelo celular";
-      frase = `A conversa foi respondida pelo celular da empresa${as}. A Nina saiu da conversa.`;
+      frase = `A conversa foi respondida pelo celular da empresa${as}. A Ciranda saiu da conversa.`;
       para = celular;
       break;
     case "assumiu":
@@ -269,8 +269,8 @@ function LinhaPassagem({
       break;
     }
     default:
-      texto = `${nome} devolveu para a Nina`;
-      frase = `${nome} devolveu para a Nina${as}. A Nina voltou a atender.`;
+      texto = `${nome} devolveu para a Ciranda`;
+      frase = `${nome} devolveu para a Ciranda${as}. A Ciranda voltou a atender.`;
       de = membro(sigla);
       para = nina;
   }
@@ -300,7 +300,7 @@ function LinhaPassagem({
 
 /**
  * A conversa do contato no perfil: no alto, quem atende e a ação (Assumir, "Assumir de <nome>" ou
- * "Devolver para a Nina"); embaixo, um cartão branco com as mensagens, que rolam por dentro e abrem
+ * "Devolver para a Ciranda"); embaixo, um cartão branco com as mensagens, que rolam por dentro e abrem
  * no fim, e a caixa de escrever sempre à vista. Abrir a aba marca a conversa como lida.
  */
 export function AbaConversa({ contatoId, agora, mensagemAlvo, focarCaixa, avisar }: Props) {
@@ -485,14 +485,14 @@ export function AbaConversa({ contatoId, agora, mensagemAlvo, focarCaixa, avisar
     focarCampo();
   };
 
-  // "Devolver para a Nina" só aparece com a conversa com você. O Chat só pede confirmação ao devolver
+  // "Devolver para a Ciranda" só aparece com a conversa com você. O Chat só pede confirmação ao devolver
   // uma conversa parada por falha (esperando a equipe); aqui, esperando, a ação é Assumir, então
   // devolver é direto.
   const devolver = async () => {
     if (!comigo) return;
     const r = await acoes.devolverParaNina(conversaId);
     if (!vivo.current || recusa(r)) return;
-    setAnuncio(`A Nina voltou a atender ${primeiro}.`);
+    setAnuncio(`A Ciranda voltou a atender ${primeiro}.`);
     focarCampo();
   };
 
@@ -529,14 +529,14 @@ export function AbaConversa({ contatoId, agora, mensagemAlvo, focarCaixa, avisar
         ? bloqueioAcao.tipo
         : null;
 
-  // A faixa só em 2 casos: a Nina parada por falha e outra pessoa atendendo.
+  // A faixa só em 2 casos: a Ciranda parada por falha e outra pessoa atendendo.
   let faixa: FaixaCaixa | null = null;
   const motivo = conversa.motivo_humano;
   if ((selo === "falha" || selo === "aguardando") && motivo && MOTIVOS_FALHA.includes(motivo)) {
     const c = MOTIVO_CURTO[motivo];
     faixa = {
       tom: "falha",
-      texto: `A Nina parou: ${c.charAt(0).toLowerCase()}${c.slice(1)}. Ao responder, você assume a conversa.`,
+      texto: `A Ciranda parou: ${c.charAt(0).toLowerCase()}${c.slice(1)}. Ao responder, você assume a conversa.`,
     };
   } else if (comOutro) {
     // Responder sem assumir mantém quem estava com a conversa; para ficar com ela, é o "Assumir de…".
@@ -552,7 +552,7 @@ export function AbaConversa({ contatoId, agora, mensagemAlvo, focarCaixa, avisar
   if (comigo) {
     acao = (
       <Botao variante="contorno" tamanho="compacto" icone={<NinaSimbolo tamanho={16} decorativo />} data-via-event="devolver_para_nina" onClick={devolver}>
-        Devolver para a Nina
+        Devolver para a Ciranda
       </Botao>
     );
   } else {
@@ -638,7 +638,7 @@ export function AbaConversa({ contatoId, agora, mensagemAlvo, focarCaixa, avisar
       chaveAnterior = null;
       const h = item.historico;
       const para = estado.etapas.find((e) => e.id === h.para_etapa_id);
-      const quemMoveu = h.ator === "nina" ? "A Nina" : nomeDoMembro(estado, h.membro_id) || "Alguém da equipe";
+      const quemMoveu = h.ator === "nina" ? "A Ciranda" : nomeDoMembro(estado, h.membro_id) || "Alguém da equipe";
       itens.push(
         <EventoConversa key={item.id} texto={`${quemMoveu} moveu para ${para?.nome ?? "outra etapa"}`} momento={h.criado_em} />,
       );
@@ -724,7 +724,7 @@ export function AbaConversa({ contatoId, agora, mensagemAlvo, focarCaixa, avisar
             {digitando ? (
               <p className={s.acDigita}>
                 <NinaSimbolo tamanho={16} estado="fala" digitando decorativo />
-                <span>A Nina está digitando…</span>
+                <span>A Ciranda está digitando…</span>
               </p>
             ) : null}
           </div>

@@ -229,7 +229,7 @@
   padding-top: 8px;
 }
 
-/* "Nina digitando…": na mesma linha de uma mensagem da Nina (a da Bolha): à direita, a bolinha dela
+/* "Ciranda digitando…": na mesma linha de uma mensagem da Ciranda (a da Bolha): à direita, a bolinha dela
    de 36 px (ou só o espaço, quando continua o grupo dela), 12 px de folga e o balão azul-claro com os
    3 pontos. Sem o nome em cima. */
 .cvDigita {
@@ -345,7 +345,7 @@
   box-shadow: var(--sb-anel);
 }
 
-/* ---------- o diálogo "Devolver para a Nina mesmo assim?" ---------- */
+/* ---------- o diálogo "Devolver para a Ciranda mesmo assim?" ---------- */
 
 /* No body (portal), por cima do app inteiro, como o diálogo de apagar da ficha. */
 .cvVeu {

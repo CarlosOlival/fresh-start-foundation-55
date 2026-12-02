@@ -16,7 +16,7 @@ import { ProvedorPapel, type Papel } from "@/features/plataforma/papel";
 import { AGORA_TESTE, emBrasilia, lembreteDeTeste, retornoDeTeste } from "./retornos-fabrica";
 import { ESPERA_RETORNOS_MS } from "@/features/plataforma/dados/retornos";
 
-// Retornos da Nina na conversa do Chat (spec; mockup, quadros 1 a 16): a faixa sobre
+// Retornos da Ciranda na conversa do Chat (spec; mockup, quadros 1 a 16): a faixa sobre
 // a caixa, as linhas do histórico e o cancelar. A Conversa roda no modo exemplo, com os retornos postos
 // no estado (`ajustar`), o relógio fixo na quarta 18/11/2026 16:10 e o cancelar trocado por um dublê
 // (a ação de verdade é testada em rt4). O lembrete nunca tem faixa no Chat.
@@ -137,15 +137,15 @@ describe("quadro 1: retorno marcado", () => {
     );
   });
 
-  it("a linha 'A Nina marcou um retorno para qui, 19/11, às 09:00 · 16:09' entra no histórico", () => {
+  it("a linha 'A Ciranda marcou um retorno para qui, 19/11, às 09:00 · 16:09' entra no histórico", () => {
     montar("fernando", { retornos: [retornoDeTeste()] });
-    const l = linhaDoLog("A Nina marcou um retorno para")!;
-    expect(l).toHaveTextContent("A Nina marcou um retorno para qui, 19/11, às 09:00 · 16:09");
+    const l = linhaDoLog("A Ciranda marcou um retorno para")!;
+    expect(l).toHaveTextContent("A Ciranda marcou um retorno para qui, 19/11, às 09:00 · 16:09");
     expect(within(l).getByText("qui, 19/11, às 09:00").tagName).toBe("B");
     expect(l).not.toHaveAttribute("data-tom");
   });
 
-  it("a Nina marcou durante a conversa: a linha fica depois da bolha dela (a rodada de origem)", () => {
+  it("a Ciranda marcou durante a conversa: a linha fica depois da bolha dela (a rodada de origem)", () => {
     const conversa = idConversa("fernando");
     const ancorar = (e: EstadoBase) =>
       ({
@@ -182,7 +182,7 @@ describe("quadro 1: retorno marcado", () => {
       ],
     });
     const bolha = screen.getByText("Combinado, Carla! Te chamo amanhã, quinta, às 9h.");
-    const linha = linhaDoLog("A Nina marcou um retorno")!;
+    const linha = linhaDoLog("A Ciranda marcou um retorno")!;
     expect(bolha.compareDocumentPosition(linha) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });
@@ -236,7 +236,7 @@ describe("quadros 2 e 3: na hora marcada e o lembrete", () => {
     resolvido_em: emBrasilia("2026-11-19", "09:00:03"),
   });
 
-  it("o retorno enviado: a faixa some e a linha 'Retorno combinado…' entra, antes da bolha da Nina", () => {
+  it("o retorno enviado: a faixa some e a linha 'Retorno combinado…' entra, antes da bolha da Ciranda", () => {
     const conversa = idConversa("fernando");
     montar("fernando", {
       retornos: [enviado],
@@ -260,8 +260,8 @@ describe("quadros 2 e 3: na hora marcada e o lembrete", () => {
     });
     expect(faixaDom()).toBeNull();
     expect(temFaixa()).toBe(false);
-    const l = linhaDoLog("Retorno combinado: a Nina voltou a falar com o lead")!;
-    expect(l).toHaveTextContent("Retorno combinado: a Nina voltou a falar com o lead · 09:00");
+    const l = linhaDoLog("Retorno combinado: a Ciranda voltou a falar com o lead")!;
+    expect(l).toHaveTextContent("Retorno combinado: a Ciranda voltou a falar com o lead · 09:00");
     const bolha = screen.getByText(/^Bom dia, Carla!/);
     expect(bolha.compareDocumentPosition(l) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
   });
@@ -306,7 +306,7 @@ describe("quadro 4: o lead responde antes da hora", () => {
   });
 });
 
-describe("quadro 5: a Nina remarca", () => {
+describe("quadro 5: a Ciranda remarca", () => {
   const velho = retornoDeTeste({
     id: "velho",
     status: "cancelado",
@@ -326,18 +326,18 @@ describe("quadro 5: a Nina remarca", () => {
     montar("fernando", { retornos: [velho, novo], agora: Date.parse("2026-11-18T16:25:00-03:00") });
     expect(faixaDom()).toHaveTextContent("Retorno marcado para sex, 20/11, 14:00");
     expect(document.querySelectorAll("[data-faixa-retorno]")).toHaveLength(1);
-    expect(linhaDoLog("A Nina marcou um retorno para")).toHaveTextContent(
+    expect(linhaDoLog("A Ciranda marcou um retorno para")).toHaveTextContent(
       "qui, 19/11, às 09:00 · 16:09",
     );
-    expect(linhaDoLog("A Nina remarcou o retorno para")).toHaveTextContent(
+    expect(linhaDoLog("A Ciranda remarcou o retorno para")).toHaveTextContent(
       "sex, 20/11, às 14:00 · 16:20",
     );
     semLinha("cancelou");
   });
 });
 
-describe("quadros 6 e 8: a Nina cancela e a Nina relê e não manda", () => {
-  it("quadro 6: 'A Nina cancelou o retorno de …' e nenhuma faixa", () => {
+describe("quadros 6 e 8: a Ciranda cancela e a Ciranda relê e não manda", () => {
+  it("quadro 6: 'A Ciranda cancelou o retorno de …' e nenhuma faixa", () => {
     montar("fernando", {
       retornos: [
         retornoDeTeste({
@@ -350,12 +350,12 @@ describe("quadros 6 e 8: a Nina cancela e a Nina relê e não manda", () => {
       agora: Date.parse("2026-11-18T17:41:00-03:00"),
     });
     expect(temFaixa()).toBe(false);
-    expect(linhaDoLog("A Nina cancelou")).toHaveTextContent(
-      "A Nina cancelou o retorno de sex, 20/11, às 14:00 · 17:40",
+    expect(linhaDoLog("A Ciranda cancelou")).toHaveTextContent(
+      "A Ciranda cancelou o retorno de sex, 20/11, às 14:00 · 17:40",
     );
   });
 
-  it("quadro 8: dispensado com o porquê da Nina", () => {
+  it("quadro 8: dispensado com o porquê da Ciranda", () => {
     montar("fernando", {
       retornos: [
         retornoDeTeste({
@@ -366,8 +366,8 @@ describe("quadros 6 e 8: a Nina cancela e a Nina relê e não manda", () => {
       ],
       agora: Date.parse("2026-11-19T09:05:00-03:00"),
     });
-    expect(linhaDoLog("A Nina dispensou")).toHaveTextContent(
-      "A Nina dispensou o retorno das 09:00: o lead já fechou pelo site · 09:00",
+    expect(linhaDoLog("A Ciranda dispensou")).toHaveTextContent(
+      "A Ciranda dispensou o retorno das 09:00: o lead já fechou pelo site · 09:00",
     );
     expect(temFaixa()).toBe(false);
   });
@@ -379,14 +379,14 @@ describe("quadros 6 e 8: a Nina cancela e a Nina relê e não manda", () => {
       ],
       agora: Date.parse("2026-11-19T09:05:00-03:00"),
     });
-    expect(linhaDoLog("A Nina releu")).toHaveTextContent(
-      "A Nina releu a conversa e não mandou o retorno das 09:00 · 09:00",
+    expect(linhaDoLog("A Ciranda releu")).toHaveTextContent(
+      "A Ciranda releu a conversa e não mandou o retorno das 09:00 · 09:00",
     );
   });
 });
 
 describe("quadro 9: com a equipe antes da hora", () => {
-  it("faixa dupla: a faixa de hoje, o retorno e a nota 'A Nina só envia se…', sem o motivo", () => {
+  it("faixa dupla: a faixa de hoje, o retorno e a nota 'A Ciranda só envia se…', sem o motivo", () => {
     montar("patricia", { retornos: [retornoDeTeste()] });
     const faixa = faixaDom()!;
     expect(faixa).toHaveAttribute("data-dupla");
@@ -395,7 +395,7 @@ describe("quadro 9: com a equipe antes da hora", () => {
     );
     expect(within(faixa).getByText("Retorno marcado para amanhã, 09:00")).toBeInTheDocument();
     expect(
-      within(faixa).getByText("A Nina só envia se a conversa voltar para ela antes da hora."),
+      within(faixa).getByText("A Ciranda só envia se a conversa voltar para ela antes da hora."),
     ).toBeInTheDocument();
     expect(faixa).not.toHaveTextContent("Retomar a proposta");
     // sem a dica de assumir: com outra pessoa, o texto padrão da caixa
@@ -408,8 +408,8 @@ describe("quadro 9: com a equipe antes da hora", () => {
     montar("juliana", { retornos: [retornoDeTeste()] });
     const faixa = faixaDom()!;
     expect(faixa).toHaveAttribute("data-dupla");
-    expect(faixa).toHaveTextContent("Sem crédito de IA: a Nina parou. Ao responder, você assume.");
-    expect(faixa).toHaveTextContent("A Nina só envia se a conversa voltar para ela antes da hora.");
+    expect(faixa).toHaveTextContent("Sem crédito de IA: a Ciranda parou. Ao responder, você assume.");
+    expect(faixa).toHaveTextContent("A Ciranda só envia se a conversa voltar para ela antes da hora.");
   });
 
   it("WhatsApp desconectado: o bloqueio e o retorno, e a equipe ainda pode cancelar", () => {
@@ -434,7 +434,7 @@ describe("quadro 10: a hora chega com a equipe (não enviado)", () => {
     ["desconectado", "o WhatsApp estava desconectado"],
     ["passou_do_prazo", "passou mais de 3 h da hora marcada"],
     ["envio_recusado", "o WhatsApp recusou o envio"],
-    ["nina_falhou", "a Nina não conseguiu responder"],
+    ["nina_falhou", "a Ciranda não conseguiu responder"],
   ])("%s: a linha vermelha com o motivo", (motivo, texto) => {
     montar("fernando", {
       retornos: [
@@ -496,7 +496,7 @@ describe("quadros 7, 11, 12 e 13: o cancelar", () => {
     montar("fernando", { retornos: [retornoDeTeste({ id: "r1" })], avisar });
     fireEvent.click(link());
     await waitFor(() => expect(faixaDom()).toBeNull());
-    expect(avisar).toHaveBeenCalledWith("Retorno cancelado. A Nina não vai chamar o lead.", "ok");
+    expect(avisar).toHaveBeenCalledWith("Retorno cancelado. A Ciranda não vai chamar o lead.", "ok");
     expect(temFaixa()).toBe(false);
     await waitFor(() => expect(document.activeElement).toBe(campo()));
   });
@@ -507,7 +507,7 @@ describe("quadros 7, 11, 12 e 13: o cancelar", () => {
     const status = () =>
       log().closest("[data-ficha]")!.querySelector<HTMLElement>(":scope > [role='status']")!;
     await waitFor(() =>
-      expect(status()).toHaveTextContent("Retorno cancelado. A Nina não vai chamar o lead."),
+      expect(status()).toHaveTextContent("Retorno cancelado. A Ciranda não vai chamar o lead."),
     );
   });
 
@@ -597,7 +597,7 @@ describe("quadros 7, 11, 12 e 13: o cancelar", () => {
     fireEvent.click(link());
     await waitFor(() => expect(faixaDom()).toBeNull());
     expect(cancelar).toHaveBeenCalledWith("r1");
-    expect(avisar).toHaveBeenCalledWith("Retorno cancelado. A Nina não vai chamar o lead.", "ok");
+    expect(avisar).toHaveBeenCalledWith("Retorno cancelado. A Ciranda não vai chamar o lead.", "ok");
   });
 
   it("trocar de conversa durante o cancelar: o resultado não mostra aviso na outra e o 'Cancelando…' não vai junto", async () => {
@@ -655,7 +655,7 @@ describe("quadros 7, 11, 12 e 13: o cancelar", () => {
     expect(cancelar).toHaveBeenCalledTimes(1);
     await act(async () => resolver({ ok: true }));
     expect(avisar).toHaveBeenCalledTimes(1);
-    expect(avisar).toHaveBeenCalledWith("Retorno cancelado. A Nina não vai chamar o lead.", "ok");
+    expect(avisar).toHaveBeenCalledWith("Retorno cancelado. A Ciranda não vai chamar o lead.", "ok");
   });
 
   it("o cancelar em andamento numa conversa não trava o cancelar do retorno de outra", async () => {
@@ -683,7 +683,7 @@ describe("quadros 7, 11, 12 e 13: o cancelar", () => {
 
 describe("quadro 14: sem retorno, nada muda", () => {
   it.each([
-    ["com a Nina", "fernando"],
+    ["com a Ciranda", "fernando"],
     ["esperando sem falha", "ricardo"],
     ["no celular", "carlos"],
     ["com você", "sergio"],

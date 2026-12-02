@@ -181,7 +181,7 @@ describe("linhasDoRetorno", () => {
     ]);
   });
 
-  it("pura de lembrete: a última mensagem da Nina, sem assunto", () => {
+  it("pura de lembrete: a última mensagem da Ciranda, sem assunto", () => {
     const info = daRodada({ tipo: "lembrete", motivo: null, marcadoEm: em(19, 9) });
     expect(linhasDoRetorno(info, em(19, 12, 1), { pura: true })).toEqual([
       "- Sua última mensagem, ainda sem resposta do lead: quinta-feira, 19/11/2026, às 09:00 (hoje)",

@@ -124,7 +124,7 @@ export interface AgenteLigacao {
   uso: UsoAgente;
   objetivo: ObjetivoAgente;
   instrucoes: string;
-  /** Nulo = as regras do Contexto ("Quando passar para humano"), as mesmas da Nina de texto (L8). */
+  /** Nulo = as regras do Contexto ("Quando passar para humano"), as mesmas da Ciranda de texto (L8). */
   regrasEquipe: string | null;
   vozId: string | null;
   vozNome: string | null;
@@ -169,7 +169,7 @@ export type CamposAgente = Pick<
 >;
 
 /**
- * Os padrões de um agente novo (L5): a voz vem de fora (a voz escolhida da Nina, se houver), e o uso
+ * Os padrões de um agente novo (L5): a voz vem de fora (a voz escolhida da Ciranda, se houver), e o uso
  * também (usoPadraoDoNovo); a saudação é o modelo do uso.
  */
 export function camposPadrao(
@@ -217,7 +217,7 @@ export function conferirCampos(
       ok: false,
       campo: "regrasEquipe",
       texto:
-        "Escreva quando o agente passa para a equipe, ou use as mesmas regras da Nina de texto.",
+        "Escreva quando o agente passa para a equipe, ou use as mesmas regras da Ciranda de texto.",
     };
   if (regras !== null && regras.length > LIMITES_AGENTE.regrasEquipe.max)
     return {

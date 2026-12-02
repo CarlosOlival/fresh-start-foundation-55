@@ -810,7 +810,7 @@ describe("enviar", () => {
     expect(chamadas[2]!.url).toContain("/message/sendWhatsAppAudio/vendas-01");
     expect(chamadas[2]!.corpo).toMatchObject({ audio: url });
   });
-  it("áudio da Nina com texto no pedido: nota de voz, sem legenda", async () => {
+  it("áudio da Ciranda com texto no pedido: nota de voz, sem legenda", async () => {
     respostas = [{ status: 201, corpo: { key: { id: "V1" } } }];
     const url = "https://storage.exemplo.com/voz?x=1";
     await a.enviar(
@@ -1206,7 +1206,7 @@ describe("configurarWebhook", () => {
     ["outro sistema, sem o enabled", { url: "https://n8n.exemplo.com/webhook/abc" }],
     ["outro sistema, desligado", { enabled: false, url: "https://n8n.exemplo.com/webhook/abc" }],
     [
-      "outra cópia da Nina na mesma instância",
+      "outra cópia da Ciranda na mesma instância",
       {
         enabled: true,
         url: `https://copia.exemplo.com/api/public/whatsapp/evolution/${ID_OUTRA}?t=x`,
@@ -1347,7 +1347,7 @@ describe("desligarWebhook", () => {
     ).rejects.toMatchObject({ codigo: "posse_indeterminada" });
     expect(chamadas).toHaveLength(1);
   });
-  it("webhook de outra conexão (outra cópia da Nina no mesmo número) ou de outro ref: não é tocado", async () => {
+  it("webhook de outra conexão (outra cópia da Ciranda no mesmo número) ou de outro ref: não é tocado", async () => {
     for (const outra of [
       `https://copia.exemplo.com/api/public/whatsapp/evolution/${ID_OUTRA}?t=x`,
       `https://copia.exemplo.com/api/public/whatsapp/evolution/${ID_OUTRA}`,

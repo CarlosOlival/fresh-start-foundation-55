@@ -1,4 +1,4 @@
-// As sugestões por regra do painel "Fale com a Nina" (spec, seção 5): sem IA, na
+// As sugestões por regra do painel "Fale com a Ciranda" (spec, seção 5): sem IA, na
 // ordem de prioridade, no máximo 4, com o recheio de perguntas prontas (com a consultora) ou dos
 // atalhos (sem ela), e a situação pelas regras do Dashboard.
 import { describe, expect, it } from "vitest";
@@ -61,7 +61,7 @@ describe("consultora: as sugestões por regra", () => {
       campoVazio: "preco",
     });
     expect(rotulos(tudo)).toEqual([
-      "Por que a Nina parou?",
+      "Por que a Ciranda parou?",
       "3 conversas esperam você",
       "Configurar o cérebro",
       "Retornos de hoje",
@@ -80,7 +80,7 @@ describe("consultora: as sugestões por regra", () => {
       area: "chat",
     });
     expect(retornos).toMatchObject({
-      texto: "Hoje a Nina tem 4 retornos marcados. O próximo é às 15:30.",
+      texto: "Hoje a Ciranda tem 4 retornos marcados. O próximo é às 15:30.",
       area: "chat",
     });
   });
@@ -95,8 +95,8 @@ describe("consultora: as sugestões por regra", () => {
       }),
     );
     expect(s[0]).toMatchObject({
-      rotulo: "Por que a Nina parou?",
-      texto: "A Nina está com um problema técnico; o admin já pode ver.",
+      rotulo: "Por que a Ciranda parou?",
+      texto: "A Ciranda está com um problema técnico; o admin já pode ver.",
       area: "dashboard",
     });
     expect(s.some((x) => x.tipo === "resposta" && x.area === "configuracao")).toBe(false);
@@ -114,14 +114,14 @@ describe("consultora: as sugestões por regra", () => {
     );
     expect(s.map((x) => x.rotulo)).toEqual([
       "1 conversa espera você",
-      "A Nina está atrasada?",
+      "A Ciranda está atrasada?",
       "Falta o horário no Contexto",
       "Como estão meus leads hoje?",
     ]);
     expect(s[0]).toMatchObject({ texto: "É uma conversa esperando alguém da equipe, há 3 min." });
     expect(s[2]).toMatchObject({
       texto:
-        "Sem o horário, a Nina responde com menos certeza e passa mais conversas para a equipe.",
+        "Sem o horário, a Ciranda responde com menos certeza e passa mais conversas para a equipe.",
       area: "contexto",
     });
   });
@@ -165,7 +165,7 @@ describe("consultora: a situação da casca (as regras do Dashboard)", () => {
     agoraMs: AGORA,
   };
 
-  it("o atendente infere a IA parada pela conversa parada depois da última resposta da Nina", () => {
+  it("o atendente infere a IA parada pela conversa parada depois da última resposta da Ciranda", () => {
     expect(
       situacaoDaCasca({
         ...base,
@@ -176,7 +176,7 @@ describe("consultora: a situação da casca (as regras do Dashboard)", () => {
       estado: "parada",
       motivo: "problema_ia",
     });
-    // a Nina respondeu depois: a conversa parada é antiga
+    // a Ciranda respondeu depois: a conversa parada é antiga
     expect(
       situacaoDaCasca({
         ...base,

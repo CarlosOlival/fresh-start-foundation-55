@@ -1,7 +1,7 @@
 // O modo teste na tela (spec, seção 5): os tipos, os textos e a chave do número.
 // Puro: a tela, a camada de dados (dados/modoTeste.ts) e o exemplo (exemplo/modoTeste.ts) leem daqui.
-// Com o modo ligado, a Nina só atende os contatos da lista (até 50 linhas); a equipe manda para
-// qualquer um. Ao desligar, o que chegou durante o teste não é respondido: a Nina responde a próxima
+// Com o modo ligado, a Ciranda só atende os contatos da lista (até 50 linhas); a equipe manda para
+// qualquer um. Ao desligar, o que chegou durante o teste não é respondido: a Ciranda responde a próxima
 // mensagem da pessoa.
 
 /** Uma linha da lista: um número (só dígitos, com o código do país) ou um contato (só BSUID ou @lid). */
@@ -31,7 +31,7 @@ export interface ModoTesteDaConversa {
   ligado: boolean;
   /** O contato está na lista (pelo número ou pelo contato). */
   incluido: boolean;
-  /** A Nina pode responder: o modo desligado, ou o contato na lista. */
+  /** A Ciranda pode responder: o modo desligado, ou o contato na lista. */
   atende: boolean;
 }
 
@@ -118,17 +118,17 @@ export function quantosNumeros(n: number): string {
   return n === 1 ? "1 número" : `${n} números`;
 }
 
-/** O texto do indicador da casca: "Modo teste · 2 números" (com a lista vazia, "a Nina pausada"). */
+/** O texto do indicador da casca: "Modo teste · 2 números" (com a lista vazia, "a Ciranda pausada"). */
 export function textoIndicador(n: number): string {
-  return n === 0 ? "Modo teste · Nina pausada" : `Modo teste · ${quantosNumeros(n)}`;
+  return n === 0 ? "Modo teste · Ciranda pausada" : `Modo teste · ${quantosNumeros(n)}`;
 }
 
 /** O nome acessível do indicador (o que ele faz). */
 export function ariaIndicador(n: number, leva: boolean): string {
   const quem =
     n === 0
-      ? "a lista está vazia, e a Nina não responde ninguém"
-      : `a Nina só responde ${quantosNumeros(n)} da lista`;
+      ? "a lista está vazia, e a Ciranda não responde ninguém"
+      : `a Ciranda só responde ${quantosNumeros(n)} da lista`;
   return `Modo teste ligado: ${quem}.${leva ? " Abrir o modo teste na Configuração." : ""}`;
 }
 

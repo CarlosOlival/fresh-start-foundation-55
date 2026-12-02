@@ -28,9 +28,9 @@ export type RecusaNumeroDiferente = {
 };
 
 const MSG_DESCONECTOU =
-  "Um celular de outro número leu o QR code, e a Nina desconectou ele. Leia o QR code com o celular do número desta conexão.";
+  "Um celular de outro número leu o QR code, e a Ciranda desconectou ele. Leia o QR code com o celular do número desta conexão.";
 const MSG_NAO_DESCONECTOU =
-  "Um celular de outro número leu o QR code, e a Nina não conseguiu desconectar ele agora. Tente de novo e leia o QR code com o celular do número desta conexão.";
+  "Um celular de outro número leu o QR code, e a Ciranda não conseguiu desconectar ele agora. Tente de novo e leia o QR code com o celular do número desta conexão.";
 
 /** Só os dígitos guardados em parametros.numero ("" quando não há). */
 function numeroSalvo(c: ConexaoServidor): string {

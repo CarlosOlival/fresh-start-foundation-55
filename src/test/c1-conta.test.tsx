@@ -168,21 +168,21 @@ describe("regras do cartão (iguais ao F)", () => {
 });
 
 describe("/criar-conta", () => {
-  it("dentro do palco: 'Nina' pequeno acima do título e o subtítulo novo", async () => {
+  it("dentro do palco: 'Ciranda' pequeno acima do título e o subtítulo novo", async () => {
     montar("/criar-conta");
     const titulo = await screen.findByRole("heading", { level: 1, name: "Crie sua conta" });
     const cartao = document.getElementById(IDS_PALCO.cartao)!;
     expect(cartao).toContainElement(titulo);
     const cab = titulo.parentElement!;
     expect(cab).toHaveAttribute("data-bloco", "0");
-    expect(cab.firstElementChild).toHaveTextContent(/^Nina$/);
+    expect(cab.firstElementChild).toHaveTextContent(/^Ciranda$/);
     expect(
-      screen.getByText("Depois você conecta o WhatsApp e acorda a Nina, a vendedora que vai atender os seus leads."),
+      screen.getByText("Depois você conecta o WhatsApp e acorda a Ciranda, a vendedora que vai atender os seus leads."),
     ).toBeInTheDocument();
     // Os blocos da entrada: o botão e o rodapé.
     expect(screen.getByRole("button", { name: "Criar conta" })).toHaveAttribute("data-bloco", "2");
     expect(screen.getByText(/Já tem conta\?/)).toHaveAttribute("data-bloco", "3");
-    // O símbolo de 56 px do cartão antigo saiu: a Nina agora é a bola do palco.
+    // O símbolo de 56 px do cartão antigo saiu: a Ciranda agora é a bola do palco.
     expect(document.getElementById("t0-nina")).toBeNull();
     expect(screen.getByRole("region", { name: "Crie sua conta" })).toBeInTheDocument();
   });
@@ -372,7 +372,7 @@ describe("/criar-conta", () => {
       await preencherCriar();
       fireEvent.click(screen.getByRole("button", { name: "Criar conta" }));
       expect(await screen.findByRole("alert")).toHaveTextContent(
-        "A Nina ainda está se preparando, e a conta não foi criada. Tente de novo em instantes.",
+        "A Ciranda ainda está se preparando, e a conta não foi criada. Tente de novo em instantes.",
       );
       expect(auth.signUp).not.toHaveBeenCalled();
       expect(screen.getByRole("button", { name: "Criar conta" })).toBeEnabled();
@@ -398,7 +398,7 @@ describe("/criar-conta", () => {
       montar("/criar-conta");
       await preencherCriar();
       fireEvent.click(screen.getByRole("button", { name: "Criar conta" }));
-      expect(await screen.findByRole("alert")).toHaveTextContent("A Nina ainda está se preparando");
+      expect(await screen.findByRole("alert")).toHaveTextContent("A Ciranda ainda está se preparando");
       expect(auth.signUp).not.toHaveBeenCalled();
     });
 
@@ -441,7 +441,7 @@ describe("/entrar", () => {
     fireEvent.click(botao);
     expect(auth.signInWithPassword).toHaveBeenCalledWith({ email: "ana@empresa.com.br", password: "x" });
 
-    const carregando = await screen.findByRole("img", { name: "Nina, carregando" }, { timeout: 2000 });
+    const carregando = await screen.findByRole("img", { name: "Ciranda, carregando" }, { timeout: 2000 });
     expect(carregando).toHaveAttribute("data-estado", "carregando");
     expect(carregando.style.left).toBe("148px");
     expect(carregando.style.top).toBe("98px");
@@ -459,7 +459,7 @@ describe("/entrar", () => {
     expect(Date.now() - visto).toBeGreaterThanOrEqual(ESPERA_NO_CENTRO_MS - 40);
     expect(screen.getByText("tela raiz")).toBeInTheDocument();
     // O carregando some com o palco.
-    expect(screen.queryByRole("img", { name: "Nina, carregando" })).toBeNull();
+    expect(screen.queryByRole("img", { name: "Ciranda, carregando" })).toBeNull();
   });
 
   it("com movimento reduzido, vai direto para /, sem passagem", async () => {
@@ -470,7 +470,7 @@ describe("/entrar", () => {
     fireEvent.change(screen.getByLabelText("Senha"), { target: { value: "x" } });
     fireEvent.click(screen.getByRole("button", { name: "Entrar" }));
     await waitFor(() => expect(router.state.location.pathname).toBe("/"));
-    expect(screen.queryByRole("img", { name: "Nina, carregando" })).toBeNull();
+    expect(screen.queryByRole("img", { name: "Ciranda, carregando" })).toBeNull();
     expect(voo.pousar).not.toHaveBeenCalled();
   });
 

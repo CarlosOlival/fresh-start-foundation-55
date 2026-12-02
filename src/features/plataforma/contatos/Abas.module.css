@@ -32,7 +32,7 @@
   letter-spacing: var(--sb-ls-secao);
 }
 
-/* ---------- Resumo: o texto da Nina ---------- */
+/* ---------- Resumo: o texto da Ciranda ---------- */
 
 .abResumoCab {
   display: flex;
@@ -217,7 +217,7 @@
   border-top: 1px solid var(--sb-linha);
 }
 
-/* ---------- Quem fez (Nina, iniciais, celular ou sistema) ---------- */
+/* ---------- Quem fez (Ciranda, iniciais, celular ou sistema) ---------- */
 
 .abQuem {
   display: inline-flex;

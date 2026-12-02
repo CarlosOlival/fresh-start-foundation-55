@@ -1,4 +1,4 @@
-// As ferramentas da Nina consultora (spec, seção 3): só leitura, com o cliente do
+// As ferramentas da Ciranda consultora (spec, seção 3): só leitura, com o cliente do
 // usuário (o login da pessoa: RLS e a conferência de papel das funções do banco), nunca o
 // supabaseAdmin. Cada uma reduz o resultado a métricas (valor já formatado e rótulo), aplica a
 // neutralização por papel do Dashboard e devolve ao modelo um JSON dentro de <dados>, com o id curto
@@ -216,8 +216,8 @@ async function lerResumo(cx: ContextoFerramentas, id: IdPeriodoConsultora): Prom
     enviadas: cont(a.enviadas, "mensagem enviada", "mensagens enviadas"),
     enviadas_nina: cont(
       a.enviadasPorOrigem.nina,
-      "mensagem enviada pela Nina",
-      "mensagens enviadas pela Nina",
+      "mensagem enviada pela Ciranda",
+      "mensagens enviadas pela Ciranda",
     ),
     enviadas_tela: cont(
       a.enviadasPorOrigem.humano_tela,
@@ -231,8 +231,8 @@ async function lerResumo(cx: ContextoFerramentas, id: IdPeriodoConsultora): Prom
     ),
     conversas_autonomas: cont(
       a.conversasAutonomas,
-      "conversa só com a Nina",
-      "conversas só com a Nina",
+      "conversa só com a Ciranda",
+      "conversas só com a Ciranda",
     ),
     passados: cont(
       a.passados.ninaPassou + a.passados.falha,
@@ -241,8 +241,8 @@ async function lerResumo(cx: ContextoFerramentas, id: IdPeriodoConsultora): Prom
     ),
     passados_decisao: cont(
       a.passados.ninaPassou,
-      "conversa que a Nina passou à equipe por decisão",
-      "conversas que a Nina passou à equipe por decisão",
+      "conversa que a Ciranda passou à equipe por decisão",
+      "conversas que a Ciranda passou à equipe por decisão",
     ),
     passados_falha: cont(
       a.passados.falha,
@@ -294,12 +294,12 @@ async function lerResumo(cx: ContextoFerramentas, id: IdPeriodoConsultora): Prom
   if (a.respostaNinaS !== null)
     m["resposta_nina"] = {
       valor: duracaoCurta(a.respostaNinaS),
-      rotulo: "de resposta da Nina (mediana)",
+      rotulo: "de resposta da Ciranda (mediana)",
     };
   if (a.respostaNinaP90S !== null)
     m["resposta_nina_p90"] = {
       valor: duracaoCurta(a.respostaNinaP90S),
-      rotulo: "de resposta da Nina (nove em cada dez respondidas até aí)",
+      rotulo: "de resposta da Ciranda (nove em cada dez respondidas até aí)",
     };
   if (a.autonomiaPct !== null)
     m["autonomia"] = {
@@ -477,7 +477,7 @@ async function lerAgora(cx: ContextoFerramentas): Promise<Leitura> {
       "conversas com mensagem não lida",
     ),
     nao_lidas_mensagens: cont(a.naoLidas.mensagens, "mensagem não lida", "mensagens não lidas"),
-    com_nina: cont(a.comQuem.nina, "conversa com a Nina", "conversas com a Nina"),
+    com_nina: cont(a.comQuem.nina, "conversa com a Ciranda", "conversas com a Ciranda"),
     com_equipe: cont(
       a.comQuem.membros.reduce((s, x) => s + x.n, 0),
       "conversa com alguém da equipe",
@@ -490,8 +490,8 @@ async function lerAgora(cx: ContextoFerramentas): Promise<Leitura> {
     ),
     nina_ativa: cont(
       a.ninaAtiva.conversas,
-      "conversa ativa com a Nina",
-      "conversas ativas com a Nina",
+      "conversa ativa com a Ciranda",
+      "conversas ativas com a Ciranda",
     ),
     esfriando: cont(
       a.esfriando,
@@ -580,12 +580,12 @@ async function lerSituacao(cx: ContextoFerramentas): Promise<Leitura> {
   }
   const explicacao =
     estado === "atendendo"
-      ? "A Nina está atendendo normalmente."
+      ? "A Ciranda está atendendo normalmente."
       : estado === "atrasada"
-        ? "A Nina segue respondendo, com atraso."
+        ? "A Ciranda segue respondendo, com atraso."
         : admin
-          ? "A Nina parou: veja o motivo na Configuração."
-          : "A Nina está com um problema técnico; o admin já pode ver.";
+          ? "A Ciranda parou: veja o motivo na Configuração."
+          : "A Ciranda está com um problema técnico; o admin já pode ver.";
   return { periodo: null, metricas: m, dados: { estado, motivos, explicacao } };
 }
 
@@ -751,7 +751,7 @@ async function lerCusto(cx: ContextoFerramentas, id: IdPeriodoConsultora): Promi
       rotulo: "nas transcrições de áudio",
     },
     "tipo.onboarding": { valor: dinheiro(c.porTipo.onboarding), rotulo: "no onboarding" },
-    "tipo.fala": { valor: dinheiro(c.porTipo.fala), rotulo: "na voz da Nina" },
+    "tipo.fala": { valor: dinheiro(c.porTipo.fala), rotulo: "na voz da Ciranda" },
     "tipo.consultora": {
       valor: dinheiro(c.porTipo.consultora),
       rotulo: "nas perguntas a mim (a consultora)",
@@ -764,14 +764,14 @@ async function lerCusto(cx: ContextoFerramentas, id: IdPeriodoConsultora): Promi
     modelos: cont(c.porModelo.length, "modelo com gasto", "modelos com gasto"),
     conversas_com_nina: cont(
       c.conversasComNina,
-      "conversa respondida pela Nina",
-      "conversas respondidas pela Nina",
+      "conversa respondida pela Ciranda",
+      "conversas respondidas pela Ciranda",
     ),
   };
   if (c.porConversaUsd !== null)
     m["por_conversa"] = {
       valor: dinheiro(c.porConversaUsd),
-      rotulo: "por conversa respondida pela Nina",
+      rotulo: "por conversa respondida pela Ciranda",
     };
   c.porModelo.slice(0, 3).forEach((x, i) => {
     m[`modelo_${i + 1}.usd`] = {
@@ -953,20 +953,20 @@ export function criarFerramentas(cx: ContextoFerramentas, registro: RegistroPerg
       execute: (_e, o) => executar("agora", registro, () => lerAgora(cx), o?.abortSignal),
     }),
     situacao: tool({
-      description: "Se a Nina está atendendo, atrasada ou parada agora, e o motivo.",
+      description: "Se a Ciranda está atendendo, atrasada ou parada agora, e o motivo.",
       inputSchema: z.object({}),
       execute: (_e, o) => executar("situacao", registro, () => lerSituacao(cx), o?.abortSignal),
     }),
     retornos_hoje: tool({
       description:
-        "Os retornos e lembretes que a Nina tem para hoje: quantos, os próximos horários, os enviados e os não enviados.",
+        "Os retornos e lembretes que a Ciranda tem para hoje: quantos, os próximos horários, os enviados e os não enviados.",
       inputSchema: z.object({}),
       execute: (_e, o) =>
         executar("retornos_hoje", registro, () => lerRetornosHoje(cx), o?.abortSignal),
     }),
     contexto: tool({
       description:
-        "O Contexto (o que a Nina sabe da empresa): os campos preenchidos e vazios, o texto de cada campo e os documentos.",
+        "O Contexto (o que a Ciranda sabe da empresa): os campos preenchidos e vazios, o texto de cada campo e os documentos.",
       inputSchema: z.object({}),
       execute: (_e, o) => executar("contexto", registro, () => lerContexto(cx), o?.abortSignal),
     }),

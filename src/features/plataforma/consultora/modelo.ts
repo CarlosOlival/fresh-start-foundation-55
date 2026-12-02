@@ -1,4 +1,4 @@
-// A escolha do modelo da Nina consultora (spec, decisão 14 e seção 6): a chave é
+// A escolha do modelo da Ciranda consultora (spec, decisão 14 e seção 6): a chave é
 // sempre a do cérebro, e o modelo é o mais barato da lista curada do mesmo provedor. Puro.
 import { APICallError, RetryError, type JSONValue } from "ai";
 

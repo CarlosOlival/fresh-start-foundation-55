@@ -105,7 +105,7 @@ describe("d0 · as invariantes do gerador em todos os períodos", () => {
       expect(e.entradasPorDia).toHaveLength(p.periodo.dias);
       expect(e.frase.length).toBeGreaterThan(10);
     }
-    // a Nina só move para Em qualificação e Qualificado (para a próxima: de Novo e de Em qualificação)
+    // a Ciranda só move para Em qualificação e Qualificado (para a próxima: de Novo e de Em qualificação)
     expect(etapas[2]!.movimentos.nina + etapas[3]!.movimentos.nina).toBe(0);
     expect(soma(etapas[0]!.entradasPorDia)).toBe(p.funil.leadsNovos);
     expect(p.funil.ganhos).toBe(etapas[4]!.chegaram);
@@ -197,7 +197,7 @@ describe("d0 · a calibragem do padrão (30 dias)", () => {
         ["tela", r.enviadasPorOrigem.humano_tela / env, 0.05, 0.12],
         ["celular", r.enviadasPorOrigem.humano_celular / env, 0.005, 0.04],
         ["1ª resposta", r.primeiraRespostaS.atual, 30, 60],
-        ["Nina responde", r.respostaNinaS.atual, 12, 25],
+        ["Ciranda responde", r.respostaNinaS.atual, 12, 25],
         ["p90", r.respostaNinaP90S, 50, 80],
         ["autonomia", r.autonomiaPct.atual, 70, 85],
         ["passados", r.passados.ninaPassou, 25, 40],
@@ -278,7 +278,7 @@ describe("d0 · papel e período vazio", () => {
     const p = painel();
     expect(p.agora.saude.itens.map((i) => i.id)).toEqual(["whatsapp", "motor", "cerebro", "escuta", "contexto", "problemas"]);
     const escuta = p.agora.saude.itens.find((i) => i.id === "escuta")!;
-    expect(escuta).toMatchObject({ estado: "atencao", detalhe: "Não configurada · a Nina pede texto" });
+    expect(escuta).toMatchObject({ estado: "atencao", detalhe: "Não configurada · a Ciranda pede texto" });
     expect(p.agora.saude.itens.find((i) => i.id === "cerebro")!.detalhe).toBe("Anthropic · Claude Haiku 5.5 · chave ativa");
     expect(p.agora.saude.itens.find((i) => i.id === "contexto")!).toMatchObject({
       detalhe: "6 de 8 campos · versão 6",
@@ -398,8 +398,8 @@ describe("d0 · a virada de dia no fuso de São Paulo", () => {
   });
 });
 
-describe("d0 · a linha de resumo e o estado da Nina nos 5 estados", () => {
-  it("normal: 'N conversas desde ontem · K precisam de você', Nina acordada", () => {
+describe("d0 · a linha de resumo e o estado da Ciranda nos 5 estados", () => {
+  it("normal: 'N conversas desde ontem · K precisam de você', Ciranda acordada", () => {
     const p = painel();
     const k = estadoDe("admin").conversas.filter((c) => estaAguardando(c)).length;
     expect(k).toBeGreaterThan(0);
@@ -422,12 +422,12 @@ describe("d0 · a linha de resumo e o estado da Nina nos 5 estados", () => {
     expect(p.textos.resumo).toBe("Tudo em dia · ninguém esperando por você");
   });
 
-  it("chave sem crédito: a Nina parou às 14:28, dorme, a Saúde fica vermelha e 4 conversas param", () => {
+  it("chave sem crédito: a Ciranda parou às 14:28, dorme, a Saúde fica vermelha e 4 conversas param", () => {
     const normal = painel();
     const admin = painel({ simulacao: "chave_sem_credito" });
-    expect(admin.textos.resumo).toBe("A Nina parou às 14:28: a chave da IA ficou sem crédito");
+    expect(admin.textos.resumo).toBe("A Ciranda parou às 14:28: a chave da IA ficou sem crédito");
     expect(admin.estadoNina).toBe("dormindo");
-    expect(admin.agora.saude).toMatchObject({ geral: "parado", frase: "A Nina parou" });
+    expect(admin.agora.saude).toMatchObject({ geral: "parado", frase: "A Ciranda parou" });
     expect(admin.agora.saude.itens.find((i) => i.id === "motor")).toMatchObject({ estado: "parado" });
     expect(admin.agora.saude.itens.find((i) => i.id === "cerebro")).toMatchObject({ estado: "parado" });
     expect(admin.agora.aguardando.total).toBe(normal.agora.aguardando.total + 4);
@@ -437,13 +437,13 @@ describe("d0 · a linha de resumo e o estado da Nina nos 5 estados", () => {
     expect(admin.resumo.problemas[0]).toMatchObject({ tipo: "falha_ia", acao: { para: "/app/configuracao" } });
 
     const atendente = painel({ simulacao: "chave_sem_credito", papel: "atendente" });
-    expect(atendente.textos.resumo).toBe("A Nina está com um problema técnico · o admin já pode ver");
+    expect(atendente.textos.resumo).toBe("A Ciranda está com um problema técnico · o admin já pode ver");
     expect(atendente.estadoNina).toBe("dormindo");
     expect(atendente.agora.saude.itens.find((i) => i.id === "motor")!.detalhe).toBe("Problema na IA: o admin precisa olhar");
     expect(atendente.resumo.problemas[0]!.acao).toEqual({ rotulo: "Ver conversa", para: "/app/chat" });
   });
 
-  it("WhatsApp caiu: 'O WhatsApp desconectou às 12:47', Nina dorme, última mensagem há 2 h", () => {
+  it("WhatsApp caiu: 'O WhatsApp desconectou às 12:47', Ciranda dorme, última mensagem há 2 h", () => {
     const p = painel({ simulacao: "whatsapp_caiu" });
     expect(p.textos.resumo).toBe("O WhatsApp desconectou às 12:47");
     expect(p.estadoNina).toBe("dormindo");
@@ -454,7 +454,7 @@ describe("d0 · a linha de resumo e o estado da Nina nos 5 estados", () => {
     expect(p.agora.saude.itens.find((i) => i.id === "motor")!.estado).toBe("parado");
   });
 
-  it("período vazio: sem 'conversas desde ontem' (não contradiz os cartões), e a Nina fica acordada", () => {
+  it("período vazio: sem 'conversas desde ontem' (não contradiz os cartões), e a Ciranda fica acordada", () => {
     const k = painel().agora.aguardando.total;
     const p = painel({ simulacao: "periodo_vazio" });
     expect(p.textos.resumo).toBe(`${k} precisam de você`);
@@ -485,14 +485,14 @@ describe("d0 · a linha de resumo e o estado da Nina nos 5 estados", () => {
         ],
       }),
     });
-    expect(comRegistro.textos.resumo).toBe("A Nina parou às 13:12: a chave da IA foi removida");
+    expect(comRegistro.textos.resumo).toBe("A Ciranda parou às 13:12: a chave da IA foi removida");
     expect(comRegistro.agora.saude.itens.find((i) => i.id === "motor")!.detalhe).toBe("Parada às 13:12 · a chave da IA foi removida");
     const semRegistro = painel({ mexer: semChave });
-    expect(semRegistro.textos.resumo).toBe("A Nina parou: a chave da IA foi removida");
+    expect(semRegistro.textos.resumo).toBe("A Ciranda parou: a chave da IA foi removida");
     expect(semRegistro.agora.saude.itens.find((i) => i.id === "motor")!.detalhe).toBe("Parada · a chave da IA foi removida");
   });
 
-  it("carregando: a Nina gira (pela simulação e pela troca de período)", () => {
+  it("carregando: a Ciranda gira (pela simulação e pela troca de período)", () => {
     expect(painel({ simulacao: "carregando" }).estadoNina).toBe("carregando");
     expect(painel({ carregando: true }).estadoNina).toBe("carregando");
     expect(painel({ carregando: true, simulacao: "chave_sem_credito" }).estadoNina).toBe("carregando");
@@ -514,7 +514,7 @@ describe("d0 · o agora sai do exemplo", () => {
   });
 });
 
-describe("d0 · o 'Pergunte à Nina' e as frases", () => {
+describe("d0 · o 'Pergunte à Ciranda' e as frases", () => {
   it("as respostas saem dos números", () => {
     const p = painel();
     const [perda, mudou, tempo] = p.funil.perguntas;
@@ -592,7 +592,7 @@ describe("d0 · o 'sem resposta' é lido no instante do funil, sem saber do futu
 });
 
 describe("d0 · os extras do contrato (a versão não calcula nada)", () => {
-  it("'92% pela Nina', a autonomia em pontos, a queda de cada etapa, as saídas e os movimentos", () => {
+  it("'92% pela Ciranda', a autonomia em pontos, a queda de cada etapa, as saídas e os movimentos", () => {
     const p = painel();
     const r = p.resumo;
     expect(r.ninaPctEnviadas).toBe(umaCasa((r.enviadasPorOrigem.nina / r.enviadas.atual!) * 100));

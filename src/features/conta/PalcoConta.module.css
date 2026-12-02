@@ -1,5 +1,5 @@
 /* =============================================================================
-   O palco do login (proposta A, "Presença"): a Nina, dormindo, é um disco cinza gigante
+   O palco do login (proposta A, "Presença"): a Ciranda, dormindo, é um disco cinza gigante
    concêntrico ao cartão, e o cartão é o ponto de fala dela. Copiado de
    protótipo (linhas 73–146 e 214–220), com as cores do
    `dormindo` direto dos tokens: o disco é --sb-linha-forte e o ponto --sb-borda-campo.
@@ -40,7 +40,7 @@ html:has(.cena[data-fase='fim']) {
   width: min(100%, 26.5rem);
 }
 
-/* A Nina gigante: decorativa, atrás do cartão, centrada nele (rola junto, nunca sai de trás). */
+/* A Ciranda gigante: decorativa, atrás do cartão, centrada nele (rola junto, nunca sai de trás). */
 .gigante {
   position: absolute;
   z-index: 0;

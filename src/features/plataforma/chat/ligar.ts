@@ -68,7 +68,7 @@ export function quando(iso: string, agora: Date = new Date()): string {
 
 /** O que a ligação faz, dito antes de ligar. */
 const O_QUE_ACONTECE =
-  "O agente liga pelo WhatsApp. Depois, a Nina manda por mensagem o que ficou combinado.";
+  "O agente liga pelo WhatsApp. Depois, a Ciranda manda por mensagem o que ficou combinado.";
 
 const SEM_ACAO = { citacao: null, acao: null, botao: null } as const;
 
@@ -112,7 +112,7 @@ export function textoDoPainel(
         return {
           titulo: "Falta a permissão do lead",
           texto:
-            "O lead não escreve há mais de 24 h. Fora desse prazo, a Nina manda o modelo aprovado pela Meta:",
+            "O lead não escreve há mais de 24 h. Fora desse prazo, a Ciranda manda o modelo aprovado pela Meta:",
           citacao: e.textoPedido ?? null,
           editavel: null,
           detalhe: TEXTO_MODELO_APROVADO,
@@ -126,7 +126,7 @@ export function textoDoPainel(
       return {
         titulo: "Falta a permissão do lead",
         texto:
-          "A Meta só deixa a empresa ligar para quem autorizou. A Nina manda o pedido abaixo, que você pode ajustar só para este lead.",
+          "A Meta só deixa a empresa ligar para quem autorizou. A Ciranda manda o pedido abaixo, que você pode ajustar só para este lead.",
         citacao: null,
         editavel: e.textoPedido ?? TEXTO_PEDIDO_LEAD,
         detalhe: quando,
@@ -217,7 +217,7 @@ export function textoDoPainel(
     case "sem_telefone":
       return {
         titulo: "Este contato não tem telefone",
-        texto: "A Nina só liga para contatos com o número do WhatsApp.",
+        texto: "A Ciranda só liga para contatos com o número do WhatsApp.",
         detalhe: null,
         ...SEM_ACAO,
         tom: "atencao",

@@ -1,5 +1,5 @@
 /* =============================================================================
-   O palco do funil da versão final (o da B, spec 7), com a faixa da mudança 5: a Nina no centro.
+   O palco do funil da versão final (o da B, spec 7), com a faixa da mudança 5: a Ciranda no centro.
 
    A vista fica presa embaixo do topo da casca, da altura visível, e é transparente ao clique: só o
    cartão, o fundo de tela e os controles recebem o ponteiro. Tudo o que anima lê variáveis escritas
@@ -333,7 +333,7 @@
   color: var(--sb-tinta-3);
 }
 
-/* A Nina no centro da faixa (mudança 5 da final): o botão de 44 px com o símbolo, sem moldura. */
+/* A Ciranda no centro da faixa (mudança 5 da final): o botão de 44 px com o símbolo, sem moldura. */
 .dvbIndiceNina {
   display: grid;
   flex: none;
@@ -369,9 +369,9 @@
 
 /* ---------- no palco: a mesma geometria da faixa desenhada ----------
    chip de 8 a 60 px · nome em 16 · número de 15 px em 33 · mini barra de 3 px em 53 (do topo do
-   cartão). Da final: 6 chips da mesma largura (--g-cw), com a Nina no centro (--g-nz) e a seta no vão
+   cartão). Da final: 6 chips da mesma largura (--g-cw), com a Ciranda no centro (--g-nz) e a seta no vão
    (--g-vao) entre os chips de cada lado; o 1º chip começa a 16 px da esquerda e o último termina a
-   16 px da direita (a faixa é simétrica em volta da Nina). */
+   16 px da direita (a faixa é simétrica em volta da Ciranda). */
 
 .dvbIndice[data-modo='palco'] {
   position: absolute;
@@ -391,7 +391,7 @@
   height: 52px;
 }
 
-/* a Nina: o lugar do centro, com o botão de 44 px no meio (o desenho dela pousa no mesmo ponto) */
+/* a Ciranda: o lugar do centro, com o botão de 44 px no meio (o desenho dela pousa no mesmo ponto) */
 .dvbIndice[data-modo='palco'] .dvbIndiceNina {
   position: absolute;
   top: 8px;
@@ -479,7 +479,7 @@
 
 /* A mesma geometria da faixa do palco: 6 chips da mesma largura, a seta de 22 px num vão próprio
    (entre os 3 da esquerda e entre os 3 da direita; entre o Ganho e o "Para onde foram" o vão fica
-   vazio) e a Nina no centro, com 64 px. A largura do chip sai da largura da fileira (cqw), então ter
+   vazio) e a Ciranda no centro, com 64 px. A largura do chip sai da largura da fileira (cqw), então ter
    ou não ter seta não muda o chip. */
 .dvbIndice[data-modo='aberto'] .dvbIndiceLista {
   --dvb-chip-aberto: calc((100cqw - 4 * 22px - 64px) / 6);
@@ -499,7 +499,7 @@
   min-width: 0;
 }
 
-/* o vão vazio entre o Ganho e o "Para onde foram" (a faixa fica simétrica em volta da Nina) */
+/* o vão vazio entre o Ganho e o "Para onde foram" (a faixa fica simétrica em volta da Ciranda) */
 .dvbIndice[data-modo='aberto'] .dvbIndiceItem:has(+ .dvbIndiceItem[data-sairam])::after {
   content: '';
   flex: none;
@@ -555,7 +555,7 @@
   width: 22px;
 }
 
-/* sem palco, a Nina também fica no centro da faixa, com um respiro de cada lado */
+/* sem palco, a Ciranda também fica no centro da faixa, com um respiro de cada lado */
 .dvbIndice[data-modo='aberto'] .dvbIndiceNina {
   width: 64px;
 }

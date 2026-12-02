@@ -1,8 +1,8 @@
-// Tipos comuns da voz da Nina em uso (spec, seção 2): o servidor da ElevenLabs, a
+// Tipos comuns da voz da Ciranda em uso (spec, seção 2): o servidor da ElevenLabs, a
 // mensageria e as telas (Configuração e onboarding) usam os mesmos. Não importa nada do servidor
 // nem da tela.
 
-/** Quando a Nina responde em áudio (configuracao.voz_resposta). */
+/** Quando a Ciranda responde em áudio (configuracao.voz_resposta). */
 export const MODOS_VOZ = ["quando_audio", "sempre", "nunca"] as const;
 export type ModoVoz = (typeof MODOS_VOZ)[number];
 export const MODO_VOZ_PADRAO: ModoVoz = "quando_audio";

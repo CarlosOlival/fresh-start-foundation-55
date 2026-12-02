@@ -88,7 +88,7 @@ describe.skipIf(!temEstrutura)(
       const cx = await conexaoMeta(t);
       await iniciarComoServidor(t, cx, "conv_srv_2", null);
       const transcricao = falasDaLigacao([
-        { role: "agent", message: "[excited] Oi! Aqui é a Nina.", time_in_call_secs: 0 },
+        { role: "agent", message: "[excited] Oi! Aqui é a Ciranda.", time_in_call_secs: 0 },
         { role: "user", message: "Quero saber o preço.", time_in_call_secs: 4.6 },
       ]);
       const fim = await encerrarComoServidor(t, "conv_srv_2", {
@@ -112,7 +112,7 @@ describe.skipIf(!temEstrutura)(
           "concluida",
           "client_ended",
           [
-            { papel: "nina", texto: "Oi! Aqui é a Nina.", segundos: 0 },
+            { papel: "nina", texto: "Oi! Aqui é a Ciranda.", segundos: 0 },
             { papel: "lead", texto: "Quero saber o preço.", segundos: 4 },
           ],
           640,
@@ -175,7 +175,7 @@ describe.skipIf(!temEstrutura)(
       const cx = await conexaoMeta(t);
       const [{ id: ag }] = await t.sql(
         `insert into public.ligacao_agentes (nome, atende, id_externo, versao_config, sincronizado_em)
-         values ('Nina', true, 'agent_srv_1', 2, now()) returning id`,
+         values ('Ciranda', true, 'agent_srv_1', 2, now()) returning id`,
       );
       await iniciarComoServidor(t, cx, "conv_srv_5", ag);
       await t.como("service_role", null, (q) =>

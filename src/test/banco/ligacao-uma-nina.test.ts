@@ -1,5 +1,5 @@
 // @vitest-environment node
-// Uma Nina por vez (envio nina_ligacao_uma_nina_por_vez; spec, seção 7): a
+// Uma Ciranda por vez (envio nina_ligacao_uma_nina_por_vez; spec, seção 7): a
 // conversa com ligação em andamento dentro do teto fica de fora das rodadas, e a espera acorda o
 // worker 2 min depois do começo da ligação, sem contar como atraso. Roda quando o banco tem o envio
 // (na base, ou em NINA_SQL_EXTRA); antes disso fica pulado.
@@ -62,7 +62,7 @@ async function pendencias(t: Banco) {
   return p as { proximo_em: Date | null; vencido_desde: Date | null; atrasado_desde: Date | null };
 }
 
-describe.skipIf(!temEstrutura)("banco: uma Nina por vez", { timeout: TEMPO_TESTE }, () => {
+describe.skipIf(!temEstrutura)("banco: uma Ciranda por vez", { timeout: TEMPO_TESTE }, () => {
   it("a conversa com ligação em andamento fica de fora; quando ela termina, a rodada sai", async () => {
     const cx = await preparar(t);
     const lig = await ligar(t, cx, "conv_uma_1", ids(), new Date(Date.now() - 60_000));

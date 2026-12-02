@@ -531,7 +531,7 @@ export type ModeloMeta = {
   /** O modelo tem o componente call_permission_request (é um pedido de permissão para ligar). */
   pedeLigacao: boolean;
   /**
-   * O modelo é só o corpo fixo (sem variável) e o pedido de permissão, como a Nina o cria: é o único
+   * O modelo é só o corpo fixo (sem variável) e o pedido de permissão, como a Ciranda o cria: é o único
    * que sai sem parâmetros e com o texto que a tela e o chat mostram (revisão do Sol, PR #40, achado
    * 4). Com variável no corpo, cabeçalho, rodapé ou botão, ele não serve.
    */

@@ -87,7 +87,7 @@ describe("a ordem de leitura (Tab)", () => {
   const ordem = (c: HTMLElement) =>
     [...c.querySelectorAll<HTMLElement>("button")].map((b) => b.getAttribute("data-grupo") ?? b.getAttribute("data-camada") ?? b.getAttribute("data-acao") ?? b.id);
 
-  it("no computador: a coluna da esquerda, a Nina (discos e peça) e depois a da direita", () => {
+  it("no computador: a coluna da esquerda, a Ciranda (discos e peça) e depois a da direita", () => {
     const { container } = montar();
     const o = ordem(container);
     const ultimoCampo = o.lastIndexOf("ctx-l-horario");
@@ -104,7 +104,7 @@ describe("a ordem de leitura (Tab)", () => {
     );
   });
 
-  it("no celular: a Nina vem primeiro, como na tela", () => {
+  it("no celular: a Ciranda vem primeiro, como na tela", () => {
     const { container } = montar({ estreita: true });
     expect(container.querySelector("#ctx-mapa")!.firstElementChild).toHaveAttribute("data-ctx-nina");
   });
@@ -187,7 +187,7 @@ describe("o mapa: grupos, linhas e cartões", () => {
 });
 
 describe("as curvas", () => {
-  it("uma curva por campo e por cartão, do hub até o lado do círculo virado para a Nina", () => {
+  it("uma curva por campo e por cartão, do hub até o lado do círculo virado para a Ciranda", () => {
     const { container } = montar();
     const caminhos = container.querySelectorAll("path[data-alvo]");
     expect(caminhos).toHaveLength(12);

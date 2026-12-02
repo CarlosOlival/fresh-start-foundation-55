@@ -94,7 +94,7 @@ function conteudo(m: Obj): Conteudo | null {
   }
   if (tipo === "unsupported") {
     // Edição, reação, fixar etc. chegam como "unsupported" (referência oficial do tipo): não
-    // são conteúdo novo e não armam a Nina.
+    // são conteúdo novo e não armam a Ciranda.
     const sub = texto(obj(m["unsupported"])?.["type"])?.toLowerCase();
     if (sub && SUBTIPOS_SEM_CONTEUDO.has(sub)) return null;
     return { tipo: "outro" };

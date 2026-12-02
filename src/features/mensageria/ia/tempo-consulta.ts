@@ -9,7 +9,7 @@ import { RESERVA_FALA_MS } from "./fala";
 export const FOLGA_PRAZO_IA_MS = 3_000;
 /**
  * A consulta a um documento: o mínimo de tempo para começar (sem ele, a rodada falha como
- * passageira antes de pagar a consulta), a reserva para a Nina responder depois e a folga antes do
+ * passageira antes de pagar a consulta), a reserva para a Ciranda responder depois e a folga antes do
  * fim do passo. A consulta levou de 2 a 6 s na medição de 26/11/2026 e de 3 a 6 s no teste real
  * de 27/11/2026 (WhatsApp, GPT-6 Luna, PDF de 19 mil tokens).
  */

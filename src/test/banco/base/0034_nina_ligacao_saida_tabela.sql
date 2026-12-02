@@ -1,9 +1,9 @@
--- nina_ligacao_saida_tabela (17/11/2026): a Nina liga para o lead pelo WhatsApp
+-- nina_ligacao_saida_tabela (17/11/2026): a Ciranda liga para o lead pelo WhatsApp
 -- (docs/spec-ligacao-saida.md, seção 3).
 -- ligacao_permissoes: cada pedido de permissão para ligar que a equipe manda ao lead (a mensagem
 -- interativa call_permission_request da Meta) e a resposta dele (call_permission_reply, pelo
--- webhook). Não é mensagem da conversa: o pedido e a resposta não tiram a conversa da Nina nem
--- armam a Nina de texto (decisão do Alexandre em 17/11/2026). Só o servidor grava; o membro lê.
+-- webhook). Não é mensagem da conversa: o pedido e a resposta não tiram a conversa da Ciranda nem
+-- armam a Ciranda de texto (decisão do Alexandre em 17/11/2026). Só o servidor grava; o membro lê.
 -- Depende de: nina_ligacoes_tabelas (0023). Ordem: 1º envio da ligação de saída (o 2º são as
 -- funções). Sem dado semeado, sem tempo real: a preparar_copia() não muda. Pode rodar duas vezes.
 -- Sem BEGIN/COMMIT.

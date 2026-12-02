@@ -12,7 +12,7 @@ import { carregarPdfJs } from "./pdfjs";
 // versão 2): o tipo, o tamanho, a senha do PDF e o piso da estimativa de tokens. TXT e Markdown
 // pelo File.text(); PDF pelo pdfjs-dist, que só carrega quando alguém escolhe um PDF (import
 // dinâmico: fora do pacote inicial e do servidor). O texto não sobe: quem lê o documento é o modelo
-// da Nina, com o arquivo inteiro (as imagens do PDF inclusive).
+// da Ciranda, com o arquivo inteiro (as imagens do PDF inclusive).
 
 export type DocumentoLido =
   { ok: true; mime: MimeDocumento; tokens: number } | { ok: false; falha: FalhaDocumento };

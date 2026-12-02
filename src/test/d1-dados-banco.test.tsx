@@ -181,7 +181,7 @@ describe("ações do modo banco", () => {
     }
 
     it.each([
-      ["com a Nina", { modo: "nina", responsavel_id: null }, true],
+      ["com a Ciranda", { modo: "nina", responsavel_id: null }, true],
       ["na espera (ninguém responsável)", { modo: "humano", responsavel_id: null }, true],
       ["com outra pessoa", { modo: "humano", responsavel_id: "mb-outra" }, false],
       ["já comigo", { modo: "humano", responsavel_id: EU.id }, false],
@@ -210,7 +210,7 @@ describe("ações do modo banco", () => {
         uid: UID,
         consulta: (c) => (c.tabela === "conversas" ? { data: { modo, responsavel_id: responsavel }, error: null } : undefined),
         insert: () => {
-          // o gatilho: a mensagem da tela tira a Nina e põe quem mandou
+          // o gatilho: a mensagem da tela tira a Ciranda e põe quem mandou
           modo = "humano";
           responsavel = EU.id;
           return { data: null, error: null };
@@ -227,7 +227,7 @@ describe("ações do modo banco", () => {
     });
 
     it.each([
-      ["com a Nina", { modo: "nina", responsavel_id: null }, { ok: true, assumiu: true }],
+      ["com a Ciranda", { modo: "nina", responsavel_id: null }, { ok: true, assumiu: true }],
       ["na espera", { modo: "humano", responsavel_id: null }, { ok: true, assumiu: true }],
       ["com o celular (humano sem responsável)", { modo: "humano", responsavel_id: null }, { ok: true, assumiu: true }],
       ["com outra pessoa", { modo: "humano", responsavel_id: "mb-outra" }, { ok: true, assumiu: true }],

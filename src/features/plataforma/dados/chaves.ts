@@ -63,7 +63,7 @@ export const CHAVES = {
    */
   ligacoes: ["ligacoes"],
   /**
-   * Os retornos e lembretes da Nina (dados/retornos.ts): `[...retornos, "da-conversa", conversaId]`.
+   * Os retornos e lembretes da Ciranda (dados/retornos.ts): `[...retornos, "da-conversa", conversaId]`.
    * A tabela `retornos` fica FORA do tempo real: a raiz fica velha quando `rodadas` ou `mensagens`
    * mudam (POR_TABELA), e a leitura relê a cada 60 s enquanto houver retorno aberto.
    */
@@ -116,8 +116,8 @@ export const POR_TABELA: Readonly<Record<Tabela, readonly ChaveRaiz[]>> = {
   contatos: ["contatos", "conversas", "quadro", "dashboard"],
   contato_etapa_historico: ["historico", "quadro", "dashboard"],
   conversa_eventos: ["eventos", "dashboard"],
-  // o custo; e o motivo do movimento da Nina, que o histórico lê pela rodada (rodada_id)
-  // e os retornos (a Nina marca, remarca, cancela, pega e fecha o retorno pela rodada)
+  // o custo; e o motivo do movimento da Ciranda, que o histórico lê pela rodada (rodada_id)
+  // e os retornos (a Ciranda marca, remarca, cancela, pega e fecha o retorno pela rodada)
   rodadas: ["custos", "dashboard", "historico", "retornos"],
   ia_chamadas: ["custos", "dashboard"],
   ia_chaves: ["chaves"],
@@ -134,7 +134,7 @@ export const POR_TABELA: Readonly<Record<Tabela, readonly ChaveRaiz[]>> = {
 export const TABELAS_DA_ACAO: Readonly<Record<NomeAcao, readonly Tabela[]>> = {
   // a mensagem; a conversa (prévia, modo, responsável) e o evento "assumiu" pelo tg_mensagens_apos_inserir
   enviarMensagem: ["mensagens", "conversas", "conversa_eventos"],
-  // a conversa; o que a Nina tinha na fila vira cancelada; o evento "assumiu"
+  // a conversa; o que a Ciranda tinha na fila vira cancelada; o evento "assumiu"
   assumir: ["conversas", "mensagens", "conversa_eventos"],
   devolverParaNina: ["conversas", "conversa_eventos"],
   marcarLida: ["conversas"],

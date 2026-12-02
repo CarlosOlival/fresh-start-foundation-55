@@ -24,7 +24,7 @@ import { idTituloArea } from "../../AreaVazia";
 
 /**
  * O id do h1 (a saudação) de toda versão. A casca (Layout.tsx) põe o foco em `idTituloArea(área)`
- * quando um atalho da Nina abre o Dashboard e na chegada; como o h1 do Dashboard é a saudação, e não
+ * quando um atalho da Ciranda abre o Dashboard e na chegada; como o h1 do Dashboard é a saudação, e não
  * a `VistaArea`, a versão usa este id. Regra das versões: `<h1 id={ID_TITULO_DASHBOARD}
  * tabIndex={-1}>` com a saudação, e a raiz com `aria-labelledby={ID_TITULO_DASHBOARD}` e
  * `data-area="dashboard"`.

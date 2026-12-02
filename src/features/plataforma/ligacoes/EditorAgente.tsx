@@ -29,7 +29,7 @@ import {
 
 // O editor de um agente de voz (spec, 2.3), na gaveta da aba Agentes: nome,
 // objetivo e instruções, "O que ela sabe" (o Contexto, com o atalho), quando passar para a equipe (igual
-// à Nina de texto ou regras próprias), a voz (a lista da conta, com "Ouvir"), o perfil em três opções,
+// à Ciranda de texto ou regras próprias), a voz (a lista da conta, com "Ouvir"), o perfil em três opções,
 // a saudação, a duração máxima e o desligar no silêncio (com − e +, como o Ritmo da Configuração).
 // Agente novo nasce com os padrões (L5). Apagar só o que não atende (L10), com a confirmação no pé.
 // "Para que serve" (spec, A1 e A4): Receptiva ou Ativa. O que atende e o
@@ -59,7 +59,7 @@ function mostrarCampoFocado(ev: FocusEvent<HTMLElement>): void {
 
 /** A lista de vozes sem a chave da ElevenLabs: diz onde conectar, e não "confira a internet". */
 export const VOZES_SEM_CHAVE =
-  "Falta a chave da ElevenLabs. Conecte a chave na Configuração, no cartão Voz da Nina, para escolher a voz do agente.";
+  "Falta a chave da ElevenLabs. Conecte a chave na Configuração, no cartão Voz da Ciranda, para escolher a voz do agente.";
 
 interface Props {
   /** O agente aberto; nulo = um agente novo. */
@@ -261,7 +261,7 @@ export function EditorAgente({
         <div className={l.lgGrupo}>
           <h3 className={l.lgGrupoH}>O que ela sabe</h3>
           <div className={l.lgSabe}>
-            <span>Usa o Contexto: tudo o que a Nina sabe sobre a sua empresa.</span>
+            <span>Usa o Contexto: tudo o que a Ciranda sabe sobre a sua empresa.</span>
             <AtalhoArea para="/app/contexto" variante="discreto" tamanho="compacto">
               Abrir o Contexto
             </AtalhoArea>
@@ -279,7 +279,7 @@ export function EditorAgente({
                 onChange={() => mudar("regrasEquipe", null)}
               />
               <span className={l.lgOpcaoTexto}>
-                <span className={l.lgOpcaoNome}>Igual à Nina de texto</span>
+                <span className={l.lgOpcaoNome}>Igual à Ciranda de texto</span>
                 <span className={l.lgOpcaoLinha}>
                   As regras do Contexto, em “Quando passar para humano”.
                 </span>

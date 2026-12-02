@@ -1,5 +1,5 @@
 /**
- * As contas e o laço da Nina gigante do login (proposta A, "Presença"), sem React: o lado do disco,
+ * As contas e o laço da Ciranda gigante do login (proposta A, "Presença"), sem React: o lado do disco,
  * os recortes do cartão e a leve inclinação com o tremor. Porta do protótipo
  * `protótipo` (linhas 452–583 e 798–820), com as mesmas constantes.
  */
@@ -82,7 +82,7 @@ const EPS: Readonly<Canais> = { ox: 0.05, oy: 0.05, rx: 0.01, ry: 0.01 };
 const escondida = () => typeof document !== "undefined" && document.hidden;
 
 /**
- * A Nina gigante: sem luz e sem respiração, o disco fica parado. Só a leve inclinação com o cursor
+ * A Ciranda gigante: sem luz e sem respiração, o disco fica parado. Só a leve inclinação com o cursor
  * (no máximo 2° e 4 px, com suavização exponencial) e uma mola, o tremor (x) no erro de senha.
  * O requestAnimationFrame só roda enquanto algo se mexe, e para com a aba escondida.
  * Escreve direto no `style.transform` de `alvo()` (o React não controla esse style).

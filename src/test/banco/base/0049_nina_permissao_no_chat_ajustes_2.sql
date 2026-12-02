@@ -1,7 +1,7 @@
 -- nina_permissao_no_chat_ajustes_2 (parte 2 de 6 do 3º envio da permissão no chat, PR #28): o
 -- Dashboard por período. Recria a dashboard_periodo (com o filtro dos retornos da base 0046), a
 -- dashboard_custo e a dashboard_funil: o pedido de permissão para ligar e a resposta do lead ficam
--- fora das contas (mensagens, conversas, autonomia, respostas da Nina e o tempo delas, 1ª resposta,
+-- fora das contas (mensagens, conversas, autonomia, respostas da Ciranda e o tempo delas, 1ª resposta,
 -- conversasComNina, as mensagens e o calado de cada etapa).
 -- É a v13 do 3º envio (nina_permissao_no_chat_ajustes, 23/11/2026, aprovada pelo Sol 6.2) em 6
 -- partes, cada uma numa mensagem ao agente do Lovable. Os blocos das funções (o comentário, o corpo,
@@ -139,7 +139,7 @@ $$;
 
 -- ---------------------------------------------------------------------
 -- dashboard_periodo (texto da base 0046). Acréscimos marcados "novo (permissão no chat)": o pedido
--- e a resposta fora das mensagens, das conversas, das respostas da Nina e da 1ª resposta (o filtro
+-- e a resposta fora das mensagens, das conversas, das respostas da Ciranda e da 1ª resposta (o filtro
 -- dos retornos fica).
 -- ---------------------------------------------------------------------
 create or replace function public.dashboard_periodo(p_de timestamptz, p_ate timestamptz, p_estado_em timestamptz)
@@ -192,7 +192,7 @@ begin
      group by x.conversa_id
   ),
   passou as (
-    -- passagem: a Nina passou ou alguém assumiu (pelo botão ou mandando mensagem)
+    -- passagem: a Ciranda passou ou alguém assumiu (pelo botão ou mandando mensagem)
     select distinct e.conversa_id
       from public.conversa_eventos e
      where e.tipo in ('passou', 'assumiu') and e.criado_em >= p_de and e.criado_em < p_ate
@@ -231,14 +231,14 @@ begin
   v_conversas := (v_msg ->> 'conversas')::bigint;
   v_autonomas := (v_msg ->> 'conversasAutonomas')::bigint;
 
-  -- 2. Respostas da Nina: por rodada, a 1ª bolha que saiu (na janela) menos a
+  -- 2. Respostas da Ciranda: por rodada, a 1ª bolha que saiu (na janela) menos a
   --    última mensagem do lead que a rodada leu (ou, sem ela, a última do lead
   --    antes da bolha). Mediana, p90 (posição mais próxima) e a mediana por dia.
   with bolhas as (
     select m.rodada_id, min(m.momento) as t
       from public.mensagens m
      where m.origem = 'nina' and m.status in ('enviada', 'entregue', 'lida')
-       -- novo (permissão no chat): o pedido de permissão para ligar não é bolha da Nina
+       -- novo (permissão no chat): o pedido de permissão para ligar não é bolha da Ciranda
        and m.tipo <> 'permissao_ligacao'
        and m.rodada_id in (select m2.rodada_id
                              from public.mensagens m2
@@ -252,7 +252,7 @@ begin
            extract(epoch from (b.t - coalesce(
              (select max(e.momento) from public.mensagens e
                where e.rodada_id = b.rodada_id and e.direcao = 'entrada' and e.momento <= b.t
-                 -- novo (permissão no chat): a resposta ao pedido não é o que a Nina respondeu
+                 -- novo (permissão no chat): a resposta ao pedido não é o que a Ciranda respondeu
                  and e.tipo <> 'permissao_ligacao'),
              (select max(e.momento) from public.mensagens e
                 join public.rodadas r on r.id = b.rodada_id

@@ -192,9 +192,9 @@ describe("os 3 estados", () => {
     });
     // espera a leitura da atual (vazia) e do histórico voltarem
     await waitFor(() => expect(f.consultas.filter((c) => c.tabela === "contexto_versoes")).toHaveLength(2));
-    await screen.findByText("A Nina ainda não sabe nada sobre Preço.");
+    await screen.findByText("A Ciranda ainda não sabe nada sobre Preço.");
     fireEvent.click(screen.getByRole("button", { name: "Editar texto" }));
-    fireEvent.change(screen.getByLabelText("O que a Nina sabe sobre Preço"), { target: { value: "R$ 5 o pão" } });
+    fireEvent.change(screen.getByLabelText("O que a Ciranda sabe sobre Preço"), { target: { value: "R$ 5 o pão" } });
     await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: "Salvar versão 1" }));
     });
@@ -223,14 +223,14 @@ describe("salvar (decisão 11b)", () => {
     });
     await screen.findByText("Preço da versão 6");
     fireEvent.click(screen.getByRole("button", { name: "Editar texto" }));
-    fireEvent.change(screen.getByLabelText("O que a Nina sabe sobre Preço"), { target: { value: "Novo preço" } });
+    fireEvent.change(screen.getByLabelText("O que a Ciranda sabe sobre Preço"), { target: { value: "Novo preço" } });
     const atuaisAntes = f.consultas.filter((c) => c.tabela === "contexto_versoes" && c.unica).length;
     await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: "Salvar versão 7" }));
     });
     expect(f.rpcs).toEqual([{ nome: "contexto_salvar", args: { p_base: 16, p_mudancas: { preco: "Novo preço" } } }]);
     expect(f.consultas.filter((c) => c.tabela === "contexto_versoes" && c.unica).length).toBeGreaterThan(atuaisAntes);
-    await waitFor(() => expect(screen.getByText("A Nina sabe")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("A Ciranda sabe")).toBeInTheDocument());
     expect(screen.getByText("Novo preço")).toBeInTheDocument();
   });
 
@@ -266,14 +266,14 @@ describe("salvar (decisão 11b)", () => {
     });
     await screen.findByText("Preço da versão 6");
     fireEvent.click(screen.getByRole("button", { name: "Editar texto" }));
-    fireEvent.change(screen.getByLabelText("O que a Nina sabe sobre Preço"), { target: { value: "O meu preço" } });
+    fireEvent.change(screen.getByLabelText("O que a Ciranda sabe sobre Preço"), { target: { value: "O meu preço" } });
     await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: "Salvar versão 7" }));
     });
     await screen.findByText(/O Contexto mudou enquanto você editava\./);
     expect($("[data-texto-novo]")!.textContent).toBe("Preço do outro admin");
     // o próximo salvar parte da versão nova
-    expect((screen.getByLabelText("O que a Nina sabe sobre Preço") as HTMLTextAreaElement).value).toBe("O meu preço");
+    expect((screen.getByLabelText("O que a Ciranda sabe sobre Preço") as HTMLTextAreaElement).value).toBe("O meu preço");
   });
 
   it("com 'limite_tamanho' do banco, o texto certo; com falha de rede, o da internet", async () => {
@@ -281,7 +281,7 @@ describe("salvar (decisão 11b)", () => {
     montar({ linhas: [linha(16)] }, { filho: "secao", rpc: (nome) => (nome === "contexto_salvar" ? resposta : undefined) });
     await screen.findByText("Preço da versão 6");
     fireEvent.click(screen.getByRole("button", { name: "Editar texto" }));
-    fireEvent.change(screen.getByLabelText("O que a Nina sabe sobre Preço"), { target: { value: "curto" } });
+    fireEvent.change(screen.getByLabelText("O que a Ciranda sabe sobre Preço"), { target: { value: "curto" } });
     await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: "Salvar versão 7" }));
     });
@@ -298,7 +298,7 @@ describe("salvar (decisão 11b)", () => {
     montar({ linhas: [linha(16)] }, { filho: "secao", rpc: (nome) => (nome === "contexto_salvar" ? resposta : undefined) });
     await screen.findByText("Preço da versão 6");
     fireEvent.click(screen.getByRole("button", { name: "Editar texto" }));
-    fireEvent.change(screen.getByLabelText("O que a Nina sabe sobre Preço"), { target: { value: "curto" } });
+    fireEvent.change(screen.getByLabelText("O que a Ciranda sabe sobre Preço"), { target: { value: "curto" } });
     await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: "Salvar versão 7" }));
     });
@@ -311,7 +311,7 @@ describe("salvar (decisão 11b)", () => {
     const espia = vi.spyOn(qc, "invalidateQueries");
     await screen.findByText("Preço da versão 6");
     fireEvent.click(screen.getByRole("button", { name: "Editar texto" }));
-    fireEvent.change(screen.getByLabelText("O que a Nina sabe sobre Preço"), { target: { value: "curto" } });
+    fireEvent.change(screen.getByLabelText("O que a Ciranda sabe sobre Preço"), { target: { value: "curto" } });
     await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: "Salvar versão 7" }));
     });

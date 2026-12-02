@@ -226,7 +226,7 @@ describe.each([
     s.resposta = () => Promise.resolve({ ok: false, erro: "sem_acesso" });
     const { result } = montar(s, estrito);
     await andar(0);
-    expect(result.current.estado).toMatchObject({ tipo: "erro", titulo: "Sua conta não pode configurar a Nina.", semSessao: false });
+    expect(result.current.estado).toMatchObject({ tipo: "erro", titulo: "Sua conta não pode configurar a Ciranda.", semSessao: false });
   });
 
   it("rejeição com a sessão encerrada vira erro semSessao na hora", async () => {
@@ -612,7 +612,7 @@ function viva(container: HTMLElement) {
 }
 
 const INSTRUCOES = [
-  "Abra o WhatsApp no celular do número que a Nina vai usar.",
+  "Abra o WhatsApp no celular do número que a Ciranda vai usar.",
   "Toque em ⋮ (Android) ou em Configurações (iPhone) e depois em Dispositivos conectados.",
   "Toque em Conectar dispositivo e aponte a câmera para o QR code.",
 ];

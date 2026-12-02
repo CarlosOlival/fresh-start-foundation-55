@@ -88,7 +88,7 @@ export interface FunilBanco {
 export interface CustoBanco {
   total: number;
   /**
-   * `fala` é a voz da ElevenLabs; `consultora`, as perguntas ao painel "Fale com a Nina"
+   * `fala` é a voz da ElevenLabs; `consultora`, as perguntas ao painel "Fale com a Ciranda"
    * (spec, base 0061). A chave ausente (banco de antes da migration) vira 0.
    */
   porTipo: { resposta: number; transcricao: number; onboarding: number; fala: number; consultora: number };

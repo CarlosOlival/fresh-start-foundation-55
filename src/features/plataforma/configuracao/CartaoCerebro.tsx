@@ -11,7 +11,7 @@ import { textoErroChave } from "./textos";
 interface Props {
   admin: boolean;
   cer: LeituraC;
-  /** A escuta: com a Anthropic e sem escuta nenhuma, o cartão avisa que a Nina não entende áudio. */
+  /** A escuta: com a Anthropic e sem escuta nenhuma, o cartão avisa que a Ciranda não entende áudio. */
   esc: LeituraE;
   agora: Date;
   testando: boolean;
@@ -73,7 +73,7 @@ export function CartaoCerebro(props: Props) {
             Cérebro
           </p>
           <h2 id="cfg-h-cerebro" tabIndex={-1} className={c.cfBlkH}>
-            {!cer.conhecida ? "O cérebro da Nina" : removida ? "Sem chave de IA" : cer.nomeModelo}
+            {!cer.conhecida ? "O cérebro da Ciranda" : removida ? "Sem chave de IA" : cer.nomeModelo}
           </h2>
         </div>
         <LinhaEstado tom={tom} icone={icone} girando={testando} vivo>
@@ -86,7 +86,7 @@ export function CartaoCerebro(props: Props) {
       )}
 
       {temAviso && (
-        <AvisoCartao tom="erro" icone={IC.alerta} titulo="A Nina parou de responder." papel="alert">
+        <AvisoCartao tom="erro" icone={IC.alerta} titulo="A Ciranda parou de responder." papel="alert">
           <span>
             {admin
               ? cer.situacao === "sem_credito"
@@ -110,7 +110,7 @@ export function CartaoCerebro(props: Props) {
             <Ic d={IC.cadeado} tamanho="g" />
           </span>
           <div className={c.cfVazioTxt}>
-            <h3 className={c.cfHCartao}>A Nina está sem chave de IA</h3>
+            <h3 className={c.cfHCartao}>A Ciranda está sem chave de IA</h3>
             <p className={c.cfApoio}>
               A chave foi removida. As mensagens chegam, mas ninguém responde até uma chave nova ser validada.
             </p>

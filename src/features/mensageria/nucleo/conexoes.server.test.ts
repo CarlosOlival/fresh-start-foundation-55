@@ -880,7 +880,7 @@ describe("gravarConexao: o webhook da conexão anterior", () => {
   });
 
   // M1 da revisão: o (2) ou o (3) que falham depois de mexer na anterior não podem cair no
-  // erro_ao_gravar genérico, porque a Nina fica surda e o salvar seguinte já não vê a anterior
+  // erro_ao_gravar genérico, porque a Ciranda fica surda e o salvar seguinte já não vê a anterior
   it("desligou o webhook e o desativar da anterior falhou: troca_sem_desativar", async () => {
     const primeira = (await gravarConexao(nova("evolution", "loja-1"))).id;
     falso.estado.zeroLinhasAtiva = false;

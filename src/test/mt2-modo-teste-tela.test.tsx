@@ -135,7 +135,7 @@ describe("o cartão do modo teste na Configuração", () => {
       }),
     );
     expect(chave()).toHaveAttribute("aria-checked", "true");
-    expect(within(cartao()).getByText("Ligado · Nina pausada")).toBeInTheDocument();
+    expect(within(cartao()).getByText("Ligado · Ciranda pausada")).toBeInTheDocument();
     expect(within(cartao()).getByText(/não responde ninguém agora/)).toBeInTheDocument();
   });
 
@@ -198,7 +198,7 @@ describe("o indicador do modo teste na casca", () => {
       await vi.advanceTimersByTimeAsync(100);
     });
     const links = screen.getAllByRole("link", {
-      name: /^Modo teste ligado: a Nina só responde 2 números da lista/,
+      name: /^Modo teste ligado: a Ciranda só responde 2 números da lista/,
     });
     expect(links).toHaveLength(2);
     for (const l of links) expect(l.getAttribute("href")).toBe("/app/configuracao#cfg-card-teste");
@@ -206,14 +206,14 @@ describe("o indicador do modo teste na casca", () => {
     expect(screen.getAllByText("Teste · 2")).toHaveLength(2);
   });
 
-  it("ligado com a lista vazia: diz que a Nina está pausada", async () => {
+  it("ligado com a lista vazia: diz que a Ciranda está pausada", async () => {
     montarCasca(comModo(true));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(100);
     });
-    expect(screen.getAllByText("Modo teste · Nina pausada")).toHaveLength(2);
+    expect(screen.getAllByText("Modo teste · Ciranda pausada")).toHaveLength(2);
     expect(
-      screen.getAllByRole("link", { name: /a lista está vazia, e a Nina não responde ninguém/ }),
+      screen.getAllByRole("link", { name: /a lista está vazia, e a Ciranda não responde ninguém/ }),
     ).toHaveLength(2);
   });
 
@@ -224,7 +224,7 @@ describe("o indicador do modo teste na casca", () => {
     });
     expect(screen.queryAllByRole("link", { name: /Modo teste ligado/ })).toHaveLength(0);
     expect(
-      screen.getAllByText("Modo teste ligado: a Nina só responde 1 número da lista."),
+      screen.getAllByText("Modo teste ligado: a Ciranda só responde 1 número da lista."),
     ).toHaveLength(2);
   });
 });

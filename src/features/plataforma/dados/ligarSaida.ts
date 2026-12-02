@@ -39,7 +39,7 @@ import {
 import { useExemplo } from "../exemplo/ProvedorExemplo";
 import { useModoDados } from "./ProvedorDados";
 
-// A Nina ligando para o lead (spec, seção 6): o botão "Ligar" da conversa lê
+// A Ciranda ligando para o lead (spec, seção 6): o botão "Ligar" da conversa lê
 // e age só por aqui.
 //
 // - banco: as funções de servidor `permissaoDeLigar`, `pedirPermissaoDeLigar` e `ligarParaLead`

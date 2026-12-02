@@ -2,7 +2,7 @@
 // spec, 2.4): desconectar e conferir a conexão, consertar um campo da
 // Meta, conferir de novo a chave de IA, listar os modelos e trocar o modelo sem colar a chave,
 // remover a chave de áudio e salvar o ritmo; a voz em uso (spec, C2): listar
-// e escolher a voz e salvar quando a Nina fala; e usar a chave da ElevenLabs de um cartão no
+// e escolher a voz e salvar quando a Ciranda fala; e usar a chave da ElevenLabs de um cartão no
 // outro (spec, S2). Só o admin (membroAdmin). A chave e as
 // credenciais guardadas nunca voltam na resposta; os erros são códigos fixos.
 import {
@@ -136,11 +136,11 @@ export type ResultadoDesconectar =
   | { ok: false; erro: "sem_conexao" | "erro_ao_ler" | "erro_ao_gravar"; mensagem?: string };
 
 /**
- * O webhook já foi desligado no provedor e o desativar falhou: a conexão segue ativa, mas a Nina não
+ * O webhook já foi desligado no provedor e o desativar falhou: a conexão segue ativa, mas a Ciranda não
  * recebe mais nada. O Desconectar de novo desliga outra vez (sem efeito) e termina.
  */
 export const TEXTO_WEBHOOK_DESLIGADO_SEM_DESCONECTAR =
-  "O webhook já foi desligado no provedor, mas a conexão não. Desconecte de novo para terminar: até lá, a Nina não recebe mensagens.";
+  "O webhook já foi desligado no provedor, mas a conexão não. Desconecte de novo para terminar: até lá, a Ciranda não recebe mensagens.";
 
 /** Status da conexão depois da conferência; ausente = a falha foi passageira e nada mudou. */
 export type StatusConferido = "conectada" | "desconectada" | "erro";
@@ -372,7 +372,7 @@ export async function desconectarConexaoLogica(
       ? { ok: false, erro: "erro_ao_gravar", mensagem: TEXTO_WEBHOOK_DESLIGADO_SEM_DESCONECTAR }
       : { ok: false, erro: "erro_ao_gravar" };
   }
-  // decisão 11: a Nina para em silêncio. Melhor esforço: a falha fica na auditoria e não desfaz o
+  // decisão 11: a Ciranda para em silêncio. Melhor esforço: a falha fica na auditoria e não desfaz o
   // Desconectar
   const fila = await pararFilaDaConexao(id);
   await auditar({
@@ -519,7 +519,7 @@ async function lerChaveGuardada(finalidade: FinalidadeIA): Promise<ChaveLida> {
 /**
  * Status que a falha da conferência deixa na chave; null = não muda nada. Como no núcleo, só a
  * chave recusada (401) vira 'invalida', que faz o lerChaveUtilizavel deixar de usar a chave (e a
- * Nina parar de responder). sem_permissao, workspace_necessario e modelo_indisponivel podem ser
+ * Ciranda parar de responder). sem_permissao, workspace_necessario e modelo_indisponivel podem ser
  * só de configuração: voltam como erro, sem mudar o status.
  */
 function statusDaFalha(erro: FalhaChave["erro"]): "invalida" | "sem_credito" | null {
@@ -740,7 +740,7 @@ export async function trocarModeloIALogica(
   const membroId = await membroAdmin(ctx);
   if (!membroId) return SEM_ACESSO;
   if (entrada.finalidade === "voz") {
-    return falhaChave("provedor_nao_permitido", "A voz da Nina não tem modelo para trocar.");
+    return falhaChave("provedor_nao_permitido", "A voz da Ciranda não tem modelo para trocar.");
   }
   const modelo = entrada.modelo.trim();
   if (!modelo) return falhaChave("modelo_indisponivel", "Escolha um modelo antes de salvar.");
@@ -806,7 +806,7 @@ export async function trocarModeloIALogica(
  * Só a chave de áudio e a da voz, cada uma na sua linha: com a mesma chave da ElevenLabs nas
  * duas, remover uma não toca a outra (spec E2). Sem a de áudio, a
  * transcrição volta a usar a chave do cérebro (quando ela transcreve) ou, por último, a da voz;
- * sem a da voz, a Nina fica sem voz. A chave do cérebro só se troca, para a Nina nunca ficar
+ * sem a da voz, a Ciranda fica sem voz. A chave do cérebro só se troca, para a Ciranda nunca ficar
  * sem resposta.
  */
 export async function removerChaveIALogica(
@@ -969,7 +969,7 @@ export async function escolherVozLogica(
   return { ok: true, voz };
 }
 
-/** Grava quando a Nina responde em áudio (configuracao.voz_resposta), com auditoria. Só admin. */
+/** Grava quando a Ciranda responde em áudio (configuracao.voz_resposta), com auditoria. Só admin. */
 export async function salvarModoVozLogica(
   ctx: ContextoUsuario,
   entrada: EntradaModoVoz,

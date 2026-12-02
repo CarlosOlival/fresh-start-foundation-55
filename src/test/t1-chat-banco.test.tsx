@@ -587,7 +587,7 @@ describe("o Chat no modo banco", () => {
       rpc: (nome) => (nome === "reenviar_mensagem" ? { data: null, error: { code: "P0001", message: "nao_reenviavel" } } : undefined),
     });
     const log = await screen.findByRole("log");
-    // decisão 8: só a da equipe tem o botão; a da Nina que falhou fica só com "Não enviada"
+    // decisão 8: só a da equipe tem o botão; a da Ciranda que falhou fica só com "Não enviada"
     const botoes = await within(log).findAllByRole("button", { name: "Tentar de novo" });
     expect(botoes).toHaveLength(1);
     fireEvent.click(botoes[0]!);

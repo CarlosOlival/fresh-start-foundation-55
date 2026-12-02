@@ -85,7 +85,7 @@ describe("GavetaConvite", () => {
     expect(atendente.name).not.toBe("");
     expect(
       within(grupo).getByText(
-        "Atende as conversas que a Nina passa para a equipe, responde e move os leads. Não vê a Configuração.",
+        "Atende as conversas que a Ciranda passa para a equipe, responde e move os leads. Não vê a Configuração.",
       ),
     ).toBeTruthy();
     expect(

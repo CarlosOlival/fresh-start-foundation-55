@@ -1,4 +1,4 @@
-// A conferência e a expansão das referências da resposta da Nina consultora (spec,
+// A conferência e a expansão das referências da resposta da Ciranda consultora (spec,
 // decisão 19 e seção 7). O modelo nunca escreve número: ele cita `{{m:<chamada>.<chave>}}` (uma
 // métrica) ou `{{t:<chamada>.<campo>}}` (um texto do Contexto), e o servidor escreve o valor e o
 // rótulo ("12 leads novos"). O período, a frase do modelo diz; o servidor só o põe entre parênteses

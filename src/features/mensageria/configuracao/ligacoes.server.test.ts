@@ -741,8 +741,8 @@ describe("ativarLigacoes", () => {
       `rede ${R.agentes}`,
       // a verificação aprovada fica guardada na conexão (seção 21)
       "banco elegibilidade",
-      // a linha do agente "Nina" (spec, L2)
-      "banco agente novo Nina",
+      // a linha do agente "Ciranda" (spec, L2)
+      "banco agente novo Ciranda",
       "banco iniciar",
       // a Meta antes da ElevenLabs (seção 21): se ela recusar, nada foi criado lá
       "banco gravar ativando [] meta",
@@ -836,7 +836,7 @@ describe("ativarLigacoes", () => {
     // o reenvio ligado, uma vez só, no webhook que acabou de nascer (seção 23)
     const reenvios = chamadas.filter((c) => `${c.metodo} ${c.url}` === R.reenvioWebhook);
     expect(reenvios.map(corpoDe)).toEqual([
-      { name: "Nina (ligações) c0ffee00 pós-chamada", is_disabled: false, retry_enabled: true },
+      { name: "Ciranda (ligações) c0ffee00 pós-chamada", is_disabled: false, retry_enabled: true },
     ]);
     expect(reenvios[0]?.init.headers).toEqual({
       "xi-api-key": CHAVE,
@@ -2285,13 +2285,13 @@ describe("os agentes de voz na ativação e na desativação", () => {
     };
   }
 
-  it("a 1ª ativação cria a linha Nina (atende, sem voz própria) e o agente com a voz do cartão, o Contexto e os limites", async () => {
+  it("a 1ª ativação cria a linha Ciranda (atende, sem voz própria) e o agente com a voz do cartão, o Contexto e os limites", async () => {
     const { fetch, chamadas } = rede(respostasDoAtivar());
     const r = await ativarLigacoesLogica(contexto(), { fetch });
     expect(r).toMatchObject({ ok: true, estado: { situacao: "ativa" } });
     expect(falso.agentes).toEqual([
       expect.objectContaining({
-        nome: "Nina",
+        nome: "Ciranda",
         atende: true,
         // a voz do cartão Voz, acompanhando a troca (L37)
         vozId: null,
@@ -2318,7 +2318,7 @@ describe("os agentes de voz na ativação e na desativação", () => {
       agente({ id: "ag_vendas", nome: "Vendas", vozId: "vozVendas", idExterno: "agent_velho" }),
       agente({
         id: "ag_nina",
-        nome: "Nina",
+        nome: "Ciranda",
         atende: true,
         vozId: "vozPropria",
         perfil: "caprichado",
@@ -2340,8 +2340,8 @@ describe("os agentes de voz na ativação e na desativação", () => {
       conversation_config: { tts: { voice_id: string }; agent: { prompt: { llm: string } } };
     }[];
     expect(criados.map((c) => c.name)).toEqual([
-      "Nina (ligações) c0ffee00 · Nina",
-      "Nina (ligações) c0ffee00 · Vendas",
+      "Ciranda (ligações) c0ffee00 · Ciranda",
+      "Ciranda (ligações) c0ffee00 · Vendas",
     ]);
     expect(criados[0]!.conversation_config.tts.voice_id).toBe("vozPropria");
     expect(criados[0]!.conversation_config.agent.prompt.llm).toBe("claude-sonnet-4-6");
@@ -2360,7 +2360,7 @@ describe("os agentes de voz na ativação e na desativação", () => {
 
   it("um agente que não nasce depois de ativa não desfaz a ativação: fica em erro_sincronia", async () => {
     falso.agentes = [
-      agente({ id: "ag_nina", nome: "Nina", atende: true }),
+      agente({ id: "ag_nina", nome: "Ciranda", atende: true }),
       agente({ id: "ag_vendas", nome: "Vendas" }),
     ];
     const respostas = respostasDoAtivar();
@@ -2443,7 +2443,7 @@ describe("os agentes de voz na ativação e na desativação", () => {
 
   it("as ligações saem durante o passo 8: o outro agente criado sai lá e nenhuma linha fica com id", async () => {
     falso.agentes = [
-      agente({ id: "ag_nina", nome: "Nina", atende: true }),
+      agente({ id: "ag_nina", nome: "Ciranda", atende: true }),
       agente({ id: "ag_vendas", nome: "Vendas" }),
     ];
     const respostas = respostasDoAtivar();
@@ -2483,7 +2483,7 @@ describe("os agentes de voz na ativação e na desativação", () => {
       }),
     ];
     falso.agentes = [
-      agente({ id: "ag_nina", nome: "Nina", atende: true, idExterno: "agent_1" }),
+      agente({ id: "ag_nina", nome: "Ciranda", atende: true, idExterno: "agent_1" }),
       agente({ id: "ag_vendas", nome: "Vendas", idExterno: "agent_2" }),
     ];
   }

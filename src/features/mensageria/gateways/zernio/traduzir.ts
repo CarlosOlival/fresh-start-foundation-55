@@ -291,7 +291,7 @@ function traduzirSolto(corpo: unknown, c: ConexaoServidor): Evento[] {
     if (remetenteDiferenteDoParticipante(corpo)) return ignorar("grupo_ou_transmissao");
     const enviadaEm = iso(ler(corpo, "message", "sentAt"));
     // Histórico importado ao conectar (coexistência) chega como já lido (isRead) e antigo:
-    // não arma a Nina para conversas que um humano já resolveu.
+    // não arma a Ciranda para conversas que um humano já resolveu.
     if (
       ler(corpo, "message", "isRead") === true &&
       enviadaEm &&

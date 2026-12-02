@@ -36,7 +36,7 @@ const ROTULO_LIMITE: Record<
     rotulo: "Ligações por dia",
     unidade: "",
     ajuda:
-      "Passou disso, as ligações do dia não são atendidas nem feitas. A conta da Nina soma todos os agentes e vira à meia-noite de Brasília; cada agente na ElevenLabs também tem este limite, que vira à meia-noite UTC (21h em Brasília).",
+      "Passou disso, as ligações do dia não são atendidas nem feitas. A conta da Ciranda soma todos os agentes e vira à meia-noite de Brasília; cada agente na ElevenLabs também tem este limite, que vira à meia-noite UTC (21h em Brasília).",
     menos: "Dez ligações por dia a menos",
     mais: "Dez ligações por dia a mais",
   },
@@ -70,7 +70,7 @@ export function Ajustes({ controle, limites, acoes, avisar }: Props) {
         </h2>
         <p className={l.lgAjuda}>
           {situacao === "ativa" && estado?.numero
-            ? `A Nina atende as ligações no ${estado.numero}${estado.ativadaEm ? `, desde ${dataCurta(estado.ativadaEm, true)}` : ""}.`
+            ? `A Ciranda atende as ligações no ${estado.numero}${estado.ativadaEm ? `, desde ${dataCurta(estado.ativadaEm, true)}` : ""}.`
             : "Nenhum número com ligações ativas. Para ativar, siga os passos no topo da página."}{" "}
           O número é o do WhatsApp conectado na Configuração.
         </p>

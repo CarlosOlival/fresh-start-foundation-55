@@ -957,7 +957,7 @@ export function EtapaConexao({ avancar }: PropsEtapa) {
   // endereço só quando o gateway não aceitou a configuração automática.
   const linhaOk = (
     <>
-      <p className={cx(s.okSub, s.sobe, s.d3)}>A Nina já pode receber as mensagens que chegarem neste número.</p>
+      <p className={cx(s.okSub, s.sobe, s.d3)}>A Ciranda já pode receber as mensagens que chegarem neste número.</p>
       {desteGateway?.verifyToken ? (
         <FaltaUmPasso
           titulo="Falta 1 passo: cole no painel da Meta"
@@ -1087,7 +1087,7 @@ export function EtapaConexao({ avancar }: PropsEtapa) {
         </span>
       }
       titulo="Conecte o WhatsApp da empresa"
-      subtitulo="É por este número que a Nina vai conversar com os seus leads."
+      subtitulo="É por este número que a Ciranda vai conversar com os seus leads."
       fase={fase}
       validando={validando}
       entrada={entrada}

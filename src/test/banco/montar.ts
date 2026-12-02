@@ -1,4 +1,4 @@
-// Base dos testes do banco da Nina: o PGlite (o Postgres dentro do Node) com a imitação do
+// Base dos testes do banco da Ciranda: o PGlite (o Postgres dentro do Node) com a imitação do
 // Supabase e o SQL do banco guardado no repositório.
 //
 // Banco-base, montado nesta ordem:

@@ -3,7 +3,7 @@
    da opção A, com o balão da rodada 2 do Chat, 30/10). As 4 origens se distinguem de
    relance: lado, cor e a bolinha de quem falou (na 1ª mensagem de cada grupo).
      lead            cinza (canvas), à esquerda, com o avatar na cor do lead
-     nina            azul-claro, à direita, com o símbolo da Nina
+     nina            azul-claro, à direita, com o símbolo da Ciranda
      humano_tela     navy ("quem usa a tela"), texto branco, com as iniciais em navy
      humano_celular  branco com contorno navy e o ícone do celular
    Sem a linha de cima: a hora vai no canto de baixo do balão, com "editada" antes e os
@@ -354,7 +354,7 @@
   box-shadow: var(--sb-anel);
 }
 
-/* O áudio: play, onda e tempo numa linha; a transcrição da Nina embaixo. A largura é fixa, com o
+/* O áudio: play, onda e tempo numa linha; a transcrição da Ciranda embaixo. A largura é fixa, com o
    limite em max-width: o .boCorpo mede pelo conteúdo, e um `min(22rem, 100%)` contava como `auto`
    nessa medida, então o áudio encolhia até a duração grudar na hora. O documento segue a mesma regra. */
 .boAudio {

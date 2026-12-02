@@ -1,5 +1,5 @@
 // O raciocínio da rodada escrito para o lead ("Não há mensagem nova da Ana, então não envio nada
-// agora", "Não enviei nada à lead"): na Nina vitrine, 29 mensagens em 21 conversas (13 a
+// agora", "Não enviei nada à lead"): na Ciranda vitrine, 29 mensagens em 21 conversas (13 a
 // 15/11/2026). Hoje só mede: a resposta que parece bastidor sai como veio e vai ao log
 // (respostaDeBastidor, em responder.server.ts). Nada é descartado nem recusado por ele, porque o
 // mesmo texto pode ser resposta legítima (5ª a 9ª conferências do Sol, 25/11/2026). A proteção
@@ -46,9 +46,9 @@ const FRASES: { re: RegExp; aponta: Aponta }[] = (
       f: String.raw`^${NAO_ENVIO} ${AO_LEAD},? (?:pois|porque|j[áa] que) ${SEM_MENSAGEM}(?: d(?:el[ae]|[oa] lead))?$`,
       aponta: "lead",
     },
-    // a Nina falando dela mesma na terceira pessoa ("e a última pergunta da Nina ainda está sem resposta")
+    // a Ciranda falando dela mesma na terceira pessoa ("e a última pergunta da Ciranda ainda está sem resposta")
     {
-      f: String.raw`^(?:${SEM_MENSAGEM}(?: ${QUEM})?,? e )?a [úu]ltima (?:pergunta|resposta|mensagem) da Nina (?:ainda )?(?:est[áa]|ficou|segue|continua) sem resposta$`,
+      f: String.raw`^(?:${SEM_MENSAGEM}(?: ${QUEM})?,? e )?a [úu]ltima (?:pergunta|resposta|mensagem) da Ciranda (?:ainda )?(?:est[áa]|ficou|segue|continua) sem resposta$`,
       aponta: "quem",
     },
     // o que acompanha a decisão sem dizer nada ao lead ("Aguardo a resposta dela")

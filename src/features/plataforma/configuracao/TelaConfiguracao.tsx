@@ -87,12 +87,12 @@ const CARTAO_DO_FLUXO: Record<TipoFluxo, Cartao> = {
   vozes: "voz",
 };
 
-/** De quanto em quanto tempo o relógio da tela anda (a Saúde confere o atraso da Nina contra ele). */
+/** De quanto em quanto tempo o relógio da tela anda (a Saúde confere o atraso da Ciranda contra ele). */
 const RELOGIO_MS = 30_000;
 
 /**
  * O conserto (ou o "Testar") lido pelo celular de outro número: a frase do servidor (que diz se a
- * Nina desconectou o celular); sem ela, os 2 números; sem eles, a frase neutra.
+ * Ciranda desconectou o celular); sem ela, os 2 números; sem eles, a frase neutra.
  */
 function textoNumeroDiferente(r: FalhaConfiguracao): string {
   const m = r.mensagem?.trim();
@@ -189,7 +189,7 @@ interface PropsPainel {
 
 /**
  * A Configuração 3 · O caminho da mensagem (protótipo). À
- * esquerda, a saúde da Nina e o fio das 5 peças na ordem da mensagem (a voz por último, e nunca em
+ * esquerda, a saúde da Ciranda e o fio das 5 peças na ordem da mensagem (a voz por último, e nunca em
  * erro: a falha da fala vira texto, P13 do uso da voz); à direita, um cartão por peça (WhatsApp,
  * cérebro, escuta, voz e ritmo). Trocar reabre os cartões e a validação do onboarding. No banco,
  * cada ação é uma função de servidor da mensageria (só admin); no exemplo, a memória.
@@ -203,7 +203,7 @@ function PainelConfiguracao({ dados, conexaoCfg, chaves, configuracao }: PropsPa
   const { depois, focar } = useDepois();
   const mov = !movimentoReduzido();
 
-  // o relógio anda sozinho: a Saúde percebe a Nina atrasada sem ninguém mexer na tela
+  // o relógio anda sozinho: a Saúde percebe a Ciranda atrasada sem ninguém mexer na tela
   const [agora, setAgora] = useState(() => new Date());
   useEffect(() => {
     const t = setInterval(() => setAgora(new Date()), RELOGIO_MS);
@@ -231,7 +231,7 @@ function PainelConfiguracao({ dados, conexaoCfg, chaves, configuracao }: PropsPa
   const vozLida = lerVoz({ chaves, configuracao }, admin);
   if (modoGravado && vozLida.modo === modoGravado) setModoGravado(null);
   const voz = modoGravado ? { ...vozLida, modo: modoGravado } : vozLida;
-  // com o onboarding aberto, a Nina não atende (pegar_rodadas vazio, decisão 2): a Saúde não fica
+  // com o onboarding aberto, a Ciranda não atende (pegar_rodadas vazio, decisão 2): a Saúde não fica
   // verde. O motor (motor_pendencias) vem da camada, já validado; no exemplo, não há motor.
   const pendencias = useDados().useMotor();
   const andamento = lerMotor(
@@ -398,7 +398,7 @@ function PainelConfiguracao({ dados, conexaoCfg, chaves, configuracao }: PropsPa
   /**
    * O resultado de cada peça. No banco, a conferência grátis de verdade (decisão 10b), em paralelo:
    * a conexão guardada (conferirConexao) e as chaves guardadas (revalidarChaveIA, que na voz também
-   * confere a voz escolhida, P12); o ritmo confere o atraso da Nina (motor_pendencias). No exemplo, o
+   * confere a voz escolhida, P12); o ritmo confere o atraso da Ciranda (motor_pendencias). No exemplo, o
    * que a tela já sabe. A voz nunca para a conferência: sem chave é neutra, e a falha é atenção.
    */
   function respostasDaConferencia(): Promise<Resposta>[] {
@@ -416,12 +416,12 @@ function PainelConfiguracao({ dados, conexaoCfg, chaves, configuracao }: PropsPa
             ? { no: "ok" }
             : { no: "erro", motivo: `A ${curto} não confirmou o número: ${textoFalhaAcao(r.erro, r.mensagem, gatewayW)}` },
         )
-      : Promise.resolve({ no: "erro", motivo: "Nenhum WhatsApp conectado. As mensagens dos leads não chegam até a Nina." });
+      : Promise.resolve({ no: "erro", motivo: "Nenhum WhatsApp conectado. As mensagens dos leads não chegam até a Ciranda." });
     const pCerebro: Promise<Resposta> = cer.chave
       ? acoes.revalidarChave("resposta").then((r) =>
           r.ok ? { no: "ok" } : { no: "erro", motivo: `O cérebro não respondeu: ${textoFalhaAcao(r.erro, r.mensagem)}` },
         )
-      : Promise.resolve({ no: "erro", motivo: "A Nina está sem chave de IA." });
+      : Promise.resolve({ no: "erro", motivo: "A Ciranda está sem chave de IA." });
     // a chave da voz é conferida uma vez só: o nó da voz e, quando ela transcreve, o da escuta
     const conferenciaVoz = voz.chave ? acoes.revalidarChave("voz") : null;
     const pVoz: Promise<Resposta> = conferenciaVoz
@@ -590,7 +590,7 @@ function PainelConfiguracao({ dados, conexaoCfg, chaves, configuracao }: PropsPa
       setTesteW("ok");
       mostrarHero("check");
       realcar("whats", "flash");
-      avisar("WhatsApp conectado. A Nina voltou a atender.");
+      avisar("WhatsApp conectado. A Ciranda voltou a atender.");
       focar("cfg-h-whats");
     });
     return true;
@@ -681,8 +681,8 @@ function PainelConfiguracao({ dados, conexaoCfg, chaves, configuracao }: PropsPa
         setWebhookFicou(g);
         avisar(`O WhatsApp foi desconectado, mas não deu para desligar o webhook no provedor. Tire no painel ${PAINEL_WEBHOOK[g]}.`, "info");
       } else if (r.aviso === "webhook_no_painel" && g) {
-        avisar(`WhatsApp desconectado. A Nina parou de atender. ${lembreteWebhook(g)}`, "info");
-      } else avisar("WhatsApp desconectado. A Nina parou de atender.", "info");
+        avisar(`WhatsApp desconectado. A Ciranda parou de atender. ${lembreteWebhook(g)}`, "info");
+      } else avisar("WhatsApp desconectado. A Ciranda parou de atender.", "info");
       focar("cfg-h-whats");
     });
   };
@@ -791,7 +791,7 @@ function PainelConfiguracao({ dados, conexaoCfg, chaves, configuracao }: PropsPa
       zerarTeste();
       mostrarHero("check");
       realcar("cerebro", "flash");
-      avisar("Chave aceita. A Nina voltou a responder.");
+      avisar("Chave aceita. A Ciranda voltou a responder.");
       focar("cfg-h-cerebro");
     });
   };
@@ -823,10 +823,10 @@ function PainelConfiguracao({ dados, conexaoCfg, chaves, configuracao }: PropsPa
       zerarTeste();
       avisar(
         depoisDaEscuta === "cerebro"
-          ? "Chave de áudio removida. A Nina passa a transcrever com a chave do cérebro."
+          ? "Chave de áudio removida. A Ciranda passa a transcrever com a chave do cérebro."
           : depoisDaEscuta === "voz"
-            ? "Chave de áudio removida. A Nina passa a transcrever com a chave da voz."
-            : "Chave de áudio removida. Sem escuta, a Nina pede para o lead escrever.",
+            ? "Chave de áudio removida. A Ciranda passa a transcrever com a chave da voz."
+            : "Chave de áudio removida. Sem escuta, a Ciranda pede para o lead escrever.",
         "info",
       );
       focar("cfg-h-escuta");
@@ -835,7 +835,7 @@ function PainelConfiguracao({ dados, conexaoCfg, chaves, configuracao }: PropsPa
 
   /* ---------- voz ---------- */
 
-  // a voz está no fio (P13): remover zera a conferência; se era ela quem transcrevia, a Nina passa a
+  // a voz está no fio (P13): remover zera a conferência; se era ela quem transcrevia, a Ciranda passa a
   // pedir texto aos leads que mandam áudio; com a mesma chave na Escuta (E2), ela continua lá
   const removerVoz = () => {
     setDialogo(null);
@@ -854,7 +854,7 @@ function PainelConfiguracao({ dados, conexaoCfg, chaves, configuracao }: PropsPa
         mesmaNaEscuta
           ? "Chave de voz removida. A escuta continua com a mesma chave."
           : transcrevia
-            ? "Chave de voz removida. Sem escuta, a Nina pede para o lead escrever."
+            ? "Chave de voz removida. Sem escuta, a Ciranda pede para o lead escrever."
             : "Chave de voz removida.",
         "info",
       );
@@ -898,13 +898,13 @@ function PainelConfiguracao({ dados, conexaoCfg, chaves, configuracao }: PropsPa
       }
       const frases: string[] = [];
       if (ritmoMudou || !lembreteVai) {
-        frases.push(`Ritmo salvo. A Nina espera ${res.espera} s depois da última mensagem, até ${res.teto} s.`);
+        frases.push(`Ritmo salvo. A Ciranda espera ${res.espera} s depois da última mensagem, até ${res.teto} s.`);
       }
       if (lembreteVai) {
         const gravado = res.lembrete ?? lembreteVai;
         frases.push(
           gravado.ligado
-            ? `Lembrete salvo. Se o lead não responder em ${gravado.horas} h, a Nina manda um lembrete.`
+            ? `Lembrete salvo. Se o lead não responder em ${gravado.horas} h, a Ciranda manda um lembrete.`
             : "Lembrete desligado. Os retornos combinados com o lead continuam valendo.",
         );
         setRascL(null);
@@ -1122,7 +1122,7 @@ function PainelConfiguracao({ dados, conexaoCfg, chaves, configuracao }: PropsPa
       {dialogo === "desconectar" && admin && (
         <DialogoConfirmar
           titulo="Desconectar o WhatsApp?"
-          texto={`A Nina para de receber e de responder mensagens no ${w.numero} até você conectar um WhatsApp de novo.${
+          texto={`A Ciranda para de receber e de responder mensagens no ${w.numero} até você conectar um WhatsApp de novo.${
             w.prov && (w.prov.id === "meta" || w.prov.id === "zapi") ? ` ${lembreteWebhook(w.prov.id)}` : ""
           }`}
           acao="Desconectar"
@@ -1138,10 +1138,10 @@ function PainelConfiguracao({ dados, conexaoCfg, chaves, configuracao }: PropsPa
           titulo="Remover a chave de áudio?"
           texto={
             cerebroTranscreve
-              ? "A Nina passa a transcrever os áudios com a chave do cérebro."
+              ? "A Ciranda passa a transcrever os áudios com a chave do cérebro."
               : vozPassaATranscrever
-                ? "A Nina passa a transcrever os áudios com a chave da voz (ElevenLabs)."
-                : "Sem ela, a Nina não entende os áudios dos leads: pede para o lead escrever e, se ele mandar áudio de novo, passa a conversa para a equipe."
+                ? "A Ciranda passa a transcrever os áudios com a chave da voz (ElevenLabs)."
+                : "Sem ela, a Ciranda não entende os áudios dos leads: pede para o lead escrever e, se ele mandar áudio de novo, passa a conversa para a equipe."
           }
           acao="Remover"
           aoCancelar={() => {
@@ -1157,10 +1157,10 @@ function PainelConfiguracao({ dados, conexaoCfg, chaves, configuracao }: PropsPa
           texto={
             // a mesma chave na Escuta (E2): remover tira só da voz, a escuta continua com ela
             voz.mesmaChaveDaEscuta
-              ? "A chave sai da voz: a Nina passa a responder só em texto. A Escuta de áudio continua com a mesma chave. Dá para conectar de novo quando quiser."
+              ? "A chave sai da voz: a Ciranda passa a responder só em texto. A Escuta de áudio continua com a mesma chave. Dá para conectar de novo quando quiser."
               : esc.viaVoz
-                ? "A chave da ElevenLabs sai da Nina: ela passa a responder só em texto, e os áudios dos leads deixam de virar texto: a Nina pede para o lead escrever. Dá para conectar de novo quando quiser."
-                : "A chave da ElevenLabs sai da Nina: ela passa a responder só em texto. Dá para conectar de novo quando quiser."
+                ? "A chave da ElevenLabs sai da Ciranda: ela passa a responder só em texto, e os áudios dos leads deixam de virar texto: a Ciranda pede para o lead escrever. Dá para conectar de novo quando quiser."
+                : "A chave da ElevenLabs sai da Ciranda: ela passa a responder só em texto. Dá para conectar de novo quando quiser."
           }
           acao="Remover"
           aoCancelar={() => {

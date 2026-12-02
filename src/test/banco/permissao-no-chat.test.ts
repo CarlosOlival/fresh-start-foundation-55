@@ -1,7 +1,7 @@
 // @vitest-environment node
 // O pedido de permissão para ligar e a resposta do lead no chat (nina_permissao_no_chat_tipo e
 // nina_permissao_no_chat_funcoes): mensagens do tipo 'permissao_ligacao' que não tiram a conversa
-// da Nina nem armam a Nina de texto. Pulado enquanto o banco não tem os envios.
+// da Ciranda nem armam a Ciranda de texto. Pulado enquanto o banco não tem os envios.
 // Os ajustes da revisão (nina_permissao_no_chat_ajustes, 3º envio): o pedido que falha, o
 // devolver_para_nina, o Dashboard, a janela de 24 h e o lembrete pendente; e a trava dele (parte do
 // texto mais recente de cada função na base). Pulados enquanto o envio não está na base nem em
@@ -124,7 +124,7 @@ describe.skipIf(!temEstrutura)(
   "banco: a permissão para ligar no chat",
   { timeout: TEMPO_TESTE },
   () => {
-    it("o pedido vira mensagem de saída enviada, com o wamid, sem tirar a conversa da Nina; uma vez só", async () => {
+    it("o pedido vira mensagem de saída enviada, com o wamid, sem tirar a conversa da Ciranda; uma vez só", async () => {
       const { cx, conversa: conv } = await cenario();
       const antes = await conversa(conv);
       const id = await registrar(conv, cx, "wamid.pedido1");
@@ -154,7 +154,7 @@ describe.skipIf(!temEstrutura)(
       expect(Number(s.n)).toBe(1);
     });
 
-    it("a resposta vira mensagem do lead (não lida) sem armar a Nina; uma vez só", async () => {
+    it("a resposta vira mensagem do lead (não lida) sem armar a Ciranda; uma vez só", async () => {
       const { cx, conversa: conv } = await cenario();
       await registrar(conv, cx, "wamid.pedido2");
       const antes = await conversa(conv);
@@ -193,7 +193,7 @@ describe.skipIf(!temEstrutura || !temAjustes)(
   "banco: a permissão para ligar no chat, os ajustes da revisão",
   { timeout: TEMPO_TESTE },
   () => {
-    it("o pedido que a Meta marca 'falhou' não tira a conversa da Nina", async () => {
+    it("o pedido que a Meta marca 'falhou' não tira a conversa da Ciranda", async () => {
       const { cx, conversa: conv } = await cenario();
       await registrar(conv, cx, "wamid.falha1");
       const [s] = await t.como("service_role", null, (q) =>
@@ -216,7 +216,7 @@ describe.skipIf(!temEstrutura || !temAjustes)(
       expect(ev).toEqual([]);
     });
 
-    it("a bolha da Nina que falha continua passando a conversa para a equipe", async () => {
+    it("a bolha da Ciranda que falha continua passando a conversa para a equipe", async () => {
       const { cx, conversa: conv } = await cenario();
       const [{ id: rod }] = await t.sql(
         `insert into public.rodadas (conversa_id, status, passos, tentativa, passou_humano, iniciada_em, terminada_em)
@@ -237,7 +237,7 @@ describe.skipIf(!temEstrutura || !temAjustes)(
       expect(c).toEqual({ modo: "humano", motivo_humano: "envio_falhou" });
     });
 
-    it("o devolver_para_nina depois do pedido continua armando a Nina para o lead que esperava", async () => {
+    it("o devolver_para_nina depois do pedido continua armando a Ciranda para o lead que esperava", async () => {
       const { cx, conversa: conv } = await cenario();
       // a equipe está com a conversa; o lead escreveu "Oi" e ninguém respondeu
       await t.sql(
@@ -254,9 +254,9 @@ describe.skipIf(!temEstrutura || !temAjustes)(
       expect(c).toEqual({ modo: "nina", armado: true });
     });
 
-    it("o devolver_para_nina não arma a Nina só pela resposta ao pedido", async () => {
+    it("o devolver_para_nina não arma a Ciranda só pela resposta ao pedido", async () => {
       const { cx, conversa: conv } = await cenario();
-      // a Nina já respondeu o "Oi"; depois, o pedido e a resposta do lead
+      // a Ciranda já respondeu o "Oi"; depois, o pedido e a resposta do lead
       const [{ id: rod }] = await t.sql(
         `insert into public.rodadas (conversa_id, status, passos, tentativa, passou_humano, iniciada_em, terminada_em)
          values ($1, 'concluida', 0, 1, false, now(), now()) returning id`,
@@ -330,7 +330,7 @@ describe.skipIf(!temEstrutura || !temAjustes)(
       expect(c.aguardando_humano_desde).toBeNull();
     });
 
-    it("o funil e a Nina conversando agora também ignoram o pedido e a resposta", async () => {
+    it("o funil e a Ciranda conversando agora também ignoram o pedido e a resposta", async () => {
       const { cx, conversa: conv } = await cenario();
       // o "Oi" foi há 8 dias: o lead está calado; o pedido e a resposta são de agora
       await t.sql(
@@ -426,8 +426,8 @@ describe.skipIf(!temEstrutura || !temAjustes)(
     });
 
     // Achado 3 da revisão do Sol 6.2: a sequência no banco. O que o servidor faz com a rodada que só
-    // lê o aceite está em src/features/mensageria/ia/responder.test.ts ("a Nina retoma a fala").
-    it("a retomada: a resposta da Nina falha, a equipe pede a permissão e o lead aceita, a equipe devolve; a rodada nova só lê o aceite, e o lead tem fala sem resposta", async () => {
+    // lê o aceite está em src/features/mensageria/ia/responder.test.ts ("a Ciranda retoma a fala").
+    it("a retomada: a resposta da Ciranda falha, a equipe pede a permissão e o lead aceita, a equipe devolve; a rodada nova só lê o aceite, e o lead tem fala sem resposta", async () => {
       const { cx, conversa: conv } = await cenario();
       const servidor = (texto: string, params: unknown[] = []) =>
         t.como("service_role", null, (q) => q(texto, params));
@@ -436,11 +436,11 @@ describe.skipIf(!temEstrutura || !temAjustes)(
           `update public.conversas set responder_apos = now() - interval '1 second' where id = $1`,
           [conv],
         );
-      // 1. o lead escreve, e a rodada da Nina lê o "Oi"
+      // 1. o lead escreve, e a rodada da Ciranda lê o "Oi"
       await armar();
       const [r1] = await servidor(`select * from public.pegar_rodadas(10)`);
       expect(r1.conversa_id).toBe(conv);
-      // 2. a resposta da Nina falha no envio: a equipe assume
+      // 2. a resposta da Ciranda falha no envio: a equipe assume
       await servidor(`select public.concluir_rodada($1, $2::jsonb, '[]'::jsonb, 1)`, [
         r1.id,
         JSON.stringify([{ texto: "Oi! O plano custa R$ 1.000." }]),
@@ -456,7 +456,7 @@ describe.skipIf(!temEstrutura || !temAjustes)(
       // 3. a equipe pede a permissão e o lead aceita
       await registrar(conv, cx, "wamid.retomada1");
       expect(await responder(cx, "wamid.retomada1")).toBe(1);
-      // 4. a equipe devolve: a Nina fica armada pela fala do lead sem resposta
+      // 4. a equipe devolve: a Ciranda fica armada pela fala do lead sem resposta
       const uid = await admin("admin-retomada@teste.local");
       await t.como("authenticated", uid, (q) => q(`select public.devolver_para_nina($1)`, [conv]));
       const [c2] = await t.sql(
@@ -500,7 +500,7 @@ describe.skipIf(!temEstrutura || !temAjustes)(
       return a.d as { esfriando: number; naoLidas: { conversas: number; mensagens: number } };
     }
 
-    it("o pedido dentro da janela e a resposta não fazem o lead esfriar (a última mensagem de conversa); a fala da Nina, sim", async () => {
+    it("o pedido dentro da janela e a resposta não fazem o lead esfriar (a última mensagem de conversa); a fala da Ciranda, sim", async () => {
       const { cx, conversa: conv } = await cenario();
       // o "Oi" do lead foi há 25 h; o pedido saiu dentro da janela, há 23 h; a resposta, agora
       await t.sql(
@@ -523,7 +523,7 @@ describe.skipIf(!temEstrutura || !temAjustes)(
       expect((await agora(uid)).esfriando).toBe(0);
       expect(await responder(cx, "wamid.esfria1")).toBe(1);
       expect((await agora(uid)).esfriando).toBe(0);
-      // contraprova: a Nina escreveu depois do lead (há 24 h e meia), e o lead não respondeu
+      // contraprova: a Ciranda escreveu depois do lead (há 24 h e meia), e o lead não respondeu
       const [{ id: rod }] = await t.sql(
         `insert into public.rodadas (conversa_id, status, passos, tentativa, passou_humano, iniciada_em, terminada_em)
          values ($1, 'concluida', 1, 1, false, now(), now()) returning id`,
@@ -564,7 +564,7 @@ describe.skipIf(!temEstrutura || !temAjustes)(
       expect((await agora(uid)).naoLidas).toEqual({ conversas: 0, mensagens: 0 });
       // a ligação feita pela empresa grava uma entrada que não é não lida (ligacao_iniciar_saida)
       const [{ id: ag }] = await t.sql(
-        `insert into public.ligacao_agentes (nome, atende, duracao_max_s) values ('Nina', true, 600) returning id`,
+        `insert into public.ligacao_agentes (nome, atende, duracao_max_s) values ('Ciranda', true, 600) returning id`,
       );
       const [s] = await t.como("service_role", null, (q) =>
         q(`select * from public.ligacao_iniciar_saida($1, $2, now())`, [conv, ag]),
@@ -653,7 +653,7 @@ describe.skipIf(!temEstrutura || !temAjustes)(
         [conv],
       );
       const uid = await admin("admin-esfria-apagada@teste.local");
-      // a Nina escreveu depois do lead (há 24 h e meia): esfriando
+      // a Ciranda escreveu depois do lead (há 24 h e meia): esfriando
       const [{ id: rod }] = await t.sql(
         `insert into public.rodadas (conversa_id, status, passos, tentativa, passou_humano, iniciada_em, terminada_em)
          values ($1, 'concluida', 1, 1, false, now(), now()) returning id`,
@@ -684,7 +684,7 @@ describe.skipIf(!temEstrutura || !temAjustes)(
     // quando chegava a 2ª fala do lead, e a 2ª fala não renovava os 8 s de espera
     it("a resposta antiga ao pedido, solta, não é a 1ª do lote: a 2ª fala do lead renova os 8 s", async () => {
       const { cx, conversa: conv } = await cenario();
-      // o "Oi" já foi lido por uma rodada de há 2 min, e a Nina não está armada
+      // o "Oi" já foi lido por uma rodada de há 2 min, e a Ciranda não está armada
       const [{ id: rod }] = await t.sql(
         `insert into public.rodadas (conversa_id, status, passos, tentativa, passou_humano, iniciada_em, terminada_em)
          values ($1, 'concluida', 1, 1, false, now() - interval '2 minutes', now() - interval '2 minutes') returning id`,
@@ -744,7 +744,7 @@ describe.skipIf(!temEstrutura || !temAjustes)(
     // v5 (achado 4 da 4ª revisão do Sol 6.2): a busca da 1ª entrada pendente do lote contava só as
     // soltas depois da rodada mais recente, e a rodada administrativa do pedido (criada já concluída,
     // no meio do lote) reiniciava o teto de 60 s
-    /** Uma conversa com o "Oi" já lido (rodada de há 2 min) e a Nina desarmada; a fala do lead. */
+    /** Uma conversa com o "Oi" já lido (rodada de há 2 min) e a Ciranda desarmada; a fala do lead. */
     async function loteLimpo() {
       const c = await cenario();
       const [{ id: rod }] = await t.sql(
@@ -774,7 +774,7 @@ describe.skipIf(!temEstrutura || !temAjustes)(
         );
         return f.mensagem_id as string;
       };
-      /** Segundos até a Nina responder. */
+      /** Segundos até a Ciranda responder. */
       const espera = async () => {
         const [e] = await t.sql(
           `select extract(epoch from responder_apos - now())::float8 as s from public.conversas where id = $1`,
@@ -1008,7 +1008,7 @@ describe.skipIf(!temEstrutura || !temAjustes)(
         return (r.r as Record<string, unknown>)["mediana_primeira_resposta_s"];
       };
       expect(await mediana()).toBeNull();
-      // a resposta da Nina continua contando
+      // a resposta da Ciranda continua contando
       const [{ id: rodada }] = await t.sql(
         `insert into public.rodadas (conversa_id, status, passos, tentativa, passou_humano, iniciada_em, terminada_em)
          values ($1, 'concluida', 1, 1, false, now(), now()) returning id`,
@@ -1034,7 +1034,7 @@ describe.skipIf(!temEstrutura || !temAjustes)(
         [conv],
       );
       const [{ id: ag }] = await t.sql(
-        `insert into public.ligacao_agentes (nome, atende, duracao_max_s) values ('Nina', true, 600) returning id`,
+        `insert into public.ligacao_agentes (nome, atende, duracao_max_s) values ('Ciranda', true, 600) returning id`,
       );
       const [lig] = await t.como("service_role", null, (q) =>
         q(
@@ -1094,13 +1094,13 @@ describe.skipIf(!temEstrutura || !temAjustes)(
       await ecoDuplicado(evo, telefone, a.id as string, texto);
       const c = await conversa(conv);
       expect(c["modo"]).toBe("nina");
-      // a fala solta do lead (de antes da rodada do aviso) continua esperando a Nina
+      // a fala solta do lead (de antes da rodada do aviso) continua esperando a Ciranda
       expect(c["responder_apos"]).toBeTruthy();
     });
 
-    it("concluir_envio: no eco duplicado, a resposta ao pedido de permissão solta não arma a Nina", async () => {
+    it("concluir_envio: no eco duplicado, a resposta ao pedido de permissão solta não arma a Ciranda", async () => {
       const { cx, conversa: conv } = await cenario();
-      // a Nina respondeu o "Oi" (a rodada leu a fala) e a bolha está saindo
+      // a Ciranda respondeu o "Oi" (a rodada leu a fala) e a bolha está saindo
       await t.sql(
         `update public.conversas set responder_apos = now() - interval '1 second' where id = $1`,
         [conv],
@@ -1116,7 +1116,7 @@ describe.skipIf(!temEstrutura || !temAjustes)(
         `select id from public.mensagens where rodada_id = $1 and direcao = 'saida'`,
         [r.id],
       );
-      // o pedido e o aceite (solto: ele não arma a Nina)
+      // o pedido e o aceite (solto: ele não arma a Ciranda)
       await registrar(conv, cx, "wamid.eco-aceite");
       expect(await responder(cx, "wamid.eco-aceite")).toBe(1);
       expect((await conversa(conv))["responder_apos"]).toBeNull();
@@ -1133,7 +1133,7 @@ describe.skipIf(!temEstrutura || !temAjustes)(
     it("ligacao_avisar_falha: a resposta ao pedido de permissão depois do começo da ligação não segura o aviso", async () => {
       const { cx } = await cenario();
       const [{ id: ag }] = await t.sql(
-        `insert into public.ligacao_agentes (nome, atende, duracao_max_s) values ('Nina', true, 600) returning id`,
+        `insert into public.ligacao_agentes (nome, atende, duracao_max_s) values ('Ciranda', true, 600) returning id`,
       );
       const [lig] = await t.como("service_role", null, (q) =>
         q(
@@ -1509,7 +1509,7 @@ describe.skipIf(!temEstrutura || !temReserva)(
           { direcao: "entrada", status: "recebida", id_gateway: null, texto: TEXTO_RECUSOU },
         ],
       });
-      // a resposta continua sem armar a Nina e sem mexer na janela (as regras da v7)
+      // a resposta continua sem armar a Ciranda e sem mexer na janela (as regras da v7)
       const depois = await conversaDaResposta(conv);
       expect(depois["responder_apos"]).toEqual(antes["responder_apos"]);
       expect(depois["ultima_do_lead_em"]).toEqual(antes["ultima_do_lead_em"]);
@@ -1518,7 +1518,7 @@ describe.skipIf(!temEstrutura || !temReserva)(
       expect((await estadoDoPedido(conv)).pedidos).toEqual(fim.pedidos);
     });
 
-    it("a Meta recusou o pedido: a mensagem fica 'falhou', a conversa fica com a Nina, e a reserva não casa com resposta nenhuma", async () => {
+    it("a Meta recusou o pedido: a mensagem fica 'falhou', a conversa fica com a Ciranda, e a reserva não casa com resposta nenhuma", async () => {
       const { cx, conversa: conv, tel } = await cenario();
       const id = await reservar(conv, cx, "r4", tel);
       expect(await confirmar(cx, "r4", null)).toBe(id);
@@ -1784,7 +1784,7 @@ describe.skipIf(!temEstrutura || !temReserva)(
     // 8ª reconferência do Sol 6.2, achado 2 (o cenário do revisor): o pedido confirmado recebe
     // "recusou" e depois "aceitou". A v9 passava a dizer "aceitou" no banco, mas o chat ficava só
     // com a recusa
-    it("o pedido confirmado recebe a recusa e depois o aceite: um cartão para cada, e o pedido fica com o aceite; cada resposta não arma a Nina, não mexe na janela e apaga o lembrete", async () => {
+    it("o pedido confirmado recebe a recusa e depois o aceite: um cartão para cada, e o pedido fica com o aceite; cada resposta não arma a Ciranda, não mexe na janela e apaga o lembrete", async () => {
       const { cx, conversa: conv, tel } = await cenario();
       await reservar(conv, cx, "muda", tel, "now() - interval '10 minutes'");
       await confirmar(cx, "muda", "wamid.MUDA");
@@ -1834,7 +1834,7 @@ describe.skipIf(!temEstrutura || !temReserva)(
         tem_validade: false,
         texto_em_vigor: "Permitiu ligações pelo WhatsApp",
       });
-      // as duas contam como não lidas (no chat; o Dashboard as tira), e nenhuma arma a Nina, mexe
+      // as duas contam como não lidas (no chat; o Dashboard as tira), e nenhuma arma a Ciranda, mexe
       // na janela de 24 h ou põe a conversa em "Precisam de você"
       const depois = await conversaDaResposta(conv);
       expect(depois).toEqual({
@@ -2620,7 +2620,7 @@ describe.skipIf(!temEstrutura || !temReserva)(
     // mensagem (ainda com o id provisório) e gasta as 5 tentativas. Com a v12, depois da
     // confirmação o evento continuava esgotado, e o cartão ficava 'enviada' (o painel esperava o
     // lead por até 24 h)
-    it("o status do pedido que chegou antes da confirmação e esgotou (o 'failed' da Meta) volta à fila e é aplicado depois dela: o cartão fica 'falhou', e a conversa continua com a Nina", async () => {
+    it("o status do pedido que chegou antes da confirmação e esgotou (o 'failed' da Meta) volta à fila e é aplicado depois dela: o cartão fica 'falhou', e a conversa continua com a Ciranda", async () => {
       const { cx, conversa: conv, tel } = await cenario();
       await comMotor();
       await motorEm("5 minutes");
@@ -2691,7 +2691,7 @@ describe.skipIf(!temEstrutura || !temReserva)(
         [id],
       );
       expect({ ...msg }).toEqual({ status: "falhou", erro: "falha_no_gateway" });
-      // o pedido que a Meta marca 'failed' não tira a conversa da Nina (o gatilho o deixa de fora)
+      // o pedido que a Meta marca 'failed' não tira a conversa da Ciranda (o gatilho o deixa de fora)
       expect(await conversaDaResposta(conv)).toEqual(antes);
       // uma vez por pedido: a confirmação repetida não devolve nada nem toca
       expect(await confirmar(cx, "status_falhou", "wamid.SF")).toBe(id);

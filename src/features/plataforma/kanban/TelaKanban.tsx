@@ -60,10 +60,10 @@ const s = estilos as Classes<
 
 // O Kanban 2 · Sala de controle (rodada 2, a menos poluída), ligado ao banco pela camada de dados
 // (useDados e dados/kanban.ts; no modo exemplo, o mesmo contrato em memória) e com as permissões de
-// usePapel(). Uma linha de ferramentas (busca no servidor, um filtro, a Nina ao vivo, "Desde que você
+// usePapel(). Uma linha de ferramentas (busca no servidor, um filtro, a Ciranda ao vivo, "Desde que você
 // saiu" e, para o admin, "Editar etapas"); as etapas abertas em colunas e Ganho e Perdido (os últimos
 // 30 dias, com o total) em trilhos que abrem; o card é a conversa. Mover: arrastar entre colunas
-// (HTML5) ou "Mover para…" (teclado e celular). A Nina real também move: quando o movimento dela chega
+// (HTML5) ou "Mover para…" (teclado e celular). A Ciranda real também move: quando o movimento dela chega
 // (tempo real), o card pousa na etapa nova e o "Mover para…" oferece "Desfazer" por 10 s (decisão 5:
 // sem o "Manter aqui" na v1). Parar o mouse no card abre a prévia da conversa; clicar abre a gaveta do
 // lead; expandir a etapa abre a etapa como chat. Com o mouse numa coluna, a ordem dela fica parada. No
@@ -78,9 +78,9 @@ export const SAIDA_MAX_DIAS = 7;
 /** O voo do card movido e o pouso de quem foi movido. */
 const VOO_MS = 900;
 const POUSO_MS = 1300;
-/** O "Desfazer" do movimento da Nina fica no menu "Mover para…" por 10 s (decisão 5). */
+/** O "Desfazer" do movimento da Ciranda fica no menu "Mover para…" por 10 s (decisão 5). */
 export const DESFAZER_NINA_MS = 10_000;
-/** A frase da Nina ao vivo sobre o que ela acabou de fazer vale por este tempo; depois, volta ao que ela faz agora. */
+/** A frase da Ciranda ao vivo sobre o que ela acabou de fazer vale por este tempo; depois, volta ao que ela faz agora. */
 const VIVO_MS = 20_000;
 const TOAST_MS = 6000;
 /** O relógio comum dos cards (hora, espera, ativo, esfriando). */
@@ -97,7 +97,7 @@ const FILTROS: readonly { id: IdFiltro; texto: string }[] = [
   { id: "todos", texto: "Todas as conversas" },
   { id: "aguardando", texto: "Aguardando humano" },
   { id: "comigo", texto: "Comigo" },
-  { id: "ativos", texto: "A Nina ativa agora" },
+  { id: "ativos", texto: "A Ciranda ativa agora" },
   { id: "naolidas", texto: "Não lidas" },
   { id: "frios", texto: "Esfriando" },
 ];
@@ -363,7 +363,7 @@ export function TelaKanban({ relogio, saidaSemVistoMin = SAIDA_SEM_VISTO_MIN, co
         hora: horaCurta(em),
         contatoId: h.contato_id,
         titulo: `Moveu ${nome(h.contato_id)} para ${nomeEtapaId(h.para_etapa_id)}`,
-        // O motivo curto que a Nina deu (decisão 13); sem ele, o resumo dela ou de onde o lead saiu.
+        // O motivo curto que a Ciranda deu (decisão 13); sem ele, o resumo dela ou de onde o lead saiu.
         motivo:
           desde.motivos[h.id] ??
           contato?.resumo_nina ??
@@ -375,7 +375,7 @@ export function TelaKanban({ relogio, saidaSemVistoMin = SAIDA_SEM_VISTO_MIN, co
       if (em < saida) continue;
       const contatoId = contatoDaConversa.get(ev.conversa_id);
       if (!contatoId) continue;
-      const motivo = ev.motivo ? MOTIVO_LONGO[ev.motivo] : "a Nina decidiu passar";
+      const motivo = ev.motivo ? MOTIVO_LONGO[ev.motivo] : "a Ciranda decidiu passar";
       itens.push({
         id: ev.id,
         em,
@@ -514,7 +514,7 @@ export function TelaKanban({ relogio, saidaSemVistoMin = SAIDA_SEM_VISTO_MIN, co
     }
     if (voando) {
       const quem = linhaDe(voando)?.contato;
-      mostrarToast({ texto: `Espere a Nina terminar de mover ${quem ? primeiro(nomeDoContato(quem)) : "o lead"}.` });
+      mostrarToast({ texto: `Espere a Ciranda terminar de mover ${quem ? primeiro(nomeDoContato(quem)) : "o lead"}.` });
       return;
     }
     const de = contato.etapa_id;
@@ -525,7 +525,7 @@ export function TelaKanban({ relogio, saidaSemVistoMin = SAIDA_SEM_VISTO_MIN, co
       mostrarToast({ texto: ERRO_MOVER[r.erro] ?? "Não deu para mover esse lead." });
       return;
     }
-    // a decisão da pessoa vale mais que o "Desfazer" da Nina sobre o mesmo lead
+    // a decisão da pessoa vale mais que o "Desfazer" da Ciranda sobre o mesmo lead
     setDesfazNina((x) => (x?.contatoId === contatoId ? null : x));
     const hora = horaCurta(relogioRef.current());
     setRastros((m) => ({ ...m, [contatoId]: `Você moveu para cá às ${hora}` }));
@@ -537,7 +537,7 @@ export function TelaKanban({ relogio, saidaSemVistoMin = SAIDA_SEM_VISTO_MIN, co
       desfazer: () => {
         setToast(null);
         void (async () => {
-          // O lead pode ter mudado de etapa depois (pela Nina ou pela gaveta): aí não volta sem avisar.
+          // O lead pode ter mudado de etapa depois (pela Ciranda ou pela gaveta): aí não volta sem avisar.
           const atual = linhaDe(contatoId)?.contato;
           if (!atual || atual.etapa_id !== para) {
             mostrarToast({ texto: `Não dá para desfazer: ${nome} já mudou de etapa.` });
@@ -590,10 +590,10 @@ export function TelaKanban({ relogio, saidaSemVistoMin = SAIDA_SEM_VISTO_MIN, co
     if (id) void moverPorPessoa(id, etapaId);
   };
 
-  /* ---------- a Nina real move ou passa para a equipe: chega pelo tempo real ---------- */
+  /* ---------- a Ciranda real move ou passa para a equipe: chega pelo tempo real ---------- */
 
   // Os movimentos e passagens que já estavam lá quando o Kanban abriu não animam; os que chegam
-  // depois, sim: o card pousa na etapa nova (o banco já moveu), a Nina ao vivo diz o que ela fez e o
+  // depois, sim: o card pousa na etapa nova (o banco já moveu), a Ciranda ao vivo diz o que ela fez e o
   // "Mover para…" do card oferece "Desfazer" por 10 s (decisão 5).
   const conhecidos = useRef<Set<string> | null>(null);
   const chegouMovimento = useCallback(
@@ -602,7 +602,7 @@ export function TelaKanban({ relogio, saidaSemVistoMin = SAIDA_SEM_VISTO_MIN, co
       const nome = contato ? nomeDoContato(contato) : "um lead";
       const para = nomeEtapaId(h.para_etapa_id);
       const hora = horaCurta(relogioRef.current());
-      setRastros((m) => ({ ...m, [h.contato_id]: `A Nina moveu para cá às ${hora}` }));
+      setRastros((m) => ({ ...m, [h.contato_id]: `A Ciranda moveu para cá às ${hora}` }));
       setVoando(h.contato_id);
       depois(() => setVoando((v) => (v === h.contato_id ? null : v)), VOO_MS);
       marcarPouso(h.contato_id);
@@ -611,9 +611,9 @@ export function TelaKanban({ relogio, saidaSemVistoMin = SAIDA_SEM_VISTO_MIN, co
         const d = { contatoId: h.contato_id, de: h.de_etapa_id, para: h.para_etapa_id };
         setDesfazNina(d);
         depois(() => setDesfazNina((x) => (x?.contatoId === d.contatoId && x.para === d.para ? null : x)), DESFAZER_NINA_MS);
-        setAnuncio(`A Nina moveu ${nome} para ${para}. Dá para desfazer por 10 segundos, no botão Mover para do card.`);
+        setAnuncio(`A Ciranda moveu ${nome} para ${para}. Dá para desfazer por 10 segundos, no botão Mover para do card.`);
       } else {
-        setAnuncio(`A Nina moveu ${nome} para ${para}.`);
+        setAnuncio(`A Ciranda moveu ${nome} para ${para}.`);
       }
     },
     [depois, linhaDe, marcarPouso, nomeEtapaId],
@@ -662,7 +662,7 @@ export function TelaKanban({ relogio, saidaSemVistoMin = SAIDA_SEM_VISTO_MIN, co
       return;
     }
     const hora = horaCurta(relogioRef.current());
-    setRastros((m) => ({ ...m, [contatoId]: `Você desfez o movimento da Nina às ${hora}` }));
+    setRastros((m) => ({ ...m, [contatoId]: `Você desfez o movimento da Ciranda às ${hora}` }));
     marcarPouso(contatoId);
     setAnuncio(`${nomeDoContato(contato)} voltou para ${nomeEtapaId(d.de)}.`);
     focar(idAbrirCard(contatoId), 80);
@@ -698,7 +698,7 @@ export function TelaKanban({ relogio, saidaSemVistoMin = SAIDA_SEM_VISTO_MIN, co
     (fimNatural = false) => {
       pararTimerReplay();
       setReplay(null);
-      if (fimNatural) mostrarToast({ texto: `Pronto. Esse foi o trabalho da Nina desde ${saidaFrase}.` });
+      if (fimNatural) mostrarToast({ texto: `Pronto. Esse foi o trabalho da Ciranda desde ${saidaFrase}.` });
       focar("kb-btn-desde", 60);
     },
     [focar, mostrarToast, saidaFrase],
@@ -745,13 +745,13 @@ export function TelaKanban({ relogio, saidaSemVistoMin = SAIDA_SEM_VISTO_MIN, co
   };
 
   const marcarVisto = () => {
-    // Sem a leitura do período, marcar como visto perderia o que a Nina fez (o painel nem mostra o botão).
+    // Sem a leitura do período, marcar como visto perderia o que a Ciranda fez (o painel nem mostra o botão).
     if (!desde) return;
     setVistos(desdeItens.length);
     void acoes.marcarVisto("kanban");
   };
 
-  /* ---------- a Nina ao vivo: o que a Nina real faz (sem roteiro simulado) ---------- */
+  /* ---------- a Ciranda ao vivo: o que a Ciranda real faz (sem roteiro simulado) ---------- */
 
   const aoVivo: NinaAoVivo = (() => {
     if (replay) {
@@ -760,16 +760,16 @@ export function TelaKanban({ relogio, saidaSemVistoMin = SAIDA_SEM_VISTO_MIN, co
       return {
         olho: "Revendo o dia",
         acao: `Às ${horaCurta(replay.tempo)},`,
-        alvo: item ? item.titulo.replace(/^Moveu/, "a Nina moveu").replace(/^Passou/, "a Nina passou") : "o quadro estava assim",
+        alvo: item ? item.titulo.replace(/^Moveu/, "a Ciranda moveu").replace(/^Passou/, "a Ciranda passou") : "o quadro estava assim",
         falando: false,
       };
     }
     // O que ela acabou de fazer (mover, chamar a equipe) fica uns segundos; depois, o que ela faz agora.
-    if (vivo && agora - vivo.em < VIVO_MS) return { olho: "Nina ao vivo", acao: vivo.acao, alvo: vivo.alvo, falando: vivo.falando };
+    if (vivo && agora - vivo.em < VIVO_MS) return { olho: "Ciranda ao vivo", acao: vivo.acao, alvo: vivo.alvo, falando: vivo.falando };
     const emTrabalho = linhas.find((l) => l.conversa.modo === "nina" && trabalhando.includes(l.conversa.id));
-    if (emTrabalho) return { olho: "Nina ao vivo", acao: "Escrevendo para", alvo: nomeDoContato(emTrabalho.contato), falando: true };
+    if (emTrabalho) return { olho: "Ciranda ao vivo", acao: "Escrevendo para", alvo: nomeDoContato(emTrabalho.contato), falando: true };
     const comNina = cards.filter((c) => c.selo === "nina" && abertas.some((e) => e.id === c.etapaId)).length;
-    return { olho: "Nina ao vivo", acao: "Acompanhando", alvo: `${comNina} ${comNina === 1 ? "conversa" : "conversas"}`, falando: false };
+    return { olho: "Ciranda ao vivo", acao: "Acompanhando", alvo: `${comNina} ${comNina === 1 ? "conversa" : "conversas"}`, falando: false };
   })();
   // A frase do que ela acabou de fazer sai sozinha, sem esperar o próximo tique do relógio.
   useEffect(() => {
@@ -882,7 +882,7 @@ export function TelaKanban({ relogio, saidaSemVistoMin = SAIDA_SEM_VISTO_MIN, co
         dados={c}
         compacto={compacto}
         rastro={rastros[c.contatoId] ?? null}
-        // Decisão 5: na v1, sem a janela de veto ("Manter aqui"): a Nina real move na hora.
+        // Decisão 5: na v1, sem a janela de veto ("Manter aqui"): a Ciranda real move na hora.
         decisao={null}
         menuAberto={menuDe === c.contatoId}
         aoAlternarMenu={() => {
@@ -1088,7 +1088,7 @@ export function TelaKanban({ relogio, saidaSemVistoMin = SAIDA_SEM_VISTO_MIN, co
         {quadroVazio ? (
           <Vazio
             oQueFalta="Nenhum lead no quadro ainda"
-            porQueImporta="Quando um lead escrever no WhatsApp, a conversa aparece em Novo e a Nina começa a atender."
+            porQueImporta="Quando um lead escrever no WhatsApp, a conversa aparece em Novo e a Ciranda começa a atender."
             acao={null}
             compacto
           />
@@ -1156,7 +1156,7 @@ export function TelaKanban({ relogio, saidaSemVistoMin = SAIDA_SEM_VISTO_MIN, co
               >
                 <ReplayKanban
                   hora={horaCurta(replay.tempo)}
-                  texto={replay.tocando ? "Revendo as decisões da Nina" : "Arraste ou use as setas para andar de decisão em decisão"}
+                  texto={replay.tocando ? "Revendo as decisões da Ciranda" : "Arraste ou use as setas para andar de decisão em decisão"}
                   tocando={replay.tocando}
                   aoTocar={() => (replay.tocando ? pausarReplay() : tocarDe(replay.tempo))}
                   min={0}
@@ -1196,7 +1196,7 @@ export function TelaKanban({ relogio, saidaSemVistoMin = SAIDA_SEM_VISTO_MIN, co
                     {e.nina_pode_mover ? <IconeNinaContorno /> : null}
                     <span>{nomeDaEtapa(e)}</span>
                     <span className={s.kbAbaConta}>{filtrado ? daEtapa(e.id).length : totalDaEtapa(e.id)}</span>
-                    {e.nina_pode_mover ? <span className={s.kbSr}>, a Nina pode mover leads para cá</span> : null}
+                    {e.nina_pode_mover ? <span className={s.kbSr}>, a Ciranda pode mover leads para cá</span> : null}
                   </button>
                 ))}
               </div>

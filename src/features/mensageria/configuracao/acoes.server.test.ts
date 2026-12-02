@@ -449,7 +449,7 @@ describe("desconectarConexao", () => {
 
   // ---------- as mensagens na fila (decisão 11 das lacunas) ----------
 
-  it("depois de desativar, cancela as bolhas da Nina e falha as da equipe, só daquela conexão", async () => {
+  it("depois de desativar, cancela as bolhas da Ciranda e falha as da equipe, só daquela conexão", async () => {
     const ordem: string[] = [];
     dubles.conexaoAtiva.mockResolvedValue(EVOLUTION_GUARDADA);
     dubles.banco.desativarConexao.mockImplementation(async () => {
@@ -1763,7 +1763,7 @@ describe("voz em uso", () => {
       ok: false,
       erro: "sem_permissao",
       mensagem:
-        "A chave existe, mas não tem os acessos que a Nina usa. Na ElevenLabs, edite a chave e ligue User, Text to Speech, Speech to Text e Voices.",
+        "A chave existe, mas não tem os acessos que a Ciranda usa. Na ElevenLabs, edite a chave e ligue User, Text to Speech, Speech to Text e Voices.",
       status: "invalida",
     });
     expect(dubles.banco.lerResumoChaveIA).toHaveBeenCalledWith("voz");
@@ -2158,7 +2158,7 @@ describe("a chave da ElevenLabs na escuta", () => {
       ok: false,
       erro: "sem_permissao",
       mensagem:
-        "A chave existe, mas não tem os acessos que a Nina usa. Na ElevenLabs, edite a chave e ligue User, Text to Speech, Speech to Text e Voices.",
+        "A chave existe, mas não tem os acessos que a Ciranda usa. Na ElevenLabs, edite a chave e ligue User, Text to Speech, Speech to Text e Voices.",
       status: "invalida",
     });
     expect(dubles.banco.lerResumoChaveIA).toHaveBeenCalledWith("transcricao");

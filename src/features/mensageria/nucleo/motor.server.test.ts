@@ -48,7 +48,7 @@ describe("acordarMotor", () => {
   });
 
   it("a origem vem normalizada (só https://<host>, sem caminho nem barra)", async () => {
-    await motor.acordarMotor("https://Nina.Exemplo.com/");
+    await motor.acordarMotor("https://Ciranda.Exemplo.com/");
     expect(falso.estado.rpcs[0]).toEqual({
       nome: "motor_endereco",
       args: { p_url: "https://nina.exemplo.com" },

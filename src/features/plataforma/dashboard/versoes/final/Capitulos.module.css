@@ -94,7 +94,7 @@
   text-wrap: pretty;
 }
 
-/* o selo: um ponto azul (a Nina tem um lugar só na página; aqui ela não aparece de novo) */
+/* o selo: um ponto azul (a Ciranda tem um lugar só na página; aqui ela não aparece de novo) */
 .capSelo i {
   flex: none;
   width: 6px;
@@ -651,7 +651,7 @@
 
 /* ---------- o fim (palco) e o período sem leads ---------- */
 
-/* o "Pergunte à Nina" fecha o detalhamento, no lugar do espaço que sobra do último capítulo */
+/* o "Pergunte à Ciranda" fecha o detalhamento, no lugar do espaço que sobra do último capítulo */
 .pergunteFim {
   margin-top: -24px;
   padding: 24px 26px;

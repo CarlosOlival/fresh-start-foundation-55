@@ -45,7 +45,7 @@ beforeEach(() => {
 describe("lerLeadDaLigacao", () => {
   // 5ª revisão do Sol 6.2, achado 3: o pedido é gravado com origem "nina" (para o gatilho de
   // inserção não tirar a conversa de ninguém), mas quem pede é a equipe
-  it("o pedido de permissão para ligar sai como da Equipe; a resposta, do Lead; a Nina continua Nina", async () => {
+  it("o pedido de permissão para ligar sai como da Equipe; a resposta, do Lead; a Ciranda continua Ciranda", async () => {
     banco.tabelas["mensagens"] = [
       msg("Quanto custa?", 0),
       msg("O plano custa R$ 1.000.", 1, { direcao: "saida", origem: "nina", status: "enviada" }),
@@ -66,7 +66,7 @@ describe("lerLeadDaLigacao", () => {
     // o textoDoLead neutraliza o "[" do começo do texto de cada fala ("［")
     expect(linhas.slice(-4)).toEqual([
       "Lead: Quanto custa?",
-      "Nina: O plano custa R$ 1.000.",
+      "Ciranda: O plano custa R$ 1.000.",
       "Equipe: ［a empresa pediu permissão para ligar] Podemos te ligar por aqui, pelo WhatsApp?",
       "Lead: ［resposta ao pedido para ligar] Permitiu ligações pelo WhatsApp",
     ]);

@@ -1,4 +1,4 @@
-// As vozes da conta da ElevenLabs (a voz da Nina em uso). Lógica pura: monta os pedidos e traduz
+// As vozes da conta da ElevenLabs (a voz da Ciranda em uso). Lógica pura: monta os pedidos e traduz
 // as respostas para o contrato F2 da spec (spec, seção 2). Quem lista e quem
 // grava a voz escolhida (servidor da Configuração e do onboarding) só chama estas duas funções.
 //

@@ -49,14 +49,14 @@ describe("deveFalar", () => {
 
 describe("bolhasSemFala", () => {
   const FALA_LONGA =
-    "Oi, tudo bem?\n\nAqui é a Nina.\n\nVou te mandar o link.\n\nE o e-mail também.";
+    "Oi, tudo bem?\n\nAqui é a Ciranda.\n\nVou te mandar o link.\n\nE o e-mail também.";
 
   it("fala longa com 2 textos dá 3 bolhas, com os 2 textos inteiros no fim", () => {
     const textos = ["https://exemplo.com/proposta", "contato@exemplo.com"];
     const bolhas = bolhasSemFala(FALA_LONGA, textos);
     expect(bolhas).toHaveLength(3);
     expect(bolhas[0]).toBe(
-      "Oi, tudo bem?\n\nAqui é a Nina.\n\nVou te mandar o link.\n\nE o e-mail também.",
+      "Oi, tudo bem?\n\nAqui é a Ciranda.\n\nVou te mandar o link.\n\nE o e-mail também.",
     );
     expect(bolhas.slice(1)).toEqual(textos);
   });
@@ -64,7 +64,7 @@ describe("bolhasSemFala", () => {
   it("sem textos, parte a fala em até 3 bolhas e junta o excesso na última", () => {
     expect(bolhasSemFala(FALA_LONGA, [])).toEqual([
       "Oi, tudo bem?",
-      "Aqui é a Nina.",
+      "Aqui é a Ciranda.",
       "Vou te mandar o link.\n\nE o e-mail também.",
     ]);
     expect(bolhasSemFala("Uma.\n\nDuas.", [])).toEqual(["Uma.", "Duas."]);
@@ -74,7 +74,7 @@ describe("bolhasSemFala", () => {
   it("com 1 texto, a fala fica com 2 bolhas", () => {
     expect(bolhasSemFala(FALA_LONGA, ["chave PIX: 123"])).toEqual([
       "Oi, tudo bem?",
-      "Aqui é a Nina.\n\nVou te mandar o link.\n\nE o e-mail também.",
+      "Aqui é a Ciranda.\n\nVou te mandar o link.\n\nE o e-mail também.",
       "chave PIX: 123",
     ]);
   });

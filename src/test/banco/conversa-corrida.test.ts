@@ -218,7 +218,7 @@ describe.skipIf(!banco)("banco de verdade: as travas da mesma conversa", { timeo
   const variantes: [string, "simples" | "bolha_na_fila" | "fora_do_teste"][] = [
     ["na conversa comum (o gatilho mensagens_apos_inserir)", "simples"],
     [
-      "com uma bolha da Nina na fila como a última da conversa (a equipe a cancela e o gatilho mensagens_apos_atualizar refaz a prévia)",
+      "com uma bolha da Ciranda na fila como a última da conversa (a equipe a cancela e o gatilho mensagens_apos_atualizar refaz a prévia)",
       "bolha_na_fila",
     ],
     [
@@ -243,11 +243,11 @@ describe.skipIf(!banco)("banco de verdade: as travas da mesma conversa", { timeo
           const tel = fone();
           const conversa = await entrada(lead, cx, tel);
           if (variante === "bolha_na_fila") {
-            // a Nina respondeu e a bolha dela ainda está na fila (a última da conversa)
+            // a Ciranda respondeu e a bolha dela ainda está na fila (a última da conversa)
             await su`update public.conversas set responder_apos = now() - interval '1 second' where id = ${conversa}`;
             const rs = await lead`select * from public.pegar_rodadas(50)`;
             const rodada = rs.find((r) => r["conversa_id"] === conversa)?.["id"] as string;
-            await lead`select public.concluir_rodada(${rodada}, ${lead.json([{ texto: "Oi, aqui é a Nina" }])}, '[]'::jsonb, 1)`;
+            await lead`select public.concluir_rodada(${rodada}, ${lead.json([{ texto: "Oi, aqui é a Ciranda" }])}, '[]'::jsonb, 1)`;
           }
           // uma terceira transação segura a conversa: as duas chegam juntas e saem juntas da fila,
           // com a chave estrangeira de cada uma já pedida

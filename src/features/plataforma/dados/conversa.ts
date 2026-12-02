@@ -57,7 +57,7 @@ export interface LeiturasConversa {
   useMensagens(conversaId: string | null | undefined): LeituraMensagens;
   /** As passagens do bastão (`conversa_eventos`), na ordem em que aconteceram. */
   useEventos(conversaId: string | null | undefined): Leitura<EventoConversaDados[]>;
-  /** O histórico de etapas do contato, na ordem em que aconteceu, com a rodada da Nina. */
+  /** O histórico de etapas do contato, na ordem em que aconteceu, com a rodada da Ciranda. */
   useHistoricoContato(contatoId: string | null | undefined): Leitura<HistoricoContato[]>;
   /** O contato do id (nulo = não existe), com `fatosNina` e `proximoPasso` lidos de `anotacoes_nina`. */
   useContato(id: string | null | undefined): Leitura<ContatoDados | null>;
@@ -106,7 +106,7 @@ export function useCustoConversas(ids: readonly string[]): Leitura<CustosConvers
 
 /* ---------- ajudantes (os dois modos) ---------- */
 
-/** As anotações da Nina (`contatos.anotacoes_nina`) no formato da tela; o que não tiver a forma certa sai. */
+/** As anotações da Ciranda (`contatos.anotacoes_nina`) no formato da tela; o que não tiver a forma certa sai. */
 export function lerAnotacoesNina(json: unknown): { fatos: FatoNina[]; proximoPasso: ProximoPasso | null } {
   const fatos: FatoNina[] = [];
   let proximoPasso: ProximoPasso | null = null;
@@ -413,7 +413,7 @@ export function criarLeiturasConversaExemplo(): LeiturasConversa {
             estado.historico
               .filter((h) => h.contato_id === contatoId)
               .sort(porCriadoEm)
-              // O exemplo não guarda a rodada da Nina.
+              // O exemplo não guarda a rodada da Ciranda.
               .map((h) => ({ ...h, rodada_id: null })),
           ),
         [estado.historico, contatoId],

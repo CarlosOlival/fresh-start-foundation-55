@@ -1,6 +1,6 @@
--- nina_ligacao_uma_nina_por_vez (17/11/2026): a Nina de texto fica calada durante a ligação.
--- Decisão do Alexandre (17/11/2026), trazida da Nina vitrine (base 0029 de lá, só a parte "uma
--- Nina por vez", sem os pedidos da voz): na vitrine, duas respostas de texto saíram durante uma
+-- nina_ligacao_uma_nina_por_vez (17/11/2026): a Ciranda de texto fica calada durante a ligação.
+-- Decisão do Alexandre (17/11/2026), trazida da Ciranda vitrine (base 0029 de lá, só a parte "uma
+-- Ciranda por vez", sem os pedidos da voz): na vitrine, duas respostas de texto saíram durante uma
 -- ligação. O registro da ligação e o que o lead escrever no chat durante ela continuam armando a
 -- conversa (responder_apos); a rodada só começa quando a ligação termina. Então ela lê o resumo e
 -- a transcrição e manda o que a voz prometeu por mensagem (a rodada "depois da ligação", no
@@ -56,7 +56,7 @@ $$;
 revoke execute on function public.ligacao_teto(timestamptz, uuid) from public, anon, authenticated, service_role;
 
 -- ---------------------------------------------------------------------
--- 2. pegar_rodadas: o texto da 0006, com a mudança marcada "novo (uma Nina por vez)".
+-- 2. pegar_rodadas: o texto da 0006, com a mudança marcada "novo (uma Ciranda por vez)".
 -- ---------------------------------------------------------------------
 create or replace function public.pegar_rodadas(p_limite int)
 returns setof public.rodadas
@@ -107,7 +107,7 @@ begin
                     and (not cx.oficial
                          or (c.ultima_do_lead_em is not null
                              and c.ultima_do_lead_em + interval '24 hours' > now())))
-      -- novo (uma Nina por vez): com ligação em andamento dentro do teto, a conversa espera
+      -- novo (uma Ciranda por vez): com ligação em andamento dentro do teto, a conversa espera
       and not exists (select 1 from public.ligacoes l
                       where l.conversa_id = c.id and l.status = 'em_andamento'
                         and public.ligacao_teto(l.iniciada_em, l.agente_id) > now())
@@ -160,7 +160,7 @@ revoke execute on function public.pegar_rodadas(int) from public, anon, authenti
 grant execute on function public.pegar_rodadas(int) to service_role;
 
 -- ---------------------------------------------------------------------
--- 3. motor_pendencias: o texto da 0020, com as mudanças marcadas "novo (uma Nina por vez)".
+-- 3. motor_pendencias: o texto da 0020, com as mudanças marcadas "novo (uma Ciranda por vez)".
 -- ---------------------------------------------------------------------
 create or replace function public.motor_pendencias()
 returns table (proximo_em timestamptz, vencido_desde timestamptz, atrasado_desde timestamptz)
@@ -211,7 +211,7 @@ begin
              (select max(m.criado_em) + interval '2 minutes' from public.mensagens m
                where m.conversa_id = c.id and m.direcao = 'entrada'
                  and m.midia_status = 'pendente'),
-             -- novo (uma Nina por vez): o teto da ligação que passou dele sem pós-chamada
+             -- novo (uma Ciranda por vez): o teto da ligação que passou dele sem pós-chamada
              (select max(public.ligacao_teto(l.iniciada_em, l.agente_id)) from public.ligacoes l
                where l.conversa_id = c.id and l.status = 'em_andamento')
            ) as pronto,
@@ -219,7 +219,7 @@ begin
     from public.conversas c
     where c.responder_apos is not null
       and c.modo = 'nina'
-      -- novo (uma Nina por vez): como no pegar_rodadas
+      -- novo (uma Ciranda por vez): como no pegar_rodadas
       and not exists (select 1 from public.ligacoes l
                       where l.conversa_id = c.id and l.status = 'em_andamento'
                         and public.ligacao_teto(l.iniciada_em, l.agente_id) > now())
@@ -232,8 +232,8 @@ begin
                              and c.ultima_do_lead_em + interval '24 hours' > now())))
 
     union all
-    -- novo (uma Nina por vez): a conversa armada que espera uma ligação em andamento. A ligação
-    -- que a ElevenLabs largou sem avisar seguraria a Nina de texto até o teto (até 32 min): 2 min
+    -- novo (uma Ciranda por vez): a conversa armada que espera uma ligação em andamento. A ligação
+    -- que a ElevenLabs largou sem avisar seguraria a Ciranda de texto até o teto (até 32 min): 2 min
     -- depois do começo, o worker é acordado para conferir as presas (ligacoes/presas.server.ts).
     -- Conta como evento: a espera de uma ligação de verdade não é atraso do motor.
     select greatest(c.responder_apos, min(l.iniciada_em) + interval '2 minutes'), true

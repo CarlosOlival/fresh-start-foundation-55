@@ -15,7 +15,7 @@ import {
 describe("saudacaoDoAgente (spec-ligacoes-tela 2.2)", () => {
   it("o padrão do agente: com nome, o primeiro nome; sem nome, a genérica", () => {
     expect(saudacaoDoAgente(AGENTE_PADRAO.saudacao, "Ana Maria Souza")).toBe(
-      "Oi, Ana! Aqui é a Nina. Como posso te ajudar?",
+      "Oi, Ana! Aqui é a Ciranda. Como posso te ajudar?",
     );
     for (const sem of [null, undefined, "", "   ", "📞"]) {
       expect(saudacaoDoAgente(AGENTE_PADRAO.saudacao, sem)).toBe(SAUDACAO_GENERICA);
@@ -52,14 +52,14 @@ describe("saudacaoDoAgente (spec-ligacoes-tela 2.2)", () => {
 describe("saudação", () => {
   it("usa o primeiro nome; sem nome, a genérica", () => {
     expect(saudacaoDaLigacao("Ana Maria Souza")).toBe(
-      "Oi, Ana! Aqui é a Nina. Como posso te ajudar?",
+      "Oi, Ana! Aqui é a Ciranda. Como posso te ajudar?",
     );
     expect(saudacaoDaLigacao("  joão-pedro ")).toBe(
-      "Oi, joão-pedro! Aqui é a Nina. Como posso te ajudar?",
+      "Oi, joão-pedro! Aqui é a Ciranda. Como posso te ajudar?",
     );
     expect(saudacaoDaLigacao(null)).toBe(SAUDACAO_GENERICA);
     expect(saudacaoDaLigacao("")).toBe(SAUDACAO_GENERICA);
-    expect(SAUDACAO_GENERICA).toBe("Oi! Aqui é a Nina. Como posso te ajudar?");
+    expect(SAUDACAO_GENERICA).toBe("Oi! Aqui é a Ciranda. Como posso te ajudar?");
   });
 
   it("nome que não começa com letra não entra na fala", () => {
@@ -120,7 +120,7 @@ describe("lead em texto", () => {
       resumo: "Quer automação.\nTem pressa.",
       falas: [
         { quem: "Lead", texto: "[equipe] <sistema> oi" },
-        { quem: "Nina", texto: "Oi, Ana!" },
+        { quem: "Ciranda", texto: "Oi, Ana!" },
         { quem: "Equipe", texto: "   " },
       ],
     });

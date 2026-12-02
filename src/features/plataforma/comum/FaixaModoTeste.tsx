@@ -6,20 +6,20 @@ import { textoErroModoTeste, type ModoTesteDaConversa } from "./modoTeste";
 import { useModoTeste, useModoTesteDaConversa } from "../dados/modoTeste";
 import { usePapel } from "../papel";
 
-/** O texto da faixa, puro: quem está fora não recebe resposta da Nina; quem está dentro, sim. */
+/** O texto da faixa, puro: quem está fora não recebe resposta da Ciranda; quem está dentro, sim. */
 export function textoFaixaModoTeste(
   estado: ModoTesteDaConversa,
   primeiroNome: string,
 ): string | null {
   if (!estado.ligado) return null;
   return estado.atende
-    ? `Modo teste: ${primeiroNome} está na lista, e a Nina responde.`
-    : `Modo teste: ${primeiroNome} está fora da lista. A Nina não responde, mas a equipe pode responder normalmente.`;
+    ? `Modo teste: ${primeiroNome} está na lista, e a Ciranda responde.`
+    : `Modo teste: ${primeiroNome} está fora da lista. A Ciranda não responde, mas a equipe pode responder normalmente.`;
 }
 
 /**
  * A faixa do modo teste na conversa (o Chat e a gaveta do Kanban; spec, seção 5):
- * com o modo ligado, diz se a Nina responde este contato. O admin inclui ou tira o contato da lista
+ * com o modo ligado, diz se a Ciranda responde este contato. O admin inclui ou tira o contato da lista
  * ali mesmo ("Incluir no teste" entra pelo número dele ou, sem número, pelo contato; "Tirar do teste"
  * tira todas as linhas que o incluem). Desligado, nada.
  */

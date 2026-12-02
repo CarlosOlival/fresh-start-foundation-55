@@ -340,7 +340,7 @@ async function registrarRespostaDePermissao(
   ev: Extract<Evento, { tipo: "permissao_ligar" }>,
 ): Promise<number> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  // a resposta no pedido e a mensagem dela no chat (uma por resposta), sem armar a Nina. A função
+  // a resposta no pedido e a mensagem dela no chat (uma por resposta), sem armar a Ciranda. A função
   // entra no types.ts quando o agente do Lovable aplicar o 3º envio (ele o regenera, e o types.ts
   // não se edita à mão): até lá, a chamada passa pelo rpc sem o tipo gerado
   const rpc = supabaseAdmin.rpc as unknown as (

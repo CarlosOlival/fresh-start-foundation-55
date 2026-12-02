@@ -10,7 +10,7 @@
   gap: 8px 10px;
 }
 
-/* No computador a barra fica numa linha: a frase da Nina ao vivo encolhe com reticências, em vez de a
+/* No computador a barra fica numa linha: a frase da Ciranda ao vivo encolhe com reticências, em vez de a
    barra quebrar e o quadro pular. */
 @media (min-width: 900px) {
   .kfBarra {
@@ -76,7 +76,7 @@
   flex: none;
 }
 
-/* ---------- à direita: a Nina ao vivo, o "Desde que você saiu" e as etapas ---------- */
+/* ---------- à direita: a Ciranda ao vivo, o "Desde que você saiu" e as etapas ---------- */
 
 .kfDir {
   display: flex;
@@ -840,7 +840,7 @@
   }
 }
 
-/* Celular: a barra numa linha só. A busca ocupa o resto; o filtro, a Nina ao vivo (só o símbolo; a frase
+/* Celular: a barra numa linha só. A busca ocupa o resto; o filtro, a Ciranda ao vivo (só o símbolo; a frase
    fica para o leitor de tela), o "Desde que você saiu" e as etapas viram ícones. */
 @media (max-width: 899px) {
   .kfBarra {

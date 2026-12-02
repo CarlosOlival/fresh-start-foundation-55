@@ -19,12 +19,12 @@ import { useVooDaNina } from "./voo";
 
 // A versão final do Dashboard (spec), uma página só, com os pedaços que o
 // Davi escolheu das 4 versões:
-//   1. o topo da D: o cabeçalho (saudação, resumo, período), o anel do "No Kanban agora" com a Nina
+//   1. o topo da D: o cabeçalho (saudação, resumo, período), o anel do "No Kanban agora" com a Ciranda
 //      no centro (o lugar dela, com o voo da D) e os 4 números; com as mudanças 1 a 3 da final: o
-//      "Precisa de você" em meia altura num azul claro da Nina (ajuste 3), o cartão do Contexto embaixo
-//      dele e a Saúde em medidor de meio círculo; as informações do anel entram quando a Nina pousa;
+//      "Precisa de você" em meia altura num azul claro da Ciranda (ajuste 3), o cartão do Contexto embaixo
+//      dele e a Saúde em medidor de meio círculo; as informações do anel entram quando a Ciranda pousa;
 //   2. o palco do funil da B: o MESMO cartão cresce, se abre etapa por etapa e vira a faixa das
-//      etapas presa no topo, agora com a Nina no centro dela (mudança 5);
+//      etapas presa no topo, agora com a Ciranda no centro dela (mudança 5);
 //   3. os capítulos de cada etapa (o corpo da A, o cabeçalho da D, mudança 4), dentro do palco;
 //   4. o resultado do período da D.
 // Esta tela só lê usePainelDashboard(): nenhum número nasce aqui.
@@ -61,7 +61,7 @@ function useMedia(consulta: string): boolean {
 }
 
 /**
- * O tamanho do símbolo da Nina no anel: 104 a partir de 1440 (anel de 144), 88 de 900 a 1439 (anel de
+ * O tamanho do símbolo da Ciranda no anel: 104 a partir de 1440 (anel de 144), 88 de 900 a 1439 (anel de
  * 116), 40 no herói do celular (5.2 e 11). O anel encolheu para os nomes das etapas caberem ao lado.
  */
 function tamanhoDaNina(estreito: boolean, largo: boolean): number {
@@ -89,7 +89,7 @@ export function TelaDashboardFinal() {
   const raiz = useRef<HTMLElement>(null);
   const resultado = useRef<HTMLElement>(null);
 
-  // O voo da Nina (spec 6, o da D): do botão do canto até o lugar dela no anel, toda vez que a página monta.
+  // O voo da Ciranda (spec 6, o da D): do botão do canto até o lugar dela no anel, toda vez que a página monta.
   const { visivel, pousou } = useVooDaNina(painel.estadoNina, reduzido);
 
   // A 1ª vez da aba: os cartões entram em fade e os números sobem contando; só na montagem (um cartão
@@ -140,7 +140,7 @@ export function TelaDashboardFinal() {
       // trocar o "Ver como" muda os totais sem conversa nova: só zera a base
     } else if (a.carregando && !carregando) frase = `Período carregado: ${painel.periodo.rotulo}.`;
     else if (a.estadoNina !== "dormindo" && painel.estadoNina === "dormindo") frase = painel.textos.resumo;
-    else if (a.estadoNina === "dormindo" && painel.estadoNina === "acordada") frase = "A Nina voltou a atender.";
+    else if (a.estadoNina === "dormindo" && painel.estadoNina === "acordada") frase = "A Ciranda voltou a atender.";
     else if (painel.agora.aguardando.total > a.aguardando) frase = "Há conversa nova esperando por você.";
     anterior.current = { carregando, estadoNina: painel.estadoNina, aguardando: painel.agora.aguardando.total, papel: painel.papel };
     if (!frase) return;
@@ -156,7 +156,7 @@ export function TelaDashboardFinal() {
     [painel.estadoNina, visivel, pousou, estreito, largo],
   );
 
-  // As informações do anel esperam a Nina pousar e entram com ela (ajuste 3 do Davi); sem voo, já no lugar.
+  // As informações do anel esperam a Ciranda pousar e entram com ela (ajuste 3 do Davi); sem voo, já no lugar.
   const chegadaDoAnel = !visivel ? "esperando" : pousou ? "entrando" : undefined;
 
   // No celular a ordem do DOM é a da seção 11, com o Contexto logo depois do "Precisa de você": o Tab

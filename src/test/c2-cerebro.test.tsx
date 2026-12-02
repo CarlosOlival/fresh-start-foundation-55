@@ -178,7 +178,7 @@ afterEach(() => {
 describe("Etapa cérebro: motores (2a)", () => {
   it("mostra os 3 motores, cada um dizendo quais modelos tem", () => {
     montar();
-    expect(screen.getByRole("heading", { level: 1, name: "Escolha o cérebro da Nina" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Escolha o cérebro da Ciranda" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^Anthropic/ })).toHaveTextContent("Os modelos Claude, como Haiku, Sonnet e Opus.");
     expect(screen.getByRole("button", { name: /^OpenAI/ })).toHaveTextContent("Os modelos GPT, da OpenAI.");
     expect(screen.getByRole("button", { name: /^OpenRouter/ })).toHaveTextContent(
@@ -495,7 +495,7 @@ describe("Etapa cérebro: OpenRouter, a lista ao abrir (2b)", () => {
 });
 
 describe("Etapa cérebro: validação do modelo escolhido", () => {
-  it("sucesso: chama com o modelo escolhido, espera a animação mínima, diz qual modelo a Nina vai usar e apaga a chave", async () => {
+  it("sucesso: chama com o modelo escolhido, espera a animação mínima, diz qual modelo a Ciranda vai usar e apaga a chave", async () => {
     await validarAnthropic(() => Promise.resolve({ ok: true, ultimos4: "abcd" }));
     expect(validarChaveIA).toHaveBeenCalledWith({
       data: { provedor: "anthropic", chave: "sk-ant-segredo-abcd", modelo: "claude-haiku-5-5" },
@@ -506,17 +506,17 @@ describe("Etapa cérebro: validação do modelo escolhido", () => {
     await passar(20);
     expect(ninaNoPalco).toHaveBeenLastCalledWith(true);
     await passar(2000);
-    expect(screen.queryByText("A Nina já tem cérebro.")).toBeNull();
+    expect(screen.queryByText("A Ciranda já tem cérebro.")).toBeNull();
     expect(screen.getByText("Testando o Claude Haiku 5.5")).toBeInTheDocument();
     await passar(1000);
-    expect(screen.getByText("A Nina já tem cérebro.")).toBeInTheDocument();
+    expect(screen.getByText("A Ciranda já tem cérebro.")).toBeInTheDocument();
     // 2c: em linguagem simples, sem a chave e sem "••••"
     expect(screen.getByText("Ela vai usar o Claude Haiku 5.5, da Anthropic.")).toBeInTheDocument();
     expect(document.body.textContent).not.toContain("••••");
     expect(document.body.textContent).not.toMatch(/terminada em/);
     // na Anthropic sem escuta, o aviso do áudio vai junto (o foco pula para o "Próximo")
     expect(anunciar).toHaveBeenCalledWith(
-      "Chave aceita. Ela vai usar o Claude Haiku 5.5, da Anthropic. Com a Anthropic, a Nina não entende áudio. Adicione uma chave de Escuta (OpenAI, Groq ou ElevenLabs) ou a da voz (ElevenLabs).",
+      "Chave aceita. Ela vai usar o Claude Haiku 5.5, da Anthropic. Com a Anthropic, a Ciranda não entende áudio. Adicione uma chave de Escuta (OpenAI, Groq ou ElevenLabs) ou a da voz (ElevenLabs).",
     );
     expect(screen.getByRole("button", { name: "Próximo" })).toHaveFocus();
 
@@ -579,7 +579,7 @@ describe("Etapa cérebro: validação do modelo escolhido", () => {
     expect(document.getElementById("lista-cartao")).toHaveAttribute("data-fase", "fechando");
     expect(screen.getByTestId("val-disco")).toBeInTheDocument();
     await passar(3000);
-    expect(screen.getByText("A Nina já tem cérebro.")).toBeInTheDocument();
+    expect(screen.getByText("A Ciranda já tem cérebro.")).toBeInTheDocument();
     expect(lerEstadoOnboarding().cerebro).toEqual({ provedor: "anthropic", modelo: "claude-haiku-5-5", ultimos4: "abcd" });
   });
 
@@ -654,7 +654,7 @@ describe("Etapa cérebro: validação do modelo escolhido", () => {
     expect(validarChaveIA).toHaveBeenCalledTimes(2);
     expect(validarChaveIA.mock.calls[1]![0].data.chave).toBe("sk-ant-segredo-abcd");
     await passar(2500);
-    expect(screen.getByText("A Nina já tem cérebro.")).toBeInTheDocument();
+    expect(screen.getByText("A Ciranda já tem cérebro.")).toBeInTheDocument();
   });
 
   it("a chamada foi recusada porque a sessão terminou: pede para entrar de novo", async () => {
@@ -682,7 +682,7 @@ describe("Etapa cérebro: gravar a chave (C8)", () => {
   });
 
   it.each([
-    ["sem_acesso", undefined, "Sua conta não pode configurar a Nina.", "Sem acesso"],
+    ["sem_acesso", undefined, "Sua conta não pode configurar a Ciranda.", "Sem acesso"],
     ["erro_ao_gravar", "Não conseguimos guardar a chave agora. Tente de novo em instantes.", "Não conseguimos guardar a chave agora.", "Não guardou"],
     ["provedor_nao_permitido", "A Groq só pode ser usada na transcrição de áudio.", "A Groq só pode ser usada na transcrição de áudio.", "Não validou"],
   ] as const)("recusa %s: mostra o texto certo e não guarda a chave", async (erro, mensagem, titulo, estado) => {
@@ -707,7 +707,7 @@ describe("Etapa cérebro: gravar a chave (C8)", () => {
 });
 
 describe("Etapa cérebro: passagens", () => {
-  it("Próximo: mede o check depois de rolar, a cena FusaoNina começa nele e, no fim, a Nina pousa acordada e a etapa avança", async () => {
+  it("Próximo: mede o check depois de rolar, a cena FusaoNina começa nele e, no fim, a Ciranda pousa acordada e a etapa avança", async () => {
     const { avancar } = await validarAnthropic(() => Promise.resolve({ ok: true, ultimos4: "abcd" }));
     await passar(3000);
     rolarAteEMedir.mockClear();

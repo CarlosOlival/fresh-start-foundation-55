@@ -92,8 +92,8 @@ const MAX_MODELOS_NA_LISTA = 60;
 export const PASSO_ESCUTA_TRANSCREVE = "Conferindo se a chave transcreve áudio";
 
 /** A lista de vozes (spec-voz-uso, C3): o título e a frase do fluxo. */
-const TITULO_VOZES = "Escolher a voz da Nina";
-const SUB_VOZES = "Ouça e escolha a voz que a Nina usa nos áudios.";
+const TITULO_VOZES = "Escolher a voz da Ciranda";
+const SUB_VOZES = "Ouça e escolha a voz que a Ciranda usa nos áudios.";
 
 
 /**
@@ -559,7 +559,7 @@ export function Fluxo({ abertura, w, cer, esc, voz, acoes, modo: modoDados, aoFe
       const pergunta = tipo === "escuta" ? perguntaUsarNaVoz(voz, final) : perguntaUsarNaEscuta(esc, final);
       setTambem({
         pergunta,
-        linha: tipo === "escuta" ? "A Voz da Nina já usa esta chave." : "A Escuta de áudio já usa esta chave.",
+        linha: tipo === "escuta" ? "A Voz da Ciranda já usa esta chave." : "A Escuta de áudio já usa esta chave.",
       });
       setErroCopia(null);
       setCopiou(false);
@@ -819,11 +819,11 @@ export function Fluxo({ abertura, w, cer, esc, voz, acoes, modo: modoDados, aoFe
 
   const concluir = () => {
     let msg = "";
-    if (tipo === "whats") msg = desativou ? "WhatsApp trocado. A conexão anterior foi desativada." : "WhatsApp conectado. A Nina voltou a atender.";
-    else if (tipo === "chave") msg = antes.cerRemovida ? "Chave conectada. A Nina voltou a responder." : "Chave trocada. A antiga deixou de valer.";
-    else if (tipo === "escuta") msg = "Escuta ligada. A Nina já entende os áudios.";
+    if (tipo === "whats") msg = desativou ? "WhatsApp trocado. A conexão anterior foi desativada." : "WhatsApp conectado. A Ciranda voltou a atender.";
+    else if (tipo === "chave") msg = antes.cerRemovida ? "Chave conectada. A Ciranda voltou a responder." : "Chave trocada. A antiga deixou de valer.";
+    else if (tipo === "escuta") msg = "Escuta ligada. A Ciranda já entende os áudios.";
     else if (tipo === "voz") msg = "Voz conectada.";
-    else if (tipo === "motor") msg = `A Nina passou a responder com o ${nomeDoModelo(modelo)}.`;
+    else if (tipo === "motor") msg = `A Ciranda passou a responder com o ${nomeDoModelo(modelo)}.`;
     chaveConferida.current = "";
     aoFechar("nasce");
     aoAvisar(msg);
@@ -892,11 +892,11 @@ export function Fluxo({ abertura, w, cer, esc, voz, acoes, modo: modoDados, aoFe
    *  depois" com a voz de antes ainda na conta, a mensagem diz que ela continua (Davi, 03/11). */
   function fimDaLista(salvou: boolean): string {
     const continua =
-      !salvou && atualNaLista && prontaVozes?.atual ? `A Nina continua com a voz ${prontaVozes.atual.nome}.` : null;
+      !salvou && atualNaLista && prontaVozes?.atual ? `A Ciranda continua com a voz ${prontaVozes.atual.nome}.` : null;
     if (tipo === "escuta")
       return salvou
         ? "Escuta ligada e voz salva. As duas usam a mesma chave."
-        : `Escuta ligada, e a voz usa a mesma chave. ${continua ?? "Escolha a voz no cartão Voz da Nina."}`;
+        : `Escuta ligada, e a voz usa a mesma chave. ${continua ?? "Escolha a voz no cartão Voz da Ciranda."}`;
     if (tipo === "voz" && copiou)
       return salvou
         ? "Voz salva. A escuta também usa esta chave."
@@ -962,7 +962,7 @@ export function Fluxo({ abertura, w, cer, esc, voz, acoes, modo: modoDados, aoFe
       chaveConferida.current = "";
       aoAplicado();
       aoFechar("nasce");
-      aoAvisar(`A Nina passou a responder com o ${nomeDoModelo(escolhido)}.`);
+      aoAvisar(`A Ciranda passou a responder com o ${nomeDoModelo(escolhido)}.`);
     });
   };
 
@@ -1024,9 +1024,9 @@ export function Fluxo({ abertura, w, cer, esc, voz, acoes, modo: modoDados, aoFe
       : "Escolha como conectar e cole os dados do gateway. A validação confere tudo antes de ativar.",
     chave: `A chave nova é conferida com ${artigoNome(motorEscolhido)} antes de valer.`,
     modelo: `A lista vem agora ${deNome(motorEscolhido)}, com os modelos liberados para a sua chave.`,
-    motor: "Troque o fabricante do cérebro. A chave nova é validada antes de a Nina mudar.",
-    escuta: "Com uma chave de transcrição, os áudios dos leads viram texto e a Nina responde sozinha.",
-    voz: "Com ela, a Nina responde por áudio e, sem outra chave que transcreva, também escuta os áudios dos leads. A chave é conferida antes de valer.",
+    motor: "Troque o fabricante do cérebro. A chave nova é validada antes de a Ciranda mudar.",
+    escuta: "Com uma chave de transcrição, os áudios dos leads viram texto e a Ciranda responde sozinha.",
+    voz: "Com ela, a Ciranda responde por áudio e, sem outra chave que transcreva, também escuta os áudios dos leads. A chave é conferida antes de valer.",
     vozes: SUB_VOZES,
   }[naLista ? "vozes" : tipo];
 
@@ -1051,7 +1051,7 @@ export function Fluxo({ abertura, w, cer, esc, voz, acoes, modo: modoDados, aoFe
   if (tipo === "chave")
     info = antes.cerOk
       ? `Enquanto a chave nova não for validada, a terminada em ${antes.ultimos4} continua valendo.`
-      : "A Nina volta a responder assim que uma chave for validada.";
+      : "A Ciranda volta a responder assim que uma chave for validada.";
   if (tipo === "motor" && etapa === "chave") info = `Primeiro a chave: a lista de modelos vem ${deNome(motorEscolhido)}, com o que essa chave libera.`;
 
   // a ElevenLabs (voz, ou escuta com ela) sem os acessos ou sem crédito (como no onboarding): a chave
@@ -1098,8 +1098,8 @@ export function Fluxo({ abertura, w, cer, esc, voz, acoes, modo: modoDados, aoFe
   const nomeDono = prov?.nome ?? transcritor?.nome ?? motorEscolhido?.nome ?? provVoz?.nome ?? "";
   let fraseDono = prov?.linha ?? transcritor?.linha ?? motorEscolhido?.linha ?? provVoz?.linha ?? "";
   if (tipo === "chave") fraseDono = `Chave nova para o ${antes.nomeModelo || "modelo atual"}. O modelo continua o mesmo.`;
-  if (tipo === "modelo") fraseDono = `Hoje a Nina usa o ${antes.nomeModelo || "modelo atual"}.`;
-  if (naLista) fraseDono = antes.vozAtual ? `Hoje a Nina usa a voz ${antes.vozAtual.nome}.` : "A Nina ainda não tem voz escolhida.";
+  if (tipo === "modelo") fraseDono = `Hoje a Ciranda usa o ${antes.nomeModelo || "modelo atual"}.`;
+  if (naLista) fraseDono = antes.vozAtual ? `Hoje a Ciranda usa a voz ${antes.vozAtual.nome}.` : "A Ciranda ainda não tem voz escolhida.";
   // a lista de vozes da escuta vem depois da chave gravada: não há para onde voltar
   const temVoltar = !naLista && ((tipo === "whats" && !soCampo) || tipo === "motor" || tipo === "escuta");
 
@@ -1411,7 +1411,7 @@ export function Fluxo({ abertura, w, cer, esc, voz, acoes, modo: modoDados, aoFe
         ) : undefined,
     }));
   }
-  const olhoItens = tipo === "whats" ? (modo === "oficial" ? "Pela API oficial" : "Pelo QR code") : tipo === "motor" ? "Qual motor a Nina vai usar?" : "Quem vai ouvir os áudios?";
+  const olhoItens = tipo === "whats" ? (modo === "oficial" ? "Pela API oficial" : "Pelo QR code") : tipo === "motor" ? "Qual motor a Ciranda vai usar?" : "Quem vai ouvir os áudios?";
   const modoObj = MODOS.find((m) => m.id === modo);
 
   /* ---------- o palco ---------- */
@@ -1424,19 +1424,19 @@ export function Fluxo({ abertura, w, cer, esc, voz, acoes, modo: modoDados, aoFe
       titulo: "Tudo certo, WhatsApp conectado.",
       detalhe: demo ? `Número de exemplo ${antes.numero || NUMERO_EXEMPLO}` : salva?.nome ? `Número ${salva.nome}` : antes.numero,
       sub: desativou
-        ? "A conexão anterior foi desativada. A Nina já recebe as mensagens deste número."
-        : "A Nina já recebe e responde as mensagens deste número.",
+        ? "A conexão anterior foi desativada. A Ciranda já recebe as mensagens deste número."
+        : "A Ciranda já recebe e responde as mensagens deste número.",
       acao: "Voltar para a Configuração",
     };
-  else if (tipo === "chave") ok = { ...ok, titulo: "A Nina já usa a chave nova.", detalhe: `chave terminada em ${ultimos4}` };
+  else if (tipo === "chave") ok = { ...ok, titulo: "A Ciranda já usa a chave nova.", detalhe: `chave terminada em ${ultimos4}` };
   else if (tipo === "escuta")
-    ok = { ...ok, titulo: "A Nina já entende áudios.", detalhe: `chave terminada em ${ultimos4}`, sub: "Os próximos áudios dos leads viram texto, e ela responde sozinha." };
+    ok = { ...ok, titulo: "A Ciranda já entende áudios.", detalhe: `chave terminada em ${ultimos4}`, sub: "Os próximos áudios dos leads viram texto, e ela responde sozinha." };
   else if (tipo === "voz")
     ok = {
       ...ok,
-      titulo: "A voz da Nina está conectada.",
+      titulo: "A voz da Ciranda está conectada.",
       detalhe: `chave terminada em ${ultimos4}`,
-      sub: "Agora escolha a voz que a Nina usa nos áudios. Sem voz, ela responde em texto.",
+      sub: "Agora escolha a voz que a Ciranda usa nos áudios. Sem voz, ela responde em texto.",
       acao: "Escolher a voz",
     };
   else if (tipo === "motor" && etapa === "chave")
@@ -1447,7 +1447,7 @@ export function Fluxo({ abertura, w, cer, esc, voz, acoes, modo: modoDados, aoFe
       sub: `A lista vem ${deNome(motorEscolhido)}, com os modelos liberados para esta chave.`,
       acao: "Escolher o modelo",
     };
-  else if (tipo === "motor") ok = { ...ok, titulo: "A Nina tem um cérebro novo.", detalhe: `${nomeDoModelo(modelo)} · chave terminada em ${ultimos4}` };
+  else if (tipo === "motor") ok = { ...ok, titulo: "A Ciranda tem um cérebro novo.", detalhe: `${nomeDoModelo(modelo)} · chave terminada em ${ultimos4}` };
 
   // a recusa de verdade (falhou) escolhe o texto: a credencial recusada usa o texto de cada gateway
   // ou provedor; os outros códigos viram frase (textoFalhaAcao), com a frase do servidor por cima
@@ -1486,9 +1486,9 @@ export function Fluxo({ abertura, w, cer, esc, voz, acoes, modo: modoDados, aoFe
   } else {
     let resto = "";
     if (tipo === "chave")
-      resto = antes.cerOk ? ` A chave terminada em ${antes.ultimos4} continua valendo.` : " A Nina continua parada até uma chave ser aceita.";
+      resto = antes.cerOk ? ` A chave terminada em ${antes.ultimos4} continua valendo.` : " A Ciranda continua parada até uma chave ser aceita.";
     else if (tipo === "motor")
-      resto = antes.cerOk ? ` O cérebro atual, ${antes.nomeModelo}, continua respondendo.` : " A Nina continua parada até uma chave ser aceita.";
+      resto = antes.cerOk ? ` O cérebro atual, ${antes.nomeModelo}, continua respondendo.` : " A Ciranda continua parada até uma chave ser aceita.";
     else if (tipo === "voz") resto = antes.vozOk ? " A chave atual da ElevenLabs continua valendo." : "";
     const recusada = !falhou || falhou.erro === "chave_invalida";
     erro = partesVoz
@@ -1901,7 +1901,7 @@ export function Fluxo({ abertura, w, cer, esc, voz, acoes, modo: modoDados, aoFe
     </section>
   );
 
-  // no celular, a tela cheia vai para o <body>: fica acima do dock e do botão da Nina, fora do
+  // no celular, a tela cheia vai para o <body>: fica acima do dock e do botão da Ciranda, fora do
   // empilhamento do <main>. O contêiner leva a identidade para herdar a fonte e a cor.
   if (telaCheia && typeof document !== "undefined") return createPortal(<div data-identidade="subido">{secao}</div>, document.body);
   return secao;

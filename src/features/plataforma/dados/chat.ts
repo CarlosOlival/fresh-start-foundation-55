@@ -468,7 +468,7 @@ function useDigitandoExemplo(conversaId: string): boolean {
 
 const nuncaDigitando = (_conversaId: string) => false;
 
-/** A Nina está digitando nesta conversa. O banco não guarda esse sinal: só o exemplo mostra. */
+/** A Ciranda está digitando nesta conversa. O banco não guarda esse sinal: só o exemplo mostra. */
 export function useDigitandoChat(conversaId: string): boolean {
   const usar = useModoDados() === "banco" ? nuncaDigitando : useDigitandoExemplo;
   return usar(conversaId);

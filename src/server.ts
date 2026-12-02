@@ -125,7 +125,7 @@ export default {
       // o nitro da Cloudflare chama esta entrada só com a requisição (ctx vem vazio): o waitUntil de
       // verdade está na própria requisição (request.waitUntil e request.runtime.cloudflare.context).
       // Sem isso, o preparo e o trabalho depois da resposta eram cortados assim que a resposta saía
-      // (medido na Nina vitrine em 13/11/2026).
+      // (medido na Ciranda vitrine em 13/11/2026).
       const execucao = ctx ?? contextoDaRequisicao(request);
       const preparo = pedirPreparo(execucao);
       const esperar = preparo && !ehApiPublica(request) ? comTetoDoPreparo(preparo) : undefined;

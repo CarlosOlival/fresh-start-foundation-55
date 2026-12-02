@@ -15,11 +15,11 @@ import type { MotivoHumano as MotivoHumanoDoBanco } from "../../exemplo/tipos";
 // - `textos.atualizado`: "atualizado às 14:45" (o cabeçalho da 5.2 pede, e a versão não calcula hora);
 // - `CustoPeriodo.foraDaCoorteUsd`: o custo de resposta de leads de fora da coorte, para o admin ver
 //   por que a soma do custo por etapa não fecha com o custo de resposta (invariante da seção 15);
-// - `ResumoPeriodo.ninaPctEnviadas`: o "92% pela Nina" do cartão de mensagens (5.3.4);
+// - `ResumoPeriodo.ninaPctEnviadas`: o "92% pela Ciranda" do cartão de mensagens (5.3.4);
 // - `ResumoPeriodo.autonomiaPct.variacaoPp`: a variação da autonomia em pontos percentuais;
 // - `EtapaFunil.fraseQueda`: "31 saíram aqui: 19 perdidos, 12 sem resposta há mais de 7 dias" (5.4);
 // - `Funil.fraseSaidas`: a leitura do capítulo "Para onde foram os que saíram" (8);
-// - `Funil.movimentos`: o total de movimentos no funil, a Nina × a equipe (9);
+// - `Funil.movimentos`: o total de movimentos no funil, a Ciranda × a equipe (9);
 // - `Agora.porEtapa`: os parados há mais de 7 dias de agora e o "Agora nesta etapa" (8);
 // - `ID_TITULO_DASHBOARD` (em `dados/index.ts`): o id do h1 da versão (o foco da casca vai para ele).
 
@@ -81,14 +81,14 @@ export interface ResumoPeriodo {
   leadsNovos: Tendencia;
   /** Mensagens do lead, pela data da mensagem. */
   recebidas: Tendencia;
-  /** Nina + equipe pela tela + celular, pela data da mensagem. */
+  /** Ciranda + equipe pela tela + celular, pela data da mensagem. */
   enviadas: Tendencia;
   enviadasPorOrigem: { nina: number; humano_tela: number; humano_celular: number };
-  /** Extra: % das enviadas que saíram da Nina (1 casa), o "92% pela Nina"; `null` sem enviadas. */
+  /** Extra: % das enviadas que saíram da Ciranda (1 casa), o "92% pela Ciranda"; `null` sem enviadas. */
   ninaPctEnviadas: number | null;
   /** Mediana, nos leads novos, do 1º contato até a 1ª resposta (segundos). */
   primeiraRespostaS: Tendencia;
-  /** Mediana, por resposta da Nina, da última mensagem do lead até a 1ª bolha dela (segundos). */
+  /** Mediana, por resposta da Ciranda, da última mensagem do lead até a 1ª bolha dela (segundos). */
   respostaNinaS: Tendencia;
   respostaNinaP90S: number | null;
   /**
@@ -106,7 +106,7 @@ export interface ResumoPeriodo {
     conversas: PontoDia[];
     recebidas: PontoDia[];
     enviadas: PontoDia[];
-    /** Mediana da Nina no dia (segundos); 0 no dia sem resposta dela. */
+    /** Mediana da Ciranda no dia (segundos); 0 no dia sem resposta dela. */
     respostaNinaS: PontoDia[];
     /** Só o admin. */
     custoUsd?: PontoDia[];
@@ -126,8 +126,8 @@ export interface CustoPeriodo {
   /** Chamadas sem preço no período. */
   semPreco: number;
   /**
-   * O onboarding entra no total, numa linha própria (decisão 9d); a voz da Nina também (D7 da spec do
-   * uso da voz); e as perguntas à Nina consultora (spec, seção 6).
+   * O onboarding entra no total, numa linha própria (decisão 9d); a voz da Ciranda também (D7 da spec do
+   * uso da voz); e as perguntas à Ciranda consultora (spec, seção 6).
    */
   porTipo: { resposta: number; transcricao: number; onboarding: number; fala: number; consultora: number };
   porModelo: { provedor: string; modelo: string; usd: number }[];
@@ -153,14 +153,14 @@ export interface EtapaFunil {
   conversaoProxPct: number | null;
   /** Mediana, em horas, de quem já saiu da etapa. */
   tempoMedianoH: number | null;
-  /** Só o admin: custo das respostas da Nina enquanto o lead estava na etapa. */
+  /** Só o admin: custo das respostas da Ciranda enquanto o lead estava na etapa. */
   custoUsd?: number;
   mensagens: { recebidas: number; enviadas: number };
   /** Quem moveu para a próxima etapa (soma = avançaram). */
   movimentos: { nina: number; equipe: number };
   passadosParaEquipe: number;
   entradasPorDia: PontoDia[];
-  /** Leitura curta dos números da etapa (texto de apoio, não fala da Nina). */
+  /** Leitura curta dos números da etapa (texto de apoio, não fala da Ciranda). */
   frase: string;
   /**
    * Extra: a queda depois da etapa, para o hover/foco do funil (5.4): "31 saíram aqui: 19 perdidos,
@@ -186,7 +186,7 @@ export interface Funil {
   fraseSaidas: string;
   /** Extra: quem moveu os leads para a etapa seguinte no funil todo (a soma dos `movimentos` das etapas). */
   movimentos: { nina: number; equipe: number };
-  /** O "Pergunte à Nina": 3 perguntas com respostas montadas a partir dos números (sem IA). */
+  /** O "Pergunte à Ciranda": 3 perguntas com respostas montadas a partir dos números (sem IA). */
   perguntas: { pergunta: string; resposta: string }[];
 }
 
@@ -214,7 +214,7 @@ export interface Agora {
   };
   naoLidas: { conversas: number; mensagens: number };
   comQuem: { nina: number; membros: { nome: string; n: number }[]; celular: number };
-  /** `digitando`: o nome de quem a Nina está respondendo agora, ou `null`. */
+  /** `digitando`: o nome de quem a Ciranda está respondendo agora, ou `null`. */
   ninaAtiva: { conversas: number; digitando: string | null };
   kanban: { etapaId: string; nome: string; tipo: "aberta" | "ganho" | "perdido"; n: number }[];
   esfriando: number;
@@ -246,7 +246,7 @@ export interface PainelDashboard {
   vazio: boolean;
   /**
    * O custo do período não tem nada: total zero e nenhuma chamada sem preço (ou a simulação "Período
-   * vazio"). Separado do `vazio`: a Nina consultora gasta mesmo sem atendimento (spec-consultora, seção 6).
+   * vazio"). Separado do `vazio`: a Ciranda consultora gasta mesmo sem atendimento (spec-consultora, seção 6).
    */
   custoVazio: boolean;
   resumo: ResumoPeriodo;

@@ -39,7 +39,7 @@ export const COLUNAS_CONVERSA =
  * Com `id_externo` e `id_gateway`: o "Tentar de novo" (decisão 8, `podeTentarDeNovo` da Bolha) não
  * aparece quando o gateway já deu um id à mensagem (ela pode ter chegado), como o `reenviar_mensagem`.
  * As áreas levam os dois campos até a `MensagemBolha`. Com `responde_a_id` (a citação, decisão 5) e
- * `midia_duracao_s` (o tempo do áudio). Com `rodada_id`: a rodada da Nina que escreveu a bolha (a linha
+ * `midia_duracao_s` (o tempo do áudio). Com `rodada_id`: a rodada da Ciranda que escreveu a bolha (a linha
  * "Retorno combinado" dos retornos fica logo antes da 1ª bolha da rodada).
  */
 export const COLUNAS_MENSAGEM =
@@ -48,14 +48,14 @@ export const COLUNAS_MENSAGEM =
 export const COLUNAS_CONTATO =
   "id, nome, nome_whatsapp, telefone, email, empresa, etapa_id, etapa_desde, observacoes, resumo_nina, primeira_mensagem_em, criado_em, atualizado_em, resumo_nina_em, anotacoes_nina" as const;
 
-/** Com `rodada_id`: o motivo do movimento da Nina fica na rodada (premissa da spec, decisão 13). */
+/** Com `rodada_id`: o motivo do movimento da Ciranda fica na rodada (premissa da spec, decisão 13). */
 export const COLUNAS_HISTORICO = "id, contato_id, de_etapa_id, para_etapa_id, ator, membro_id, criado_em, rodada_id" as const;
 
 /** As passagens do bastão (`conversa_eventos`, decisão 8). */
 export const COLUNAS_EVENTO = "id, conversa_id, tipo, membro_id, de, de_membro_id, motivo, por_envio, criado_em" as const;
 
 /**
- * Os retornos e lembretes da Nina (spec, 3.4): só o que a tela lê. Fora ficam
+ * Os retornos e lembretes da Ciranda (spec, 3.4): só o que a tela lê. Fora ficam
  * `tentar_apos`, `tentativas`, `atualizado_em` e `lembrete_horas` (coisas do relógio e da varredura).
  */
 export const COLUNAS_RETORNO =

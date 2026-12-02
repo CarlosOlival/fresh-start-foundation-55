@@ -11,7 +11,7 @@ import { EstadoDaAba } from "./pecas";
 import type { PropsAba } from "./tipos";
 import estilos from "./Abas.module.css";
 
-// A aba "Resumo" do perfil (task C3 da spec de Contatos; decisões 2 e 6 do Davi): o resumo da Nina,
+// A aba "Resumo" do perfil (task C3 da spec de Contatos; decisões 2 e 6 do Davi): o resumo da Ciranda,
 // os fatos que ela anotou e os 5 últimos acontecimentos. A conversa fica só na aba Conversa, e as
 // observações da equipe, na Ficha. Cartões brancos, sem fundo colorido (decisão 5).
 
@@ -65,7 +65,7 @@ export function AbaResumo({ contatoId, agora, irParaAba, verNaConversa }: PropsA
         <div className={s.abResumoCab}>
           <NinaSimbolo tamanho={20} decorativo />
           <h2 id={idResumo} className={s.abSubtitulo}>
-            O resumo da Nina
+            O resumo da Ciranda
           </h2>
           {atualizadoEm ? (
             <time className={s.abAtualizado} dateTime={atualizadoEm} title={`Atualizado em ${dataLonga(atualizadoEm)}`}>
@@ -76,11 +76,11 @@ export function AbaResumo({ contatoId, agora, irParaAba, verNaConversa }: PropsA
         {resumo ? (
           <TextoResumo key={contatoId} id={idTexto} texto={resumo} />
         ) : (
-          <p className={s.abVazioTexto}>{`A Nina ainda não escreveu um resumo de ${nome}.`}</p>
+          <p className={s.abVazioTexto}>{`A Ciranda ainda não escreveu um resumo de ${nome}.`}</p>
         )}
 
         {fatos.length > 0 ? (
-          <dl className={s.abFatos} aria-label={`O que a Nina anotou sobre ${nome}`}>
+          <dl className={s.abFatos} aria-label={`O que a Ciranda anotou sobre ${nome}`}>
             {fatos.map((f, i) => {
               const mensagemId = f.mensagemId;
               return (
@@ -94,7 +94,7 @@ export function AbaResumo({ contatoId, agora, irParaAba, verNaConversa }: PropsA
                         <button
                           type="button"
                           className={s.abLink}
-                          aria-label={`Ver na conversa onde a Nina anotou: ${f.rotulo}`}
+                          aria-label={`Ver na conversa onde a Ciranda anotou: ${f.rotulo}`}
                           onClick={() => verNaConversa(mensagemId)}
                         >
                           ver
@@ -107,7 +107,7 @@ export function AbaResumo({ contatoId, agora, irParaAba, verNaConversa }: PropsA
             })}
           </dl>
         ) : (
-          <p className={s.abVazioTexto}>{`A Nina ainda não anotou nenhum fato sobre ${nome}.`}</p>
+          <p className={s.abVazioTexto}>{`A Ciranda ainda não anotou nenhum fato sobre ${nome}.`}</p>
         )}
       </section>
 

@@ -120,7 +120,7 @@ function comConversaJuliana(f: (c: Conversa) => Conversa, base: EstadoBase = cri
 
 const PASSO = { titulo: "Marcar a demonstração", texto: "Ela pediu uma demonstração da agenda." };
 
-const VIVO = "Ao vivo: a Nina está conversando agora";
+const VIVO = "Ao vivo: a Ciranda está conversando agora";
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -278,7 +278,7 @@ describe("apagar", () => {
 });
 
 describe("a coluna da direita", () => {
-  it("a bolinha de ao vivo aparece com ninaAtivaAgora (a Nina digitando)", () => {
+  it("a bolinha de ao vivo aparece com ninaAtivaAgora (a Ciranda digitando)", () => {
     const base = criarEstadoInicial(AGORA);
     const inicial: EstadoBase = {
       ...base,
@@ -289,7 +289,7 @@ describe("a coluna da direita", () => {
     montar({ inicial });
     expect(screen.getByText(VIVO)).toBeInTheDocument();
     expect(screen.getByTitle(VIVO)).toBeInTheDocument();
-    expect(screen.getByText("A Nina")).toBeInTheDocument();
+    expect(screen.getByText("A Ciranda")).toBeInTheDocument();
   });
 
   it("sem ninaAtivaAgora, não há bolinha", () => {
@@ -307,7 +307,7 @@ describe("a coluna da direita", () => {
     expect(ninaAtivaAgora(inicial, CV_JULIANA, AGORA)).toBe(false);
     montar({ inicial });
     expect(screen.queryByText(VIVO)).not.toBeInTheDocument();
-    expect(screen.getByText("A Nina")).toBeInTheDocument();
+    expect(screen.getByText("A Ciranda")).toBeInTheDocument();
   });
 
   it("quem atende sou eu: o cartão mostra 'VC' e 'Você' (como o Chat e o Kanban)", () => {
@@ -356,7 +356,7 @@ describe("a coluna da direita", () => {
   it("com sugestão, 'Responder' abre a Conversa com focarCaixa", () => {
     montar({ inicial: comJuliana((c) => ({ ...c, proximoPasso: PASSO })) });
     expect(screen.getByText("Próximo passo")).toBeInTheDocument();
-    expect(screen.getByText("sugestão da Nina")).toBeInTheDocument();
+    expect(screen.getByText("sugestão da Ciranda")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: PASSO.titulo })).toBeInTheDocument();
     expect(screen.getByText(PASSO.texto)).toBeInTheDocument();
 

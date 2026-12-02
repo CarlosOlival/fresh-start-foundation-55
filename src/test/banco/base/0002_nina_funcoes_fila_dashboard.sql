@@ -1,10 +1,10 @@
 -- 03-fila.sql
--- Funcoes de entrada (webhook), fila (rodadas da Nina, envios, copia de midia),
--- ferramentas da Nina e acoes do membro na conversa. Depende so do 01-estrutura.sql.
+-- Funcoes de entrada (webhook), fila (rodadas da Ciranda, envios, copia de midia),
+-- ferramentas da Ciranda e acoes do membro na conversa. Depende so do 01-estrutura.sql.
 --
 -- Os gatilhos do 01 ja fazem, no insert em mensagens: previa, nao lidas,
 -- ultima_do_lead_em, responder_apos (modo nina), modo humano + cancelamento da
--- fila da Nina (humano_tela/humano_celular), sem_conexao_ativa e janela_fechada.
+-- fila da Ciranda (humano_tela/humano_celular), sem_conexao_ativa e janela_fechada.
 -- Tambem fazem o historico de etapa e a etapa de entrada. Nada disso se repete aqui.
 --
 -- Itens de fila sao pegos com FOR UPDATE SKIP LOCKED numa instrucao unica que
@@ -268,7 +268,7 @@ begin
   if v_msg is null then
     -- Apagamento de mensagem que nunca foi gravada (enviada antes da conexao, ou a
     -- original ainda em nova tentativa): nao cria contato, conversa nem mensagem
-    -- (nao arma a Nina nem conta lead novo).
+    -- (nao arma a Ciranda nem conta lead novo).
     if coalesce((p_msg ->> 'apagada')::boolean, false) then
       return query select null::uuid, null::uuid, false;
       return;
@@ -497,7 +497,7 @@ revoke execute on function public.atualizar_status(uuid, text, public.mensagem_s
 grant execute on function public.atualizar_status(uuid, text, public.mensagem_status, timestamptz) to service_role;
 
 -- ===========================================================================
--- Fila: rodadas da Nina
+-- Fila: rodadas da Ciranda
 -- ===========================================================================
 
 -- Falha de rodada. Passageira com tentativa < 3: re-arma responder_apos em 30 s.
@@ -553,11 +553,11 @@ $$;
 revoke execute on function public.falhar_rodada(uuid, public.motivo_humano, boolean) from public, anon, authenticated;
 grant execute on function public.falhar_rodada(uuid, public.motivo_humano, boolean) to service_role;
 
--- Pega as conversas prontas para a Nina responder e cria uma rodada para cada.
+-- Pega as conversas prontas para a Ciranda responder e cria uma rodada para cada.
 -- Antes, rodada rodando ha mais de 5 min falha como erro_provedor passageiro.
 -- Nao abre rodada fadada a falhar: sem conexao ativa, ou com conexao oficial e a
 -- janela de 24 h fechada (a conversa espera armada). A tentativa conta as falhas
--- desde a ultima rodada concluida ou desde o ultimo "Devolver para a Nina".
+-- desde a ultima rodada concluida ou desde o ultimo "Devolver para a Ciranda".
 create or replace function public.pegar_rodadas(p_limite int)
 returns setof public.rodadas
 language plpgsql
@@ -651,7 +651,7 @@ grant execute on function public.pegar_rodadas(int) to service_role;
 
 -- Conclui a rodada: cada resposta vira mensagem saida/nina/texto com ordem 1..n e
 -- enviar_apos = now() + (ordem-1) * 2 s. Se a conversa saiu do modo nina durante
--- a rodada, entram como 'cancelada' (excecao: a propria Nina passou para humano e
+-- a rodada, entram como 'cancelada' (excecao: a propria Ciranda passou para humano e
 -- nenhum humano escreveu desde o inicio da rodada; ai a despedida vai). Sair e
 -- voltar tambem conta como sair: assumir ou mensagem humana cancela a rodada
 -- (status 'cancelada'), e qualquer mensagem humana desde o inicio da rodada
@@ -806,8 +806,8 @@ grant execute on function public.pegar_envios(int) to service_role;
 -- celular ja gravou esse id na mesma conversa nos ultimos 60 s, a duplicata e
 -- apagada e o id fica nesta mensagem; se o id e de outra mensagem qualquer, esta
 -- fica sem id_externo. Ao apagar a duplicata, desfaz o que ela causou quando
--- nenhum humano escreveu de verdade desde a criacao desta mensagem da Nina:
--- a conversa volta ao modo nina, as respostas da Nina que ela cancelou voltam
+-- nenhum humano escreveu de verdade desde a criacao desta mensagem da Ciranda:
+-- a conversa volta ao modo nina, as respostas da Ciranda que ela cancelou voltam
 -- para a fila, a rodada que ela cancelou volta a rodar (ou, se o worker ja a
 -- concluiu, vira concluida e as respostas dela voltam para a fila), e entrada
 -- ainda sem leitura re-arma responder_apos. 'falhou' so vira 'enviada' quando a falha foi o tempo esgotado do
@@ -1089,7 +1089,7 @@ revoke execute on function public.concluir_midia(uuid, text, text, bigint, boole
 grant execute on function public.concluir_midia(uuid, text, text, bigint, boolean) to service_role;
 
 -- ===========================================================================
--- Ferramentas da Nina (so com a rodada rodando)
+-- Ferramentas da Ciranda (so com a rodada rodando)
 -- ===========================================================================
 
 create or replace function public.nina_mover_etapa(p_rodada uuid, p_etapa uuid)
@@ -1184,8 +1184,8 @@ grant execute on function public.nina_atualizar_contato(uuid, jsonb) to service_
 -- ===========================================================================
 
 -- Assume a conversa: modo humano, responsavel = eu, sai do aguardando, cancela
--- o que a Nina tinha na fila e a rodada que ainda estava rodando (menos a que a
--- propria Nina passou para humano: a despedida dela ainda vai).
+-- o que a Ciranda tinha na fila e a rodada que ainda estava rodando (menos a que a
+-- propria Ciranda passou para humano: a despedida dela ainda vai).
 create or replace function public.assumir_conversa(p_conversa uuid)
 returns void
 language plpgsql
@@ -1227,7 +1227,7 @@ $$;
 revoke execute on function public.assumir_conversa(uuid) from public, anon;
 grant execute on function public.assumir_conversa(uuid) to authenticated, service_role;
 
--- Devolve para a Nina. Se a ultima mensagem do lead ainda nao teve resposta
+-- Devolve para a Ciranda. Se a ultima mensagem do lead ainda nao teve resposta
 -- (nenhuma saida valida depois dela), ja arma responder_apos = now(), menos com
 -- conexao ativa oficial e a janela de 24 h fechada (a resposta seria recusada).
 -- Grava devolvida_em, que zera a contagem de tentativas da rodada.
@@ -1294,7 +1294,7 @@ revoke execute on function public.marcar_lida(uuid) from public, anon;
 grant execute on function public.marcar_lida(uuid) to authenticated, service_role;
 
 -- 04-dashboard.sql
--- Dashboard da Nina por coorte (spec: decisão 5 e "Membro" em Funções).
+-- Dashboard da Ciranda por coorte (spec: decisão 5 e "Membro" em Funções).
 -- Depende só do 01-estrutura.sql (tabelas, enums, eh_membro, eh_admin).
 --
 -- Definições:

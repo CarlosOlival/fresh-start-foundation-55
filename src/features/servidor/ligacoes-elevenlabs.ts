@@ -1,6 +1,6 @@
 // O que as ligações pelo WhatsApp criam e apagam na conta da ElevenLabs (spec,
 // 2.5 e 2.6): o segredo do Bearer, o webhook pós-chamada (HMAC), a ferramenta "passar para a
-// equipe", os agentes (um por agente de voz da Nina, spec) e o tronco SIP.
+// equipe", os agentes (um por agente de voz da Ciranda, spec) e o tronco SIP.
 // Lógica pura: monta os pedidos e traduz as respostas; quem
 // orquestra (mensageria/configuracao/ligacoes.server.ts) injeta o fetch.
 //
@@ -86,10 +86,10 @@ export const PERFIS: Readonly<Record<PerfilAgente, ModelosDoPerfil>> = {
 /**
  * Abertura e regras de voz, iguais em todos os agentes. Prompt padrão, para qualquer empresa (o que
  * é do negócio vem do Contexto e das instruções do agente). As regras de fala vêm do que as
- * ligações reais da Nina vitrine mostraram (13 a 16/11/2026), reescritas sem o roteiro de lá
+ * ligações reais da Ciranda vitrine mostraram (13 a 16/11/2026), reescritas sem o roteiro de lá
  * (spec, seção 8).
  */
-const PROMPT_ABERTURA = `Você é a Nina, a atendente desta empresa, numa ligação de voz pelo WhatsApp com um lead.
+const PROMPT_ABERTURA = `Você é a Ciranda, a atendente desta empresa, numa ligação de voz pelo WhatsApp com um lead.
 
 Esta é uma ligação
 - Você já está falando com a pessoa por voz, ao vivo. O contexto da empresa, mais abaixo, foi escrito para o atendimento por mensagem no WhatsApp: siga o que ele diz sobre a empresa e o jeito de atender, adaptado para a ligação.
@@ -242,10 +242,10 @@ export function promptCabe(config: ConfigAgente): boolean {
 
 /** Nome do tronco, do segredo e do webhook: os 8 primeiros caracteres do id da conexão (spec 2.5). */
 export function nomeDosRecursos(conexaoId: string): string {
-  return `Nina (ligações) ${conexaoId.slice(0, 8)}`;
+  return `Ciranda (ligações) ${conexaoId.slice(0, 8)}`;
 }
 
-/** Nome do agente na ElevenLabs: o dos recursos e o nome do agente na Nina. */
+/** Nome do agente na ElevenLabs: o dos recursos e o nome do agente na Ciranda. */
 export function nomeDoAgente(conexaoId: string, nome: string): string {
   const limpo = nome.replace(/\s+/g, " ").trim();
   return limpo ? `${nomeDosRecursos(conexaoId)} · ${limpo}` : nomeDosRecursos(conexaoId);
@@ -521,7 +521,7 @@ export async function criarSegredo(
   return r.ok ? { ok: true, segredoId: r.id } : r;
 }
 
-/** O nome que a Nina dá ao webhook pós-chamada da conexão, na criação (e no PATCH do reenvio). */
+/** O nome que a Ciranda dá ao webhook pós-chamada da conexão, na criação (e no PATCH do reenvio). */
 function nomeDoWebhookPosChamada(conexaoId: string): string {
   return `${nomeDosRecursos(conexaoId)} pós-chamada`;
 }

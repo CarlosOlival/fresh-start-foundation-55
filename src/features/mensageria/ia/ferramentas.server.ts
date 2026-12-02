@@ -1,4 +1,4 @@
-// Ferramentas da Nina numa rodada. As que gravam chamam as funções nina_* do banco, que
+// Ferramentas da Ciranda numa rodada. As que gravam chamam as funções nina_* do banco, que
 // conferem que a rodada ainda está rodando. Erro do banco vira resultado { erro: "<código>" }
 // para o modelo, nunca exceção: a rodada segue. A trava da decisão 3 (etapa_travada) volta como
 // recusa com orientação, e as chamadas seguintes de mover_etapa na rodada nem vão ao banco.
@@ -114,7 +114,7 @@ export const MAX_RESPOSTA_CONSULTA = 4000;
 
 /**
  * Recusa de nina_mover_etapa (decisão 3): o lead está em Ganho ou Perdido, ou numa etapa que uma
- * pessoa escolheu e a conversa ainda não foi devolvida à Nina. Não é falha da rodada: volta ao
+ * pessoa escolheu e a conversa ainda não foi devolvida à Ciranda. Não é falha da rodada: volta ao
  * modelo como resultado, com a orientação de não insistir e seguir a conversa.
  */
 export const ETAPA_TRAVADA = "etapa_travada";
@@ -191,7 +191,7 @@ export type EntradaResponder = {
   bolhas?: string[] | undefined;
   fala?: string | undefined;
   textos?: string[] | undefined;
-  /** "sim" arma o lembrete (a Nina fez uma pergunta e o atendimento fica parado) */
+  /** "sim" arma o lembrete (a Ciranda fez uma pergunta e o atendimento fica parado) */
   espera_resposta?: "sim" | "nao" | undefined;
 };
 
@@ -916,7 +916,7 @@ const DESCRICAO_SEM_RESPOSTA: Record<VarianteSemResposta, string> = {
 /**
  * Termina a rodada sem mensagem (depois da ligação, e nas rodadas puras). O nome é contrato com
  * os fechos do laço, com a rodada e com o banco (o motivo do retorno dispensado vem daqui). As
- * recusas existem para a ligação: a voz já prometeu ao lead que a Nina escreve.
+ * recusas existem para a ligação: a voz já prometeu ao lead que a Ciranda escreve.
  */
 function ferramentaSemResposta(
   variante: VarianteSemResposta,

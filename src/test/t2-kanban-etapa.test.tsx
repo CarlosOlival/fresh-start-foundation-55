@@ -13,7 +13,7 @@ import { ProvedorPapel } from "@/features/plataforma/papel";
 
 // A etapa aberta como chat, com as decisões do Davi de 30/10/2026: a lista com a linha compacta
 // (66 px, sem a linha de situação) e, no celular, a etapa em tela cheia como no Kanban 2, com as setas
-// no lugar das abas. Decisão de 02/11/2026: como no `.foco` do protótipo, o dock e o botão da Nina
+// no lugar das abas. Decisão de 02/11/2026: como no `.foco` do protótipo, o dock e o botão da Ciranda
 // ficam por cima da etapa (que deixa o espaço deles embaixo); só a gaveta do lead cobre tudo.
 
 // Quinta-feira, 30/10/2026, 14:45 em São Paulo.
@@ -162,7 +162,7 @@ describe("EtapaChat: no celular, em tela cheia", () => {
     expect(container.contains(etapa)).toBe(false);
     expect(etapa.parentElement?.parentElement).toBe(document.body);
     expect(etapa.parentElement).toHaveAttribute("data-identidade", "subido");
-    // o dock e o botão da Nina ficam por cima e continuam valendo: a etapa não é diálogo nem modal
+    // o dock e o botão da Ciranda ficam por cima e continuam valendo: a etapa não é diálogo nem modal
     expect(etapa).toHaveAttribute("data-tela-cheia");
     expect(etapa).not.toHaveAttribute("role");
     expect(etapa).not.toHaveAttribute("aria-modal");
@@ -314,7 +314,7 @@ describe("EtapaChat: no celular, em tela cheia", () => {
     expect(etapaAberta("Em qualificação")).toBeInTheDocument();
   });
 
-  it("com o painel da Nina aberto por cima (janela modal fora da etapa), o Esc no body não fecha a etapa", () => {
+  it("com o painel da Ciranda aberto por cima (janela modal fora da etapa), o Esc no body não fecha a etapa", () => {
     celular();
     const aoVoltar = vi.fn();
     render(
@@ -322,7 +322,7 @@ describe("EtapaChat: no celular, em tela cheia", () => {
         <ComEtapa inicial={IDS.etapa.em_qualificacao} aoVoltar={aoVoltar} />
       </Montar>,
     );
-    // o painel da Nina em tela cheia (aria-modal), aberto pelo botão que fica por cima da etapa
+    // o painel da Ciranda em tela cheia (aria-modal), aberto pelo botão que fica por cima da etapa
     const painel = document.createElement("section");
     painel.setAttribute("role", "dialog");
     painel.setAttribute("aria-modal", "true");
@@ -360,11 +360,11 @@ describe("EtapaChat: no celular, em tela cheia", () => {
     expect(document.activeElement).toBe(voltar);
   });
 
-  it("no CSS: abaixo do dock e do botão da Nina, acima do quadro, com o espaço deles embaixo e sem travar a página", () => {
+  it("no CSS: abaixo do dock e do botão da Ciranda, acima do quadro, com o espaço deles embaixo e sem travar a página", () => {
     const [cheia] = regras(cssEtapa, ".ecRaiz[data-tela-cheia]");
     expect(cheia).toBeDefined();
     const zEtapa = zIndex(cheia!);
-    // o dock do celular (o `.ladoNav` fixo) e o botão da Nina (`.gatilho`)
+    // o dock do celular (o `.ladoNav` fixo) e o botão da Ciranda (`.gatilho`)
     const dock = regras(cssPlat, ".ladoNav").find((c) => /position:\s*fixed/.test(c));
     expect(dock).toBeDefined();
     const gatilho = regras(cssPlat, ".gatilho").find((c) => /z-index/.test(c));

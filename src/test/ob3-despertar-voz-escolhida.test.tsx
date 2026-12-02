@@ -91,7 +91,7 @@ describe("o despertar com a chave de voz", () => {
   it("com a voz escolhida: segue direto para a conversa, como antes", async () => {
     const avancar = abrir({ ...GRAVADO, vozEscolhida: true });
     await passar(100);
-    fireEvent.click(screen.getByRole("button", { name: /Conversar com a Nina/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Conversar com a Ciranda/ }));
     expect(avancar).not.toHaveBeenCalled();
     expect(lerEstadoOnboarding().etapa).toBe("conversa");
   });
@@ -99,7 +99,7 @@ describe("o despertar com a chave de voz", () => {
   it("sem saber da voz (configuração não lida, ou o modo de teste): segue como antes", async () => {
     const avancar = abrir(GRAVADO);
     await passar(100);
-    fireEvent.click(screen.getByRole("button", { name: /Conversar com a Nina/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Conversar com a Ciranda/ }));
     expect(avancar).not.toHaveBeenCalled();
     expect(lerEstadoOnboarding().etapa).toBe("conversa");
   });

@@ -1,4 +1,4 @@
-// A Nina fala (spec, contrato C1): lê a escolha da voz em configuracao, diz se a
+// A Ciranda fala (spec, contrato C1): lê a escolha da voz em configuracao, diz se a
 // chave da voz está em uso e transforma o texto falado em áudio OGG/Opus pela ElevenLabs
 // (POST /v1/text-to-speech/<voz>, modelo fixo eleven_v4). A rodada chama falar()
 // depois da IA; qualquer falha volta como { ok: false } e a resposta vai em texto na hora (D6).

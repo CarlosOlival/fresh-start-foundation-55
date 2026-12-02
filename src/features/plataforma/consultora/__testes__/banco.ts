@@ -1,4 +1,4 @@
-// Os dados de banco falsos dos testes da Nina consultora: as respostas das funções do Dashboard e das
+// Os dados de banco falsos dos testes da Ciranda consultora: as respostas das funções do Dashboard e das
 // tabelas que as ferramentas leem, com nomes, telefones e textos de lead de propósito (o redutor não
 // pode deixar nada disso sair). Nada vai à rede nem ao banco.
 import { criarClienteFalso, type Consulta, type Resposta } from "../../dados/testes/clienteFalso";

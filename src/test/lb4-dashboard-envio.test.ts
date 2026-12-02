@@ -25,7 +25,7 @@ import type { ConfiguracaoDados } from "@/features/plataforma/dados/tipos";
 import type { ChaveIA, Conexao } from "@/features/plataforma/exemplo";
 
 // B4 · o motivo envio_falhou no Dashboard (spec das lacunas da mensageria, decisão 2 e contrato 2.3):
-// a bolha da Nina que não saiu leva a conversa para a equipe. Nos passados ela é falha (como no
+// a bolha da Ciranda que não saiu leva a conversa para a equipe. Nos passados ela é falha (como no
 // dashboard_periodo da 0017), no "Agora" a conversa espera com o selo de falha e o atendente lê
 // "Mensagem não entregue" (não é da chave, então não vira "Problema na IA"). Nos problemas, a bolha
 // já conta no tipo "envio": não vira um problema a mais. Cliente nenhum: só a montagem do painel.
@@ -77,7 +77,7 @@ const custoJson = () => ({
   foraDaCoorteUsd: 0,
 });
 
-// a bolha da Nina que falhou no envio: o dashboard_problemas a devolve como "envio" (as mensagens
+// a bolha da Ciranda que falhou no envio: o dashboard_problemas a devolve como "envio" (as mensagens
 // que não saíram), sem motivo
 const ENVIO = {
   id: "envio:m1",
@@ -122,8 +122,8 @@ const agoraJson = (x: Record<string, unknown> = {}) => ({
   esfriando: 0,
   porEtapa: [],
   ultimaRecebidaEm: antes(2 * MIN),
-  // a Nina respondeu antes da bolha falhar: se o envio_falhou contasse como a chave, a atendente
-  // veria a Nina parada
+  // a Ciranda respondeu antes da bolha falhar: se o envio_falhou contasse como a chave, a atendente
+  // veria a Ciranda parada
   ultimaDaNinaEm: antes(30 * MIN),
   ...x,
 });
@@ -225,7 +225,7 @@ describe("B4 · envio_falhou nos passados para a equipe", () => {
     }
   });
 
-  it("o painel leva o número do banco: o envio_falhou fica na falha, não no 'a Nina decidiu passar'", () => {
+  it("o painel leva o número do banco: o envio_falhou fica na falha, não no 'a Ciranda decidiu passar'", () => {
     const p = painel("admin");
     expect(p.resumo.passados).toEqual(PASSADOS);
     expect(p.resumo.passados.porMotivo.envio_falhou).toBe(1);
@@ -253,7 +253,7 @@ describe("B4 · envio_falhou no 'Agora'", () => {
     }
   });
 
-  it("não é da chave: para o atendente, a Nina não fica parada nem aparece 'Problema na IA'", () => {
+  it("não é da chave: para o atendente, a Ciranda não fica parada nem aparece 'Problema na IA'", () => {
     const p = painel("atendente");
     expect(p.estadoNina).toBe("acordada");
     const motor = p.agora.saude.itens.find((i) => i.id === "motor");

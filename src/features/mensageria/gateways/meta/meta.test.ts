@@ -437,7 +437,7 @@ describe("enviar", () => {
     );
     expect(JSON.parse(pedidos[0]!.init.body as string)).toMatchObject({ recipient: "US.1" });
   });
-  it("áudio da Nina com texto no pedido: voz, sem legenda", async () => {
+  it("áudio da Ciranda com texto no pedido: voz, sem legenda", async () => {
     const pedidos = falsoFetch([{ json: { messages: [{ id: "v" }] } }]);
     await meta.enviar(
       {

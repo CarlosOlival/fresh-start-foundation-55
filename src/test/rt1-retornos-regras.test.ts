@@ -24,7 +24,7 @@ import type { MensagemDados, RetornoDados } from "@/features/plataforma/dados/ti
 
 import { AGORA_TESTE, emBrasilia, lembreteDeTeste, retornoDeTeste } from "./retornos-fabrica";
 
-// Retornos da Nina, as regras puras do Chat (spec; mockup, quadros 1 a 16;
+// Retornos da Ciranda, as regras puras do Chat (spec; mockup, quadros 1 a 16;
 // spec, 3.4): os formatadores de dia e hora de Brasília, a visibilidade do retorno
 // e do lembrete, as linhas do histórico com o texto exato, a âncora na rodada e os avisos do cancelar.
 
@@ -174,7 +174,7 @@ describe("lembreteVisivel: o lembrete só vale o cartão do perfil", () => {
   it.each<[string, Partial<CondicoesLembrete>]>([
     ["sem o ajuste lido", { ajuste: undefined }],
     ["ajuste desligado", { ajuste: { ligado: false, horas: 3 } }],
-    ["conversa fora da Nina", { comNina: false }],
+    ["conversa fora da Ciranda", { comNina: false }],
     ["lead em Ganho ou Perdido", { etapaAberta: false }],
     ["WhatsApp que não envia (desconectado ou janela fechada)", { podeEnviar: false }],
     ["lead que escreveu depois de armado", { ultimaDoLeadEm: em("2026-11-18", "11:30") }],
@@ -183,7 +183,7 @@ describe("lembreteVisivel: o lembrete só vale o cartão do perfil", () => {
     expect(lembreteVisivel([lembreteDeTeste()], ok(extra))).toBeNull();
   });
 
-  it("devolvida à Nina depois de armado esconde (A5); devolvida antes de armado, mostra", () => {
+  it("devolvida à Ciranda depois de armado esconde (A5); devolvida antes de armado, mostra", () => {
     const l = lembreteDeTeste(); // marcado_em 09:00
     expect(lembreteVisivel([l], ok({ devolvidaEm: em("2026-11-18", "10:00") }))).toBeNull();
     expect(lembreteVisivel([l], ok({ devolvidaEm: em("2026-11-18", "08:00") }))).toBe(l);
@@ -201,7 +201,7 @@ describe("lembreteVisivel: o lembrete só vale o cartão do perfil", () => {
 });
 
 describe("faixaDoRetorno: o conteúdo da faixa (quadros 1, 9 e 15)", () => {
-  it("com a Nina: o título, o motivo na mesma linha e os nomes do link", () => {
+  it("com a Ciranda: o título, o motivo na mesma linha e os nomes do link", () => {
     const f = faixaDoRetorno({
       retorno: retornoDeTeste({ id: "r1" }),
       comNina: true,
@@ -224,9 +224,9 @@ describe("faixaDoRetorno: o conteúdo da faixa (quadros 1, 9 e 15)", () => {
   it("com outra pessoa (quadro 9): a nota no lugar do motivo", () => {
     const f = faixaDoRetorno({ retorno: retornoDeTeste(), comNina: false, agora: AGORA })!;
     expect(f.motivo).toBeNull();
-    expect(f.nota).toBe("A Nina só envia se a conversa voltar para ela antes da hora.");
+    expect(f.nota).toBe("A Ciranda só envia se a conversa voltar para ela antes da hora.");
     expect(f.frase).toBe(
-      "Retorno marcado para amanhã, 09:00 · A Nina só envia se a conversa voltar para ela antes da hora.",
+      "Retorno marcado para amanhã, 09:00 · A Ciranda só envia se a conversa voltar para ela antes da hora.",
     );
   });
 
@@ -267,7 +267,7 @@ describe("cartaoDoRetorno: o que a T8 desenha no perfil (quadros 17 e 18)", () =
       tipo: "retorno",
       id: "r1",
       titulo: "Retorno marcado",
-      quem: "pela Nina, hoje às 16:09",
+      quem: "pela Ciranda, hoje às 16:09",
       sub: null,
       quando: "Amanhã, 09:00",
       texto: "Retomar a proposta do plano anual, depois da conversa dela com o sócio",
@@ -276,14 +276,14 @@ describe("cartaoDoRetorno: o que a T8 desenha no perfil (quadros 17 e 18)", () =
     });
   });
 
-  it("retorno fora da Nina: a nota", () => {
+  it("retorno fora da Ciranda: a nota", () => {
     const c = cartaoDoRetorno({
       retorno: retornoDeTeste(),
       lembrete: null,
       comNina: false,
       agora: AGORA,
     });
-    expect(c?.nota).toBe("A Nina só envia se a conversa voltar para ela antes da hora.");
+    expect(c?.nota).toBe("A Ciranda só envia se a conversa voltar para ela antes da hora.");
   });
 
   it("lembrete (quadro 18)", () => {
@@ -300,7 +300,7 @@ describe("cartaoDoRetorno: o que a T8 desenha no perfil (quadros 17 e 18)", () =
       quem: null,
       sub: "se o lead não responder",
       quando: "Hoje, 12:00",
-      texto: "A Nina espera a resposta do lead desde as 09:00.",
+      texto: "A Ciranda espera a resposta do lead desde as 09:00.",
       nota: null,
       botao: "Cancelar lembrete",
     });
@@ -324,12 +324,12 @@ describe("cartaoDoRetorno: o que a T8 desenha no perfil (quadros 17 e 18)", () =
 describe("avisoDoCancelar: os textos do quadro 7, 12 e 13", () => {
   it("deu certo (some, tom ok)", () => {
     expect(avisoDoCancelar("retorno", { ok: true })).toEqual({
-      texto: "Retorno cancelado. A Nina não vai chamar o lead.",
+      texto: "Retorno cancelado. A Ciranda não vai chamar o lead.",
       tom: "ok",
       some: true,
     });
     expect(avisoDoCancelar("lembrete", { ok: true })).toEqual({
-      texto: "Lembrete cancelado. A Nina não vai mandar o lembrete.",
+      texto: "Lembrete cancelado. A Ciranda não vai mandar o lembrete.",
       tom: "ok",
       some: true,
     });
@@ -379,7 +379,7 @@ describe("os 6 motivos de 'não enviado'", () => {
     ["desconectado", "o WhatsApp estava desconectado"],
     ["passou_do_prazo", "passou mais de 3 h da hora marcada"],
     ["envio_recusado", "o WhatsApp recusou o envio"],
-    ["nina_falhou", "a Nina não conseguiu responder"],
+    ["nina_falhou", "a Ciranda não conseguiu responder"],
   ])("%s", (motivo, texto) => {
     expect(textoDoMotivo(motivo)).toBe(texto);
   });
@@ -394,13 +394,13 @@ describe("linhasDosRetornos: as linhas do histórico (quadros 1 a 10)", () => {
   const una = (rs: Parameters<typeof linhasDosRetornos>[0]) => linhasDosRetornos(rs, nome);
   const texto = (l: { antes: string; forte: string | null }) => `${l.antes}${l.forte ?? ""}`;
 
-  it("quadro 1: 'A Nina marcou um retorno para qui, 19/11, às 09:00', na hora do marcado_em, depois da rodada de origem", () => {
+  it("quadro 1: 'A Ciranda marcou um retorno para qui, 19/11, às 09:00', na hora do marcado_em, depois da rodada de origem", () => {
     const [l, ...resto] = una([retornoDeTeste({ id: "r1", rodada_origem_id: "rod-1" })]);
     expect(resto).toEqual([]);
     expect(l).toEqual({
       id: "r1:inicio",
       momento: em("2026-11-18", "16:09"),
-      antes: "A Nina marcou um retorno para ",
+      antes: "A Ciranda marcou um retorno para ",
       forte: "qui, 19/11, às 09:00",
       tom: "normal",
       ancora: { rodadaId: "rod-1", lado: "depois" },
@@ -428,11 +428,11 @@ describe("linhasDosRetornos: as linhas do histórico (quadros 1 a 10)", () => {
     });
     const ls = una([velho, novo]);
     expect(ls.map((l) => l.id)).toEqual(["velho:inicio", "novo:inicio"]);
-    expect(texto(ls[0]!)).toBe("A Nina marcou um retorno para qui, 19/11, às 09:00");
-    expect(texto(ls[1]!)).toBe("A Nina remarcou o retorno para sex, 20/11, às 14:00");
+    expect(texto(ls[0]!)).toBe("A Ciranda marcou um retorno para qui, 19/11, às 09:00");
+    expect(texto(ls[1]!)).toBe("A Ciranda remarcou o retorno para sex, 20/11, às 14:00");
   });
 
-  it("quadro 6: a Nina cancelou (depois da rodada que cancelou), sem motivo anotado", () => {
+  it("quadro 6: a Ciranda cancelou (depois da rodada que cancelou), sem motivo anotado", () => {
     const ls = una([
       retornoDeTeste({
         id: "r1",
@@ -443,13 +443,13 @@ describe("linhasDosRetornos: as linhas do histórico (quadros 1 a 10)", () => {
       }),
     ]);
     const fim = ls.find((l) => l.id === "r1:fim")!;
-    expect(texto(fim)).toBe("A Nina cancelou o retorno de sex, 20/11, às 14:00");
+    expect(texto(fim)).toBe("A Ciranda cancelou o retorno de sex, 20/11, às 14:00");
     expect(fim.momento).toBe(em("2026-11-18", "17:40"));
     expect(fim.tom).toBe("normal");
     expect(fim.ancora).toEqual({ rodadaId: "rod-9", lado: "depois" });
   });
 
-  it("a Nina cancelou com o porquê anotado (F2): ': ' e o porquê, sem o ponto final", () => {
+  it("a Ciranda cancelou com o porquê anotado (F2): ': ' e o porquê, sem o ponto final", () => {
     const [, fim] = una([
       retornoDeTeste({
         status: "cancelado",
@@ -459,7 +459,7 @@ describe("linhasDosRetornos: as linhas do histórico (quadros 1 a 10)", () => {
       }),
     ]);
     expect(texto(fim!)).toBe(
-      "A Nina cancelou o retorno de qui, 19/11, às 09:00: o lead já fechou pelo site",
+      "A Ciranda cancelou o retorno de qui, 19/11, às 09:00: o lead já fechou pelo site",
     );
   });
 
@@ -506,14 +506,14 @@ describe("linhasDosRetornos: as linhas do histórico (quadros 1 a 10)", () => {
     expect(fim).toEqual({
       id: expect.stringMatching(/:fim$/),
       momento: em("2026-11-19", "09:00"),
-      antes: "Retorno combinado: a Nina voltou a falar com o lead",
+      antes: "Retorno combinado: a Ciranda voltou a falar com o lead",
       forte: null,
       tom: "normal",
       ancora: { rodadaId: "rod-7", lado: "antes" },
     });
   });
 
-  it("quadro 8 (F2): dispensado com o porquê da Nina", () => {
+  it("quadro 8 (F2): dispensado com o porquê da Ciranda", () => {
     const [, fim] = una([
       retornoDeTeste({
         status: "dispensado",
@@ -522,7 +522,7 @@ describe("linhasDosRetornos: as linhas do histórico (quadros 1 a 10)", () => {
         nota_fim: "o lead já fechou pelo site",
       }),
     ]);
-    expect(texto(fim!)).toBe("A Nina dispensou o retorno das 09:00: o lead já fechou pelo site");
+    expect(texto(fim!)).toBe("A Ciranda dispensou o retorno das 09:00: o lead já fechou pelo site");
     expect(fim!.tom).toBe("normal");
     expect(fim!.ancora).toBeNull();
   });
@@ -535,7 +535,7 @@ describe("linhasDosRetornos: as linhas do histórico (quadros 1 a 10)", () => {
         nota_fim: "  ",
       }),
     ]);
-    expect(texto(fim!)).toBe("A Nina releu a conversa e não mandou o retorno das 09:00");
+    expect(texto(fim!)).toBe("A Ciranda releu a conversa e não mandou o retorno das 09:00");
   });
 
   it.each([
@@ -544,7 +544,7 @@ describe("linhasDosRetornos: as linhas do histórico (quadros 1 a 10)", () => {
     ["desconectado", "Retorno das 09:00 não enviado: o WhatsApp estava desconectado"],
     ["passou_do_prazo", "Retorno das 09:00 não enviado: passou mais de 3 h da hora marcada"],
     ["envio_recusado", "Retorno das 09:00 não enviado: o WhatsApp recusou o envio"],
-    ["nina_falhou", "Retorno das 09:00 não enviado: a Nina não conseguiu responder"],
+    ["nina_falhou", "Retorno das 09:00 não enviado: a Ciranda não conseguiu responder"],
   ])("quadro 10: não enviado, %s, em vermelho", (motivo, frase) => {
     const [, fim] = una([
       retornoDeTeste({
@@ -721,8 +721,8 @@ describe("ancorar: a linha encaixada na rodada (C1)", () => {
     ]);
   });
 
-  it("C1: só as bolhas da Nina contam; a fala do lead da mesma rodada não puxa a linha para cima", () => {
-    // o lead falou às 08:55:00 (a mensagem tem o rodada_id da rodada mista); a bolha da Nina saiu às 08:55:12
+  it("C1: só as bolhas da Ciranda contam; a fala do lead da mesma rodada não puxa a linha para cima", () => {
+    // o lead falou às 08:55:00 (a mensagem tem o rodada_id da rodada mista); a bolha da Ciranda saiu às 08:55:12
     const [a] = ancorar(
       [linha("a", em("2026-11-19", "08:55:12"), { rodadaId: "r1", lado: "antes" })],
       [bolha("08:55:00", "r1", "lead"), bolha("08:55:12", "r1", "nina")],
@@ -779,7 +779,7 @@ function msg(
 describe("linhaDoTempo com as linhas dos retornos", () => {
   const ids = (itens: ReturnType<typeof linhaDoTempo>) => itens.map((i) => i.id);
 
-  it("quadro 1: 'marcou' fica depois da bolha da Nina, mesmo com o marcado_em segundos antes dela", () => {
+  it("quadro 1: 'marcou' fica depois da bolha da Ciranda, mesmo com o marcado_em segundos antes dela", () => {
     const r = retornoDeTeste({
       id: "r1",
       marcado_em: em("2026-11-18", "16:09:01"),
@@ -796,7 +796,7 @@ describe("linhaDoTempo com as linhas dos retornos", () => {
     ]);
   });
 
-  it("quadros 2 e 3 (C1): 'Retorno combinado' fica logo antes da 1ª bolha da Nina, entre a fala do lead e a resposta", () => {
+  it("quadros 2 e 3 (C1): 'Retorno combinado' fica logo antes da 1ª bolha da Ciranda, entre a fala do lead e a resposta", () => {
     const r = retornoDeTeste({
       id: "r1",
       status: "enviado",

@@ -134,9 +134,9 @@ describe("montarConfigAgente (spec 2.5, L13 a L15)", () => {
   const a = montarConfigAgente(DADOS_AGENTE);
 
   it("nome, tag, idioma, saudação, placeholders, ferramenta e voz", () => {
-    expect(a.name).toBe("Nina (ligações) c0ffee00 · Nina");
+    expect(a.name).toBe("Ciranda (ligações) c0ffee00 · Ciranda");
     expect(montarConfigAgente(comAgente({ nome: "  Vendas   SP " })).name).toBe(
-      "Nina (ligações) c0ffee00 · Vendas SP",
+      "Ciranda (ligações) c0ffee00 · Vendas SP",
     );
     expect(a.tags).toEqual([TAG_AGENTE]);
     expect(TAG_AGENTE).toBe("nina-ligacoes");
@@ -144,7 +144,7 @@ describe("montarConfigAgente (spec 2.5, L13 a L15)", () => {
     expect(agente.language).toBe("pt");
     expect(agente.first_message).toBe("{{nina_saudacao}}");
     expect(agente.dynamic_variables.dynamic_variable_placeholders).toEqual({
-      nina_saudacao: "Oi! Aqui é a Nina. Como posso te ajudar?",
+      nina_saudacao: "Oi! Aqui é a Ciranda. Como posso te ajudar?",
       nina_contexto: "",
       nina_lead: "",
     });
@@ -277,7 +277,7 @@ describe("montarPromptLigacao (L14, L15)", () => {
 
   it("as regras fixas de voz, o encerrar e as variáveis, nesta ordem", () => {
     for (const trecho of [
-      "Você é a Nina",
+      "Você é a Ciranda",
       "uma pergunta por fala",
       "Não leia listas, links",
       "Não invente preço",
@@ -382,7 +382,7 @@ describe("criar na ElevenLabs", () => {
     });
     expect(corpo(chamadas[0])).toEqual({
       type: "new",
-      name: "Nina (ligações) c0ffee00 token",
+      name: "Ciranda (ligações) c0ffee00 token",
       value: `Bearer ${TOKEN}`,
     });
     semSegredos(r);
@@ -400,7 +400,7 @@ describe("criar na ElevenLabs", () => {
     expect(corpo(chamadas[0])).toEqual({
       settings: {
         auth_type: "hmac",
-        name: "Nina (ligações) c0ffee00 pós-chamada",
+        name: "Ciranda (ligações) c0ffee00 pós-chamada",
         webhook_url: url,
       },
     });
@@ -441,7 +441,7 @@ describe("criar na ElevenLabs", () => {
         method: "POST",
         request_headers: {
           Authorization: { secret_id: "seg_1" },
-          "X-Nina-Sessao": { variable_name: "secret__nina_sessao" },
+          "X-Ciranda-Sessao": { variable_name: "secret__nina_sessao" },
         },
       },
     });
@@ -469,7 +469,7 @@ describe("criar na ElevenLabs", () => {
     expect(chamadas[0]?.url).toBe("https://api.elevenlabs.io/v1/convai/phone-numbers");
     expect(corpo(chamadas[0])).toEqual({
       phone_number: "+5511999990000",
-      label: "Nina (ligações) c0ffee00",
+      label: "Ciranda (ligações) c0ffee00",
       provider: "sip_trunk",
       supports_inbound: true,
       supports_outbound: false,
@@ -641,7 +641,7 @@ describe("o reenvio do webhook pós-chamada (spec, seção 23)", () => {
 
   it("montarReenvioDoWebhook: o nome da criação, o webhook ligado e o reenvio; sem URL, HMAC, eventos nem cabeçalhos", () => {
     expect(montarReenvioDoWebhook(CONEXAO)).toEqual({
-      name: "Nina (ligações) c0ffee00 pós-chamada",
+      name: "Ciranda (ligações) c0ffee00 pós-chamada",
       is_disabled: false,
       retry_enabled: true,
     });

@@ -40,7 +40,7 @@ export interface Teste {
 
 export const SEM_TESTE: Teste = { rodando: false, nos: null, segs: null, anda: -1, fim: null, onde: -1 };
 
-/** O símbolo da Nina no cartão da saúde, por cima do repouso: conferindo ou tudo certo. */
+/** O símbolo da Ciranda no cartão da saúde, por cima do repouso: conferindo ou tudo certo. */
 export type HeroNina = "carregando" | "check" | null;
 
 const MOTIVO_CHAVE: Partial<Record<LeituraC["situacao"], string>> = {
@@ -54,12 +54,12 @@ const DEFS: readonly { peca: Peca; verbo: string; nome: string; grande: boolean 
   { peca: "escuta", verbo: "Escuta", nome: "Áudios em texto", grande: false },
   { peca: "ritmo", verbo: "Espera", nome: "Junta as mensagens", grande: false },
   { peca: "cerebro", verbo: "Responde", nome: "Cérebro", grande: true },
-  { peca: "voz", verbo: "Fala", nome: "Voz da Nina", grande: false },
+  { peca: "voz", verbo: "Fala", nome: "Voz da Ciranda", grande: false },
 ];
 
 /**
  * O nó da voz (P13): neutro sem chave ou no modo "Nunca"; ok com a chave ativa, a voz escolhida e
- * sem erro; atenção nos outros casos. Nunca erro: a falha da fala vira texto, a Nina não para.
+ * sem erro; atenção nos outros casos. Nunca erro: a falha da fala vira texto, a Ciranda não para.
  */
 export function noDaVoz(voz: LeituraV | undefined): EstadoNo {
   if (!voz || !voz.conhecida || !voz.chave || voz.modo === "nunca") return "desconhecido";
@@ -68,7 +68,7 @@ export function noDaVoz(voz: LeituraV | undefined): EstadoNo {
 
 /**
  * O repouso do fio: o estado de cada nó, na ordem da mensagem. O ritmo só fica verde quando a
- * Nina está atendendo (decisão 10d): com o onboarding aberto, ele é o nó que para. A Nina atrasada
+ * Ciranda está atendendo (decisão 10d): com o onboarding aberto, ele é o nó que para. A Ciranda atrasada
  * não está parada (decisão do Davi, 03/11/2026): o ritmo fica em atenção.
  * Sem uma leitura válida do motor (no banco), ele fica neutro: a tela não afirma que está em dia.
  */
@@ -93,7 +93,7 @@ function detalheRitmo(andamento: LeituraMotor | undefined, espera: number, teto:
     return `Atrasada há ${andamento.minutos} min: a resposta está demorando`;
   if (andamento?.estado === "onboarding") return "Parada até o onboarding ser concluído";
   if (andamento?.estado === "aguardando")
-    return "A Nina liga sozinha quando chegar a primeira mensagem";
+    return "A Ciranda liga sozinha quando chegar a primeira mensagem";
   return `Espera ${espera} s, no máximo ${teto} s`;
 }
 
@@ -118,13 +118,13 @@ export function avisoMotor(andamento: LeituraMotor | undefined): { titulo: strin
   if (!andamento) return null;
   if (andamento.estado === "onboarding")
     return {
-      titulo: "A Nina ainda não atende",
-      sub: "O onboarding ainda não foi concluído: a Nina não atende. As mensagens chegam, mas ficam sem resposta até ele ser concluído.",
+      titulo: "A Ciranda ainda não atende",
+      sub: "O onboarding ainda não foi concluído: a Ciranda não atende. As mensagens chegam, mas ficam sem resposta até ele ser concluído.",
     };
   if (andamento.estado === "atrasado")
     return {
-      titulo: `A Nina está atrasada há ${andamento.minutos} min`,
-      sub: "As mensagens chegam, mas a resposta está demorando. A Nina já foi chamada de novo; se continuar, confira a conexão e as chaves.",
+      titulo: `A Ciranda está atrasada há ${andamento.minutos} min`,
+      sub: "As mensagens chegam, mas a resposta está demorando. A Ciranda já foi chamada de novo; se continuar, confira a conexão e as chaves.",
     };
   return null;
 }
@@ -132,7 +132,7 @@ export function avisoMotor(andamento: LeituraMotor | undefined): { titulo: strin
 /**
  * O aviso do Contexto fraco (decisão 7): o mesmo texto do cabeçalho do Contexto (avisoCamposFracos),
  * com o ponto final, porque aqui vem uma frase depois. Discreto: não muda a cor da Saúde nem para a
- * Nina. Carregando ou com a leitura em erro, não aparece (camposFracos(undefined)); sem versão, os 8
+ * Ciranda. Carregando ou com a leitura em erro, não aparece (camposFracos(undefined)); sem versão, os 8
  * contam.
  */
 export function avisoContextoFraco(contexto: Pick<Leitura<VersaoContextoBanco | null>, "dados" | "erro">): string | null {
@@ -147,16 +147,16 @@ interface Props {
   w: LeituraW;
   cer: LeituraC;
   esc: LeituraE;
-  /** A voz da Nina: o 5º nó, "Fala" (sem ela, o nó fica neutro). */
+  /** A voz da Ciranda: o 5º nó, "Fala" (sem ela, o nó fica neutro). */
   voz?: LeituraV | undefined;
   /** O ritmo salvo. */
   espera: number;
   teto: number;
-  /** O andamento do trabalho da Nina, lido do motor (sem ele, como no exemplo, não avisa). */
+  /** O andamento do trabalho da Ciranda, lido do motor (sem ele, como no exemplo, não avisa). */
   andamento?: LeituraMotor | undefined;
   teste: Teste;
   hero: HeroNina;
-  /** O conserto principal (só o admin, com a Nina parada). */
+  /** O conserto principal (só o admin, com a Ciranda parada). */
   conserto: { texto: string; acao: () => void } | null;
   /** O QR code já está aberto no cartão do WhatsApp: a frase aponta para ele. */
   qrAberto?: boolean | undefined;
@@ -197,7 +197,7 @@ export function textosSaude({
           : "Conferindo a escuta de áudio…",
         "Conferindo o ritmo…",
         `Pedindo uma resposta de teste ao cérebro ${deNome(motor)}…`,
-        voz?.chave ? "Conferindo a voz da Nina na ElevenLabs…" : "Conferindo a voz da Nina…",
+        voz?.chave ? "Conferindo a voz da Ciranda na ElevenLabs…" : "Conferindo a voz da Ciranda…",
       ][Math.max(0, ativo)]!,
     };
   }
@@ -211,7 +211,7 @@ export function textosSaude({
       titulo: "Tudo certo nas cinco peças",
       sub:
         responderam +
-        (esc.ok ? " Nenhum lead recebeu mensagem." : " Só os áudios ainda não viram texto: a Nina pede para o lead escrever.") +
+        (esc.ok ? " Nenhum lead recebeu mensagem." : " Só os áudios ainda não viram texto: a Ciranda pede para o lead escrever.") +
         (noVoz === "atencao" ? " As respostas em áudio sairiam em texto." : ""),
     };
   }
@@ -245,24 +245,24 @@ export function textosSaude({
               : `Leia o QR code em "${MOSTRAR_QR}".`
             : "Falta ler o QR code com o celular do número."
           : `Esperando a ${curto} confirmar a conexão.`
-      } Assim que o número conectar, a Nina volta a atender.`,
+      } Assim que o número conectar, a Ciranda volta a atender.`,
     };
   }
   if (!w.ok) {
     return {
       olho: "Precisa de você",
-      titulo: "A Nina parou de atender",
+      titulo: "A Ciranda parou de atender",
       sub: !w.prov
         ? "Nenhum WhatsApp conectado. As mensagens dos leads não chegam até ela."
         : w.situacao === "erro"
-          ? `A ${curto} está respondendo com erro. As respostas da Nina não saem.`
+          ? `A ${curto} está respondendo com erro. As respostas da Ciranda não saem.`
           : "O WhatsApp desconectou. As mensagens dos leads não chegam até ela.",
     };
   }
   const aw = avisoMotor(andamento);
   if (aw) return { olho: "Precisa de você", titulo: aw.titulo, sub: aw.sub };
   if (!cer.conhecida) {
-    // a atendente não vê a chave: diz só o que sabe (o WhatsApp), sem afirmar que a Nina responde
+    // a atendente não vê a chave: diz só o que sabe (o WhatsApp), sem afirmar que a Ciranda responde
     return {
       olho: "Agora",
       titulo: "O WhatsApp está recebendo",
@@ -272,29 +272,29 @@ export function textosSaude({
   if (!cer.ok) {
     return {
       olho: "Precisa de você",
-      titulo: "A Nina parou de responder",
+      titulo: "A Ciranda parou de responder",
       sub:
         (cer.situacao === "removida"
-          ? "A Nina está sem chave de IA."
+          ? "A Ciranda está sem chave de IA."
           : `A chave ${deNome(motor)} ${cer.situacao === "sem_credito" ? "ficou sem crédito." : "foi recusada."}`) +
         " As mensagens chegam, mas ninguém responde.",
     };
   }
   return {
     olho: "Agora",
-    titulo: "A Nina está atendendo",
+    titulo: "A Ciranda está atendendo",
     sub:
-      `Recebe pela ${curto} e responde com o ${cer.nomeModelo}, 24 horas por dia.${esc.ok ? "" : " Os áudios ainda não viram texto: a Nina pede para o lead escrever."}` +
+      `Recebe pela ${curto} e responde com o ${cer.nomeModelo}, 24 horas por dia.${esc.ok ? "" : " Os áudios ainda não viram texto: a Ciranda pede para o lead escrever."}` +
       (noDaVoz(voz) === "atencao" ? " As respostas em áudio estão saindo em texto." : "") +
       // a frase da decisão 3 também no celular, onde o detalhe do nó do ritmo some
       (andamento?.estado === "aguardando"
-        ? " A Nina liga sozinha quando chegar a primeira mensagem."
+        ? " A Ciranda liga sozinha quando chegar a primeira mensagem."
         : ""),
   };
 }
 
 /**
- * A saúde da Nina: o símbolo dela (respira quando está tudo bem, dorme quando parada, gira ao
+ * A saúde da Ciranda: o símbolo dela (respira quando está tudo bem, dorme quando parada, gira ao
  * conferir, check quando dá certo), a frase e o fio com as 5 peças na ordem da mensagem (a voz por
  * último: a fala é a forma da resposta).
  */
@@ -302,15 +302,15 @@ export function Saude(props: Props) {
   const { admin, w, cer, esc, voz, espera, teto, andamento, teste, hero, conserto, testeBloqueado, aoTestarTudo, aoIr } = props;
   const parouMotor = !!andamento && motorParado(andamento);
   const parado = !w.ok || (cer.conhecida && !cer.ok) || parouMotor;
-  // só o atraso não põe a Nina para dormir: ela segue respondendo, com demora
+  // só o atraso não põe a Ciranda para dormir: ela segue respondendo, com demora
   const atrasada = soAtrasada(w, cer, andamento);
   const contextoFraco = avisoContextoFraco(useDados().useContextoAtual());
-  // o modo teste ligado: a Nina só atende a lista (spec, seção 5)
+  // o modo teste ligado: a Ciranda só atende a lista (spec, seção 5)
   const modoTeste = props.modoTeste;
   const linhaModoTeste = modoTeste?.ligado
     ? modoTeste.numeros === 0
-      ? "Modo teste ligado com a lista vazia: a Nina não responde ninguém agora."
-      : `Modo teste ligado: a Nina só atende ${quantosNumeros(modoTeste.numeros)}.`
+      ? "Modo teste ligado com a lista vazia: a Ciranda não responde ninguém agora."
+      : `Modo teste ligado: a Ciranda só atende ${quantosNumeros(modoTeste.numeros)}.`
     : null;
   // sem roteador (a Saúde montada sozinha num teste), o link do Contexto navega pela página
   const router = useRouter({ warn: false });
@@ -320,16 +320,16 @@ export function Saude(props: Props) {
   if (teste.rodando) nina = "carregando";
   if (hero) nina = hero;
   const rotuloNina: Record<EstadoNina, string> = {
-    // a atendente não vê o cérebro: o rótulo não afirma que a Nina responde (o título também não)
+    // a atendente não vê o cérebro: o rótulo não afirma que a Ciranda responde (o título também não)
     acordada: atrasada
-      ? "Nina, atrasada"
+      ? "Ciranda, atrasada"
       : cer.conhecida
-        ? "Nina, atendendo"
-        : "Nina, recebendo mensagens",
-    dormindo: "Nina, parada",
-    carregando: "Nina, conferindo",
-    check: "Nina, tudo certo",
-    fala: "Nina",
+        ? "Ciranda, atendendo"
+        : "Ciranda, recebendo mensagens",
+    dormindo: "Ciranda, parada",
+    carregando: "Ciranda, conferindo",
+    check: "Ciranda, tudo certo",
+    fala: "Ciranda",
   };
 
   const { olho, titulo, sub } = textosSaude(props);
@@ -357,10 +357,10 @@ export function Saude(props: Props) {
           : esc.ok
             ? `Ativa · ${esc.transcritor?.nome ?? ""}`
             : esc.chave
-              ? `${NOME_SITUACAO_C[esc.chave.status]} · a Nina pede texto`
+              ? `${NOME_SITUACAO_C[esc.chave.status]} · a Ciranda pede texto`
               : esc.viaVoz && voz?.chave
-                ? `Chave da voz: ${NOME_SITUACAO_C[voz.chave.status].toLowerCase()} · a Nina pede texto`
-                : "Não configurada · a Nina pede texto",
+                ? `Chave da voz: ${NOME_SITUACAO_C[voz.chave.status].toLowerCase()} · a Ciranda pede texto`
+                : "Não configurada · a Ciranda pede texto",
     detalheRitmo(andamento, espera, teto),
     !cer.conhecida
       ? "Só quem administra vê"
@@ -371,7 +371,7 @@ export function Saude(props: Props) {
   ];
   // o detalhe da atenção na conferência, de cada nó que pode ficar em atenção
   const ATENCAO: Partial<Record<Peca, string>> = {
-    escuta: "Sem escuta: a Nina pediria texto",
+    escuta: "Sem escuta: a Ciranda pediria texto",
     voz: "Sem fala: a resposta iria em texto",
   };
 

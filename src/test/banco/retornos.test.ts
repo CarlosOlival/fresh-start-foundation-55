@@ -1,7 +1,7 @@
 // @vitest-environment node
-// Retornos da Nina no banco (spec; o que o Davi aprovou: spec):
+// Retornos da Ciranda no banco (spec; o que o Davi aprovou: spec):
 // a tabela retornos e a marca rodadas.retorno_id, o ajuste do lembrete, a irmã
-// pegar_rodadas_com_retornos (faixas 0, 1 e 2 e o "levar junto"), as ferramentas da Nina
+// pegar_rodadas_com_retornos (faixas 0, 1 e 2 e o "levar junto"), as ferramentas da Ciranda
 // (nina_marcar_retorno, nina_cancelar_retorno, nina_retorno_da_rodada), o Cancelar da equipe, o fim da
 // rodada (concluir_rodada e falhar_rodada recriadas), o gatilho das bolhas, a varredura, o relógio
 // nina-retornos, a motor_pendencias_com_retornos e a preparar_copia com os dois jobs.
@@ -424,7 +424,7 @@ async function rodadaDoLead(t: Banco, b: Preparo, telefone: string) {
   return { conversa: e.conversa_id, rodada: rs[0] as Linha, entrada: e.mensagem_id };
 }
 
-/** Uma conversa atendida: o lead falou, a Nina respondeu e as bolhas saíram (por padrão). */
+/** Uma conversa atendida: o lead falou, a Ciranda respondeu e as bolhas saíram (por padrão). */
 async function atendida(
   t: Banco,
   b: Preparo,
@@ -494,7 +494,7 @@ async function amanha(t: Banco, hora = "09:00") {
   return { data, hora, em: new Date(`${data}T${hora}:00-03:00`) };
 }
 
-/** Uma conversa com um retorno marcado pela Nina (amanhã 09:00, por padrão) e a resposta enviada. */
+/** Uma conversa com um retorno marcado pela Ciranda (amanhã 09:00, por padrão) e a resposta enviada. */
 async function comRetorno(
   t: Banco,
   b: Preparo,
@@ -611,7 +611,7 @@ async function varrerComAvisos(t: Banco, max = 500): Promise<{ n: number; avisos
 // resposta do lead viram mensagens da conversa, pelas funções de verdade.
 let wamids = 0;
 
-/** O pedido (ligacao_permissao_registrar): saída da Nina, já enviada, numa rodada concluída. */
+/** O pedido (ligacao_permissao_registrar): saída da Ciranda, já enviada, numa rodada concluída. */
 async function pedirPermissao(t: Banco, b: Preparo, conversa: string): Promise<string> {
   wamids += 1;
   const wamid = `wamid.pedido-rt-${wamids}`;
@@ -1543,7 +1543,7 @@ describe.skipIf(!temRegras)(
     );
 
     it.skipIf(!temFuncoes)(
-      "a ordem das travas (nina_retornos_funcoes): as ferramentas da Nina, a conversa antes da rodada (a do Assumir)",
+      "a ordem das travas (nina_retornos_funcoes): as ferramentas da Ciranda, a conversa antes da rodada (a do Assumir)",
       async () => {
         for (const f of [
           "public.nina_marcar_retorno(uuid, date, time, text)",
@@ -1774,7 +1774,7 @@ describe.skipIf(!temFuncoes)(
 
 // Os retornos desligados (o servidor novo publicado antes do nina_retornos_rodada ou do
 // nina_retornos_relogio): sem o relógio da versão 1 ou sem o gatilho das bolhas, a irmã só faz a
-// faixa 0 e a Nina não marca. Roda em todo estado com o nina_retornos_funcoes, até com os 6 envios.
+// faixa 0 e a Ciranda não marca. Roda em todo estado com o nina_retornos_funcoes, até com os 6 envios.
 describe.skipIf(!temFuncoes)(
   "banco: retornos, os retornos desligados (sem o relógio da versão 1)",
   { timeout: TEMPO_TESTE },
@@ -1824,7 +1824,7 @@ describe.skipIf(!temFuncoes)(
       );
     }
 
-    it("com o relógio na versão 0: a irmã devolve só a faixa 0, nenhuma rodada leva retorno, o retorno fica pendente e a Nina não marca (retornos_desligados)", async () => {
+    it("com o relógio na versão 0: a irmã devolve só a faixa 0, nenhuma rodada leva retorno, o retorno fica pendente e a Ciranda não marca (retornos_desligados)", async () => {
       const c = await cena({ naArmada: true });
       await ligarRetornos(t, false);
       t.ok(
@@ -1869,7 +1869,7 @@ describe.skipIf(!temFuncoes)(
     // nina_retornos_funcoes): a versão 1 sozinha não liga, e uma função de mentira com o nome do
     // gatilho também não (a retornos_ligados confere o conteúdo do nina_retornos_rodada)
     it.skipIf(temRodada)(
-      "com o relógio na versão 1 e sem o nina_retornos_rodada: a irmã devolve só a faixa 0, o retorno fica pendente e a Nina não marca (retornos_desligados); só o nome do gatilho não liga",
+      "com o relógio na versão 1 e sem o nina_retornos_rodada: a irmã devolve só a faixa 0, o retorno fica pendente e a Ciranda não marca (retornos_desligados); só o nome do gatilho não liga",
       async () => {
         const c = await cena({ naArmada: true });
         await ligarRetornos(t, true);
@@ -1947,7 +1947,7 @@ describe.skipIf(!temFuncoes)(
         t.igual(await estado(t, c.retorno), ["em_rodada", null]);
         const comum = rs.find((r: Linha) => r.conversa_id === c.armada)!;
         const q = await amanha(t);
-        t.igual((await marcar(t, comum.id, q.data, q.hora)).ok, true, "a Nina marca");
+        t.igual((await marcar(t, comum.id, q.data, q.hora)).ok, true, "a Ciranda marca");
       },
     );
 
@@ -1972,7 +1972,7 @@ describe.skipIf(!temFuncoes)(
     // I8: a lembrete_ao_concluir chamada direto (como a concluir_rodada do nina_retornos_rodada a
     // chama), para valer também no estado sem ele. Depois da volta atrás pesada ela não faz nada.
     it.skipIf(desfeito)(
-      "I8: desligados, a lembrete_ao_concluir não arma, mas apaga o pendente quando o lead fala ou a Nina escreve de novo; ligados, arma",
+      "I8: desligados, a lembrete_ao_concluir não arma, mas apaga o pendente quando o lead fala ou a Ciranda escreve de novo; ligados, arma",
       async () => {
         const b = await preparar(t);
         // ligados exige também o nina_retornos_rodada em vigor (a função do gatilho das bolhas, o
@@ -2016,7 +2016,7 @@ describe.skipIf(!temFuncoes)(
           [r.conversa],
         );
         await fim(semLead as string, "[]");
-        t.igual(await pendentes(), 0, "desligados: a Nina escreveu de novo, e o pendente some");
+        t.igual(await pendentes(), 0, "desligados: a Ciranda escreveu de novo, e o pendente some");
 
         await ligarRetornos(t, true);
         await fim(r.rodada.id, sim);
@@ -2226,7 +2226,7 @@ describe.skipIf(!temFluxo)("banco: retornos, o retorno combinado", { timeout: TE
     );
     t.igual(ms(fim.enviado_em), ms(m), "enviado_em = o momento da bolha");
     t.ok(fim.resolvido_em instanceof Date, "resolvido_em");
-    t.igual((await conversaDe(t, r.conversa)).modo, "nina", "a conversa continua com a Nina");
+    t.igual((await conversaDe(t, r.conversa)).modo, "nina", "a conversa continua com a Ciranda");
   });
 
   it("quadro 2: na rodada do retorno, o lembrete arma depois (o retorno já está saindo)", async () => {
@@ -2543,7 +2543,7 @@ describe.skipIf(!temFluxo)("banco: retornos, o retorno combinado", { timeout: TE
     t.igual([res.ok, res.igual, res.retorno_id], [true, true, rt], "dentro do prazo: igual");
   });
 
-  it("caso 5a: a Nina cancela (nota_fim); de novo dá sem_retorno; o porquê é cortado em 300", async () => {
+  it("caso 5a: a Ciranda cancela (nota_fim); de novo dá sem_retorno; o porquê é cortado em 300", async () => {
     const b = await preparar(t);
     const c = await comRetorno(t, b, tel(1));
     const r2 = await rodadaDoLead(t, b, tel(1));
@@ -2573,7 +2573,7 @@ describe.skipIf(!temFluxo)("banco: retornos, o retorno combinado", { timeout: TE
     t.igual((await retorno(t, vazio.retorno_id)).nota_fim, null, "sem porquê");
   });
 
-  it("caso 5b (quadro 8): na hora, a Nina relê e não manda: dispensado com o porquê do sem_resposta aceito", async () => {
+  it("caso 5b (quadro 8): na hora, a Ciranda relê e não manda: dispensado com o porquê do sem_resposta aceito", async () => {
     const b = await preparar(t);
     for (const [n, aceito, nota] of [
       [1, true, "O lead já fechou"],
@@ -2687,7 +2687,7 @@ describe.skipIf(!temFluxo)("banco: retornos, o retorno combinado", { timeout: TE
     t.igual(
       (await conversaDe(t, c.conversa)).responder_apos,
       null,
-      "a devolução não armou (a Nina já tinha respondido)",
+      "a devolução não armou (a Ciranda já tinha respondido)",
     );
     await vencerRetorno(t, c.retorno);
     const [pura] = await pegar(t);
@@ -2749,7 +2749,7 @@ describe.skipIf(!temFluxo)("banco: retornos, o retorno combinado", { timeout: TE
     );
   });
 
-  it("D9: na rodada pura (sem fala do lead) a Nina não marca nem cancela; a marcação some o lembrete pendente", async () => {
+  it("D9: na rodada pura (sem fala do lead) a Ciranda não marca nem cancela; a marcação some o lembrete pendente", async () => {
     const b = await preparar(t);
     const c = await comRetorno(t, b, tel(1));
     await vencerRetorno(t, c.retorno);
@@ -2968,7 +2968,7 @@ describe.skipIf(!temFluxo)(
       );
     });
 
-    it("8i: na mista, o lead escreve de novo enquanto a Nina responde: a resposta sai (sem descarte), o retorno fica saindo e a próxima rodada lê só a 2ª entrada", async () => {
+    it("8i: na mista, o lead escreve de novo enquanto a Ciranda responde: a resposta sai (sem descarte), o retorno fica saindo e a próxima rodada lê só a 2ª entrada", async () => {
       const b = await preparar(t);
       const c = await comRetornoPara(b, 1, "now() - interval '1 minute'");
       const { rodada } = await leadEscreve(b, 1, c.conversa);
@@ -3009,9 +3009,9 @@ describe.skipIf(!temFluxo)(
       );
     });
 
-    it("A1 (a Nina passa para a equipe e não escreve, depois da hora): na mista e na pura, com_equipe logo no fim da rodada, sem esperar a varredura", async () => {
+    it("A1 (a Ciranda passa para a equipe e não escreve, depois da hora): na mista e na pura, com_equipe logo no fim da rodada, sem esperar a varredura", async () => {
       const b = await preparar(t);
-      // a mista: a Nina chama passar_para_humano e conclui sem bolha
+      // a mista: a Ciranda chama passar_para_humano e conclui sem bolha
       const c = await comRetornoPara(b, 1, "now() - interval '1 minute'");
       const { rodada } = await leadEscreve(b, 1, c.conversa);
       t.igual(rodada.retorno_id, c.retorno, "a mista leva o retorno");
@@ -3077,7 +3077,7 @@ describe.skipIf(!temFluxo)(
       t.igual(pura?.retorno_id, c.retorno, "na hora, a faixa 1 manda o retorno");
     });
 
-    // Depois da hora, na janela do eco (a conversa saiu da Nina só pelo celular, sem responsável, há
+    // Depois da hora, na janela do eco (a conversa saiu da Ciranda só pelo celular, sem responsável, há
     // menos de 60 s), o fim da rodada cancelada e a varredura F devolvem o retorno a pendente, em vez
     // de fechá-lo com a equipe: o passo A espera a janela e decide (com a equipe se o eco não for
     // desfeito; desfeito, a faixa 1 o manda). Antes, com a bolha fixa ou sem bolha, ele ficava com a
@@ -3100,7 +3100,7 @@ describe.skipIf(!temFluxo)(
         ["pendente", null, null],
         "na janela do eco: volta a pendente, solto da rodada",
       );
-      // o concluir_envio acha a duplicata: apaga o eco, devolve a conversa à Nina e as bolhas
+      // o concluir_envio acha a duplicata: apaga o eco, devolve a conversa à Ciranda e as bolhas
       // canceladas à fila (base 0006)
       await t.sql("delete from public.mensagens where id = $1", [eco]);
       await t.sql("update public.conversas set modo = 'nina', motivo_humano = null where id = $1", [
@@ -3210,7 +3210,7 @@ describe.skipIf(!temFluxo)(
           [c1.conversa, c2.conversa].includes(r.conversa_id as string),
         ),
         [],
-        "fora da Nina: ninguém pega",
+        "fora da Ciranda: ninguém pega",
       );
       await t.sql(
         "update public.mensagens set criado_em = now() - interval '61 seconds' where id = any ($1::uuid[])",
@@ -3271,7 +3271,7 @@ describe.skipIf(!temFluxo)(
       t.igual(pura?.retorno_id, c.retorno, "a faixa 1 manda o retorno");
     });
 
-    it("o eco do celular cancela a pura vencida antes da leitura e a varredura F a esvazia: a leitura ainda vê o retorno; revivida, a Nina escreve e ele sai como enviado, uma vez só", async () => {
+    it("o eco do celular cancela a pura vencida antes da leitura e a varredura F a esvazia: a leitura ainda vê o retorno; revivida, a Ciranda escreve e ele sai como enviado, uma vez só", async () => {
       const b = await preparar(t);
       const c = await comRetornoPara(b, 1, "now() - interval '1 minute'");
       const [pura] = (await pegar(t)).filter((x: Linha) => x.conversa_id === c.conversa);
@@ -3508,7 +3508,7 @@ describe.skipIf(!temFluxo)(
       t.igual(await estado(t, c.retorno), ["em_rodada", null]);
     });
 
-    it("A1: o órfão da mista antes da hora (assumida, sem concluir) e a falha com a conversa fora da Nina voltam a pendente", async () => {
+    it("A1: o órfão da mista antes da hora (assumida, sem concluir) e a falha com a conversa fora da Ciranda voltam a pendente", async () => {
       const b = await preparar(t);
       // varredura F: a rodada foi cancelada pelo assumir e ninguém concluiu
       const c = await comRetornoPara(b, 1, "now() + interval '8 minutes'");
@@ -3522,7 +3522,7 @@ describe.skipIf(!temFluxo)(
       await assumir(t, b.uAtend, c2.conversa);
       await varrer(t);
       t.igual(await estado(t, c2.retorno), ["nao_enviado", "com_equipe"], "órfão depois da hora");
-      // retorno_ao_falhar: a Nina passou para a equipe e a rodada falhou
+      // retorno_ao_falhar: a Ciranda passou para a equipe e a rodada falhou
       const c3 = await comRetornoPara(b, 3, "now() + interval '8 minutes'");
       const r3 = await leadEscreve(b, 3, c3.conversa);
       await servidor(t, "select public.nina_passar_para_humano($1)", [r3.rodada.id]);
@@ -3557,7 +3557,7 @@ describe.skipIf(!temFluxo)(
         ["pendente", null],
         "a varredura F devolve o órfão antes da hora",
       );
-      // o concluir_envio acha a duplicata (base 0006): apaga o eco, devolve a conversa à Nina e revive
+      // o concluir_envio acha a duplicata (base 0006): apaga o eco, devolve a conversa à Ciranda e revive
       // a rodada (o worker ainda estava com ela), religando as entradas
       await t.sql("delete from public.mensagens where id = $1", [eco]);
       await t.sql("update public.conversas set modo = 'nina', motivo_humano = null where id = $1", [
@@ -3573,7 +3573,7 @@ describe.skipIf(!temFluxo)(
         [rodada.id, c.conversa, rodada.iniciada_em],
       );
       // a leitura da revivida (o servidor que lê depois da varredura F) ainda vê o retorno que o fim
-      // dela retoma: a Nina trata dele, e não sai "enviado" sem ela saber
+      // dela retoma: a Ciranda trata dele, e não sai "enviado" sem ela saber
       const lido = await daRodada(t, rodada.id);
       t.igual(
         [lido?.da_rodada, lido?.retorno_id, lido?.vencido],
@@ -3615,8 +3615,8 @@ describe.skipIf(!temFluxo)(
         [responder("nao")],
       );
       t.igual(await estado(t, c.retorno), ["saindo", null]);
-      // o eco do celular (ainda sem saber que é duplicata) cancela as bolhas da Nina na fila e tira a
-      // conversa da Nina: antes da hora, o retorno volta
+      // o eco do celular (ainda sem saber que é duplicata) cancela as bolhas da Ciranda na fila e tira a
+      // conversa da Ciranda: antes da hora, o retorno volta
       const [{ id: eco }] = await t.sql(
         `insert into public.mensagens (conversa_id, conexao_id, direcao, origem, texto, status)
        values ($1, $2, 'saida', 'humano_celular', 'Oi! E sobre a proposta...', 'enviada') returning id`,
@@ -3624,7 +3624,7 @@ describe.skipIf(!temFluxo)(
       );
       t.igual(await estado(t, c.retorno), ["pendente", null], "antes da hora: volta");
       // a hora chega dentro da janela do eco (60 s): a varredura A espera (o eco ainda pode devolver a
-      // conversa à Nina)
+      // conversa à Ciranda)
       await vencerRetorno(t, c.retorno);
       await varrer(t);
       const a = await retorno(t, c.retorno);
@@ -3633,7 +3633,7 @@ describe.skipIf(!temFluxo)(
         ["pendente", null, null],
         "a varredura A espera a janela do eco",
       );
-      // o concluir_envio acha a duplicata (base 0006): apaga o eco, devolve a conversa à Nina e as
+      // o concluir_envio acha a duplicata (base 0006): apaga o eco, devolve a conversa à Ciranda e as
       // bolhas canceladas à fila
       await t.sql("delete from public.mensagens where id = $1", [eco]);
       await t.sql("update public.conversas set modo = 'nina', motivo_humano = null where id = $1", [
@@ -3784,7 +3784,7 @@ describe.skipIf(!temFluxo)(
       t.igual(await saidasDa(t, rodada.id), 1, "uma bolha só");
     });
 
-    /** O eco do celular (a cópia da própria mensagem da Nina, ainda sem saber que é duplicata). */
+    /** O eco do celular (a cópia da própria mensagem da Ciranda, ainda sem saber que é duplicata). */
     const eco = async (b: Preparo, conversa: string, idade?: string) => {
       const [{ id }] = await t.sql(
         `insert into public.mensagens (conversa_id, conexao_id, direcao, origem, texto, status)
@@ -3799,14 +3799,14 @@ describe.skipIf(!temFluxo)(
       return id as string;
     };
 
-    it("varredura A (a janela do eco): o retorno pendente vencido, sem rodada, numa conversa tirada da Nina por um eco de menos de 60 s, espera; o eco desfeito, a faixa 1 o leva", async () => {
+    it("varredura A (a janela do eco): o retorno pendente vencido, sem rodada, numa conversa tirada da Ciranda por um eco de menos de 60 s, espera; o eco desfeito, a faixa 1 o leva", async () => {
       const b = await preparar(t);
       const c = await comRetornoPara(b, 1, "now() + interval '1 hour'");
       const e = await eco(b, c.conversa);
       t.igual(
         (await conversaDe(t, c.conversa)).motivo_humano,
         "humano_celular",
-        "o eco tirou a conversa da Nina",
+        "o eco tirou a conversa da Ciranda",
       );
       await vencerRetorno(t, c.retorno);
       await varrer(t);
@@ -3818,10 +3818,10 @@ describe.skipIf(!temFluxo)(
       t.igual(
         await pegar(t),
         [],
-        "a conversa fora da Nina: ninguém pega (e a varredura curta também espera)",
+        "a conversa fora da Ciranda: ninguém pega (e a varredura curta também espera)",
       );
       t.igual(await estado(t, c.retorno), ["pendente", null]);
-      // o concluir_envio acha a duplicata (base 0006): apaga o eco e devolve a conversa à Nina
+      // o concluir_envio acha a duplicata (base 0006): apaga o eco e devolve a conversa à Ciranda
       await t.sql("delete from public.mensagens where id = $1", [e]);
       await t.sql("update public.conversas set modo = 'nina', motivo_humano = null where id = $1", [
         c.conversa,
@@ -3849,7 +3849,7 @@ describe.skipIf(!temFluxo)(
       await varrer(t);
       t.igual(await estado(t, c2.retorno), ["nao_enviado", "com_equipe"], "pela tela");
       // o eco de menos de 60 s, mas a equipe escreveu pela tela depois (a conversa ganhou responsável):
-      // a concluir_envio não a devolveria à Nina, e o retorno fecha na hora
+      // a concluir_envio não a devolveria à Ciranda, e o retorno fecha na hora
       const c3 = await comRetornoPara(b, 3, "now() + interval '1 hour'");
       await eco(b, c3.conversa);
       await t.sql(
@@ -3875,7 +3875,7 @@ describe.skipIf(!temFluxo)(
       );
     });
 
-    it("varredura D (a janela do eco): o lembrete pendente a menos de 5 min da hora, numa conversa tirada da Nina por um eco de menos de 60 s, fica; com o eco de mais de 60 s, some", async () => {
+    it("varredura D (a janela do eco): o lembrete pendente a menos de 5 min da hora, numa conversa tirada da Ciranda por um eco de menos de 60 s, fica; com o eco de mais de 60 s, some", async () => {
       const b = await preparar(t);
       const lembretes = (conversa: string) =>
         contar(t, "select 1 from public.retornos where conversa_id = $1 and tipo = 'lembrete'", [
@@ -4161,7 +4161,7 @@ describe.skipIf(!temFluxo)(
       t.igual(await estado(t, s.retorno), ["em_rodada", null]);
     });
 
-    it("A1 (bolhas): mista antes da hora saindo; a bolha cancelada com a conversa ainda com a Nina (Desconectar) → pendente, não desconectado", async () => {
+    it("A1 (bolhas): mista antes da hora saindo; a bolha cancelada com a conversa ainda com a Ciranda (Desconectar) → pendente, não desconectado", async () => {
       const b = await preparar(t);
       const s = await mistaSaindo(b, 1);
       await t.sql(
@@ -4205,7 +4205,7 @@ describe.skipIf(!temFluxo)(
       t.ok(ms(fim.resolvido_em)! >= ms(fim.vence_em)!, "resolvido_em >= vence_em");
     });
 
-    /** A mista antes da hora (R1 das +8 min) em que o lead remarcou: a Nina marcou R2 nela. */
+    /** A mista antes da hora (R1 das +8 min) em que o lead remarcou: a Ciranda marcou R2 nela. */
     async function mistaRemarcada(b: Preparo, n: number) {
       const c = await comRetornoPara(b, n, "now() + interval '8 minutes'");
       const { rodada } = await leadEscreve(b, n, c.conversa);
@@ -4260,7 +4260,7 @@ describe.skipIf(!temFluxo)(
       await confereRemarcacao(s, "a 2ª varredura não muda nada");
     });
 
-    it("A2: a Nina cancela o retorno da própria mista: cancelado, nunca enviado", async () => {
+    it("A2: a Ciranda cancela o retorno da própria mista: cancelado, nunca enviado", async () => {
       const b = await preparar(t);
       const c = await comRetornoPara(b, 1, "now() - interval '1 minute'");
       const { rodada } = await leadEscreve(b, 1, c.conversa);
@@ -4694,7 +4694,7 @@ describe.skipIf(!temFluxo)(
         );
     }
 
-    /** A pura do retorno falha uma vez, de forma passageira: volta em 30 s e a conversa fica com a Nina. */
+    /** A pura do retorno falha uma vez, de forma passageira: volta em 30 s e a conversa fica com a Ciranda. */
     async function umaFalhaPassageira(conversa: string, rt: string, msg: string) {
       const [pura] = await pegar(t);
       t.igual([pura?.retorno_id, pura?.tentativa], [rt, 1], `${msg}: a 1ª tentativa`);
@@ -4710,7 +4710,7 @@ describe.skipIf(!temFluxo)(
       t.igual(
         [cv.modo, cv.responder_apos],
         ["nina", null],
-        `${msg}: a conversa fica com a Nina, sem armar`,
+        `${msg}: a conversa fica com a Ciranda, sem armar`,
       );
       t.igual(
         await contar(
@@ -4731,7 +4731,7 @@ describe.skipIf(!temFluxo)(
       await umaFalhaPassageira(c.conversa, rt, "zerada pela concluída");
     });
 
-    it("caso 13: as falhas de antes da devolução à Nina não contam na tentativa da pura", async () => {
+    it("caso 13: as falhas de antes da devolução à Ciranda não contam na tentativa da pura", async () => {
       const b = await preparar(t);
       const c = await atendida(t, b, tel(1));
       // a concluída de atendida há 1 h; as duas falhas depois dela e antes da devolução
@@ -4780,13 +4780,13 @@ describe.skipIf(!temFluxo)(
       }
     });
 
-    it("caso 13 (lembrete): a conversa sai da Nina durante a rodada de lembrete e a rodada falha: com_equipe (não nina_falhou), sem armar e sem outro 'passou'", async () => {
+    it("caso 13 (lembrete): a conversa sai da Ciranda durante a rodada de lembrete e a rodada falha: com_equipe (não nina_falhou), sem armar e sem outro 'passou'", async () => {
       const b = await preparar(t);
       const cl = await atendida(t, b, tel(1));
       const lb = await inserir(t, cl.conversa, { tipo: "lembrete" });
       const [rodada] = await pegar(t);
       t.igual(rodada.retorno_id, lb, "pega o lembrete");
-      // tira a conversa da Nina com a rodada ainda rodando (o papel da ligacao_passar_para_equipe,
+      // tira a conversa da Ciranda com a rodada ainda rodando (o papel da ligacao_passar_para_equipe,
       // base 0024, ou do envio_falhou, os caminhos reais na pura)
       await servidor(t, "select public.nina_passar_para_humano($1)", [rodada.id]);
       await falhar(t, rodada.id, "erro_provedor", true);
@@ -4871,7 +4871,7 @@ describe.skipIf(!temFluxo)(
     it("caso 14 (B T16): ligação de saída não atendida não deixa marcar; atendida, deixa", async () => {
       const b = await preparar(t, { gateway: "meta" });
       const [{ id: ag }] = await t.sql(
-        "insert into public.ligacao_agentes (nome, atende, duracao_max_s) values ('Nina', true, 600) returning id",
+        "insert into public.ligacao_agentes (nome, atende, duracao_max_s) values ('Ciranda', true, 600) returning id",
       );
       for (const [n, status, aceita] of [
         [1, "nao_completada", false],
@@ -5524,7 +5524,7 @@ describe.skipIf(!temFluxo)(
         );
       }
       await caso(
-        "a Nina passou para a equipe",
+        "a Ciranda passou para a equipe",
         async (r) => {
           await servidor(t, "select public.nina_passar_para_humano($1)", [r.rodada.id]);
         },
@@ -5849,7 +5849,7 @@ describe.skipIf(!temFluxo)(
       );
       t.igual(await saidasDa(t, r2.rodada), 0, "nenhuma bolha");
       await t.sql("update public.conexoes set ativa = true where id = $1", [b.cx]);
-      // 3. sem IA (p_passos = 0): a Nina não conseguiu
+      // 3. sem IA (p_passos = 0): a Ciranda não conseguiu
       const r3 = await rodadaDeLembrete(b, 3);
       await concluir(t, r3.rodada, [], [], 0);
       t.igual(await estado(t, r3.lembrete), ["nao_enviado", "nina_falhou"], "sem IA");
@@ -5866,7 +5866,7 @@ describe.skipIf(!temFluxo)(
       const r5 = await rodadaDeLembrete(b, 5);
       await assumir(t, b.uAtend, r5.conversa);
       await varrer(t);
-      t.igual(await estado(t, r5.lembrete), ["nao_enviado", "com_equipe"], "órfão fora da Nina");
+      t.igual(await estado(t, r5.lembrete), ["nao_enviado", "com_equipe"], "órfão fora da Ciranda");
       // 6. órfão concluído por fora, com IA e sem bolha → dispensado pela varredura F
       const r6 = await rodadaDeLembrete(b, 6);
       await t.sql(
@@ -5880,7 +5880,7 @@ describe.skipIf(!temFluxo)(
         "órfão concluído pela IA sem bolha",
       );
       // 7. órfão de uma rodada que falhou sem passar pela retorno_ao_falhar (o erro dela engolido),
-      // com a conversa ainda com a Nina → a Nina não conseguiu, pela varredura F
+      // com a conversa ainda com a Ciranda → a Ciranda não conseguiu, pela varredura F
       const r7 = await rodadaDeLembrete(b, 7);
       await t.sql(
         "update public.rodadas set status = 'falhou', terminada_em = now() where id = $1",
@@ -5910,7 +5910,7 @@ describe.skipIf(!temFluxo)(
       );
     });
 
-    it("varredura F, a rodada concluída por fora sem bolha: a pura do retorno (sem fala do lead) é dispensada; a mista (com fala) volta a pendente; o lembrete sem IA (passos = 0), a Nina não conseguiu", async () => {
+    it("varredura F, a rodada concluída por fora sem bolha: a pura do retorno (sem fala do lead) é dispensada; a mista (com fala) volta a pendente; o lembrete sem IA (passos = 0), a Ciranda não conseguiu", async () => {
       const b = await preparar(t);
       const [c1, c2, c3] = [
         (await atendida(t, b, tel(1))).conversa,
@@ -5946,7 +5946,7 @@ describe.skipIf(!temFluxo)(
       t.igual(
         await estado(t, l3),
         ["nao_enviado", "nina_falhou"],
-        "o lembrete sem IA: a Nina não conseguiu",
+        "o lembrete sem IA: a Ciranda não conseguiu",
       );
     });
 
@@ -6043,7 +6043,7 @@ describe.skipIf(!temFluxo)(
       t.igual(await estado(t, s2.retorno), ["nao_enviado", "envio_recusado"], "lembrete");
     });
 
-    it("a equipe assume depois do concluir: com_equipe, e a bolha que volta à fila reabre e sai; com a Nina e as bolhas canceladas depois da hora (Desconectar): o retorno volta (caso 12)", async () => {
+    it("a equipe assume depois do concluir: com_equipe, e a bolha que volta à fila reabre e sai; com a Ciranda e as bolhas canceladas depois da hora (Desconectar): o retorno volta (caso 12)", async () => {
       const b = await preparar(t);
       const s1 = await saindo(b, 1);
       await assumir(t, b.uAtend, s1.conversa);
@@ -6121,7 +6121,7 @@ describe.skipIf(!temFluxo)(
         [s2.retorno],
       );
       // como o servidor faz (configuracao/banco.server.ts): desliga a conexão, depois cancela as
-      // bolhas da Nina na fila dela
+      // bolhas da Ciranda na fila dela
       await t.sql(
         "update public.conexoes set ativa = false, status = 'desconectada' where id = $1",
         [b.cx],
@@ -6166,8 +6166,8 @@ describe.skipIf(!temFluxo)(
     });
 
     it("a equipe escreve pela tela ou pelo celular com a bolha do retorno na fila: com_equipe, não desconectado", async () => {
-      // a mensagem humana cancela as bolhas da Nina antes de gravar o modo humano na conversa
-      // (base 0006, tg_mensagens_apos_inserir): o retorno não pode ler "a conversa ainda é da Nina"
+      // a mensagem humana cancela as bolhas da Ciranda antes de gravar o modo humano na conversa
+      // (base 0006, tg_mensagens_apos_inserir): o retorno não pode ler "a conversa ainda é da Ciranda"
       const b = await preparar(t);
       const s1 = await saindo(b, 1);
       await t.sql(
@@ -6185,7 +6185,7 @@ describe.skipIf(!temFluxo)(
       );
       t.igual(await estado(t, s2.retorno), ["nao_enviado", "com_equipe"], "pelo celular");
       t.igual((await conversaDe(t, s2.conversa)).modo, "humano");
-      // sem mensagem humana, a bolha cancelada com a conversa ainda com a Nina é o Desconectar: dentro
+      // sem mensagem humana, a bolha cancelada com a conversa ainda com a Ciranda é o Desconectar: dentro
       // do prazo, o retorno volta (caso 12)
       const s3 = await saindo(b, 3);
       await t.sql(
@@ -6674,9 +6674,9 @@ describe.skipIf(!temFluxo)("banco: retornos, leituras e cascata", { timeout: TEM
 // a convivência com a "permissão no chat" (I7; base 0040 e 0041, outra entrega)
 // ---------------------------------------------------------------------------
 
-// O pedido de permissão para ligar é uma saída da Nina, já enviada, numa rodada concluída sem
+// O pedido de permissão para ligar é uma saída da Ciranda, já enviada, numa rodada concluída sem
 // passos e sem retorno_id (ligacao_permissao_registrar). A resposta do lead é uma entrada do tipo
-// permissao_ligacao que conta como não lida, mas não arma a Nina (ligacao_permissao_responder):
+// permissao_ligacao que conta como não lida, mas não arma a Ciranda (ligacao_permissao_responder):
 // fica solta até o lead escrever de verdade. Para os retornos, a resposta é mensagem do lead como
 // qualquer outra; o pedido não é bolha de rodada de retorno. Na conexão oficial (a Meta), onde o
 // pedido existe. Com o 3º envio da permissão no chat (temAjustesPermissao), a resposta também apaga
@@ -6856,8 +6856,8 @@ describe.skipIf(!temFluxo || !temPermissao)(
       // tem retorno_id): o retorno enviado continua enviado (nem envio_recusado) e o lembrete,
       // pendente. A atualizar_status só aplica o falhou sobre o enviado (depois do 'lida' não muda
       // nada): aqui o pedido volta a enviado só no banco de teste. Sem o 3º envio da permissão no
-      // chat, a regra da bolha da Nina que falha vale também para o pedido: a conversa vai para a
-      // equipe (envio_falhou); com ele, o gatilho deixa o pedido de fora e a conversa fica com a Nina
+      // chat, a regra da bolha da Ciranda que falha vale também para o pedido: a conversa vai para a
+      // equipe (envio_falhou); com ele, o gatilho deixa o pedido de fora e a conversa fica com a Ciranda
       const pedido = async () =>
         (
           await t.sql(
@@ -6887,12 +6887,12 @@ describe.skipIf(!temFluxo || !temPermissao)(
       );
     });
 
-    it("(iv) a rodada comum que lê a resposta ao pedido junto com uma mensagem de verdade do lead: tem fala do lead e a Nina marca", async () => {
+    it("(iv) a rodada comum que lê a resposta ao pedido junto com uma mensagem de verdade do lead: tem fala do lead e a Ciranda marca", async () => {
       const b = await preparar(t, { gateway: "meta" });
       const c = await atendida(t, b, tel(1));
       const wamid = await pedirPermissao(t, b, c.conversa);
       await responderPermissao(t, b, wamid);
-      t.igual(await pegar(t), [], "a resposta sozinha não arma a Nina");
+      t.igual(await pegar(t), [], "a resposta sozinha não arma a Ciranda");
       await entrada(t, b.cx, tel(1), { texto: "Pode me ligar amanhã à tarde" });
       await vencer(t, c.conversa);
       const [rd] = (await pegar(t)).filter((r: Linha) => r.conversa_id === c.conversa);
@@ -6910,7 +6910,7 @@ describe.skipIf(!temFluxo || !temPermissao)(
       t.igual(f, true, "tem fala do lead");
       const q = await local(t, "now() + interval '2 hours'");
       const res = await marcar(t, rd.id, q.data, q.hora, "Ligar para o lead à tarde");
-      t.igual([res.ok, res.igual], [true, false], `a Nina marca: ${JSON.stringify(res)}`);
+      t.igual([res.ok, res.igual], [true, false], `a Ciranda marca: ${JSON.stringify(res)}`);
       t.igual(await estado(t, res.retorno_id as string), ["pendente", null]);
     });
 
@@ -6943,7 +6943,7 @@ describe.skipIf(!temFluxo || !temPermissao)(
     it("(v) lembrete numa rodada pura; o lead responde ao pedido de permissão durante ela: nenhuma bolha, o lembrete dispensado, a resposta continua solta e a conversa sem armar (também com a resposta gravada logo antes do começo da rodada)", async () => {
       const b = await preparar(t, { gateway: "meta" });
       const confere = async (x: Awaited<ReturnType<typeof lembreteNaRodada>>, nome: string) => {
-        t.igual(await saidasDa(t, x.pura), 0, `${nome}: nenhuma bolha da Nina`);
+        t.igual(await saidasDa(t, x.pura), 0, `${nome}: nenhuma bolha da Ciranda`);
         t.igual(
           await estado(t, x.lembrete),
           ["dispensado", null],
@@ -7023,7 +7023,7 @@ describe.skipIf(!temFluxo || !temPermissao)(
       );
     });
 
-    it("(vii) a resposta ao pedido chega durante a rodada do lead em que a Nina pergunta (espera_resposta 'sim'): o lembrete não arma; sem ela, a mesma pergunta arma", async () => {
+    it("(vii) a resposta ao pedido chega durante a rodada do lead em que a Ciranda pergunta (espera_resposta 'sim'): o lembrete não arma; sem ela, a mesma pergunta arma", async () => {
       const b = await preparar(t, { gateway: "meta" });
       const c = await atendida(t, b, tel(1));
       const wamid = await pedirPermissao(t, b, c.conversa);
@@ -7035,7 +7035,7 @@ describe.skipIf(!temFluxo || !temPermissao)(
         "a resposta não arma a conversa",
       );
       await concluir(t, r.rodada.id, ["Prefere o plano mensal ou o anual?"], [responder("sim")]);
-      t.igual(await saidasDa(t, r.rodada.id), 1, "a resposta da Nina sai");
+      t.igual(await saidasDa(t, r.rodada.id), 1, "a resposta da Ciranda sai");
       t.igual(
         await contar(t, "select 1 from public.retornos where conversa_id = $1", [c.conversa]),
         0,
@@ -7091,7 +7091,7 @@ describe.skipIf(!temFluxo || !temPermissao)(
       const c = await comRetorno(t, b, tel(1), await local(t, "now() + interval '1 hour'"));
       const wamid = await pedirPermissao(t, b, c.conversa);
       await responderPermissao(t, b, wamid);
-      t.igual(await pegar(t), [], "a resposta sozinha não arma a Nina");
+      t.igual(await pegar(t), [], "a resposta sozinha não arma a Ciranda");
       await assumir(t, b.uAtend, c.conversa);
       await devolver(t, b.uAtend, c.conversa);
       if (temAjustesPermissao) {
@@ -7140,7 +7140,7 @@ describe.skipIf(!temFluxo || !temPermissao)(
     });
 
     // A retomada com um retorno vencido (achado 1 da 3ª revisão do Sol 6.2, v4 do 3º envio): a
-    // resposta da Nina falha, a equipe pede a permissão, o lead aceita e a equipe devolve. A rodada
+    // resposta da Ciranda falha, a equipe pede a permissão, o lead aceita e a equipe devolve. A rodada
     // nova só lê o aceite (a fala ficou na rodada da resposta que falhou). Com a v3, o "levar junto"
     // contava o aceite como fala do lead e anexava o retorno vencido: o servidor concluía sem IA, a
     // fala ficava sem resposta e a conversa desarmada. Com a v4, a rodada não leva o retorno (a
@@ -7150,7 +7150,7 @@ describe.skipIf(!temFluxo || !temPermissao)(
       async () => {
         const b = await preparar(t, { gateway: "meta" });
         const c = await comRetorno(t, b, tel(7), await local(t, "now() + interval '1 hour'"));
-        // o lead pergunta, e a resposta da Nina falha no envio: a conversa vai para a equipe
+        // o lead pergunta, e a resposta da Ciranda falha no envio: a conversa vai para a equipe
         await entrada(t, b.cx, tel(7), { texto: "Quanto custa o plano?" });
         await vencer(t, c.conversa);
         const [r2] = (await pegar(t, 10, 0)).filter((r: Linha) => r.conversa_id === c.conversa);
@@ -7161,7 +7161,7 @@ describe.skipIf(!temFluxo || !temPermissao)(
           [r2.id],
         );
         t.igual((await conversaDe(t, c.conversa)).modo, "humano", "a falha passou para a equipe");
-        // a equipe pede a permissão, o lead aceita e a equipe devolve: a Nina fica armada pela pergunta
+        // a equipe pede a permissão, o lead aceita e a equipe devolve: a Ciranda fica armada pela pergunta
         const wamid = await pedirPermissao(t, b, c.conversa);
         await responderPermissao(t, b, wamid);
         await devolver(t, b.uAtend, c.conversa);
@@ -7207,7 +7207,7 @@ describe.skipIf(!temFluxo || !temPermissao)(
       const [{ id: ag }] = await t.sql(
         `with novo as (
            insert into public.ligacao_agentes (nome, atende, duracao_max_s)
-           select 'Nina', true, 600 where not exists (select 1 from public.ligacao_agentes where atende)
+           select 'Ciranda', true, 600 where not exists (select 1 from public.ligacao_agentes where atende)
            returning id)
          select id from novo union all select id from public.ligacao_agentes where atende limit 1`,
       );
@@ -7332,7 +7332,7 @@ describe.skipIf(!temFluxo)(
   () => {
     const t = usarBanco(base);
 
-    /** n conversas da Nina (sem mensagem), com o lead falando há 2 h. */
+    /** n conversas da Ciranda (sem mensagem), com o lead falando há 2 h. */
     async function conversas(n: number, modo = "nina"): Promise<string[]> {
       const linhas = await t.sql(
         `with c as (
@@ -8601,7 +8601,7 @@ describe.skipIf(!provaTrava)(
       async () => {
         for (const a of envios()) await t.aplicar(a);
         const b = await preparar(t);
-        // com o nina_retornos_rodada (e o relógio da versão 1 do preparar) a Nina marca; sem ele, os
+        // com o nina_retornos_rodada (e o relógio da versão 1 do preparar) a Ciranda marca; sem ele, os
         // retornos estão desligados e o retorno entra direto, como dado de teste
         const c = arqRodada
           ? await comRetorno(t, b, tel(1))
@@ -8747,7 +8747,7 @@ describe.skipIf(!temFluxo || !ARQ_DESFAZER || !existsSync(ARQ_DESFAZER))(
         await vencer(t, c.conversa);
         const [rd] = await pegar(t);
         t.igual(rd.retorno_id, null, "sem levar junto");
-        // e a Nina não promete retorno que não sai
+        // e a Ciranda não promete retorno que não sai
         const antesMarcar = await retornosDa(t, c.conversa);
         const q = await amanha(t, "10:00");
         await t.erro(marcar(t, rd.id, q.data, q.hora), "retornos_desligados");
@@ -8949,7 +8949,7 @@ describe.skipIf(!temFluxo || !ARQ_DESFAZER || !existsSync(ARQ_DESFAZER))(
     // A retornos_ligados confere o conteúdo do nina_retornos_rodada, então os retornos ficam
     // desligados até ele voltar.
     it.skipIf(!arqFuncoes || !arqRodada)(
-      "refazer pela metade: com só o nina_retornos_funcoes reaplicado depois do desfazer, a irmã só faz a faixa 0 e a Nina não marca (retornos_desligados); com o nina_retornos_rodada, liga de novo",
+      "refazer pela metade: com só o nina_retornos_funcoes reaplicado depois do desfazer, a irmã só faz a faixa 0 e a Ciranda não marca (retornos_desligados); com o nina_retornos_rodada, liga de novo",
       async () => {
         const b = await preparar(t);
         await t.aplicar(ARQ_DESFAZER);
@@ -9077,7 +9077,7 @@ describe.skipIf(!temTabelas)(
               rodadaId,
             ],
           );
-        // A: o lead às 10:00:00, a Nina às 10:00:10 (10 s)
+        // A: o lead às 10:00:00, a Ciranda às 10:00:10 (10 s)
         const A = await conversa("Lead A");
         const rA = await rodada(A, SP("10:00:00"), false);
         await msg(A, "entrada", SP("10:00:00"), rA);
@@ -9123,7 +9123,7 @@ describe.skipIf(!temTabelas)(
           "D: a bolha numa rodada comum sem entrada ligada",
         );
         // E (com o 3º envio da permissão no chat): o pedido de permissão 30 s depois da entrada solta
-        // não é bolha da Nina: não entra no tempo de resposta nem em enviadas
+        // não é bolha da Ciranda: não entra no tempo de resposta nem em enviadas
         if (temAjustesPermissao) {
           const E = await conversa("Lead E");
           await msg(E, "entrada", SP("15:00:00"), null);

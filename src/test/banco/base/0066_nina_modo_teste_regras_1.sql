@@ -1,8 +1,8 @@
 -- nina_modo_teste_regras_1 (parte 1 de 5 do 4º envio do modo teste, 27/11/2026: a fila e as rodadas).
--- A trava do modo teste no banco (docs/spec-modo-teste.md, seções 2 e 3): com o modo ligado, a Nina
+-- A trava do modo teste no banco (docs/spec-modo-teste.md, seções 2 e 3): com o modo ligado, a Ciranda
 -- não manda nada automático a quem está fora da lista. A trava consultiva do modo teste (a chave
 -- hashtextextended('nina_modo_teste', 0)): a troca de estado (as funções do admin e a
--- modo_teste_fechar, do nina_modo_teste_funcoes) pega a exclusiva; quem produz uma bolha da Nina na
+-- modo_teste_fechar, do nina_modo_teste_funcoes) pega a exclusiva; quem produz uma bolha da Ciranda na
 -- fila, decide uma saída automática ou trava linhas que a troca também trava pega a compartilhada
 -- como primeira instrução, antes de qualquer linha, e só depois lê o modo e a lista.
 -- O 4º envio vai em 5 partes, cada uma numa mensagem ao agente do Lovable, em ordem: 1. a fila e as
@@ -198,7 +198,7 @@ begin
                     and (not cx.oficial
                          or (c.ultima_do_lead_em is not null
                              and c.ultima_do_lead_em + interval '24 hours' > now())))
-      -- novo (uma Nina por vez): com ligação em andamento dentro do teto, a conversa espera
+      -- novo (uma Ciranda por vez): com ligação em andamento dentro do teto, a conversa espera
       and not exists (select 1 from public.ligacoes l
                       where l.conversa_id = c.id and l.status = 'em_andamento'
                         and public.ligacao_teto(l.iniciada_em, l.agente_id) > now())
@@ -263,11 +263,11 @@ grant execute on function public.pegar_rodadas(int) to service_role;
 
 -- ---------------------------------------------------------------------
 -- pegar_envios (texto da base 0002). Acréscimos marcados "novo (modo teste)": com o modo ligado,
--- a regra vale no ponto de saída. Antes de escolher, até 200 bolhas da Nina na fila de quem está
+-- a regra vale no ponto de saída. Antes de escolher, até 200 bolhas da Ciranda na fila de quem está
 -- fora do teste por passada (a resposta de uma rodada que começou antes, o retorno, o lembrete, o
 -- aviso de ligação, a bolha devolvida pelo eco) viram 'cancelada', com erro 'fora_do_teste' (o
 -- gatilho das bolhas fecha o retorno ou o lembrete que saía nelas com o mesmo motivo, pela
--- retorno_pelas_bolhas recriada abaixo); e a escolha final confere a regra de novo: a bolha da Nina
+-- retorno_pelas_bolhas recriada abaixo); e a escolha final confere a regra de novo: a bolha da Ciranda
 -- de quem está fora que o corte não pegou (além das 200, travada, ou que entrou depois) não sai e
 -- fica para a passada seguinte. As mensagens da equipe nunca são tocadas. Com o modo desligado, o
 -- mesmo de antes. Mesma assinatura e grants.
@@ -320,7 +320,7 @@ begin
     from orfas o
    where m.id = o.id;
 
-  -- novo (modo teste): ligado, a bolha da Nina na fila de quem está fora do teste não sai: até
+  -- novo (modo teste): ligado, a bolha da Ciranda na fila de quem está fora do teste não sai: até
   -- 200 por passada viram canceladas, com o motivo (a escolha abaixo confere de novo)
   if v_teste then
     update public.mensagens m
@@ -353,7 +353,7 @@ begin
       and not exists (select 1 from public.mensagens e
                       where e.conversa_id = m.conversa_id
                         and e.direcao = 'saida' and e.status = 'enviando')
-      -- novo (modo teste): a regra no ponto de saída (a bolha da Nina de quem está fora que o
+      -- novo (modo teste): a regra no ponto de saída (a bolha da Ciranda de quem está fora que o
       -- corte acima não pegou fica na fila para a passada seguinte)
       and (not v_teste or m.origem <> 'nina'
            or exists (select 1 from public.conversas c
@@ -506,7 +506,7 @@ revoke execute on function public.retorno_pelas_bolhas(uuid) from public, anon, 
 grant execute on function public.retorno_pelas_bolhas(uuid) to postgres;
 
 -- ---------------------------------------------------------------------
--- retorno_conversa_livre (texto da base 0043). Acréscimo marcado "novo (modo teste)": a Nina só
+-- retorno_conversa_livre (texto da base 0043). Acréscimo marcado "novo (modo teste)": a Ciranda só
 -- vai a esta conversa por um retorno ou um lembrete se atende o contato (nina_atende). Com o modo
 -- ligado, o de quem está fora nunca fica pronto: não vira rodada (faixas 1 e 2), não acorda o
 -- worker pelo relógio e não aparece como atraso na Saúde (motor_pendencias_com_retornos); na hora,

@@ -1,4 +1,4 @@
-// As funções de servidor da Nina consultora (spec, seções 6 e 8). Uso no navegador:
+// As funções de servidor da Ciranda consultora (spec, seções 6 e 8). Uso no navegador:
 //   await perguntarConsultora({ data: { pergunta, historico, geracao } })
 //     → { ok: true, texto, telas, conferida, restantes, geracao } | { ok: false, erro, geracao, voltaEm?, restantes? }
 //   await estadoConsultora({ data: {} }) → { ok: true, disponivel, motivo, restantes } | { ok: false, erro }

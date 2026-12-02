@@ -150,7 +150,7 @@ export const garantirBucketContexto = createServerFn({ method: "POST" })
     return garantirBucketContextoLogica({ supabase: context.supabase, userId: context.userId });
   });
 
-/** Registra o documento recém-guardado: o modelo da Nina o descreve (spec). */
+/** Registra o documento recém-guardado: o modelo da Ciranda o descreve (spec). */
 export const descreverDocumentoContexto = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((entrada: EntradaDescreverDocumento) => lerEntradaDescreverDocumento(entrada))

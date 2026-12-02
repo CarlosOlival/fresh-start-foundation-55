@@ -132,7 +132,7 @@ const ID_MODO_TESTE_TITULO = "t4-modo-teste-titulo";
 const ID_MODO_TESTE_DICA = "t4-modo-teste-dica";
 export const ROTULO_MODO_TESTE = "Começar em modo teste";
 export const DICA_MODO_TESTE =
-  "A Nina não responde ninguém até você incluir os números de teste na Configuração.";
+  "A Ciranda não responde ninguém até você incluir os números de teste na Configuração.";
 export const ID_MICROFONE_CHAT = "chat-microfone";
 
 /** Tempos do F: mira 60 ms, voo até o avatar 860 ms, abertura do chat 660 ms, recolhimento 520 ms. */
@@ -141,7 +141,7 @@ export const TEMPOS_CONVERSA = { mira: 60, voo: 860, abre: 660, fecha: 520 } as 
 /** espera: o símbolo voa até o avatar · abrindo: o chat abre dele · fechando: recolhe antes do preparo. */
 type FaseChat = "espera" | "abrindo" | "aberto" | "fechando";
 
-const ERRO_VAZIO = "Escreva uma resposta. A Nina precisa dela para atender.";
+const ERRO_VAZIO = "Escreva uma resposta. A Ciranda precisa dela para atender.";
 
 /** A sugestão não entra quando, junto com o texto da pessoa, passaria do limite da resposta. */
 export const AVISO_SUGESTAO_NAO_CABE =
@@ -212,7 +212,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
     useOnboarding();
   const dados = useDadosOnboarding();
   const respostas = estado.conversa.respostas;
-  // "Pode montar" grava o Contexto no banco antes de a Nina partir (contexto_salvar, origem onboarding)
+  // "Pode montar" grava o Contexto no banco antes de a Ciranda partir (contexto_salvar, origem onboarding)
   const [gravando, setGravando] = useState(false);
   const [erroMontar, setErroMontar] = useState<string | null>(null);
   const t = useTemporizadores();
@@ -284,7 +284,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
   // retomar: antes disso a caixa ainda está vazia e apagaria o rascunho guardado.
   const retomou = useRef(false);
 
-  // entrarConversa do F: retoma das respostas gravadas (ou abre com a INTRO) e a Nina segue falando.
+  // entrarConversa do F: retoma das respostas gravadas (ou abre com a INTRO) e a Ciranda segue falando.
   // O texto que ficou na caixa sem enviar volta para ela, se ainda for da pergunta da vez.
   const entrarConversa = useCallback(() => {
     const { respostas: gravadas, rascunho: guardado } = lerEstadoOnboarding().conversa;
@@ -510,7 +510,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
   }, [ditadoAtivo]);
 
   /** O botão do microfone: começa; gravando, para e transcreve; pedindo, desiste. */
-  // Só grava quando dá para responder (como o enviar): com a Nina falando, no resumo depois da
+  // Só grava quando dá para responder (como o enviar): com a Ciranda falando, no resumo depois da
   // última resposta ou no fim, a caixa some ou não aceita resposta, e o microfone não pode ficar ligado.
   const micParado = ditado.fase === "parado" && !podeResponder;
   const cancelarSemResposta = ditado.cancelar;
@@ -529,7 +529,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
   };
 
   const responder = (texto: string) => {
-    // só CRLF e as pontas: as quebras que a pessoa pôs chegam ao Contexto (e ao prompt da Nina)
+    // só CRLF e as pontas: as quebras que a pessoa pôs chegam ao Contexto (e ao prompt da Ciranda)
     const tx = cortarLetras(normalizarResposta(texto), LIMITE_RESPOSTA_CHAT);
     const pergunta = ROTEIRO[q];
     if (!tx || !podeResponder || !pergunta) return;
@@ -604,7 +604,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
     }
   };
 
-  // montar do F: confirma o Contexto, o chat se recolhe no avatar e a Nina parte, carregando, para o preparo.
+  // montar do F: confirma o Contexto, o chat se recolhe no avatar e a Ciranda parte, carregando, para o preparo.
   const saindo = useRef(false);
   const montar = async () => {
     if (!fim || chat === "fechando" || saindo.current) return;
@@ -634,7 +634,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
     const limpas = {} as RespostasGravadas;
     for (const p of ROTEIRO) limpas[p.campo] = normalizarResposta(atuais[p.campo]!);
     definirRespostas(limpas satisfies Respostas);
-    // grava antes de seguir: sem o Contexto no banco, a Nina não teria o que usar
+    // grava antes de seguir: sem o Contexto no banco, a Ciranda não teria o que usar
     setGravando(true);
     const r = await dados.salvarContexto(limpas);
     setGravando(false);
@@ -672,7 +672,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
   const ultimoValor = ultimo ? respostas[ultimo] : "";
   const ultimaPergunta = ultimo ? ROTEIRO.find((p) => p.campo === ultimo) : undefined;
   // Como no WhatsApp: as mensagens seguidas do mesmo autor formam um grupo, e só o primeiro
-  // balão do grupo tem a pontinha (data-turno). O resumo conta como fala da Nina.
+  // balão do grupo tem a pontinha (data-turno). O resumo conta como fala da Ciranda.
   let anterior: Mensagem["de"] | null = null;
   const mensagens = msgs.map((m) => {
     const daNina = m.de !== "eu";
@@ -684,7 +684,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
   return (
     <section className={s.pagina} data-identidade="subido" data-etapa="conversa" aria-labelledby="t4-titulo">
       <h1 id="t4-titulo" className={s.sr} tabIndex={-1}>
-        Conversa com a Nina
+        Conversa com a Ciranda
       </h1>
       <div className={s.grade}>
         {/* O painel vem antes do chat no DOM: no celular ele fica em cima, e a ordem do Tab segue a
@@ -759,7 +759,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
               <NinaSimbolo decorativo tamanho={40} estado={digitando ? "fala" : "acordada"} digitando={digitando} />
             </span>
             <div className={s.id}>
-              <h2>Nina</h2>
+              <h2>Ciranda</h2>
               <p className={s.estado} data-ativo={digitando || undefined}>
                 {digitando ? "digitando…" : fim ? "pronta para montar" : "online"}
               </p>
@@ -772,7 +772,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
           {/* A conversa rola por dentro: com o foco nela, o teclado rola o histórico (sem isso, quem
               não usa mouse não alcança as mensagens de cima quando não há botão no meio). */}
           <div className={s.rolo} tabIndex={0} role="region" aria-label="Histórico da conversa">
-            <div className={s.lista} role="log" aria-live="polite" aria-label="Conversa com a Nina">
+            <div className={s.lista} role="log" aria-live="polite" aria-label="Conversa com a Ciranda">
               {mensagens.map((m) => (
                 <div key={m.id} className={s.msg} data-de={m.de} data-turno={m.novoTurno || undefined}>
                   {m.de === "resumo" ? (
@@ -832,7 +832,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
                     </div>
                   ) : (
                     <p className={`${s.bolha} ${s.texto}`}>
-                      <span className={s.sr}>{m.daNina ? "Nina: " : "Você: "}</span>
+                      <span className={s.sr}>{m.daNina ? "Ciranda: " : "Você: "}</span>
                       {m.texto}
                     </p>
                   )}
@@ -850,7 +850,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
                       <i />
                       <i />
                     </span>
-                    <span className={s.sr}>A Nina está digitando</span>
+                    <span className={s.sr}>A Ciranda está digitando</span>
                   </div>
                 </div>
               )}
@@ -920,7 +920,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
                         id={ID_SUGESTOES_CHAT}
                         className={avisoSugestao ? s.sr : s.sugestoesCab}
                       >
-                        Sugestões de instrução para a Nina — dá para editar antes de enviar.
+                        Sugestões de instrução para a Ciranda — dá para editar antes de enviar.
                       </p>
                       {/* região viva sempre na tela (vazia sem aviso): o leitor de tela anuncia quando muda */}
                       <p role="status" className={s.avisoSugestao}>
@@ -994,7 +994,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
                 ) : null}
                 <div className={s.compositor} data-varias-linhas={variasLinhas || undefined}>
                   <label htmlFor={ID_ENTRADA_CHAT} className={s.sr}>
-                    Sua resposta para a Nina
+                    Sua resposta para a Ciranda
                   </label>
                   {/* Várias linhas, como em qualquer chat: o texto quebra sozinho e a caixa cresce, e o
                       começo de uma resposta longa continua à vista. */}
@@ -1022,7 +1022,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
                     onKeyDown={teclaChat}
                     onCompositionStart={() => (compondo.current = true)}
                     onCompositionEnd={() => (compondo.current = false)}
-                    placeholder={falando ? "A Nina está escrevendo…" : "Escreva sua resposta"}
+                    placeholder={falando ? "A Ciranda está escrevendo…" : "Escreva sua resposta"}
                     maxLength={LIMITE_RESPOSTA_CHAT}
                     autoComplete="off"
                     aria-describedby={toque ? undefined : ID_DICA_CHAT}

@@ -1,4 +1,4 @@
-// O filtro de dado pessoal do texto do Contexto, antes de ele ir ao modelo da Nina consultora e à
+// O filtro de dado pessoal do texto do Contexto, antes de ele ir ao modelo da Ciranda consultora e à
 // expansão das referências (spec, seção 7). E-mail vira [e-mail], telefone vira
 // [telefone] e CPF vira [CPF]. O resto do texto da empresa fica: o preço, o horário, o CNPJ, o CEP,
 // o endereço e os nomes de produto. Puro.

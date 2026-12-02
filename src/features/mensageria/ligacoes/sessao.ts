@@ -1,6 +1,6 @@
 // Token de sessão da ligação (spec, 2.4). O início devolve o token na variável
 // secreta da ElevenLabs; a ferramenta "passar para a equipe" o recebe de volta no cabeçalho
-// X-Nina-Sessao e só mexe na conversa que ele diz. Formato:
+// X-Ciranda-Sessao e só mexe na conversa que ele diz. Formato:
 //   base64url(JSON {v:1, c:<conversa_id>, l:<conversa na ElevenLabs>, e:<expira em segundos>})
 //   + "." + HMAC-SHA256 hex do primeiro pedaço,
 // com a chave derivada do ligacaoToken: HMAC(ligacaoToken, "nina-sessao-v1"). Vale 15 minutos.

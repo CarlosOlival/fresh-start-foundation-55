@@ -26,9 +26,9 @@ import "./Pilha.module.css";
 // O botão do canto fica escondido enquanto a tela está montada, e SEMPRE volta (finally), mesmo se o voo
 // falhar. Ele é escondido só por um atributo desta tela (data-ctx-escondido, com a regra no CSS): o
 // estilo e o aria-hidden que outra tela pôs nele ficam como estão, e nada daqui os devolve. O Layout
-// monta o botão de novo (ao abrir e fechar o "Fale com a Nina"): um MutationObserver marca o novo.
+// monta o botão de novo (ao abrir e fechar o "Fale com a Ciranda"): um MutationObserver marca o novo.
 //
-// Outra tela com a Nina (o Dashboard, que não passa pelo dono daqui): se ela já está na tela quando a
+// Outra tela com a Ciranda (o Dashboard, que não passa pelo dono daqui): se ela já está na tela quando a
 // saída corre, não voamos nem soltamos (o pouso dela substituiu o nosso); se a volta dela ainda está no
 // ar quando o Contexto monta ou desmonta, não pousamos nem voamos por cima dela.
 //
@@ -53,12 +53,12 @@ const ID_TITULO_CONTEXTO = idTituloArea("contexto");
 /** Depois de o Layout recriar o botão: o `focar` dele espera 60 ms (e o painel fecha em 360 antes). */
 export const ESPERA_FOCO_MS = 150;
 
-// O Dashboard (dashboard/versoes/final/voo.ts) também pousa a Nina e esconde o botão, com outro
+// O Dashboard (dashboard/versoes/final/voo.ts) também pousa a Ciranda e esconde o botão, com outro
 // atributo. Só leitura: os nomes ficam repetidos aqui, sem importar de lá.
 const SELETOR_LUGAR_DASH = '[data-dash="nina"]';
 const MARCA_DASH = "data-nina-fora";
 
-/** Outra tela está com a Nina: montada (o lugar dela na tela) ou com a volta dela ainda em curso. */
+/** Outra tela está com a Ciranda: montada (o lugar dela na tela) ou com a volta dela ainda em curso. */
 function outraTelaComANina(): boolean {
   if (typeof document === "undefined") return false;
   if (document.querySelector(SELETOR_LUGAR_DASH)) return true;
@@ -98,7 +98,7 @@ function marcarGatilho(): boolean {
 }
 
 /**
- * O Layout recriou o botão (o "Pular tour", o fechar do "Fale com a Nina") e vai focá-lo, mas ele está
+ * O Layout recriou o botão (o "Pular tour", o fechar do "Fale com a Ciranda") e vai focá-lo, mas ele está
  * escondido e o foco cai no body. Um pouco depois, se o foco estiver perdido, ele vai para o h1 da
  * área (ou para o 1º disco).
  */
@@ -315,7 +315,7 @@ export function useEntradaESaida({ alvo, primeiraVez }: OpcoesEntrada): { fase: 
         i.liberar = null;
         i.token = 0;
         i.fase = primeira.current ? "casa" : "separada";
-        // a tela nova (o Dashboard) já assumiu a Nina: o pouso dela substituiu o nosso (o provedor tem
+        // a tela nova (o Dashboard) já assumiu a Ciranda: o pouso dela substituiu o nosso (o provedor tem
         // um símbolo só). Nada de voar nem soltar; só o nosso pedido de esconder o botão sai.
         if (outraTelaComANina()) {
           liberar?.();

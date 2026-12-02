@@ -197,10 +197,10 @@ describe("validarChaveElevenLabs: recusas", () => {
     const res = await falhaCom(
       { status: 401, corpo: { detail: { status: "missing_permissions", message: "The API key is missing the permission user_read" } } },
       "sem_permissao",
-      "A chave existe, mas não tem os acessos que a Nina usa.",
+      "A chave existe, mas não tem os acessos que a Ciranda usa.",
     );
     expect(res?.mensagem).toBe(
-      "A chave existe, mas não tem os acessos que a Nina usa. Na ElevenLabs, edite a chave e ligue User, Text to Speech, Speech to Text e Voices.",
+      "A chave existe, mas não tem os acessos que a Ciranda usa. Na ElevenLabs, edite a chave e ligue User, Text to Speech, Speech to Text e Voices.",
     );
   });
 

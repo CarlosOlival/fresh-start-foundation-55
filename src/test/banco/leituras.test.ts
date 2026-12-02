@@ -375,7 +375,7 @@ describe("banco: leituras (0007)", { timeout: TEMPO_TESTE }, () => {
       conversa: { conexao: cx, modo: "humano", responsavel: mAtend },
     });
     const nina = await contato(t, {
-      nome: "E com a Nina",
+      nome: "E com a Ciranda",
       primeira: p,
       conversa: { conexao: cx, modo: "nina" },
     });

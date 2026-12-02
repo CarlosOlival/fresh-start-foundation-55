@@ -97,7 +97,7 @@ export function textoErroDitado(erro: ErroDitado): string {
     case "sem_acesso":
       return "Só o admin da empresa pode responder falando. Escreva a resposta.";
     case "sem_chave":
-      return "Nenhuma chave desta Nina transcreve áudio. Escreva a resposta.";
+      return "Nenhuma chave desta Ciranda transcreve áudio. Escreva a resposta.";
     case "grande":
       return "O áudio ficou grande demais (o limite é de 2 minutos de fala). Grave uma resposta mais curta ou escreva.";
     case "formato":

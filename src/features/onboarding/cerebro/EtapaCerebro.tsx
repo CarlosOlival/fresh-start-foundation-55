@@ -115,7 +115,7 @@ function corrigirDoErro(codigo: CodigoErroIA | null): string {
 
 function avisoDoErro(codigo: CodigoErroIA | null): string {
   if (codigo && ERROS_DE_CHAVE.includes(codigo)) return "Cole uma chave nova e valide de novo.";
-  if (codigo === "sem_acesso") return "Só o admin pode configurar a Nina.";
+  if (codigo === "sem_acesso") return "Só o admin pode configurar a Ciranda.";
   if (codigo === "workspace_necessario") return "Informe o ID do workspace e valide de novo.";
   if (codigo === "modelo_indisponivel") return "Escolha outro modelo e valide de novo.";
   return "Valide de novo em instantes.";
@@ -138,7 +138,7 @@ export function fraseDoModelo(m: Motor, nome: string | null): string {
  * "Validar chave" testa o modelo escolhido no provedor e grava a chave de resposta (salvarChaveIA, no servidor).
  * Do sucesso ficam só o provedor, o modelo e o `ultimos4`; a chave sai da memória do componente.
  * A chave fica só no `<input>` (não controlado, ver lista/campos.ts): o estado guarda o tamanho.
- * Depois do "Próximo", a cena FusaoNina leva a Nina, já acordada, até o despertar.
+ * Depois do "Próximo", a cena FusaoNina leva a Ciranda, já acordada, até o despertar.
  */
 export function EtapaCerebro({ avancar, voltar }: PropsEtapa) {
   const { estado, definirCerebro } = useOnboarding();
@@ -492,8 +492,8 @@ export function EtapaCerebro({ avancar, voltar }: PropsEtapa) {
     });
   };
 
-  // 2 → 3: o check vira de novo o logo, a Nina surge e se funde a ele (FusaoNina), e o símbolo
-  // fica em trânsito até o "Oi, eu sou a Nina"
+  // 2 → 3: o check vira de novo o logo, a Ciranda surge e se funde a ele (FusaoNina), e o símbolo
+  // fica em trânsito até o "Oi, eu sou a Ciranda"
   const proximoNina = () => {
     if (saindo || fase !== "ok") return;
     if (!mov() || !motor) {
@@ -547,7 +547,7 @@ export function EtapaCerebro({ avancar, voltar }: PropsEtapa) {
       ok={
         <BlocoOk
           estado="Chave aceita"
-          titulo="A Nina já tem cérebro."
+          titulo="A Ciranda já tem cérebro."
           mono={false}
           detalhe={fraseOk}
           linha={
@@ -779,8 +779,8 @@ export function EtapaCerebro({ avancar, voltar }: PropsEtapa) {
   const cartao = (
     <CartaoLista
       etapa="cerebro"
-      topo={<p className={s.olho}>O cérebro da Nina</p>}
-      titulo="Escolha o cérebro da Nina"
+      topo={<p className={s.olho}>O cérebro da Ciranda</p>}
+      titulo="Escolha o cérebro da Ciranda"
       subtitulo="O modelo de IA que ela usa para entender e responder. Dá para trocar depois."
       fase={fase}
       validando={validando}
@@ -802,7 +802,7 @@ export function EtapaCerebro({ avancar, voltar }: PropsEtapa) {
         </Botao>
       </div>
       <Dobra aberta={!motorId}>
-        <h2 className={cx(s.listaOlho, s.apos)}>Qual motor a Nina vai usar?</h2>
+        <h2 className={cx(s.listaOlho, s.apos)}>Qual motor a Ciranda vai usar?</h2>
       </Dobra>
       <ul>
         {MOTORES.map((m) => {

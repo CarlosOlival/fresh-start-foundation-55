@@ -1,4 +1,4 @@
-// Os tipos que a tela e o servidor da Nina consultora trocam (spec, seções 6 e 8).
+// Os tipos que a tela e o servidor da Ciranda consultora trocam (spec, seções 6 e 8).
 // Sem nada do servidor: a tela importa daqui.
 import type { BotaoTela } from "./telas";
 import type { TrocaHistorico } from "./instrucoes";

@@ -49,7 +49,7 @@ beforeEach(() => {
 });
 afterEach(() => vi.useRealTimers());
 
-describe("FusaoNina (2d: o check vira o logo, que se funde com a Nina)", () => {
+describe("FusaoNina (2d: o check vira o logo, que se funde com a Ciranda)", () => {
   it("fica em posição fixa no body, escondida do leitor de tela, e anuncia um texto curto", () => {
     const { container, palco: p } = montar();
     const el = cena();
@@ -69,7 +69,7 @@ describe("FusaoNina (2d: o check vira o logo, que se funde com a Nina)", () => {
     expect(el!.querySelector("img")).toHaveAttribute("src", logo.src);
   });
 
-  it("passa por check → vira → separa → junta → acorda → fim; a Nina dorme até acordar", async () => {
+  it("passa por check → vira → separa → junta → acorda → fim; a Ciranda dorme até acordar", async () => {
     const { aoTerminar } = montar();
     expect(fase()).toBe("check");
     expect(estadoNina()).toBe("dormindo");
@@ -98,7 +98,7 @@ describe("FusaoNina (2d: o check vira o logo, que se funde com a Nina)", () => {
     expect(estadoNina()).toBe("acordada");
   });
 
-  it("chama aoTerminar uma vez só, no fim, com o ponto da Nina colorida (o centro e o lado do disco)", async () => {
+  it("chama aoTerminar uma vez só, no fim, com o ponto da Ciranda colorida (o centro e o lado do disco)", async () => {
     const { aoTerminar } = montar();
     await ate(DURACAO_FUSAO_MS);
     expect(aoTerminar).toHaveBeenCalledTimes(1);
@@ -139,7 +139,7 @@ describe("FusaoNina (2d: o check vira o logo, que se funde com a Nina)", () => {
   });
 });
 
-describe("afastamento (quanto o logo e a Nina andam para os lados)", () => {
+describe("afastamento (quanto o logo e a Ciranda andam para os lados)", () => {
   it("no desktop anda 56% do disco", () => {
     expect(afastamento({ x: 720, y: 300, tamanho: 152 }, 1440)).toBeCloseTo(152 * 0.56);
   });

@@ -34,7 +34,7 @@ function msg(campos: Partial<MensagemBolha> = {}): MensagemBolha {
 const LEAD: AutorBolha = { nome: "Ricardo Alves", cor: "areia" };
 /* Como a tela passa o lead: o primeiro nome no rótulo e o nome inteiro nas iniciais do avatar. */
 const LEAD_TELA: AutorBolha = { nome: "Ricardo", nomeCompleto: "Ricardo Alves", cor: "azul" };
-const NINA: AutorBolha = { nome: "Nina" };
+const NINA: AutorBolha = { nome: "Ciranda" };
 const MARINA: AutorBolha = { nome: "Marina", papel: "Atendente" };
 const CELULAR: AutorBolha = { nome: "Celular da empresa" };
 
@@ -96,7 +96,7 @@ describe("Bolha: as 4 origens se distinguem", () => {
     expect(a).toHaveAccessibleName("Ricardo, Lead, 14:31: Oi, tudo bem?");
   });
 
-  it("Nina: à direita, balão azul-claro e a bolinha com o símbolo dela", () => {
+  it("Ciranda: à direita, balão azul-claro e a bolinha com o símbolo dela", () => {
     render(<Bolha mensagem={msg({ origem: "nina", status: "enviada" })} autor={NINA} />);
     const a = artigo();
     expect(a).toHaveAttribute("data-lado", "dir");
@@ -105,7 +105,7 @@ describe("Bolha: as 4 origens se distinguem", () => {
     expect(a.querySelector("[data-quem='nina'] [data-estado='acordada']")).not.toBeNull();
     expect(within(a).queryByText(/SDR de IA/)).toBeNull();
     expect(within(a).queryByText("NI")).toBeNull();
-    expect(a).toHaveAccessibleName(/^Nina, SDR de IA, 14:31: /);
+    expect(a).toHaveAccessibleName(/^Ciranda, SDR de IA, 14:31: /);
   });
 
   it("equipe pela tela: navy, com as iniciais do nome na bolinha", () => {
@@ -224,16 +224,16 @@ describe("Bolha: os 6 tipos", () => {
     expect(screen.getByText("0:03")).toBeInTheDocument();
   });
 
-  it("áudio: a transcrição da Nina abre e fecha", () => {
+  it("áudio: a transcrição da Ciranda abre e fecha", () => {
     render(
       <Bolha
         mensagem={msg({ tipo: "audio", texto: null, duracaoS: 42, transcricao: "Quero o orçamento até sexta." })}
         autor={LEAD}
       />,
     );
-    const botao = screen.getByRole("button", { name: "Transcrição da Nina" });
+    const botao = screen.getByRole("button", { name: "Transcrição da Ciranda" });
     // O rótulo tem classe própria (corta com reticências no balão estreito, em vez de quebrar).
-    expect(within(botao).getByText("Transcrição da Nina").className).toMatch(/boTranscRot/);
+    expect(within(botao).getByText("Transcrição da Ciranda").className).toMatch(/boTranscRot/);
     expect(botao).toHaveAttribute("aria-expanded", "false");
     expect(screen.queryByText("Quero o orçamento até sexta.")).toBeNull();
     fireEvent.click(botao);
@@ -245,9 +245,9 @@ describe("Bolha: os 6 tipos", () => {
 
   it("áudio do lead sem transcrição: o aviso só aparece quando a tela diz que falhou", () => {
     const { rerender } = render(<Bolha mensagem={msg({ tipo: "audio", duracaoS: 5 })} autor={LEAD} />);
-    expect(screen.queryByText("A Nina não conseguiu transcrever este áudio")).toBeNull();
+    expect(screen.queryByText("A Ciranda não conseguiu transcrever este áudio")).toBeNull();
     rerender(<Bolha mensagem={msg({ tipo: "audio", duracaoS: 5 })} autor={LEAD} transcricaoFalhou />);
-    expect(screen.getByText("A Nina não conseguiu transcrever este áudio")).toBeInTheDocument();
+    expect(screen.getByText("A Ciranda não conseguiu transcrever este áudio")).toBeInTheDocument();
   });
 
   it("imagem: amplia numa janela, fecha com Esc e devolve o foco", () => {
@@ -576,10 +576,10 @@ describe("Bolha: editada, apagada, reação e citação", () => {
       <Bolha
         mensagem={msg({ tipo: "audio", texto: null, duracaoS: 5, citaId: "m0" })}
         autor={LEAD}
-        citacao={{ de: "Nina", texto: "Me manda o áudio" }}
+        citacao={{ de: "Ciranda", texto: "Me manda o áudio" }}
       />,
     );
-    const caixa = screen.getByText("Nina").parentElement!;
+    const caixa = screen.getByText("Ciranda").parentElement!;
     expect(caixa).toHaveAttribute("data-solta");
   });
 
@@ -611,9 +611,9 @@ describe("Bolha: editada, apagada, reação e citação", () => {
 
 describe("EventoConversa", () => {
   it("a linha central com a hora de São Paulo", () => {
-    render(<EventoConversa texto="A Nina moveu para Qualificado" momento={MOMENTO} />);
+    render(<EventoConversa texto="A Ciranda moveu para Qualificado" momento={MOMENTO} />);
     const nota = screen.getByRole("note");
-    expect(nota).toHaveTextContent("A Nina moveu para Qualificado · 14:31");
+    expect(nota).toHaveTextContent("A Ciranda moveu para Qualificado · 14:31");
   });
 
   it("sem momento, só a frase; o separador de dia tem nome", () => {
@@ -853,7 +853,7 @@ describe("CaixaEscrever: anexos, citação e faixa", () => {
       <CaixaEscrever
         conversaId={novaConversa()}
         aoEnviar={vi.fn()}
-        citando={{ id: "m7", de: "Nina", texto: "Posso te ajudar?" }}
+        citando={{ id: "m7", de: "Ciranda", texto: "Posso te ajudar?" }}
         aoTirarCitacao={aoTirarCitacao}
       />,
     );
@@ -887,7 +887,7 @@ describe("CaixaEscrever: os bloqueios", () => {
       <CaixaEscrever
         conversaId={novaConversa()}
         bloqueio="sem_conexao"
-        faixa={{ tom: "nina", texto: "Com a Nina." }}
+        faixa={{ tom: "nina", texto: "Com a Ciranda." }}
         aoEnviar={aoEnviar}
         aoReconectar={aoReconectar}
       />,
@@ -895,7 +895,7 @@ describe("CaixaEscrever: os bloqueios", () => {
     const texto = "WhatsApp desconectado: nenhuma mensagem sai daqui até reconectar.";
     expect(screen.getByText(texto)).toBeInTheDocument();
     // O bloqueio passa na frente da faixa normal.
-    expect(screen.queryByText("Com a Nina.")).toBeNull();
+    expect(screen.queryByText("Com a Ciranda.")).toBeNull();
     expect(campo()).toBeDisabled();
     expect(campo()).toHaveAttribute("placeholder", "Envio bloqueado");
     expect(campo()).toHaveAccessibleDescription(texto);

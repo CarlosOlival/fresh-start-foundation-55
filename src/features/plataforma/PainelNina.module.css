@@ -1,4 +1,4 @@
-/* "Fale com a Nina" (o `.np` do F): a mesma linguagem do chat do onboarding (E4).
+/* "Fale com a Ciranda" (o `.np` do F): a mesma linguagem do chat do onboarding (E4).
    Curvas do F trocadas pelos tokens: --e-trav → --sb-ease-travessia, --e-out → --via-ease-out,
    --e-snap → --via-ease-snap, --e-via → --via-ease. */
 
@@ -318,7 +318,7 @@
   animation-delay: 180ms;
 }
 
-/* ---------- a pergunta livre (a Nina consultora): a cápsula do chat do onboarding ---------- */
+/* ---------- a pergunta livre (a Ciranda consultora): a cápsula do chat do onboarding ---------- */
 
 .restantes,
 .aviso {

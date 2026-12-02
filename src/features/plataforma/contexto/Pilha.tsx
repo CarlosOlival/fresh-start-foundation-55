@@ -6,7 +6,7 @@ import { cx } from "@/components/subido/cx";
 import { s } from "./pilha-estilos";
 import { GRUPOS, type GrupoId } from "./tipos";
 
-// A pilha da Nina (spec-contexto.md, "Contratos", e .ctx-pilha do Contexto 6): os 3 discos em CSS 3D,
+// A pilha da Ciranda (spec-contexto.md, "Contratos", e .ctx-pilha do Contexto 6): os 3 discos em CSS 3D,
 // de cima para baixo "Sobre a oferta" (com o recorte e a peça azul), "Como conversar" e "Perguntas
 // livres". Quem decide a fase é a tela (voo.ts na entrada); aqui só se desenha cada fase e a passagem
 // de uma para a outra.
@@ -154,7 +154,7 @@ export function Pilha({
           id="ctx-peca-btn"
           data-acao="peca"
           className={s.pecaAlvo}
-          aria-label="Ensinar algo novo à Nina"
+          aria-label="Ensinar algo novo à Ciranda"
           aria-expanded={pecaAberta === undefined ? undefined : pecaAberta}
           tabIndex={foraDoTab ? -1 : undefined}
           onClick={aoClicarPeca}

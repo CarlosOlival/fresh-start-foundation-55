@@ -464,7 +464,7 @@ function linhaAgente(o: Record<string, unknown> = {}): Record<string, unknown> {
     uso: "ligar",
     objetivo: "vendas",
     atende: false,
-    saudacao: "Oi, {nome}! Aqui é a Nina, da Ótica Sol, sobre o seu orçamento.",
+    saudacao: "Oi, {nome}! Aqui é a Ciranda, da Ótica Sol, sobre o seu orçamento.",
     idExterno: "agent_vendas",
     erroSincronia: null,
     sincronizadoEm: "2026-11-17T00:00:00.000Z",
@@ -1293,7 +1293,7 @@ describe("ligarParaLead", () => {
       corpo["conversation_initiation_client_data"] as { dynamic_variables: Record<string, string> }
     ).dynamic_variables;
     expect(vars["nina_saudacao"]).toBe(
-      "Oi, Ana! Aqui é a Nina, te ligando pelo WhatsApp. Tudo bem?",
+      "Oi, Ana! Aqui é a Ciranda, te ligando pelo WhatsApp. Tudo bem?",
     );
     expect(vars["nina_lead"]).toBe(`Nome: Ana Lima\n\n${LEAD_SAIDA}`);
     expect(vars["nina_ligacao"]).toBe("lig-1");
@@ -1545,7 +1545,7 @@ describe("ligar com um agente escolhido", () => {
     const { corpo, vars } = varsDe(chamadas);
     expect(corpo).toMatchObject({ agent_id: "agent_vendas", agent_phone_number_id: "phnum_1" });
     expect(vars["nina_saudacao"]).toBe(
-      "Oi, Ana! Aqui é a Nina, da Ótica Sol, sobre o seu orçamento.",
+      "Oi, Ana! Aqui é a Ciranda, da Ótica Sol, sobre o seu orçamento.",
     );
     expect(vars["nina_lead"]).toBe(
       `Nome: Ana Lima\n\n${LEAD_SAIDA}\n\n${linhaDoObjetivo("Retomar o orçamento de ontem")}`,
@@ -1560,7 +1560,7 @@ describe("ligar com um agente escolhido", () => {
         uso: "receber",
         atende: true,
         idExterno: "agent_1",
-        saudacao: "Oi, {nome}! Aqui é a Nina. Como posso te ajudar?",
+        saudacao: "Oi, {nome}! Aqui é a Ciranda. Como posso te ajudar?",
       }),
     ];
     const { fetch, chamadas } = rede({
@@ -1574,7 +1574,7 @@ describe("ligar com um agente escolhido", () => {
     );
     const { vars } = varsDe(chamadas);
     expect(vars["nina_saudacao"]).toBe(
-      "Oi, Ana! Aqui é a Nina, te ligando pelo WhatsApp. Tudo bem?",
+      "Oi, Ana! Aqui é a Ciranda, te ligando pelo WhatsApp. Tudo bem?",
     );
     // sem objetivo: nulo na reserva, e o bloco do lead é o de sempre
     expect(vars["nina_lead"]).toBe(`Nome: Ana Lima\n\n${LEAD_SAIDA}`);
@@ -1616,7 +1616,7 @@ describe("ligar com um agente escolhido", () => {
 describe("agentesParaLigar", () => {
   it("os Ativos primeiro, depois por nome; o que não está pronto vem com o motivo", async () => {
     falso.linhasAgente = [
-      linhaAgente({ id: "a1", nome: "Nina", uso: "receber", atende: true }),
+      linhaAgente({ id: "a1", nome: "Ciranda", uso: "receber", atende: true }),
       linhaAgente({ id: "a2", nome: "Vendas", idExterno: null }),
       linhaAgente({ id: "a3", nome: "Cobrança", erroSincronia: "falhou" }),
       linhaAgente({ id: "a4", nome: "Agenda" }),
@@ -1654,7 +1654,7 @@ describe("agentesParaLigar", () => {
         },
         {
           id: "a1",
-          nome: "Nina",
+          nome: "Ciranda",
           uso: "receber",
           objetivo: "vendas",
           atende: true,

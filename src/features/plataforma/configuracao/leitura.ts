@@ -76,7 +76,7 @@ export interface LeituraC {
    */
   conhecida: boolean;
   chave: ChaveIA | null;
-  /** Sem chave de resposta = "removida" (a Nina está sem cérebro). */
+  /** Sem chave de resposta = "removida" (a Ciranda está sem cérebro). */
   situacao: StatusChave;
   motor: Motor | null;
   modelo: ModeloIA | undefined;
@@ -135,7 +135,7 @@ export interface LeituraE {
   cerebroTranscreve: boolean;
   /**
    * A escuta e a voz guardam a mesma chave da ElevenLabs (P5 da spec da escuta com a ElevenLabs): o
-   * cartão diz "Mesma chave da Voz da Nina".
+   * cartão diz "Mesma chave da Voz da Ciranda".
    */
   mesmaChaveDaVoz: boolean;
   ok: boolean;
@@ -190,12 +190,12 @@ export function lerEscuta(estado: Pick<EstadoExemplo, "chaves">, admin: boolean)
 
 /** O aviso do cérebro sem escuta (decisão 1 das lacunas da mensageria): o mesmo no cartão e no onboarding. */
 export const AVISO_ANTHROPIC_SEM_ESCUTA =
-  "Com a Anthropic, a Nina não entende áudio. Adicione uma chave de Escuta (OpenAI, Groq ou ElevenLabs) ou a da voz (ElevenLabs).";
+  "Com a Anthropic, a Ciranda não entende áudio. Adicione uma chave de Escuta (OpenAI, Groq ou ElevenLabs) ou a da voz (ElevenLabs).";
 
 /**
- * O cérebro avisa que a Nina não entende áudio: provedor Anthropic (que não transcreve) e nenhuma
+ * O cérebro avisa que a Ciranda não entende áudio: provedor Anthropic (que não transcreve) e nenhuma
  * escuta que o servidor use, nem a chave só de áudio (a inválida não conta), nem a do cérebro, nem a
- * da voz. Sem chave de IA (removida), o cartão já diz que a Nina não responde: o aviso do áudio não
+ * da voz. Sem chave de IA (removida), o cartão já diz que a Ciranda não responde: o aviso do áudio não
  * aparece.
  */
 export function avisaSemEscuta(
@@ -214,7 +214,7 @@ export interface LeituraV {
   conhecida: boolean;
   /** A chave da voz (finalidade "voz", sempre da ElevenLabs; o modelo de fala é fixo no código). */
   chave: ChaveIA | null;
-  /** Quando a Nina responde em áudio (configuracao.voz_resposta; fora da lista, o padrão). */
+  /** Quando a Ciranda responde em áudio (configuracao.voz_resposta; fora da lista, o padrão). */
   modo: ModoVoz;
   /** A voz escolhida (configuracao.voz_id e voz_nome), ou nula. */
   voz: VozEscolhida | null;
@@ -222,13 +222,13 @@ export interface LeituraV {
   aviso: AvisoVoz | null;
   /** A voz e a escuta guardam a mesma chave da ElevenLabs (P5): o cartão diz "Mesma chave da Escuta de áudio". */
   mesmaChaveDaEscuta: boolean;
-  /** A chave ativa, a voz escolhida e sem erro da voz: a Nina fala. */
+  /** A chave ativa, a voz escolhida e sem erro da voz: a Ciranda fala. */
   ok: boolean;
 }
 
 /**
- * A voz da Nina (ElevenLabs): a chave, o modo e a voz escolhida (que fica em `configuracao`, e
- * sobrevive à troca e à remoção da chave, P1). A falha da fala não para a Nina (a resposta sai em
+ * A voz da Ciranda (ElevenLabs): a chave, o modo e a voz escolhida (que fica em `configuracao`, e
+ * sobrevive à troca e à remoção da chave, P1). A falha da fala não para a Ciranda (a resposta sai em
  * texto): na Saúde, o nó da voz nunca fica em erro (P13).
  */
 export function lerVoz(
@@ -270,12 +270,12 @@ export const LIMITE_MOTOR_MS = MOTOR_ATRASADO_APOS_MS;
 
 export interface LeituraMotor {
   /**
-   * `atrasado`: há trabalho da Nina (fora os eventos do webhook) esperando há mais de 3 min.
+   * `atrasado`: há trabalho da Ciranda (fora os eventos do webhook) esperando há mais de 3 min.
    * `aguardando`: o motor nunca rodou (`worker_visto_em` nulo) e não há nada para fazer: uma cópia
    * nova antes da 1ª mensagem; não é aviso. `desconhecido`: o modo exemplo, que não tem motor.
    * `sem_leitura`: no banco, sem uma leitura válida do motor (carregando, em erro ou velha): a tela
    * não afirma nada, nem que está em dia. `onboarding`: o onboarding da empresa não foi concluído
-   * (`onboarding_concluido_em` nulo); o pegar_rodadas devolve vazio e a Nina não atende (decisão 2
+   * (`onboarding_concluido_em` nulo); o pegar_rodadas devolve vazio e a Ciranda não atende (decisão 2
    * de ligar as telas ao banco).
    */
   estado: "ok" | "atrasado" | "aguardando" | "desconhecido" | "sem_leitura" | "onboarding";
@@ -287,7 +287,7 @@ export interface LeituraMotor {
 
 /**
  * As pendências do motor (motor_pendencias, já validadas pela camada: undefined = sem leitura que
- * valha) contra o relógio. Com `onboardingAberto` (a data de conclusão nula), a Nina não atende de
+ * valha) contra o relógio. Com `onboardingAberto` (a data de conclusão nula), a Ciranda não atende de
  * qualquer jeito. `vistoEm` é o último sinal do motor (`configuracao.worker_visto_em`): nulo = nunca
  * rodou; undefined = não se sabe (aí não diz "aguardando").
  */
@@ -314,13 +314,13 @@ export function lerMotor(
   return { estado: "ok", minutos: 0 };
 }
 
-/** A Nina recebe, mas não responde a tempo: o trabalho atrasou, ou o onboarding está aberto. */
+/** A Ciranda recebe, mas não responde a tempo: o trabalho atrasou, ou o onboarding está aberto. */
 export function motorParado(m: LeituraMotor): boolean {
   return m.estado === "atrasado" || m.estado === "onboarding";
 }
 
 /**
- * Só o atraso do motor, com o WhatsApp e o cérebro funcionando: a Nina está atrasada, e não parada
+ * Só o atraso do motor, com o WhatsApp e o cérebro funcionando: a Ciranda está atrasada, e não parada
  * (decisão do Davi em 03/11/2026). Ela segue respondendo, com demora; o aviso diz há quanto tempo.
  */
 export function soAtrasada(w: LeituraW, cer: LeituraC, m: LeituraMotor | undefined): boolean {

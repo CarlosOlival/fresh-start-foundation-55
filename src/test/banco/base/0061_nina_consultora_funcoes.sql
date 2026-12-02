@@ -1,4 +1,4 @@
--- nina_consultora_funcoes (envio 3 de 3 da Nina consultora, 27/11/2026; docs/spec-consultora.md,
+-- nina_consultora_funcoes (envio 3 de 3 da Ciranda consultora, 27/11/2026; docs/spec-consultora.md,
 -- seções 6 e 9). O teto diário das perguntas livres à consultora, reservado antes de chamar o
 -- provedor e à prova de chamadas ao mesmo tempo, o registro do custo real no tipo 'consultora' e o
 -- Dashboard com esse tipo numa linha própria:
@@ -329,7 +329,7 @@ begin
              'transcricao', coalesce((select sum(ch.custo_usd) from ch where ch.tipo = 'transcricao'), 0),
              'onboarding', coalesce((select sum(ch.custo_usd) from ch where ch.tipo = 'onboarding'), 0),
              'fala', coalesce((select sum(ch.custo_usd) from ch where ch.tipo::text = 'fala'), 0),
-             -- novo (consultora): o painel "Fale com a Nina" em linha própria; fora do porConversaUsd
+             -- novo (consultora): o painel "Fale com a Ciranda" em linha própria; fora do porConversaUsd
              -- e do foraDaCoorteUsd, que usam só a resposta
              'consultora', coalesce((select sum(ch.custo_usd) from ch where ch.tipo::text = 'consultora'), 0)),
            'semPreco', (select count(*) from ch where ch.custo_origem = 'sem_preco'),

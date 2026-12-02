@@ -43,7 +43,7 @@ export type Evento =
   /**
    * A resposta do lead ao pedido de permissão para ligar (Meta: interactive.call_permission_reply;
    * spec, seção 3). pedidoId = o wamid do pedido (context.id). Vira a mensagem
-   * do chat do tipo "permissao_ligacao" (ligacao_permissao_responder_destino), mas não arma a Nina
+   * do chat do tipo "permissao_ligacao" (ligacao_permissao_responder_destino), mas não arma a Ciranda
    * nem mexe na janela de 24 h (não está confirmado que a Meta a abre). Casa só pelo pedidoId,
    * nunca pelo número de quem respondeu (v11 do 3º envio). respostaId = o wamid da própria resposta
    * (o id da mensagem): cada resposta é uma mensagem do chat, a mesma repetida não muda nada, e o
@@ -224,7 +224,7 @@ export interface AdaptadorGateway {
     c: ConexaoServidor,
     opcoes?: { fimEm?: number },
   ): Promise<{ id_externo?: string; id_gateway?: string }>;
-  /** Melhor esforço: nunca lança erro. Usado pela Nina antes de responder. */
+  /** Melhor esforço: nunca lança erro. Usado pela Ciranda antes de responder. */
   marcarLidaEDigitando(p: RefLida, c: ConexaoServidor): Promise<void>;
   /**
    * Só o "lido" (o lead vê o azul), sem "digitando": é o que a tela pede quando uma pessoa abre

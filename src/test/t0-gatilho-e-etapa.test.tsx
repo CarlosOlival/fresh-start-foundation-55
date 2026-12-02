@@ -13,7 +13,7 @@ import { ESTADO_INICIAL, gravarEstadoOnboarding, limparEstadoOnboarding } from "
 import { AREAS, AreaVazia, LayoutExemplo as Layout } from "@/features/plataforma/Layout";
 import { CHAVE_TOUR_VISTO } from "@/features/plataforma/tour";
 
-// O botão da Nina no celular (decisão A44, 02/11) e a área inert com a etapa do Kanban aberta como chat
+// O botão da Ciranda no celular (decisão A44, 02/11) e a área inert com a etapa do Kanban aberta como chat
 // no celular (o dock e o botão ficam por cima dela, como no protótipo Kanban 2).
 
 const { getUser, signOut } = vi.hoisted(() => ({ getUser: vi.fn(), signOut: vi.fn() }));
@@ -132,7 +132,7 @@ afterEach(() => {
   if (document.scrollingElement) posicionar(document.scrollingElement, 0);
 });
 
-describe("botão da Nina no celular (A44)", () => {
+describe("botão da Ciranda no celular (A44)", () => {
   it("some enquanto a lista desce e volta quando ela sobe ou chega ao topo", async () => {
     largura(true);
     montar();
@@ -252,7 +252,7 @@ describe("botão da Nina no celular (A44)", () => {
 describe("etapa do Kanban aberta como chat no celular", () => {
   const foraDoAlcance = (el: Element) => el.closest('[inert], [aria-hidden="true"]');
 
-  it("só a área fica inert e aria-hidden; o menu (o dock) e o botão da Nina continuam valendo", async () => {
+  it("só a área fica inert e aria-hidden; o menu (o dock) e o botão da Ciranda continuam valendo", async () => {
     largura(true);
     montar();
     const main = await screen.findByRole("main");

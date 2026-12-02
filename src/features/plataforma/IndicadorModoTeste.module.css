@@ -1,5 +1,5 @@
 /* O indicador do modo teste (spec, seção 5): pequeno e sempre no mesmo lugar,
-   perto do nome da Nina, no menu (computador) e no topo (celular). Discreto, mas sem sumir: a pílula
+   perto do nome da Ciranda, no menu (computador) e no topo (celular). Discreto, mas sem sumir: a pílula
    em navy-10 com o tubo de ensaio e o texto. Atenção na VIA é navy: quem informa é o texto e o ícone. */
 .indicador {
   display: inline-flex;
@@ -45,7 +45,7 @@ a.indicador:focus-visible {
   text-overflow: ellipsis;
 }
 
-/* O lugar no menu do computador: uma linha própria, logo abaixo do nome da Nina. */
+/* O lugar no menu do computador: uma linha própria, logo abaixo do nome da Ciranda. */
 .noMenu {
   display: flex;
   padding: 0 0 0 12px;

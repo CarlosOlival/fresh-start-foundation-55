@@ -8,7 +8,7 @@ import estilos from "./Graficos.module.css";
 
 const s = estilos as Classes<"dvaBarras" | "dvaDivisao" | "dvaDivisaoBarra" | "dvaDivisaoLegenda" | "dvaBarrasDia" | "dvaBarrasDiaEixo">;
 
-// Os gráficos dos capítulos (vindos da versão A): a barra dividida (Nina × equipe) e as barras por dia
+// Os gráficos dos capítulos (vindos da versão A): a barra dividida (Ciranda × equipe) e as barras por dia
 // (as entradas da etapa). Barras com cantos arredondados e uma cor de acento; todo gráfico tem
 // `role="img"` com os números no rótulo (spec 12). Nenhum número novo: os rótulos só escolhem pontos da
 // série (o primeiro, o último, o maior), e as alturas são só a proporção do desenho.
@@ -31,7 +31,7 @@ function descrever(rotulo: string, pontos: readonly PontoDia[], formatar: (n: nu
   return `${rotulo}, de ${diaCurto(primeiro.dia)} a ${diaCurto(ultimo.dia)}: o maior dia teve ${formatar(m.valor)} (${diaCurto(m.dia)}); o último, ${formatar(ultimo.valor)}.`;
 }
 
-/* ---------- barra dividida (Nina × equipe) ---------- */
+/* ---------- barra dividida (Ciranda × equipe) ---------- */
 
 export interface ParteDivisao {
   chave: string;

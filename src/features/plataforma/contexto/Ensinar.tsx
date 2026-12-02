@@ -12,7 +12,7 @@ import { useContexto } from "./loja";
 import { TEXTO_TETO_ITENS, versaoAtual } from "./regras";
 import { CAMPOS, GRUPOS, infoCampo, type Alvo, type ChaveCampo, type ErroContexto } from "./tipos";
 
-// O balão "Ensinar algo novo" do Contexto 6 (.ctx-ens): o admin conta algo solto, a Nina descobre o
+// O balão "Ensinar algo novo" do Contexto 6 (.ctx-ens): o admin conta algo solto, a Ciranda descobre o
 // campo pelas palavras (regras.rotear) e põe o texto no rascunho dele. A tela que monta posiciona o
 // balão (sobre a peça, no mapa) pelo className e pelo style; aqui fica só o miolo e a ponta.
 //
@@ -339,7 +339,7 @@ function Balao({ aoFechar, aoDescobrir, aoAbrirAlvo, className, style, ponta = t
           {vendo !== null ? (
             <>
               <p className={s.apoio}>
-                Você está vendo a versão {vendo}, só leitura. A Nina continua atendendo com a versão {atual}. Para ensinar algo
+                Você está vendo a versão {vendo}, só leitura. A Ciranda continua atendendo com a versão {atual}. Para ensinar algo
                 novo, volte para a atual.
               </p>
               <div className={s.acoes}>
@@ -445,7 +445,7 @@ function Balao({ aoFechar, aoDescobrir, aoAbrirAlvo, className, style, ponta = t
           <>
             <div className={s.caixa}>
               <label htmlFor="ens-in" className={s.sr}>
-                O que a Nina precisa saber
+                O que a Ciranda precisa saber
               </label>
               <textarea
                 id="ens-in"
@@ -456,7 +456,7 @@ function Balao({ aoFechar, aoDescobrir, aoAbrirAlvo, className, style, ponta = t
                 onKeyDown={teclaCaixa}
                 placeholder="Ex.: Abrimos aos sábados"
               />
-              <button type="button" className={s.enviar} aria-label="Mandar para a Nina" disabled={!texto.trim()} onClick={enviar}>
+              <button type="button" className={s.enviar} aria-label="Mandar para a Ciranda" disabled={!texto.trim()} onClick={enviar}>
                 <ArrowUp size={20} aria-hidden="true" />
               </button>
             </div>

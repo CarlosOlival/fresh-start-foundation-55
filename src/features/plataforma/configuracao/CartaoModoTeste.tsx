@@ -31,13 +31,13 @@ const t = estilosTeste as Classes<
 export const CONFIRMAR_LIGAR_VAZIO = {
   titulo: "Ligar o modo teste com a lista vazia?",
   texto:
-    "A Nina não vai responder ninguém até você incluir um número (funciona como uma pausa). A equipe continua enviando normalmente.",
-  acao: "Ligar e pausar a Nina",
+    "A Ciranda não vai responder ninguém até você incluir um número (funciona como uma pausa). A equipe continua enviando normalmente.",
+  acao: "Ligar e pausar a Ciranda",
 } as const;
 export const CONFIRMAR_DESLIGAR = {
   titulo: "Desligar o modo teste?",
   texto:
-    "A Nina volta a atender todo mundo. O que chegou durante o teste fica sem resposta: ela responde a próxima mensagem de cada pessoa.",
+    "A Ciranda volta a atender todo mundo. O que chegou durante o teste fica sem resposta: ela responde a próxima mensagem de cada pessoa.",
   acao: "Desligar o modo teste",
 } as const;
 
@@ -58,7 +58,7 @@ interface Props {
 /**
  * O cartão "Modo teste" da Configuração (spec, seção 5), acima do ritmo: o
  * interruptor (nasce desligado), a lista (até 50) e o campo de incluir, com a prévia do número. Com
- * o modo ligado, a Nina só responde quem está na lista; a lista vazia funciona como pausa. O
+ * o modo ligado, a Ciranda só responde quem está na lista; a lista vazia funciona como pausa. O
  * atendente só vê (a Configuração é do admin). No banco, cada ação é uma função do modo teste, com a
  * troca de estado na mesma transação; no exemplo, a memória.
  */
@@ -95,7 +95,7 @@ export function CartaoModoTeste({ admin, oculto, aoAvisar }: Props) {
     setOcupado(null);
     resultado(
       r,
-      valor ? "Modo teste ligado." : "Modo teste desligado. A Nina volta a atender todo mundo.",
+      valor ? "Modo teste ligado." : "Modo teste desligado. A Ciranda volta a atender todo mundo.",
     );
   };
 
@@ -154,14 +154,14 @@ export function CartaoModoTeste({ admin, oculto, aoAvisar }: Props) {
             Modo teste
           </p>
           <h2 id="cfg-h-teste" tabIndex={-1} className={c.cfBlkH}>
-            A Nina só responde a sua lista
+            A Ciranda só responde a sua lista
           </h2>
         </div>
         {estado &&
           (ligado ? (
             <LinhaEstado tom="atencao" icone={IC.triangulo}>
               {numeros.length === 0
-                ? "Ligado · Nina pausada"
+                ? "Ligado · Ciranda pausada"
                 : `Ligado · ${quantosNumeros(numeros.length)}`}
             </LinhaEstado>
           ) : (
@@ -171,9 +171,9 @@ export function CartaoModoTeste({ admin, oculto, aoAvisar }: Props) {
           ))}
       </header>
       <p className={c.cfApoio}>
-        Para testar a Nina com segurança: com o modo ligado, ela só responde os números desta lista.
+        Para testar a Ciranda com segurança: com o modo ligado, ela só responde os números desta lista.
         A equipe continua enviando para qualquer contato, e o que chegar de outras pessoas fica no
-        Chat, sem resposta da Nina.
+        Chat, sem resposta da Ciranda.
       </p>
 
       {!estado ? (
@@ -221,9 +221,9 @@ export function CartaoModoTeste({ admin, oculto, aoAvisar }: Props) {
             <p className={c.cfAjuda} id="cfg-ajuda-teste">
               {ligado
                 ? numeros.length === 0
-                  ? "A lista está vazia: a Nina não responde ninguém agora (funciona como pausa)."
-                  : `A Nina só responde ${quantosNumeros(numeros.length)} da lista.`
-                : "A Nina atende todo mundo. Inclua os números de teste antes de ligar, se quiser."}
+                  ? "A lista está vazia: a Ciranda não responde ninguém agora (funciona como pausa)."
+                  : `A Ciranda só responde ${quantosNumeros(numeros.length)} da lista.`
+                : "A Ciranda atende todo mundo. Inclua os números de teste antes de ligar, se quiser."}
             </p>
           </div>
 

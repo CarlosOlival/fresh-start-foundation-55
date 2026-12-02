@@ -361,7 +361,7 @@ const CAMPOS_DE_ESTADO = new Set([
  * - proprio_pos_expurgo: a URL desta conexão, desligada, com outro token, e o token guardado ainda
  *   pendente (nasceu depois de o Desconectar apagar os segredos, e nenhum SET deu certo com ele
  *   ainda; posse.geradosPendentes): a configuração própria, reconhecida pelo id e pelo ref;
- * - alheio: outro endereço, ligado ou não (outra cópia da Nina, outro sistema);
+ * - alheio: outro endereço, ligado ou não (outra cópia da Ciranda, outro sistema);
  * - sem_prova: o endereço desta conexão com outro token (ou sem) fora do caso acima, ou uma
  *   resposta em outro formato. Nada se sobrescreve; `ligado` false = desligado com certeza.
  */

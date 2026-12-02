@@ -1,5 +1,5 @@
-// A lógica da Nina consultora (spec, seção 6): a pergunta livre do painel "Fale
-// com a Nina", respondida com a chave do cérebro do cliente e o modelo mais barato do provedor, com
+// A lógica da Ciranda consultora (spec, seção 6): a pergunta livre do painel "Fale
+// com a Ciranda", respondida com a chave do cérebro do cliente e o modelo mais barato do provedor, com
 // ferramentas só de leitura no login da pessoa. A ordem:
 //   1. o login e o membro ativo (admin ou atendente); sem membro, sem_acesso;
 //   2. a chave de resposta; sem chave utilizável, devolve sem reservar nada;

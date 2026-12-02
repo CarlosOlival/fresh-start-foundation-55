@@ -1,5 +1,5 @@
 /* =============================================================================
-   O funil da versão final (o da B, com a faixa da mudança 5: a Nina no centro, 3 chips de cada lado).
+   O funil da versão final (o da B, com a faixa da mudança 5: a Ciranda no centro, 3 chips de cada lado).
 
    Palco (dvbFp*): cada camada fica em posição absoluta sobre as linhas fixas do cartão ABERTO e é
    levada aos outros estados só com transform, opacity e clip-path, a partir das variáveis que o motor
@@ -9,7 +9,7 @@
      --a-sai     o conteúdo aberto saindo (fase 3)    --a-ind  a fileira subindo junto com o cartão (2º tempo)
      --a-chip    os fundos dos chips e as setas
    (na fase 3 a barra deita na mesma janela do --a-ind: ela encolhe para o alto, e o pé do cartão fica
-   12 px abaixo do pé dela; --a-lado leva cada coluna até o chip dela na faixa com a Nina no centro)
+   12 px abaixo do pé dela; --a-lado leva cada coluna até o chip dela na faixa com a Ciranda no centro)
    e a geometria medida no redimensionamento (--g-*). Até a fase 3 as colunas não andam na horizontal: a faixa do
 índice usa o mesmo x de cada coluna (o chip nasce onde a coluna estava).
 
@@ -29,7 +29,7 @@
 }
 
 /* x da coluna e largura do lugar dela. Da final: `--chip` é a borda esquerda do chip da coluna na
-   faixa com a Nina no centro (16 px + i chips e vãos; depois da Nina, + o lugar dela no lugar de um
+   faixa com a Ciranda no centro (16 px + i chips e vãos; depois da Ciranda, + o lugar dela no lugar de um
    vão), e `--dxf` é quanto a coluna anda na horizontal até ele (o texto fica 12 px dentro do chip).
    O que vai para a faixa anda `--dxf × --a-lado` só por transform. */
 .dvbFpNome,
@@ -75,14 +75,14 @@
 }
 
 /* O fundo do "Para onde foram os que saíram" tem a largura dos outros chips: a faixa fica simétrica
-   em volta da Nina (o último chip termina a 16 px da borda direita). */
+   em volta da Ciranda (o último chip termina a 16 px da borda direita). */
 .dvbFpChipFundo[data-sairam] {
   width: var(--g-cw);
 }
 
-/* ---------- a Nina no centro da faixa (mudança 5 da final) ----------
+/* ---------- a Ciranda no centro da faixa (mudança 5 da final) ----------
    O desenho dela entra com a formação da faixa, já com a cor dela (ajuste 1 do Davi: nada de disco
-   translúcido, que sobre o branco vira cinza, a cara da Nina parada): a opacidade fica cheia nos
+   translúcido, que sobre o branco vira cinza, a cara da Ciranda parada): a opacidade fica cheia nos
    primeiros 8% do --a-nina, quando ela ainda é um ponto de ~14 px, e o resto da entrada é só a escala,
    de 0,35 a 1. Sobe junto com a fileira (o mesmo --a-ind dos nomes: 66 px abaixo do lugar final quando
    a fileira ainda está na linha do funil aberto). Na troca, a faixa real (com o botão de verdade)
@@ -395,7 +395,7 @@
 }
 
 /* O Ganho é a venda: o verde de sucesso, em todo lugar da página (o funil, o índice, os capítulos e o
-   Kanban de agora). O azul é a Nina e quem avançou; o navy, a equipe. */
+   Kanban de agora). O azul é a Ciranda e quem avançou; o navy, a equipe. */
 .dvbFpBarra[data-ganho] {
   background: var(--sb-sucesso);
 }
@@ -468,7 +468,7 @@
 
 /* Na faixa, a ponte vira a seta pequena no vão entre os chips (o vão do chip da coluna até o próximo),
    e anda junto com os chips: ela nasce no pé da ponte (22 px acima da base das barras) quando a ponte
-   começa a sumir e sobe com a fileira. Entre Qualificado e Em negociação fica a Nina: ali não há seta. */
+   começa a sumir e sobe com a fileira. Entre Qualificado e Em negociação fica a Ciranda: ali não há seta. */
 .dvbFpSeta {
   --x: calc(var(--g-px) + var(--i, 0) * var(--g-sw));
   --chip: calc(16px + var(--i, 0) * (var(--g-cw) + var(--g-vao)) + var(--depois, 0) * (var(--g-nz) - var(--g-vao)));
@@ -808,7 +808,7 @@
 }
 
 /* =============================================================================
-   Peças comuns: a queda aberta, as métricas, o "Pergunte à Nina".
+   Peças comuns: a queda aberta, as métricas, o "Pergunte à Ciranda".
    ============================================================================= */
 
 .dvbQuedaLinha {

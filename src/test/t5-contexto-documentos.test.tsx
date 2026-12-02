@@ -199,7 +199,7 @@ describe("documentos do Contexto (modo banco)", () => {
     expect(
       within(gaveta).getByText("Tabela de preços dos planos A e B, com valores e condições."),
     ).toBeInTheDocument();
-    expect(within(gaveta).queryByRole("button", { name: "Ver o que a Nina leu" })).toBeNull();
+    expect(within(gaveta).queryByRole("button", { name: "Ver o que a Ciranda leu" })).toBeNull();
     expect(within(gaveta).getByText("1 de 10")).toBeInTheDocument();
   });
 
@@ -214,7 +214,7 @@ describe("documentos do Contexto (modo banco)", () => {
         target: { files: [new File(["# Horário\n\n8h às 18h."], "horario.md", { type: "" })] },
       });
     });
-    await within(gaveta).findByText("A Nina já consulta horario.md (versão 7).");
+    await within(gaveta).findByText("A Ciranda já consulta horario.md (versão 7).");
     expect(garantirBucketContexto).toHaveBeenCalledTimes(1);
     expect(f.uploads).toHaveLength(1);
     const up = f.uploads[0]!;
@@ -223,7 +223,7 @@ describe("documentos do Contexto (modo banco)", () => {
     // o tipo vai no próprio Blob: com um Blob, o storage-js ignora o contentType (1ª revisão do conselho)
     expect(up.arquivo).toBeInstanceOf(Blob);
     expect((up.arquivo as Blob).type).toBe("text/markdown");
-    // o registro é do servidor, que chama o modelo da Nina; a tela não grava contexto_documentos
+    // o registro é do servidor, que chama o modelo da Ciranda; a tela não grava contexto_documentos
     expect(descreverDocumentoContexto).toHaveBeenCalledWith({
       data: { documentoId: up.caminho, nome: "horario.md" },
     });
@@ -245,7 +245,7 @@ describe("documentos do Contexto (modo banco)", () => {
         target: { files: [new File(["Horário: 8h."], "horario.txt", { type: "text/plain" })] },
       });
     });
-    await within(gaveta).findByText("A Nina já consulta horario.txt (versão 7).");
+    await within(gaveta).findByText("A Ciranda já consulta horario.txt (versão 7).");
     const chamadas = vi.mocked(descreverDocumentoContexto).mock.calls;
     expect(chamadas).toHaveLength(2);
     expect(chamadas[0]![0]).toEqual(chamadas[1]![0]);
@@ -285,7 +285,7 @@ describe("documentos do Contexto (modo banco)", () => {
         target: { files: [new File(["%PDF"], "manual.pdf")] },
       });
     });
-    await within(gaveta).findByText(/manual\.pdf passa do tamanho que a IA da Nina aceita/);
+    await within(gaveta).findByText(/manual\.pdf passa do tamanho que a IA da Ciranda aceita/);
     expect(f.uploads).toHaveLength(1);
     expect(f.rpcs.some((r) => r.nome === "contexto_salvar")).toBe(false);
   });
@@ -513,7 +513,7 @@ describe("documentos do Contexto (modo banco)", () => {
         target: { files: [new File(["%PDF"], "catalogo.pdf", { type: "application/pdf" })] },
       });
     });
-    await within(gaveta).findByText("A Nina já consulta catalogo.pdf (versão 7).");
+    await within(gaveta).findByText("A Ciranda já consulta catalogo.pdf (versão 7).");
     expect(vi.mocked(descreverDocumentoContexto).mock.calls[0]![0]).toMatchObject({
       data: { nome: "catalogo.pdf", miniatura: "data:image/jpeg;base64,/9j/AAAA" },
     });

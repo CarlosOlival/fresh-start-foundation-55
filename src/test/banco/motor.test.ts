@@ -143,7 +143,7 @@ async function novaConversa(t: Banco, modo: "nina" | "humano" = "nina"): Promise
   return id as string;
 }
 
-/** Conversa da Nina armada para `quando` (expressão SQL), com o lead falando há 1 min. */
+/** Conversa da Ciranda armada para `quando` (expressão SQL), com o lead falando há 1 min. */
 async function conversaArmada(t: Banco, quando: string): Promise<string> {
   const id = await novaConversa(t);
   await t.sql(
@@ -589,7 +589,7 @@ describe.skipIf(!arqM1)("banco: motor acordado", { timeout: TEMPO_TESTE }, () =>
     t.igual(await pendencias(t), NADA, "modo humano");
     t.igual(await pegarRodadas(t), [], "pegar_rodadas também não pega");
     await t.sql("update public.conversas set modo = 'nina' where id = $1", [conv]);
-    t.igual(await pendencias(t), desdeCx, "de volta à Nina");
+    t.igual(await pendencias(t), desdeCx, "de volta à Ciranda");
     t.igual((await pegarRodadas(t)).length, 1, "sem trava, pegar_rodadas pega");
   });
 

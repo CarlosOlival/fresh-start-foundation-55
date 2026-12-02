@@ -27,7 +27,7 @@ import {
 // nasce com os padrões; o editor numa gaveta; e o aviso "Há uma atualização para os agentes" quando a
 // versão aplicada de algum é menor que a do código, ou quando algum está atrás do Contexto (L14). Só
 // contam os agentes que já existem na ElevenLabs (com id_externo).
-// O cartão tem o símbolo da Nina: acordado e falando em quem atende, em repouso nos outros. Trocar
+// O cartão tem o símbolo da Ciranda: acordado e falando em quem atende, em repouso nos outros. Trocar
 // quem atende acorda um e põe o outro para descansar (a transição do próprio NinaSimbolo), e o selo
 // "Atende as ligações" chega ao cartão novo com uma mola curta.
 // O uso (spec, A1): cada cartão tem o selo "Receptiva" ou "Ativa"; só o
@@ -42,12 +42,12 @@ type Editando = { tipo: "novo" } | { tipo: "agente"; id: string } | null;
 interface Props {
   leitura: Leitura<AgentesLigacao>;
   acoes: AcoesLigacoes;
-  /** A voz escolhida da Nina (na Configuração): a voz de um agente novo. */
+  /** A voz escolhida da Ciranda (na Configuração): a voz de um agente novo. */
   vozPadrao: { id: string; nome: string } | null;
   /** As vozes da conta da ElevenLabs (a Configuração lista). */
   listarVozes: () => Promise<ResultadoListaVozes>;
   avisar: (texto: string, tom?: TomAvisoCurto) => void;
-  /** As ligações estão ativas (o vazio não promete o "Nina" da ativação). */
+  /** As ligações estão ativas (o vazio não promete o "Ciranda" da ativação). */
   ativas?: boolean | undefined;
   /** O agente da primeira versão está sendo trazido para a lista (L43). */
   preparando?: boolean | undefined;
@@ -55,15 +55,15 @@ interface Props {
 
 /** O vazio da aba, com as ligações ativas ou não (L43). */
 export const VAZIO_AGENTES_DESLIGADAS =
-  "Nenhum agente ainda. O agente “Nina” nasce quando você ativa as ligações; você também pode criar um agora.";
+  "Nenhum agente ainda. O agente “Ciranda” nasce quando você ativa as ligações; você também pode criar um agora.";
 export const VAZIO_AGENTES_ATIVAS =
   "Nenhum agente na lista. As ligações já estão ativas: crie um agente e ele passa a atender o número.";
 
-/** A voz do cartão: a própria, ou a da Nina (o cartão Voz) para quem não escolheu (L37). */
+/** A voz do cartão: a própria, ou a da Ciranda (o cartão Voz) para quem não escolheu (L37). */
 function textoVoz(a: AgenteLigacao, vozPadrao: { nome: string } | null): string {
   if (a.vozNome) return a.vozNome;
   if (a.vozId) return "Voz própria";
-  return vozPadrao ? `${vozPadrao.nome} (a voz da Nina)` : "Sem voz escolhida";
+  return vozPadrao ? `${vozPadrao.nome} (a voz da Ciranda)` : "Sem voz escolhida";
 }
 
 export function Agentes({

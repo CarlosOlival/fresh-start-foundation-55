@@ -82,7 +82,7 @@ export async function lerConta(queryClient: QueryClient, cliente: ClienteSupabas
 /**
  * Se o onboarding da empresa terminou (decisão 2): só `configuracao.onboarding_concluido_em`, que o
  * fim do onboarding grava por `concluir_onboarding()`. O marcador da aba (sessionStorage) não conta:
- * o admin precisa concluir pela tela, senão a Nina não atende (o `pegar_rodadas` devolve vazio
+ * o admin precisa concluir pela tela, senão a Ciranda não atende (o `pegar_rodadas` devolve vazio
  * enquanto a data for nula). Só o admin pergunta (o atendente nunca vai para o onboarding).
  *
  * A data, uma vez gravada, não volta a ser nula (`concluir_onboarding` usa coalesce): o "concluído"

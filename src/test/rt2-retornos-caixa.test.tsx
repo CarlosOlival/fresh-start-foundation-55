@@ -10,7 +10,7 @@ import { faixaDoRetorno } from "@/features/plataforma/comum/retornos";
 
 import { AGORA_TESTE, retornoDeTeste } from "./retornos-fabrica";
 
-// Retornos da Nina, a faixa da caixa de escrever (spec; mockup, quadros 1, 9, 11,
+// Retornos da Ciranda, a faixa da caixa de escrever (spec; mockup, quadros 1, 9, 11,
 // 15 e 16) e a linha do histórico em vermelho (quadro 10). O recuo, o corte de 2 linhas e as larguras
 // não se medem em jsdom: o CSS tem os valores do mockup e a conferência é por print.
 
@@ -167,7 +167,7 @@ describe("CaixaEscrever: a faixa dupla (quadro 9)", () => {
     ).toBeInTheDocument();
     expect(within(faixa).getByText("Retorno marcado para amanhã, 09:00")).toBeInTheDocument();
     expect(
-      within(faixa).getByText("A Nina só envia se a conversa voltar para ela antes da hora."),
+      within(faixa).getByText("A Ciranda só envia se a conversa voltar para ela antes da hora."),
     ).toBeInTheDocument();
     expect(within(faixa).queryByText(/Retomar a proposta/)).toBeNull();
     // o campo é descrito só pela linha 1
@@ -175,7 +175,7 @@ describe("CaixaEscrever: a faixa dupla (quadro 9)", () => {
     const descricao = ids.map((id) => document.getElementById(id)?.textContent ?? "").join(" ");
     expect(descricao).toContain("Marina está atendendo");
     expect(descricao).not.toContain("Retorno marcado");
-    expect(descricao).not.toContain("A Nina só envia");
+    expect(descricao).not.toContain("A Ciranda só envia");
   });
 
   it("com o bloqueio: a faixa vermelha e o retorno; o 'Reconectar' vem antes do 'Cancelar' no Tab", () => {
@@ -200,7 +200,7 @@ describe("CaixaEscrever: a faixa dupla (quadro 9)", () => {
     const dica = "Escreva para Carla · você assume ao enviar";
     montar({
       retorno: retorno(),
-      faixa: { tom: "falha", texto: "Sem crédito de IA: a Nina parou." },
+      faixa: { tom: "falha", texto: "Sem crédito de IA: a Ciranda parou." },
       dica,
     });
     const ids = (campo().getAttribute("aria-describedby") ?? "").split(" ").filter(Boolean);
@@ -237,14 +237,14 @@ describe("EventoConversa: o negrito e a falha (quadro 10)", () => {
       <EventoConversa
         texto={
           <>
-            A Nina marcou um retorno para <b>qui, 19/11, às 09:00</b>
+            A Ciranda marcou um retorno para <b>qui, 19/11, às 09:00</b>
           </>
         }
         momento="2026-11-18T19:09:00.000Z"
       />,
     );
     const nota = screen.getByRole("note");
-    expect(nota).toHaveTextContent("A Nina marcou um retorno para qui, 19/11, às 09:00 · 16:09");
+    expect(nota).toHaveTextContent("A Ciranda marcou um retorno para qui, 19/11, às 09:00 · 16:09");
     expect(within(nota).getByText("qui, 19/11, às 09:00").tagName).toBe("B");
     expect(nota).not.toHaveAttribute("data-tom");
   });

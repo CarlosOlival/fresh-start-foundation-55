@@ -35,9 +35,9 @@ import type {
 // As leituras próprias do Kanban (spec de ligar as telas ao banco, C2; decisões 5, 6 e 13):
 //   - o quadro: os contatos com conversa, a última mensagem embutida; as etapas abertas inteiras, e
 //     Ganho e Perdido só com quem entrou nos últimos 30 dias, mais o total de cada uma;
-//   - as conversas em que a Nina está trabalhando agora (as rodadas rodando);
-//   - o "Desde que você saiu": os movimentos (com o motivo da Nina, tirado de rodadas.ferramentas pela
-//     rodada_id do histórico), as passagens para a equipe e quantas respostas a Nina mandou;
+//   - as conversas em que a Ciranda está trabalhando agora (as rodadas rodando);
+//   - o "Desde que você saiu": os movimentos (com o motivo da Ciranda, tirado de rodadas.ferramentas pela
+//     rodada_id do histórico), as passagens para a equipe e quantas respostas a Ciranda mandou;
 //   - a busca no servidor (buscar_quadro: nome, empresa, nome do WhatsApp e o texto das mensagens).
 // Iguais nos dois modos: no banco, React Query sobre o cliente do navegador (sob RLS, colunas
 // listadas, chaves embaixo das raízes de CHAVES, que o tempo real invalida pelo POR_TABELA); no
@@ -53,7 +53,7 @@ export const MAX_RESULTADOS_BUSCA = 50;
 /** O atraso curto da busca: espera a pessoa parar de digitar antes de perguntar ao servidor. */
 export const ATRASO_BUSCA_MS = 300;
 
-/** "Ativa agora": a Nina ou o lead falaram nos últimos 5 minutos (exemplo/regras.ts). */
+/** "Ativa agora": a Ciranda ou o lead falaram nos últimos 5 minutos (exemplo/regras.ts). */
 export const ATIVA_MS = 5 * 60_000;
 
 /** As rodadas rodando também são relidas sozinhas (a gravação delas é rápida e o aviso pode se perder). */
@@ -85,11 +85,11 @@ export interface DadosQuadro {
 export interface DesdeQuadro {
   /** Todos os movimentos de etapa desde a saída (a régua do "Rever no quadro" precisa de todos), do mais antigo. */
   historico: HistoricoContato[];
-  /** O motivo curto que a Nina deu ao mover (decisão 13): id do histórico → motivo. */
+  /** O motivo curto que a Ciranda deu ao mover (decisão 13): id do histórico → motivo. */
   motivos: Readonly<Record<string, string>>;
   /** As passagens para a equipe (conversa_eventos do tipo `passou`) desde a saída, da mais antiga. */
   passagens: EventoConversaDados[];
-  /** Quantas mensagens a Nina mandou desde a saída (só as que saíram). */
+  /** Quantas mensagens a Ciranda mandou desde a saída (só as que saíram). */
   respostas: number;
 }
 
@@ -145,7 +145,7 @@ function comCitacao<T extends Partial<Pick<MensagemDados, "responde_a_id" | "mid
   return { ...m, responde_a_id: responde, citaId: responde, midia_duracao_s: duracao, duracaoS: duracao };
 }
 
-/** O contato com os fatos e o próximo passo lidos das anotações da Nina (só no banco; o exemplo já tem). */
+/** O contato com os fatos e o próximo passo lidos das anotações da Ciranda (só no banco; o exemplo já tem). */
 function comAnotacoes(c: ContatoDados): ContatoDados {
   if (c.anotacoes_nina === undefined) return c;
   const { fatos, proximoPasso } = lerAnotacoesNina(c.anotacoes_nina);
@@ -153,8 +153,8 @@ function comAnotacoes(c: ContatoDados): ContatoDados {
 }
 
 /**
- * "A Nina ativa agora" (Kanban 2): a regra de `exemplo/regras.ts` (com a Nina, numa etapa aberta, e
- * a Nina trabalhando ou uma troca da Nina ou do lead nos últimos 5 min), aplicada à linha do quadro:
+ * "A Ciranda ativa agora" (Kanban 2): a regra de `exemplo/regras.ts` (com a Ciranda, numa etapa aberta, e
+ * a Ciranda trabalhando ou uma troca da Ciranda ou do lead nos últimos 5 min), aplicada à linha do quadro:
  * a última mensagem e as colunas do banco `ultima_do_lead_em` e `ultima_da_nina_em`.
  */
 export function ninaAtivaNoQuadro(l: LinhaQuadro, etapas: readonly Etapa[], trabalhando: readonly string[], agora: number): boolean {
@@ -208,7 +208,7 @@ export function etapasNoInstante(
 type ChamadaFerramenta = { ferramenta?: unknown; entrada?: unknown; resultado?: unknown };
 
 /**
- * O motivo que a Nina deu ao mover, na entrada da ferramenta `mover_etapa` gravada em
+ * O motivo que a Ciranda deu ao mover, na entrada da ferramenta `mover_etapa` gravada em
  * `rodadas.ferramentas` (`[{ passo, ferramenta, entrada: { etapa, motivo }, resultado }]`). Vale a
  * chamada que deu certo para a etapa de destino (pela chave); sem ela, a última que deu certo.
  */
@@ -249,7 +249,7 @@ function useAtrasado(valor: string, ms: number): string {
   return valor ? atrasado : "";
 }
 
-/** As mensagens da Nina que contam como resposta: só as que saíram. */
+/** As mensagens da Ciranda que contam como resposta: só as que saíram. */
 const STATUS_SAIU = ["enviada", "entregue", "lida"] as const;
 
 /* ---------- modo banco ---------- */
@@ -328,9 +328,9 @@ export function opcoesQuadro(cliente: ClienteSupabase, etapas: readonly Etapa[],
 }
 
 /**
- * As conversas em que a Nina está trabalhando agora (as rodadas rodando, uma por conversa). Fica
+ * As conversas em que a Ciranda está trabalhando agora (as rodadas rodando, uma por conversa). Fica
  * embaixo da raiz `historico` porque é ela que `rodadas` deixa velha no POR_TABELA (o motivo do
- * movimento da Nina também vem da rodada).
+ * movimento da Ciranda também vem da rodada).
  */
 export function opcoesNinaTrabalhando(cliente: ClienteSupabase) {
   return queryOptions({
@@ -353,7 +353,7 @@ export function opcoesNinaTrabalhando(cliente: ClienteSupabase) {
   });
 }
 
-/** Os movimentos desde a saída, com o motivo da Nina (rodadas.ferramentas pela rodada_id). */
+/** Os movimentos desde a saída, com o motivo da Ciranda (rodadas.ferramentas pela rodada_id). */
 export function opcoesHistoricoDesde(cliente: ClienteSupabase, saida: string, etapas: readonly Etapa[]) {
   const chaves = new Map(etapas.map((e) => [e.id, e.chave] as const));
   return queryOptions({
@@ -419,7 +419,7 @@ export function opcoesRespostasDesde(cliente: ClienteSupabase, saida: string) {
         .from("mensagens")
         .select("id", { count: "exact", head: true })
         .eq("origem", "nina")
-        // o pedido de permissão para ligar é gravado como da Nina, mas quem pede é a equipe
+        // o pedido de permissão para ligar é gravado como da Ciranda, mas quem pede é a equipe
         .neq("tipo", "permissao_ligacao")
         .in("status", [...STATUS_SAIU])
         .gte("momento", saida);
@@ -577,7 +577,7 @@ export function buscaDoExemplo(estado: Pick<EstadoExemplo, "contatos" | "convers
     .map((c) => c.id);
 }
 
-/** O "Desde que você saiu" do exemplo (o exemplo não guarda a rodada: sem motivo da Nina). */
+/** O "Desde que você saiu" do exemplo (o exemplo não guarda a rodada: sem motivo da Ciranda). */
 export function desdeDoExemplo(estado: Pick<EstadoExemplo, "historico" | "eventos" | "mensagens">, saida: string): DesdeQuadro {
   const desde = Date.parse(saida);
   return {
@@ -640,7 +640,7 @@ export function useQuadro(etapas: readonly Etapa[] | undefined): Leitura<DadosQu
   return LEITURAS[useModoDados()].useQuadro(etapas);
 }
 
-/** As conversas em que a Nina está trabalhando agora (no exemplo, as que estão "digitando"). */
+/** As conversas em que a Ciranda está trabalhando agora (no exemplo, as que estão "digitando"). */
 export function useNinaTrabalhando(): Leitura<string[]> {
   return LEITURAS[useModoDados()].useNinaTrabalhando();
 }

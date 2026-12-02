@@ -78,7 +78,7 @@ describe("T4: os provedores da escuta", () => {
       nome: "ElevenLabs",
       artigo: "a",
       logo: expect.any(String),
-      linha: "Transcreve com o Scribe. A mesma chave também pode dar a voz da Nina.",
+      linha: "Transcreve com o Scribe. A mesma chave também pode dar a voz da Ciranda.",
       modelo: "scribe_v2",
     });
     expect(TRANSCRITORES[2]?.logo).toBeTruthy();
@@ -130,7 +130,7 @@ describe("T3: a leitura com a escuta da ElevenLabs", () => {
 
 describe("T5: a pergunta do cartão Escuta para a voz", () => {
   const SIM_NAO = { titulo: "Usar esta chave também na voz?", sim: "Sim, usar na voz também", nao: "Não, só na escuta" };
-  const SEM_CHAVE = "Com a mesma chave, a Nina também responde por áudio. Em seguida, você escolhe a voz.";
+  const SEM_CHAVE = "Com a mesma chave, a Ciranda também responde por áudio. Em seguida, você escolhe a voz.";
 
   it("null quando a voz já usa esta chave (ativa ou sem crédito)", () => {
     expect(perguntaUsarNaVoz(voz([chave("voz", "elevenlabs", "ABCD")]), "ABCD")).toBeNull();
@@ -141,7 +141,7 @@ describe("T5: a pergunta do cartão Escuta para a voz", () => {
     ["sem chave na voz", []],
     ["a voz removida", [chave("voz", "elevenlabs", "ABCD", "removida")]],
     ["a voz sem os 4 últimos", [chave("voz", "elevenlabs", null)]],
-  ])("%s: a Nina passa a responder por áudio", (_nome, chaves) => {
+  ])("%s: a Ciranda passa a responder por áudio", (_nome, chaves) => {
     const p = perguntaUsarNaVoz(voz(chaves), "ABCD");
     expect(p).toEqual({ ...SIM_NAO, detalhe: SEM_CHAVE });
     expect(p?.detalhe).toBe(SEM_CHAVE);
@@ -168,8 +168,8 @@ describe("T5: a pergunta do cartão Escuta para a voz", () => {
 describe("T5: a pergunta do cartão Voz para a escuta", () => {
   const SIM_NAO = { titulo: "Usar esta chave na escuta também?", sim: "Sim, usar na escuta também", nao: "Não, só na voz" };
   const VIA_VOZ =
-    "Hoje a Nina já ouve os áudios com a chave da voz, porque não há chave de escuta. No Sim, a chave fica também no cartão Escuta e continua lá se você tirar a voz.";
-  const VIA_CEREBRO = "Hoje a Nina ouve os áudios com a chave do cérebro. No Sim, ela passa a ouvir com a ElevenLabs.";
+    "Hoje a Ciranda já ouve os áudios com a chave da voz, porque não há chave de escuta. No Sim, a chave fica também no cartão Escuta e continua lá se você tirar a voz.";
+  const VIA_CEREBRO = "Hoje a Ciranda ouve os áudios com a chave do cérebro. No Sim, ela passa a ouvir com a ElevenLabs.";
 
   it("null quando a escuta já usa esta chave (ativa ou sem crédito)", () => {
     expect(perguntaUsarNaEscuta(esc([chave("transcricao", "elevenlabs", "ABCD")]), "ABCD")).toBeNull();

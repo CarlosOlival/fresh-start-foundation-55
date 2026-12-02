@@ -144,15 +144,15 @@ export type ErroGravacao = "cifra_indisponivel" | "erro_ao_gravar";
 
 /**
  * O Trocar que parou depois de mexer na conexão anterior (gravarConexao): o salvar de novo
- * termina. Sem o texto, a tela diria só "tente de novo" e o admin não saberia que a Nina parou.
+ * termina. Sem o texto, a tela diria só "tente de novo" e o admin não saberia que a Ciranda parou.
  */
 export const TEXTOS_TROCA_INCOMPLETA: Record<TrocaIncompleta, string> = {
   troca_sem_desativar:
-    "O webhook da conexão antiga já foi desligado no provedor, mas a troca não terminou. Salve de novo para terminar: até lá, a Nina não recebe mensagens.",
+    "O webhook da conexão antiga já foi desligado no provedor, mas a troca não terminou. Salve de novo para terminar: até lá, a Ciranda não recebe mensagens.",
   troca_sem_ativar:
-    "A conexão antiga já saiu, mas a nova não ficou ativa. Salve de novo para terminar: até lá, a Nina não recebe mensagens.",
+    "A conexão antiga já saiu, mas a nova não ficou ativa. Salve de novo para terminar: até lá, a Ciranda não recebe mensagens.",
   troca_sem_ativar_no_painel:
-    "A conexão antiga já saiu, mas a nova não ficou ativa. Salve de novo para terminar: até lá, a Nina não recebe mensagens. Tire também o webhook da conexão antiga no painel do provedor.",
+    "A conexão antiga já saiu, mas a nova não ficou ativa. Salve de novo para terminar: até lá, a Ciranda não recebe mensagens. Tire também o webhook da conexão antiga no painel do provedor.",
 };
 
 function textoDaTrocaIncompleta(falhou: unknown): string | null {
@@ -254,7 +254,7 @@ const TEXTO_LEITURA_FALHOU =
 const TEXTO_CIFRA_INVALIDA =
   "Não conseguimos abrir os dados guardados desta conexão, e nada foi salvo. Desconecte este WhatsApp em Configuração e conecte de novo.";
 export const TEXTO_ENDERECO_NAO_REGISTRADO =
-  "Não conseguimos preparar o endereço que recebe as mensagens desta Nina, e nada foi salvo. Tente de novo em instantes.";
+  "Não conseguimos preparar o endereço que recebe as mensagens desta Ciranda, e nada foi salvo. Tente de novo em instantes.";
 
 /** Até quanto o salvar espera o registro do endereço do motor (o banco que não responde). */
 export const TETO_REGISTRO_ENDERECO_MS = 5_000;
@@ -370,7 +370,7 @@ export async function salvarConexaoLogica(
   if (!adaptador) return { ok: false, erro: "gateway_nao_implementado" };
   const gateway = adaptador.gateway;
 
-  // Evolution: o nome efetivo ("nina" quando vazio) e, se a Nina criou a instância, o token próprio
+  // Evolution: o nome efetivo ("nina" quando vazio) e, se a Ciranda criou a instância, o token próprio
   let campos = { ...entrada.campos };
   if (gateway === "evolution") {
     const guardar = await camposParaGuardarEvolution(entrada.campos, opcoesValidacao);
@@ -751,7 +751,7 @@ export async function salvarChaveIALogica(
     );
   }
   if (entrada.finalidade === "voz" && entrada.provedor !== "elevenlabs") {
-    return falhaChave("provedor_nao_permitido", "A voz da Nina usa uma chave da ElevenLabs.");
+    return falhaChave("provedor_nao_permitido", "A voz da Ciranda usa uma chave da ElevenLabs.");
   }
   if (entrada.provedor === "anthropic" && entrada.finalidade === "transcricao") {
     return falhaChave(

@@ -418,7 +418,7 @@ export async function transcrever(
         uso_bruto: limparUsoBruto(r.usoBruto),
       },
     ]);
-    // áudio mudo: cobrado (a linha acima), mas sem texto para a Nina
+    // áudio mudo: cobrado (a linha acima), mas sem texto para a Ciranda
     if (!r.texto) return SEM_TRANSCRICAO;
     return { texto: r.texto };
   } catch {

@@ -34,7 +34,7 @@ import { AvisoNaTela, useAvisoCurto } from "./pecas";
 import { numerosDasLigacoes, type Ligacao } from "./tipos";
 
 // A área Ligações (spec, L1, L9 e 2.3): o título, o topo e as abas.
-// - O topo: com as ligações ativas, a situação em uma linha ("Ativas no … · quem atende: Nina") e três
+// - O topo: com as ligações ativas, a situação em uma linha ("Ativas no … · quem atende: Ciranda") e três
 //   números (ligações hoje, minutos no mês, em andamento agora). Antes de ativar, o admin vê ali o
 //   passo a passo de ativar (o cartão que saiu da Configuração); com pendências, um aviso que leva aos
 //   Ajustes. O atendente vê a situação e os números, sem ativar nada.
@@ -133,7 +133,7 @@ function LigacoesAdmin() {
     ? { id: configuracao.voz_id, nome: configuracao.voz_nome || configuracao.voz_id }
     : null;
   const situacao = controle.estado?.situacao ?? null;
-  // as ligações da primeira versão: o agente que já atende vira a linha "Nina" (L43)
+  // as ligações da primeira versão: o agente que já atende vira a linha "Ciranda" (L43)
   const preparando = useAdotarAgenteDoTronco(situacao === "ativa", agentes.dados?.agentes);
 
   let topo: ReactNode;

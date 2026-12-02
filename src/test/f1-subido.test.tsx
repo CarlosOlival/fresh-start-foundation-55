@@ -87,7 +87,7 @@ describe("componentes Subido", () => {
   it("cx junta classes e iniciais deriva do nome", () => {
     expect(cx("a", false, undefined, "b")).toBe("a b");
     expect(iniciais("Ana Ribeiro")).toBe("AR");
-    expect(iniciais("Nina")).toBe("NI");
+    expect(iniciais("Ciranda")).toBe("NI");
     expect(iniciais("")).toBe("?");
   });
 
@@ -191,7 +191,7 @@ describe("componentes Subido", () => {
           id="t"
           titulo="Conecte o WhatsApp"
           meta="Passo 1 de 3"
-          apoio="Escolha como a Nina recebe as mensagens."
+          apoio="Escolha como a Ciranda recebe as mensagens."
           passo={{ numero: 1, estado: "atual" }}
           acao={<Botao tamanho="compacto">Começar</Botao>}
         />

@@ -206,13 +206,13 @@ function gravarRespostas(n: number) {
 }
 
 const entrada = () =>
-  screen.getByRole("textbox", { name: "Sua resposta para a Nina" }) as HTMLTextAreaElement;
+  screen.getByRole("textbox", { name: "Sua resposta para a Ciranda" }) as HTMLTextAreaElement;
 const microfone = () => screen.getByRole("button", { name: "Responder falando" });
 const semMicrofone = () => screen.queryByRole("button", { name: "Responder falando" });
 const anuncio = () =>
   screen.getAllByRole("status").find((el) => !el.textContent?.includes("Sugestões")) as HTMLElement;
 
-/** Abre a conversa na pergunta n (0 = a primeira), com a Nina já calada. */
+/** Abre a conversa na pergunta n (0 = a primeira), com a Ciranda já calada. */
 async function abrir(n = 0, opcoes?: Parameters<typeof render>[1]) {
   if (n > 0) gravarRespostas(n);
   const r = render(<EtapaConversa avancar={vi.fn()} voltar={vi.fn()} />, opcoes);
@@ -384,7 +384,7 @@ describe("microfone da conversa: gravar e transcrever", () => {
     );
     expect(entrada()).toHaveFocus();
     expect(entrada().selectionStart).toBe("Vendemos móveis planejados".length);
-    // não enviou: nada gravado, e a Nina não reagiu
+    // não enviou: nada gravado, e a Ciranda não reagiu
     expect(lerEstadoOnboarding().conversa.respostas[ROTEIRO[0]!.campo]).toBeUndefined();
     expect(screen.getByText("Pergunta 1 de 8")).toBeInTheDocument();
     expect(screen.queryByText(/Você: Vendemos/)).toBeNull();
@@ -517,12 +517,12 @@ describe("microfone da conversa: cancelar solta o microfone", () => {
    ============================================================================= */
 
 describe("microfone da conversa: só grava quando dá para responder", () => {
-  it("depois da última resposta, enquanto a Nina monta o resumo, o microfone não grava; no fim, nada fica ligado", async () => {
+  it("depois da última resposta, enquanto a Ciranda monta o resumo, o microfone não grava; no fim, nada fica ligado", async () => {
     instalarMicrofone();
     await abrir(ROTEIRO.length - 1);
     fireEvent.change(entrada(), { target: { value: "De segunda a sexta" } });
     fireEvent.keyDown(entrada(), { key: "Enter" });
-    // a Nina fala o resumo: a caixa ainda está na tela, mas não aceita resposta
+    // a Ciranda fala o resumo: a caixa ainda está na tela, mas não aceita resposta
     expect(microfone()).toHaveAttribute("aria-disabled", "true");
     fireEvent.click(microfone());
     await esvaziar();
@@ -533,7 +533,7 @@ describe("microfone da conversa: só grava quando dá para responder", () => {
     expect(gravadores).toHaveLength(0);
   });
 
-  it("enquanto a Nina fala (antes da pergunta), o microfone fica apagado; depois, grava", async () => {
+  it("enquanto a Ciranda fala (antes da pergunta), o microfone fica apagado; depois, grava", async () => {
     instalarMicrofone();
     render(<EtapaConversa avancar={vi.fn()} voltar={vi.fn()} />);
     await passar(300);

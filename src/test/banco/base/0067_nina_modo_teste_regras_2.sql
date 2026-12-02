@@ -1,8 +1,8 @@
 -- nina_modo_teste_regras_2 (parte 2 de 5 do 4º envio do modo teste, 27/11/2026: os retornos e o Devolver).
--- A trava do modo teste no banco (docs/spec-modo-teste.md, seções 2 e 3): com o modo ligado, a Nina
+-- A trava do modo teste no banco (docs/spec-modo-teste.md, seções 2 e 3): com o modo ligado, a Ciranda
 -- não manda nada automático a quem está fora da lista. A trava consultiva do modo teste (a chave
 -- hashtextextended('nina_modo_teste', 0)): a troca de estado (as funções do admin e a
--- modo_teste_fechar, do nina_modo_teste_funcoes) pega a exclusiva; quem produz uma bolha da Nina na
+-- modo_teste_fechar, do nina_modo_teste_funcoes) pega a exclusiva; quem produz uma bolha da Ciranda na
 -- fila, decide uma saída automática ou trava linhas que a troca também trava pega a compartilhada
 -- como primeira instrução, antes de qualquer linha, e só depois lê o modo e a lista.
 -- O 4º envio vai em 5 partes, cada uma numa mensagem ao agente do Lovable, em ordem: 1. a fila e as
@@ -169,7 +169,7 @@ begin
      where rt.tipo = 'retorno' and rt.status = 'pendente' and rt.vence_em <= now()
        and c.modo <> 'nina'
        -- a janela do eco duplicado (base 0006, concluir_envio: 60 s): a cópia da própria mensagem
-       -- da Nina, vinda do celular, ainda pode devolver a conversa; espera
+       -- da Ciranda, vinda do celular, ainda pode devolver a conversa; espera
        and not (c.motivo_humano is not distinct from 'humano_celular' and c.responsavel_id is null
                 and exists (select 1 from public.mensagens h
                              where h.conversa_id = c.id and h.origem = 'humano_celular'

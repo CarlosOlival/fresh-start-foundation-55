@@ -33,7 +33,7 @@ export function perguntaUsarNaVoz(voz: LeituraV, ultimos4Nova: string): Pergunta
   if (jaUsa(voz.chave, ultimos4Nova)) return null;
   const detalhe = temChave(voz.chave)
     ? `A voz hoje usa a chave terminada em ${voz.chave.ultimos4}. No Sim, ela passa a usar esta, e você confere a voz em seguida.`
-    : "Com a mesma chave, a Nina também responde por áudio. Em seguida, você escolhe a voz.";
+    : "Com a mesma chave, a Ciranda também responde por áudio. Em seguida, você escolhe a voz.";
   return {
     titulo: "Usar esta chave também na voz?",
     detalhe,
@@ -56,10 +56,10 @@ export function perguntaUsarNaEscuta(esc: LeituraE, ultimos4Nova: string): Pergu
   } else if (chave) {
     detalhe = `O cartão Escuta tem uma chave da ElevenLabs, terminada em ${chave.ultimos4}. No Sim, a escuta passa a usar esta.`;
   } else if (esc.cerebroTranscreve) {
-    detalhe = "Hoje a Nina ouve os áudios com a chave do cérebro. No Sim, ela passa a ouvir com a ElevenLabs.";
+    detalhe = "Hoje a Ciranda ouve os áudios com a chave do cérebro. No Sim, ela passa a ouvir com a ElevenLabs.";
   } else {
     detalhe =
-      "Hoje a Nina já ouve os áudios com a chave da voz, porque não há chave de escuta. No Sim, a chave fica também no cartão Escuta e continua lá se você tirar a voz.";
+      "Hoje a Ciranda já ouve os áudios com a chave da voz, porque não há chave de escuta. No Sim, a chave fica também no cartão Escuta e continua lá se você tirar a voz.";
   }
   return {
     titulo: "Usar esta chave na escuta também?",

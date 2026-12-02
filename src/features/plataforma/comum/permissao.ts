@@ -2,7 +2,7 @@
 // "permissao_ligacao"; spec, seção 3). Puro.
 // - O pedido é gravado como saída de origem "nina", para não tirar a conversa de ninguém, mas quem
 //   pede é a equipe (o membro fica em autor_membro_id): a tela mostra "Equipe" (ou o membro), e
-//   não a Nina.
+//   não a Ciranda.
 // - A resposta é uma entrada do lead; o estado sai do texto que o servidor grava ("Permitiu…",
 //   "Recusou…"). Outro texto, ou nenhum, fica neutro.
 
@@ -30,7 +30,7 @@ export function tituloDaPermissao(m: { origem: string; texto: string | null }): 
 
 /**
  * A origem que a tela mostra: a do banco, menos no pedido de permissão para ligar, que é da equipe
- * (pela tela), mesmo gravado como da Nina.
+ * (pela tela), mesmo gravado como da Ciranda.
  */
 export function origemVisivel(m: { origem: Origem; tipo: string }): Origem {
   return m.tipo === "permissao_ligacao" && m.origem === "nina" ? "humano_tela" : m.origem;

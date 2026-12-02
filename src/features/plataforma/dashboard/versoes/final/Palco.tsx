@@ -85,17 +85,17 @@ export interface ItemIndice {
 /* ---------- o índice das etapas ---------- */
 
 /**
- * A Nina no centro da faixa (mudança 5 da final): um botão de 44 px, "Fale com a Nina" mais o estado
+ * A Ciranda no centro da faixa (mudança 5 da final): um botão de 44 px, "Fale com a Ciranda" mais o estado
  * dela, que clica no #nina-gatilho como o símbolo do topo.
  */
 function NinaDaFaixa({ estado, tamanho }: { estado: PainelDashboard["estadoNina"]; tamanho: number }) {
   return (
-    // role="none": o item da Nina não conta como etapa na lista ("lista, 6 itens"); o botão continua acessível
+    // role="none": o item da Ciranda não conta como etapa na lista ("lista, 6 itens"); o botão continua acessível
     <li className={s.dvbIndiceNina} data-nina="" role="none">
       <button
         type="button"
         className={s.dvbIndiceNinaBotao}
-        aria-label={`Fale com a Nina · ${ESTADO_TEXTO[estado]}`}
+        aria-label={`Fale com a Ciranda · ${ESTADO_TEXTO[estado]}`}
         aria-haspopup="dialog"
         onClick={(ev) => abrirFaleComANina(ev.currentTarget)}
       >
@@ -105,15 +105,15 @@ function NinaDaFaixa({ estado, tamanho }: { estado: PainelDashboard["estadoNina"
   );
 }
 
-/** Depois de qual chip vem a seta: entre os 3 da esquerda e entre os 3 da direita (nunca encostada na Nina nem antes dos que saíram). */
+/** Depois de qual chip vem a seta: entre os 3 da esquerda e entre os 3 da direita (nunca encostada na Ciranda nem antes dos que saíram). */
 function temSeta(i: number, n: number): boolean {
   return i < n - 2 && i !== DEPOIS_DA_NINA - 1;
 }
 
 /**
- * O índice (spec 7.3): um `nav` com um link por etapa e o "Para onde foram os que saíram", com a Nina
+ * O índice (spec 7.3): um `nav` com um link por etapa e o "Para onde foram os que saíram", com a Ciranda
  * no centro (3 itens de cada lado). No palco, ele fica dentro do cartão do funil, no lugar exato da
- * faixa desenhada pela transição (cada chip no lugar que a faixa com a Nina reserva para ele), e
+ * faixa desenhada pela transição (cada chip no lugar que a faixa com a Ciranda reserva para ele), e
  * assume quando o desenho termina. `aria-current` marca o capítulo visível.
  */
 export function Indice({

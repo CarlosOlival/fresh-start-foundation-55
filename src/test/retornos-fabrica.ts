@@ -1,11 +1,11 @@
 import type { RetornoDados } from "@/features/plataforma/dados/tipos";
 
 // A fábrica dos testes dos retornos (spec; mockup, quadros 1 a 19). Os padrões são
-// os do mockup: a Nina marcou na quarta 18/11 às 16:09 um retorno para a quinta 19/11 às 09:00, que
+// os do mockup: a Ciranda marcou na quarta 18/11 às 16:09 um retorno para a quinta 19/11 às 09:00, que
 // vale até as 12:00. O lembrete: armado às 09:00, vence às 12:00 e vale até as 20:00. Todos os instantes
 // em UTC (Brasília é UTC-3), porque o banco devolve assim.
 
-/** Quarta 18/11/2026, 16:10 em Brasília: um minuto depois de a Nina marcar o retorno do quadro 1. */
+/** Quarta 18/11/2026, 16:10 em Brasília: um minuto depois de a Ciranda marcar o retorno do quadro 1. */
 export const AGORA_TESTE = Date.parse("2026-11-18T16:10:00-03:00");
 
 /** O instante de um relógio de Brasília ("2026-11-19 09:00") como o ISO que o banco devolve. */

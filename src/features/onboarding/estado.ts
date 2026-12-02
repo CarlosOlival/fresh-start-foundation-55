@@ -21,7 +21,7 @@ export type Gateway = GatewayOnboarding;
 export const LIMITE_RESPOSTA_CONTEXTO = 2000;
 
 /**
- * Estado do onboarding da Nina na aba (sessionStorage): a etapa atual e o que a tela mostra. O que
+ * Estado do onboarding da Ciranda na aba (sessionStorage): a etapa atual e o que a tela mostra. O que
  * vale é o banco (C8): a conexão, a chave e o Contexto são gravados pelas etapas, o "concluído" é
  * configuracao.onboarding_concluido_em (concluir_onboarding), e ao abrir a aba junta com o que já foi
  * gravado (juntarComGravado, decisão 14d).

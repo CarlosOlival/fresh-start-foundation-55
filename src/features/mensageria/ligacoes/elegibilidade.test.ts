@@ -143,7 +143,7 @@ describe("avaliarElegibilidade", () => {
     expect(a.falha?.erro).toBe("meta_sip_em_uso");
   });
 
-  it("requisito da Nina faltando: a falha é a dele, e o que não deu para conferir fica nao_conferido", () => {
+  it("requisito da Ciranda faltando: a falha é a dele, e o que não deu para conferir fica nao_conferido", () => {
     const a = avaliarElegibilidade(
       { requisitos: { ...TUDO, conexaoMeta: false, vozEscolhida: false }, agentes: null },
       AGORA,

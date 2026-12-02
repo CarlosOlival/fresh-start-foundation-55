@@ -20,7 +20,7 @@ import type { Leitura, Resultado } from "./tipos";
 // versão, subir um arquivo (o bucket, o arquivo e o registro com a descrição) e o link para baixar.
 // A lista, o arquivo e o link vão pelo cliente do navegador, sob RLS: todo membro lê e baixa; só o
 // admin guarda o arquivo (as regras do bucket 'contexto'). O registro é do servidor
-// (descreverDocumentoContexto), que chama o modelo da Nina para descrever o documento. Pôr ou tirar
+// (descreverDocumentoContexto), que chama o modelo da Ciranda para descrever o documento. Pôr ou tirar
 // o documento da versão é do contexto_salvar, pela loja do Contexto (acoes.trocarDocumentos).
 
 /** O bucket privado dos documentos (o mesmo nome de servidor.server.ts). */
@@ -92,7 +92,7 @@ export function useDocumentosContexto(ids: readonly string[]): Leitura<Documento
 
 /**
  * Sobe o arquivo ao bucket (com o nome = o id novo) e pede ao servidor o registro, com a descrição
- * que o modelo da Nina escreve. Devolve o id, que a tela põe na versão pelo contexto_salvar. O
+ * que o modelo da Ciranda escreve. Devolve o id, que a tela põe na versão pelo contexto_salvar. O
  * registro recusado deixa o arquivo no bucket (não há regra de apagar), como no envio de mídia
  * (envio.ts). A recusa do servidor volta como { erro: "falha", detalhe: <código> } (grande,
  * modelo_recusou, sem_ia, demorou...).

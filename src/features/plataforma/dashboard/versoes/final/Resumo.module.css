@@ -1,6 +1,6 @@
 /* =============================================================================
    As mudanças da final na dobra 1 (spec, itens 1 a 3):
-     - "Precisa de você" com metade da altura, no azul da Nina (--sb-azul), texto branco;
+     - "Precisa de você" com metade da altura, no azul da Ciranda (--sb-azul), texto branco;
      - o cartão do Contexto na outra metade da coluna (claro, como os outros);
      - a Saúde em medidor de meio círculo, com um ícone e uma palavra por item.
    Os seletores levam o elemento (div.x) para ganhar do cartão base da D (.dvd-cartao), seja qual
@@ -19,9 +19,9 @@
 /* ---------- Precisa de você ---------- */
 
 /* Ajuste 3 do Davi ("tá muito azul ainda, deixa mais claro"): um azul bem claro da família do azul da
-   Nina (de 14% a 8% de --sb-azul sobre o branco, em diagonal), com um fio de 1 px no mesmo azul e o
+   Ciranda (de 14% a 8% de --sb-azul sobre o branco, em diagonal), com um fio de 1 px no mesmo azul e o
    texto em --sb-tinta (14:1 ou mais). Continua o cartão de destaque da fileira: é o único com cor, e o
-   botão é o azul da Nina. */
+   botão é o azul da Ciranda. */
 div.precisa {
   justify-content: space-between;
   gap: 6px;
@@ -58,7 +58,7 @@ div.precisa {
   white-space: nowrap;
 }
 
-/* O botão no azul da Nina. O texto vai em azul-marinho (5,4:1 sobre --sb-azul, AA): o token do azul
+/* O botão no azul da Ciranda. O texto vai em azul-marinho (5,4:1 sobre --sb-azul, AA): o token do azul
    proíbe rótulo branco dentro de botão (3,27:1). */
 .precisaBotao {
   display: inline-flex;
@@ -151,7 +151,7 @@ div.precisa {
   margin-left: -6px;
 }
 
-/* Com a Nina parada: a frase da fundação em até 2 linhas, inteira (é a causa: "sem crédito"). Para
+/* Com a Ciranda parada: a frase da fundação em até 2 linhas, inteira (é a causa: "sem crédito"). Para
    caber na meia altura, os rostos saem, o número fica menor e "conversas esperando você" vira uma
    linha só ao lado dele. */
 .precisaIA {

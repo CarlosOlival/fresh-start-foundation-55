@@ -107,8 +107,8 @@ afterEach(() => {
 });
 
 describe("Contatos, aba Conversa: as mensagens", () => {
-  it("mostra as 4 origens: lead, Nina, celular da empresa e equipe pela tela", () => {
-    // Carlos tem lead, Nina e celular; ao responder pela tela, entra a 4ª origem.
+  it("mostra as 4 origens: lead, Ciranda, celular da empresa e equipe pela tela", () => {
+    // Carlos tem lead, Ciranda e celular; ao responder pela tela, entra a 4ª origem.
     montar("carlos");
     expect(origens()).toEqual(new Set(["lead", "nina", "humano_celular"]));
     escrever("Mando o contrato agora.");
@@ -130,14 +130,14 @@ describe("Contatos, aba Conversa: as mensagens", () => {
 });
 
 describe("Contatos, aba Conversa: quem atende e a ação", () => {
-  it("com a Nina: 'Quem atende' diz a Nina e a ação é Assumir", () => {
+  it("com a Ciranda: 'Quem atende' diz a Ciranda e a ação é Assumir", () => {
     montar("fernando");
-    expect(screen.getByText("Quem atende").parentElement).toHaveTextContent(/A Nina/);
+    expect(screen.getByText("Quem atende").parentElement).toHaveTextContent(/A Ciranda/);
     expect(screen.getByRole("button", { name: "Assumir" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Devolver para a Nina" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Devolver para a Ciranda" })).not.toBeInTheDocument();
   });
 
-  it("enviar com a Nina atendendo assume e mostra 'Você assumiu a conversa', sem aviso flutuante", () => {
+  it("enviar com a Ciranda atendendo assume e mostra 'Você assumiu a conversa', sem aviso flutuante", () => {
     const { props } = montar("fernando");
     expect(passagens("Você assumiu a conversa")).toHaveLength(0);
     // Sem faixa: o aviso é o texto da caixa vazia.
@@ -154,8 +154,8 @@ describe("Contatos, aba Conversa: quem atende e a ação", () => {
     // Nada de aviso flutuante: o avisar do perfil não é chamado e não há alert na tela.
     expect(props.avisar).not.toHaveBeenCalled();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    // A ação vira "Devolver para a Nina".
-    expect(screen.getByRole("button", { name: "Devolver para a Nina" })).toBeInTheDocument();
+    // A ação vira "Devolver para a Ciranda".
+    expect(screen.getByRole("button", { name: "Devolver para a Ciranda" })).toBeInTheDocument();
   });
 
   it("com a Marina: 'Assumir de Marina', a faixa avisa e assumir põe a passagem 'de quem veio'", async () => {
@@ -175,22 +175,22 @@ describe("Contatos, aba Conversa: quem atende e a ação", () => {
     expect(screen.getAllByRole("status").some((el) => /Você assumiu a conversa/.test(el.textContent ?? ""))).toBe(true);
   });
 
-  it("com você: 'Devolver para a Nina' devolve e mostra 'Você devolveu para a Nina'", async () => {
+  it("com você: 'Devolver para a Ciranda' devolve e mostra 'Você devolveu para a Ciranda'", async () => {
     const { props } = montar("sergio");
     expect(screen.getByText("Quem atende").parentElement).toHaveTextContent(/Você/);
     await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: "Devolver para a Nina" }));
+      fireEvent.click(screen.getByRole("button", { name: "Devolver para a Ciranda" }));
     });
     expect(screen.getByTestId("modo")).toHaveTextContent("nina");
-    expect(passagens("Você devolveu para a Nina")).toHaveLength(1);
+    expect(passagens("Você devolveu para a Ciranda")).toHaveLength(1);
     expect(props.avisar).not.toHaveBeenCalled();
     expect(screen.getByRole("button", { name: "Assumir" })).toBeInTheDocument();
   });
 
-  it("esperando por falha: a ação é Assumir e a faixa diz que a Nina parou", () => {
+  it("esperando por falha: a ação é Assumir e a faixa diz que a Ciranda parou", () => {
     montar("juliana");
     expect(screen.getByRole("button", { name: "Assumir" })).toBeInTheDocument();
-    expect(screen.getByText(/^A Nina parou:/)).toBeInTheDocument();
+    expect(screen.getByText(/^A Ciranda parou:/)).toBeInTheDocument();
   });
 });
 
@@ -286,7 +286,7 @@ describe("Contatos, aba Conversa: o 'Ver na conversa'", () => {
     }
   });
 
-  it("no celular, o cartão para acima da bolinha da Nina (160 px do pé), com o mínimo de 220", () => {
+  it("no celular, o cartão para acima da bolinha da Ciranda (160 px do pé), com o mínimo de 220", () => {
     const alturaAntes = window.innerHeight;
     const matchMediaAntes = window.matchMedia;
     const cartao = () => log().closest("[class*='acCartao']") as HTMLElement;

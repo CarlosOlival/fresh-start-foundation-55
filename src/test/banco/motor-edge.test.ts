@@ -1,5 +1,5 @@
 // @vitest-environment node
-// A Nina na edge: o motor (spec, seção 3; migration nina_edge_motor, base
+// A Ciranda na edge: o motor (spec, seção 3; migration nina_edge_motor, base
 // 0058, aplicada pelo agente do Lovable em 26/11/2026 como drizzle 0004). A coluna motor.url_edge, a
 // motor_endereco_edge, e a motor_endereco e a acordar_motor recriadas, sobre a imitação do pg_net de
 // supabase-imitacao.sql (net.http_post só grava o pedido em net.http_request_queue).

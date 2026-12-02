@@ -32,7 +32,7 @@ export const GATEWAY_QR: Partial<Record<Gateway, true>> = { zapi: true, evolutio
 export const MOSTRAR_QR = "Mostrar o QR code";
 
 /** A queda sem citar o botão: uma constatação, que a atendente também pode ler. */
-export const LEIA_QR_DE_NOVO = "Falta ler o QR code de novo para a Nina voltar a atender.";
+export const LEIA_QR_DE_NOVO = "Falta ler o QR code de novo para a Ciranda voltar a atender.";
 
 /** O que o admin lê abaixo do aviso, com o QR fechado: onde ler o QR code. */
 export const APONTA_QR = `Use o botão "${MOSTRAR_QR}", aqui embaixo.`;
@@ -122,7 +122,7 @@ function refDaCopia(): string | null {
  */
 export function urlWebhook(gateway: Gateway, conexao: string): string {
   const ref = refDaCopia();
-  const base = ref ? `${baseDasFuncoes(ref)}/${FUNCAO_WHATSAPP}` : "[endereço das funções da Nina]";
+  const base = ref ? `${baseDasFuncoes(ref)}/${FUNCAO_WHATSAPP}` : "[endereço das funções da Ciranda]";
   return `${base}/${gateway}/${conexao}`;
 }
 
@@ -166,7 +166,7 @@ export const TRANSCRITORES: readonly Transcritor[] = [
     nome: "ElevenLabs",
     artigo: "a",
     logo: LOGO.elevenlabs,
-    linha: "Transcreve com o Scribe. A mesma chave também pode dar a voz da Nina.",
+    linha: "Transcreve com o Scribe. A mesma chave também pode dar a voz da Ciranda.",
     modelo: "scribe_v2",
   },
 ];
@@ -177,7 +177,7 @@ export function acharTranscritor(id: ProvedorIA | null | undefined): Transcritor
 
 /* ---------- voz ---------- */
 
-/** Quem dá a voz à Nina: um provedor só, a ElevenLabs (finalidade "voz"). */
+/** Quem dá a voz à Ciranda: um provedor só, a ElevenLabs (finalidade "voz"). */
 export interface ProvedorVoz {
   id: Extract<ProvedorIA, "elevenlabs">;
   nome: string;

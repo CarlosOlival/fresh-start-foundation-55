@@ -364,7 +364,7 @@ describe("revisão do Sol, PR #40", () => {
     expect(semBotao("Criar outro modelo")).toBeNull();
   });
 
-  it("achado 4: mudado fora da Nina (incompatível): diz por quê e oferece Criar outro modelo", async () => {
+  it("achado 4: mudado fora da Ciranda (incompatível): diz por quê e oferece Criar outro modelo", async () => {
     montar(
       servidorFalso({
         ler: vi.fn(async () => ({
@@ -374,7 +374,7 @@ describe("revisão do Sol, PR #40", () => {
       }),
     );
     await esperar();
-    expect(modeloNaTela()).toHaveTextContent("Mudado fora da Nina");
+    expect(modeloNaTela()).toHaveTextContent("Mudado fora da Ciranda");
     expect(modeloNaTela()).toHaveTextContent("variável, cabeçalho, rodapé ou botão");
     expect(botao("Criar outro modelo")).toBeEnabled();
   });

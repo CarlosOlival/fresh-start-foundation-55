@@ -1,6 +1,6 @@
 // A coreografia do palco do funil (spec, 7.3 e 7.4), vinda da versão B, com a
 // mudança 5 da final (spec): na fase 3 cada coluna também anda na horizontal
-// (`lado`) até o lugar do chip dela na faixa que reserva o centro para a Nina, e a Nina entra nesse
+// (`lado`) até o lugar do chip dela na faixa que reserva o centro para a Ciranda, e a Ciranda entra nesse
 // centro (`nina`, escala e opacidade), tudo pelo mesmo `p` da rolagem.
 //
 // Pura: recebe o progresso da rolagem `p` (0 a 1) e devolve o progresso de cada camada já passado
@@ -152,12 +152,12 @@ export const FAIXAS = {
   ondaDeita: 0.003,
   indice: [0.8, 0.18],
   /**
-   * Da final: cada coluna anda na horizontal até o lugar do chip dela na faixa com a Nina no centro
+   * Da final: cada coluna anda na horizontal até o lugar do chip dela na faixa com a Ciranda no centro
    * (as 3 primeiras se juntam um pouco à esquerda, as 3 últimas abrem para a direita).
    */
   lado: [0.81, 0.12],
   /**
-   * Da final: a Nina entra no centro da faixa, no vão que as colunas abrem. Ajuste 1 do Davi: ela entra
+   * Da final: a Ciranda entra no centro da faixa, no vão que as colunas abrem. Ajuste 1 do Davi: ela entra
    * já com a cor dela (a opacidade fica cheia nos primeiros 8% da entrada, quando ela ainda é um ponto de
    * ~14 px; o resto é só escala) e chega ao tamanho final antes de a fileira terminar de subir.
    */
@@ -200,9 +200,9 @@ export interface Camadas {
   esvazia: number;
   /** O recipiente e a fileira subindo até a faixa do índice (fase 3, junto com as barras deitando). */
   ind: number;
-  /** As colunas andando na horizontal até o lugar do chip na faixa com a Nina no centro. */
+  /** As colunas andando na horizontal até o lugar do chip na faixa com a Ciranda no centro. */
   lado: number;
-  /** A Nina entrando no centro da faixa (escala e opacidade). */
+  /** A Ciranda entrando no centro da faixa (escala e opacidade). */
   nina: number;
   /** Os fundos dos chips, as setas e o "Para onde foram os que saíram". */
   chip: number;
@@ -312,11 +312,11 @@ export interface GeometriaPalco {
   bw: number;
   /** O comprimento máximo da mini barra do chip. */
   mini: number;
-  /** Da final: a largura de cada chip da faixa (6 chips, a Nina no centro). */
+  /** Da final: a largura de cada chip da faixa (6 chips, a Ciranda no centro). */
   cw: number;
   /** Da final: o vão entre dois chips vizinhos (onde fica a seta). */
   vao: number;
-  /** Da final: a largura do lugar da Nina no centro da faixa. */
+  /** Da final: a largura do lugar da Ciranda no centro da faixa. */
   nz: number;
   /** A largura da caixa da barra: cabe a barra em pé e a mini barra deitada. */
   bwCaixa: number;
@@ -363,12 +363,12 @@ export function geometria(m: MedidasPalco): GeometriaPalco {
   const bh0 = Math.min(104, Math.round(bh1 * 0.6));
   const base0 = L.barras0 + bh0;
   const base1 = L.barras1 + bh1;
-  // em repouso, o cartão termina logo abaixo das barras (o "Pergunte à Nina" fica no fim dos capítulos)
+  // em repouso, o cartão termina logo abaixo das barras (o "Pergunte à Ciranda" fica no fim dos capítulos)
   const h0 = base0 + L.recheioBaixo;
   const sw = Math.max(60, (m.w - 2 * px) / 5.82);
   const bw = sw * 0.6;
   // A faixa da final: 16 px de cada lado, 6 chips, 4 vãos de seta (entre Novo, Em qualificação e
-  // Qualificado; entre Em negociação, Ganho e "Para onde foram") e o lugar da Nina no centro.
+  // Qualificado; entre Em negociação, Ganho e "Para onde foram") e o lugar da Ciranda no centro.
   const vao = 24;
   const nz = m.w >= 1000 ? 84 : 72;
   const cw = Math.max(56, (m.w - 32 - 4 * vao - nz) / 6);

@@ -183,7 +183,7 @@ function Capitulo({
   celulas.push({ rotulo: "Recebidas", valor: numero(e.mensagens.recebidas), apoio: "mensagens do lead" });
   celulas.push({ rotulo: "Enviadas", valor: numero(e.mensagens.enviadas), apoio: "para o lead" });
   celulas.push({ rotulo: "Para a equipe", valor: numero(e.passadosParaEquipe), apoio: "conversas passadas" });
-  if (admin && e.custoUsd !== undefined) celulas.push({ rotulo: "Custo da Nina", valor: dinheiro(e.custoUsd), apoio: "nas respostas" });
+  if (admin && e.custoUsd !== undefined) celulas.push({ rotulo: "Custo da Ciranda", valor: dinheiro(e.custoUsd), apoio: "nas respostas" });
 
   return (
     <section
@@ -198,7 +198,7 @@ function Capitulo({
       <Cabecalho id={idTituloCapitulo(e.etapaId)} nome={e.nome} quantos={contagem(e.chegaram, "lead chegou", "leads chegaram")} frase={e.frase}>
         {e.ninaPodeMover ? (
           <p className={s.capSelo}>
-            <i aria-hidden="true" />A Nina pode mover para cá
+            <i aria-hidden="true" />A Ciranda pode mover para cá
           </p>
         ) : null}
       </Cabecalho>
@@ -297,7 +297,7 @@ function Capitulo({
               <BarraDividida
                 rotulo={`Quem moveu para ${proxima?.nome ?? "a próxima etapa"}`}
                 partes={[
-                  { chave: "nina", rotulo: "a Nina", valor: e.movimentos.nina, texto: numero(e.movimentos.nina), tom: "forte" },
+                  { chave: "nina", rotulo: "a Ciranda", valor: e.movimentos.nina, texto: numero(e.movimentos.nina), tom: "forte" },
                   { chave: "equipe", rotulo: "a equipe", valor: e.movimentos.equipe, texto: numero(e.movimentos.equipe), tom: "escuro" },
                 ]}
               />
@@ -429,7 +429,7 @@ function SemLeads() {
 }
 
 /**
- * Os capítulos. Com `pergunteNoFim` (o palco), o "Pergunte à Nina" fecha o detalhamento: no palco, o do
+ * Os capítulos. Com `pergunteNoFim` (o palco), o "Pergunte à Ciranda" fecha o detalhamento: no palco, o do
  * cartão do funil some assim que a rolagem começa, e aqui é onde a pessoa chega depois de ler as etapas.
  */
 export const Capitulos = memo(function Capitulos({

@@ -72,13 +72,13 @@ alter table public.mensagens
   add column midia_duracao_s integer constraint mensagens_midia_duracao_s check (midia_duracao_s is null or midia_duracao_s >= 0);
 create index mensagens_responde_a on public.mensagens (responde_a_id) where responde_a_id is not null;
 
--- conversas: a última mensagem (para a prévia) e a última resposta da Nina que saiu.
+-- conversas: a última mensagem (para a prévia) e a última resposta da Ciranda que saiu.
 alter table public.conversas
   add column ultima_mensagem_id uuid references public.mensagens (id) on delete set null,
   add column ultima_da_nina_em timestamptz;
 create index conversas_ultima_mensagem on public.conversas (ultima_mensagem_id) where ultima_mensagem_id is not null;
 
--- contatos: quando a Nina resumiu e as anotações dela
+-- contatos: quando a Ciranda resumiu e as anotações dela
 -- ({fatos:[{rotulo,valor,mensagem_id?}], proximo_passo:{titulo,texto}|null}).
 -- A tela só lê: não entram no grant de update.
 alter table public.contatos

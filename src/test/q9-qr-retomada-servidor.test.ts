@@ -297,7 +297,7 @@ describe("pedirQrRetomadaLogica", () => {
     expect(r).toMatchObject({ ok: true, conectado: true });
   });
 
-  it("a instância que não é da Nina recusa o token: pede a chave de novo, sem o texto do 'recusou a chave'", async () => {
+  it("a instância que não é da Ciranda recusa o token: pede a chave de novo, sem o texto do 'recusou a chave'", async () => {
     const { ctx } = contexto();
     const token = await tokenDaInstanciaEvolution(SERVIDOR, "vendas");
     const { fetch } = fetchFalso(RECUSADA);
@@ -418,7 +418,7 @@ describe("salvarRetomadaLogica", () => {
     expect(JSON.stringify(r)).not.toContain(token);
   });
 
-  it("a instância que não é da Nina: nada é gravado, e a tela pede a chave de novo", async () => {
+  it("a instância que não é da Ciranda: nada é gravado, e a tela pede a chave de novo", async () => {
     const { fetch } = fetchFalso(RECUSADA);
     const r = await salvarRetomadaLogica(
       contexto().ctx,

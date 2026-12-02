@@ -1,4 +1,4 @@
-// A Nina liga para o lead pelo WhatsApp (spec, seções 3 e 4): o estado da
+// A Ciranda liga para o lead pelo WhatsApp (spec, seções 3 e 4): o estado da
 // permissão, o pedido de permissão e a ligação. Para qualquer membro ativo que vê a conversa (a
 // leitura dela passa pela RLS do usuário). Ligar e pedir não tiram a conversa de ninguém.
 //
@@ -199,10 +199,10 @@ const PEDIDO_PENDENTE_MS = 24 * 60 * 60 * 1000;
  */
 export const TEXTO_PEDIDO_PERMISSAO = TEXTO_PEDIDO_PADRAO;
 /** A saudação da ligação feita pela empresa ({nome} vira o primeiro nome do lead). */
-export const SAUDACAO_SAIDA = "Oi, {nome}! Aqui é a Nina, te ligando pelo WhatsApp. Tudo bem?";
+export const SAUDACAO_SAIDA = "Oi, {nome}! Aqui é a Ciranda, te ligando pelo WhatsApp. Tudo bem?";
 /** A linha que o bloco do lead ganha na ligação de saída. */
 export const LEAD_SAIDA =
-  "Esta ligação foi feita pela empresa: a equipe pediu para a Nina ligar para o lead. Comece dizendo por que está ligando, com base na conversa, e confira se é uma boa hora.";
+  "Esta ligação foi feita pela empresa: a equipe pediu para a Ciranda ligar para o lead. Comece dizendo por que está ligando, com base na conversa, e confira se é uma boa hora.";
 
 function falha(erro: ErroLigarSaida, mensagem: string): FalhaLigarSaida {
   return { ok: false, erro, mensagem };
@@ -234,7 +234,7 @@ export const msgSaida = {
       "As ligações pelo WhatsApp não estão ativas. Um admin ativa no cartão Ligações, na Configuração.",
     ),
   semTelefone: () =>
-    falha("sem_telefone", "Este contato não tem um número de telefone para a Nina ligar."),
+    falha("sem_telefone", "Este contato não tem um número de telefone para a Ciranda ligar."),
   semPermissao: () =>
     falha(
       "sem_permissao",
@@ -410,12 +410,12 @@ export const msgSaida = {
   foraDoTeste: () =>
     falha(
       "fora_do_teste",
-      "Modo teste: este contato não está na lista. Inclua o número dele no teste para a Nina ligar ou pedir permissão.",
+      "Modo teste: este contato não está na lista. Inclua o número dele no teste para a Ciranda ligar ou pedir permissão.",
     ),
 };
 
 /**
- * A Nina pode atender esta conversa agora (a nina_atende do modo teste: o modo desligado, ou o
+ * A Ciranda pode atender esta conversa agora (a nina_atende do modo teste: o modo desligado, ou o
  * contato na lista). null = a leitura falhou. Nunca lança.
  */
 async function ninaAtende(conversaId: string): Promise<boolean | null> {
@@ -930,7 +930,7 @@ export async function pedirPermissaoDeLigarLogica(
     return continuarPedido(b, m, null, null, pedido, textoDoLead, opcoes, agoraMs, leitura);
   }
   // fora das 24 h: o envio pelo modelo segura a trava "envio" da conexão da leitura do modelo até
-  // depois do POST, e nenhuma criação ou edição do modelo pela Nina começa no meio (revisão do Sol, PR
+  // depois do POST, e nenhuma criação ou edição do modelo pela Ciranda começa no meio (revisão do Sol, PR
   // #40, achado 2). Com uma em andamento, nada sai
   const conexaoId = b.conexao.id;
   const dono = crypto.randomUUID();
@@ -975,7 +975,7 @@ export async function pedirPermissaoDeLigarLogica(
     if (minha.manter) {
       console.error("ligacao_saida_pedido_trava_mantida");
     } else {
-      // a revisão de antes e de depois do POST: com a trava, nenhuma edição da Nina entra no meio; se
+      // a revisão de antes e de depois do POST: com a trava, nenhuma edição da Ciranda entra no meio; se
       // entrou (a trava venceu), o log avisa
       await soltarTrava(conexaoId, dono, agoraDe(opcoes), (atual) => {
         if ((atual.modelo?.revisao ?? null) !== revisao) {
@@ -1071,7 +1071,7 @@ async function continuarPedido(
   const conexaoId = b.conexao!.id;
   const esperar = opcoes?.esperar ?? dormir;
   // o pedido e a mensagem dele no chat, juntos: o que vai ao WhatsApp do lead aparece no chat
-  // (Alexandre, 18/11/2026), sem tirar a conversa da Nina. Com o telefone para onde ele foi (o
+  // (Alexandre, 18/11/2026), sem tirar a conversa da Ciranda. Com o telefone para onde ele foi (o
   // vínculo com o número para o painel: 3ª revisão do Sol 6.2, achado 7; a resposta não o usa)
   const reservado = await tentarNoBanco(() =>
     registrarPedido({

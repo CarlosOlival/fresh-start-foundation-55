@@ -109,7 +109,7 @@ const ABAS: readonly { id: RecorteTabela; nome: string }[] = [
   { id: "todos", nome: "Todos" },
   { id: "precisam", nome: "Precisam de você" },
   { id: "novos_hoje", nome: "Novos hoje" },
-  { id: "com_nina", nome: "Com a Nina" },
+  { id: "com_nina", nome: "Com a Ciranda" },
   { id: "comigo", nome: "Comigo" },
 ];
 

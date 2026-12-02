@@ -68,7 +68,7 @@ function gravarRespostas(n: number) {
   gravarEstadoOnboarding({ ...ESTADO_INICIAL, etapa: "conversa", conversa: { respostas, confirmado: false } });
 }
 
-const entrada = () => screen.getByRole("textbox", { name: "Sua resposta para a Nina" });
+const entrada = () => screen.getByRole("textbox", { name: "Sua resposta para a Ciranda" });
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -86,7 +86,7 @@ afterEach(() => {
 describe("roteiro da conversa", () => {
   it("8 respostas digitadas preenchem os 8 campos e terminam no resumo com o botão de montar", async () => {
     render(<EtapaConversa avancar={vi.fn()} voltar={vi.fn()} />);
-    expect(screen.getByRole("heading", { level: 1, name: "Conversa com a Nina" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Conversa com a Ciranda" })).toBeInTheDocument();
     await passar(20000);
     expect(screen.getByText(INTRO[0]!)).toBeInTheDocument();
     expect(screen.getByText(ROTEIRO[0]!.pergunta)).toBeInTheDocument();
@@ -109,7 +109,7 @@ describe("roteiro da conversa", () => {
     expect(screen.getByText("Conversa completa")).toBeInTheDocument();
     expect(screen.getByText("8 de 8")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Pode montar/ })).toHaveFocus();
-    expect(screen.queryByRole("textbox", { name: "Sua resposta para a Nina" })).toBeNull();
+    expect(screen.queryByRole("textbox", { name: "Sua resposta para a Ciranda" })).toBeNull();
   });
 
   it("sem respostas de exemplo: nas 6 perguntas sem sugestão, a pessoa responde só pelo campo de texto", async () => {
@@ -129,7 +129,7 @@ describe("roteiro da conversa", () => {
       if (comSugestao.includes(p.campo)) {
         expect(
           within(base).getByRole("group", {
-            name: /Sugestões de instrução para a Nina/,
+            name: /Sugestões de instrução para a Ciranda/,
           }),
         ).toBeInTheDocument();
         expect(botoes).toEqual([...p.sugestoes!.map((x) => x.rotulo), "Enviar resposta"]);
@@ -143,7 +143,7 @@ describe("roteiro da conversa", () => {
       fireEvent.keyDown(entrada(), { key: "Enter" });
       expect(lerEstadoOnboarding().conversa.respostas[p.campo]).toBe(RESPOSTAS_TESTE[i]);
       if (i === 0) {
-        // enquanto a Nina fala, o envio fica bloqueado
+        // enquanto a Ciranda fala, o envio fica bloqueado
         expect(screen.getByRole("button", { name: "Enviar resposta" })).toBeDisabled();
       }
       await passar(20000);
@@ -165,7 +165,7 @@ describe("roteiro da conversa", () => {
     expect(enviar).toBeDisabled();
     expect(entrada()).toHaveFocus();
     expect(entrada()).toHaveValue("");
-    // depois da fala da Nina, a próxima resposta sai do mesmo campo, sem tocar nele de novo
+    // depois da fala da Ciranda, a próxima resposta sai do mesmo campo, sem tocar nele de novo
     await passar(20000);
     expect(entrada()).toHaveFocus();
     fireEvent.change(entrada(), { target: { value: RESPOSTAS_TESTE[1] } });
@@ -238,9 +238,9 @@ describe("balões no formato do WhatsApp", () => {
     gravarRespostas(1);
     render(<EtapaConversa avancar={vi.fn()} voltar={vi.fn()} />);
     await passar(500);
-    const digitando = screen.getByText("A Nina está digitando").closest("[data-de]") as HTMLElement;
+    const digitando = screen.getByText("A Ciranda está digitando").closest("[data-de]") as HTMLElement;
     expect(digitando.dataset["de"]).toBe("nina");
-    // a última mensagem é a reação da Nina: o digitando continua o grupo dela, sem pontinha
+    // a última mensagem é a reação da Ciranda: o digitando continua o grupo dela, sem pontinha
     expect(digitando).not.toHaveAttribute("data-turno");
     expect(digitando.firstElementChild).toHaveAttribute("data-digitando");
   });
@@ -354,7 +354,7 @@ describe("editar no chat (fim da conversa)", () => {
     expect(lerEstadoOnboarding().conversa.respostas.tom_voz).toHaveLength(LIMITE_RESPOSTA_CHAT);
   });
 
-  it("as linhas do resumo só ficam clicáveis depois que a Nina termina de falar", async () => {
+  it("as linhas do resumo só ficam clicáveis depois que a Ciranda termina de falar", async () => {
     gravarRespostas(7);
     render(<EtapaConversa avancar={vi.fn()} voltar={vi.fn()} />);
     await passar(20000);
@@ -651,7 +651,7 @@ describe("caixa de várias linhas (a resposta longa quebra a linha, como em qual
 });
 
 const grupoSugestoes = () =>
-  screen.getByRole("group", { name: /Sugestões de instrução para a Nina/ });
+  screen.getByRole("group", { name: /Sugestões de instrução para a Ciranda/ });
 const sugestao = (rotulo: string) => within(grupoSugestoes()).getByRole("button", { name: rotulo });
 const TOM = ROTEIRO.find((p) => p.campo === "tom_voz")!.sugestoes!;
 const HORARIO = ROTEIRO.find((p) => p.campo === "horario")!.sugestoes!;
@@ -692,7 +692,7 @@ describe("sugestões clicáveis (só no tom e no horário)", () => {
       },
     ]);
     expect(grupoSugestoes()).toHaveAccessibleName(
-      "Sugestões de instrução para a Nina — dá para editar antes de enviar.",
+      "Sugestões de instrução para a Ciranda — dá para editar antes de enviar.",
     );
     expect(
       within(grupoSugestoes())
@@ -726,7 +726,7 @@ describe("sugestões clicáveis (só no tom e no horário)", () => {
     expect(lerEstadoOnboarding().conversa.respostas.tom_voz).toBe(
       `${textoDe("Formal")}\nSem gírias.`,
     );
-    // enquanto a Nina fala, as sugestões saem
+    // enquanto a Ciranda fala, as sugestões saem
     expect(screen.queryByRole("group")).toBeNull();
   });
 

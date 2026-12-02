@@ -1,4 +1,4 @@
-// Os períodos das ferramentas da Nina consultora (spec, seção 3): as janelas de
+// Os períodos das ferramentas da Ciranda consultora (spec, seção 3): as janelas de
 // São Paulo pela mesma regra do Dashboard (dashboard/dados/periodo.ts), com uma exceção: o "mês
 // passado" compara com o mês-calendário anterior a ele, pelo nome do mês. Puro.
 import { diaLocal } from "../comum/tempo";

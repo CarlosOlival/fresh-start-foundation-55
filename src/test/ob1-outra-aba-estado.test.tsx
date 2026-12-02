@@ -54,7 +54,7 @@ const etapaFalsa = vi.hoisted(() => (titulo: string) => {
 });
 vi.mock("@/features/onboarding/conexao", () => ({ EtapaConexao: etapaFalsa("WhatsApp") }));
 vi.mock("@/features/onboarding/cerebro", () => ({ EtapaCerebro: etapaFalsa("Cérebro") }));
-vi.mock("@/features/onboarding/despertar", () => ({ EtapaDespertar: etapaFalsa("Nina") }));
+vi.mock("@/features/onboarding/despertar", () => ({ EtapaDespertar: etapaFalsa("Ciranda") }));
 vi.mock("@/features/onboarding/voz", () => ({ EtapaVoz: etapaFalsa("Voz") }));
 vi.mock("@/features/onboarding/conversa", () => ({ EtapaConversa: etapaFalsa("Conversa") }));
 vi.mock("@/features/onboarding/preparando", () => ({ EtapaPreparando: etapaFalsa("Preparo") }));
@@ -350,7 +350,7 @@ describe("o onboarding aberto numa aba nova (o ensaio de 30/11/2026)", () => {
 
   it("sem cópia (outro navegador, ou depois do Sair): recomeça pelo despertar, como antes", async () => {
     abrir();
-    expect(await screen.findByRole("heading", { level: 1, name: "Nina" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: "Ciranda" })).toBeInTheDocument();
   });
 
   it("recarregar a mesma aba continua lendo a aba, mesmo com outra aba mais adiante", async () => {

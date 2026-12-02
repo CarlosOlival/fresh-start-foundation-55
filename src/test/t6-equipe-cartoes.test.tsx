@@ -112,7 +112,7 @@ describe("FilaEquipe", () => {
     });
 
     const fila = screen.getByRole("region", { name: "Precisam de você, 4 conversas" });
-    expect(within(fila).getByText("A Nina passou estas conversas para a equipe e ninguém assumiu ainda.")).toBeTruthy();
+    expect(within(fila).getByText("A Ciranda passou estas conversas para a equipe e ninguém assumiu ainda.")).toBeTruthy();
 
     const links = within(fila).getAllByRole("link");
     // A ordem da spec (C1): Thiago, Rafael, Ricardo, Juliana.
@@ -171,7 +171,7 @@ describe("FilaEquipe", () => {
       </div>
     ));
     const fila = screen.getByRole("region", { name: "Precisam de você, 0 conversas" });
-    expect(within(fila).getByText("Ninguém esperando. A Nina está dando conta de todas as conversas agora.")).toBeTruthy();
+    expect(within(fila).getByText("Ninguém esperando. A Ciranda está dando conta de todas as conversas agora.")).toBeTruthy();
     expect(within(fila).queryByRole("list")).toBeNull();
     expect(fila.querySelector("[data-zero]")?.textContent).toBe("0");
   });

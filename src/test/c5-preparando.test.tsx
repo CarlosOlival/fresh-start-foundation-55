@@ -217,7 +217,7 @@ describe("etapa preparando", () => {
     expect(escondido(titulo())).toBe(false);
     expect(estadoDoSimbolo()).toBe("fala");
 
-    // fala + 5 passos de 1250 ms + 1700 ms até a Nina puxar o fio
+    // fala + 5 passos de 1250 ms + 1700 ms até a Ciranda puxar o fio
     await passar(FIM_DA_FALA + 1250 * 5 + 1700 + 50);
     expect(document.querySelectorAll('body > span[aria-hidden="true"]').length).toBeGreaterThan(0);
     expect(palco.recolherBarra).toHaveBeenCalledWith(true);

@@ -1080,7 +1080,7 @@
 
 /* ---------- a verificação antes de ativar (spec-ligacoes, seção 21) ---------- */
 
-/* Três grupos (Nina, Meta, ElevenLabs): o cliente vê de quem é cada regra. O ícone diz o estado. */
+/* Três grupos (Ciranda, Meta, ElevenLabs): o cliente vê de quem é cada regra. O ícone diz o estado. */
 .lgEleg {
   display: flex;
   flex-direction: column;

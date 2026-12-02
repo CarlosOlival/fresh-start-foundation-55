@@ -26,7 +26,7 @@ export type ChaveCampo =
   | "objecoes"
   | "horario";
 
-/** Os 3 discos da Nina: de cima para baixo. */
+/** Os 3 discos da Ciranda: de cima para baixo. */
 export type GrupoId = "oferta" | "conversa" | "livres";
 
 export interface InfoCampo {
@@ -45,7 +45,7 @@ export const CAMPOS: readonly InfoCampo[] = [
   { chave: "cliente_ideal", grupo: "oferta", rotulo: "Cliente ideal", icone: Target, ajuda: "Para quem vocês vendem." },
   { chave: "preco", grupo: "oferta", rotulo: "Preço", icone: Tag, ajuda: "Quanto custa e como se paga." },
   { chave: "diferenciais", grupo: "oferta", rotulo: "Diferenciais", icone: Award, ajuda: "Por que escolher vocês e não a concorrência." },
-  { chave: "tom_voz", grupo: "conversa", rotulo: "Tom de voz", icone: AudioLines, ajuda: "Como a Nina deve falar com os leads." },
+  { chave: "tom_voz", grupo: "conversa", rotulo: "Tom de voz", icone: AudioLines, ajuda: "Como a Ciranda deve falar com os leads." },
   {
     chave: "quando_passar_humano",
     grupo: "conversa",
@@ -60,7 +60,7 @@ export const CAMPOS: readonly InfoCampo[] = [
     icone: MessageCircleQuestion,
     ajuda: "As dúvidas e resistências que mais aparecem, com a resposta para cada uma.",
   },
-  { chave: "horario", grupo: "conversa", rotulo: "Horário", icone: Clock, ajuda: "Quando a Nina atende e o que ela diz fora do horário." },
+  { chave: "horario", grupo: "conversa", rotulo: "Horário", icone: Clock, ajuda: "Quando a Ciranda atende e o que ela diz fora do horário." },
 ] as const;
 
 export const GRUPOS: readonly { id: GrupoId; nome: string; curto: string }[] = [
@@ -86,7 +86,7 @@ export interface Anexo {
   nome: string;
   /** "PDF · 3,2 MB" ou o host do link. */
   detalhe: string;
-  /** O que a Nina aprendeu (texto da linha "A Nina aprendeu: …"); vazio enquanto lê. */
+  /** O que a Ciranda aprendeu (texto da linha "A Ciranda aprendeu: …"); vazio enquanto lê. */
   aprendeu: string;
   estado: "lendo" | "pronto";
 }
@@ -95,7 +95,7 @@ export type OrigemVersao = Enums<"contexto_origem">;
 
 /**
  * Uma versão imutável (uma linha de `contexto_versoes`). `id` é o da linha: a atual é a de maior id,
- * a mesma que a Nina usa. `numero` é o que a tela mostra (1, 2, 3, sem buracos: decisão 11c).
+ * a mesma que a Ciranda usa. `numero` é o que a tela mostra (1, 2, 3, sem buracos: decisão 11c).
  */
 export interface VersaoContexto {
   id: number;

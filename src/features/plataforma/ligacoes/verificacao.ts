@@ -45,16 +45,16 @@ export const TEXTOS_ITEM: Readonly<Record<IdItemElegibilidade, TextoItem>> = {
   },
   chave_voz: {
     rotulo: "Chave da ElevenLabs",
-    regra: "É a ElevenLabs que dá a voz da Nina na ligação.",
+    regra: "É a ElevenLabs que dá a voz da Ciranda na ligação.",
     falta: "Cadastre a chave da ElevenLabs no cartão Voz da Configuração.",
   },
   voz: {
     rotulo: "Voz escolhida",
     regra: "A voz que atende as ligações.",
-    falta: "Escolha a voz da Nina no cartão Voz da Configuração.",
+    falta: "Escolha a voz da Ciranda no cartão Voz da Configuração.",
   },
   meta_token: {
-    rotulo: "Acesso da Nina à Meta",
+    rotulo: "Acesso da Ciranda à Meta",
     regra: "O token da conexão com a Meta precisa estar valendo.",
     falta:
       "A Meta não aceitou o token da conexão. Conecte o WhatsApp pela Meta de novo, com um token novo, e verifique de novo.",
@@ -187,7 +187,7 @@ const ATALHO_CENTRAL = { rotulo: "Abrir a Central de Segurança", href: LINK_CEN
 const PASSO_EMPRESA: PassoLimite = {
   titulo: "Confira a empresa na Meta",
   texto:
-    "Os links abrem a última empresa que você usou na Meta. Veja o nome no alto da tela: tem de ser a empresa do número da Nina. Se não for, clique no quadrado da empresa, no canto esquerdo, e escolha a certa na lista.",
+    "Os links abrem a última empresa que você usou na Meta. Veja o nome no alto da tela: tem de ser a empresa do número da Ciranda. Se não for, clique no quadrado da empresa, no canto esquerdo, e escolha a certa na lista.",
   clipe: "empresa",
 };
 
@@ -214,7 +214,7 @@ export const BLOCO_LIMITE = {
   titulo: "Como liberar as ligações",
   exige: "Para liberar as ligações, a Meta exige um limite de 2.000 conversas por dia.",
   hoje: "Seu limite hoje:",
-  enquanto: "Enquanto isso, a Nina atende por texto e áudio.",
+  enquanto: "Enquanto isso, a Ciranda atende por texto e áudio.",
   pergunta: "A sua empresa já é verificada na Meta?",
   naoSabe: {
     titulo: "Onde ver se a empresa é verificada",
@@ -328,7 +328,7 @@ export function detalheOk(item: Pick<ItemElegibilidade, "id" | "valor">): string
 }
 
 export const NOME_GRUPO: Readonly<Record<DonoItemElegibilidade, string>> = {
-  nina: "Na Nina",
+  nina: "Na Ciranda",
   meta: "Regras da Meta",
   elevenlabs: "Na ElevenLabs",
 };
@@ -336,7 +336,7 @@ export const ORDEM_GRUPOS: readonly DonoItemElegibilidade[] = ["nina", "meta", "
 
 /**
  * Os 8 itens, na ordem da tela, com o estado de agora:
- * - os da Nina saem dos requisitos do estado (lidos a cada abertura: valem mesmo sem verificação);
+ * - os da Ciranda saem dos requisitos do estado (lidos a cada abertura: valem mesmo sem verificação);
  * - os da Meta saem da última verificação enquanto a conexão da Meta está ativa, e o da
  *   ElevenLabs, enquanto há chave da voz: a verificação velha não vale para o que saiu. Sem ela,
  *   ficam "nao_conferido".
@@ -366,8 +366,8 @@ export function itensDoCartao(
  * A fase do cartão antes de ativar:
  * - bloqueada_meta: uma regra da Meta faltou na última verificação. Vem antes do "configurar":
  *   liberar na Meta leva dias, e o cliente precisa saber disso primeiro;
- * - configurar: falta um requisito da Nina. Com a conexão da Meta, já dá para verificar o número;
- * - verificar: tudo certo na Nina e nenhuma verificação (ou uma que não chegou a conferir);
+ * - configurar: falta um requisito da Ciranda. Com a conexão da Meta, já dá para verificar o número;
+ * - verificar: tudo certo na Ciranda e nenhuma verificação (ou uma que não chegou a conferir);
  * - ajustar: só a chave da ElevenLabs faltou;
  * - sem_conferir: nada faltou, mas algo não deu para conferir (rede, tempo);
  * - liberada: a última verificação passou (e a ativação não seguiu, ou foi desativada depois).
@@ -406,21 +406,21 @@ export interface TextoFase {
 
 export const TEXTO_FASE: Readonly<Record<FaseCartao, TextoFase>> = {
   configurar: {
-    titulo: "Falta configurar a Nina",
+    titulo: "Falta configurar a Ciranda",
     resumo: "",
     linha: "Falta configurar",
     apoio:
-      "Resolva o que falta na Nina. Você já pode verificar se a Meta libera ligações no seu número: a verificação não muda nada.",
+      "Resolva o que falta na Ciranda. Você já pode verificar se a Meta libera ligações no seu número: a verificação não muda nada.",
     botao: "Verificar meu número",
   },
   verificar: {
     titulo: "Veja se o seu número pode usar ligações",
-    tituloCartao: "A Nina pode atender ligações pelo WhatsApp",
+    tituloCartao: "A Ciranda pode atender ligações pelo WhatsApp",
     resumo:
-      "Ao ativar, a Nina confere se o seu número cumpre as regras da Meta. Leva alguns segundos.",
+      "Ao ativar, a Ciranda confere se o seu número cumpre as regras da Meta. Leva alguns segundos.",
     linha: "Desligadas",
     apoio:
-      "A verificação confere a Nina, a ElevenLabs e as regras da Meta para o seu número, sem mudar nada. Se estiver tudo certo, a Nina já ativa as ligações.",
+      "A verificação confere a Ciranda, a ElevenLabs e as regras da Meta para o seu número, sem mudar nada. Se estiver tudo certo, a Ciranda já ativa as ligações.",
     botao: "Ativar ligações",
   },
   bloqueada_meta: {
@@ -428,7 +428,7 @@ export const TEXTO_FASE: Readonly<Record<FaseCartao, TextoFase>> = {
     resumo: "",
     linha: "Bloqueado pela Meta",
     tom: "atencao",
-    apoio: "Essa regra é da Meta, não da Nina. Veja abaixo o que falta e como liberar.",
+    apoio: "Essa regra é da Meta, não da Ciranda. Veja abaixo o que falta e como liberar.",
     botao: "Verificar de novo",
   },
   ajustar: {
@@ -450,11 +450,11 @@ export const TEXTO_FASE: Readonly<Record<FaseCartao, TextoFase>> = {
   },
   liberada: {
     titulo: "O seu número pode usar ligações",
-    tituloCartao: "A Nina pode atender ligações pelo WhatsApp",
+    tituloCartao: "A Ciranda pode atender ligações pelo WhatsApp",
     resumo: "",
     linha: "Liberado",
     tom: "ok",
-    apoio: "A última verificação passou. Ative para a Nina começar a atender as ligações.",
+    apoio: "A última verificação passou. Ative para a Ciranda começar a atender as ligações.",
     botao: "Ativar ligações",
   },
 };
@@ -512,7 +512,7 @@ export function resumoDaFase(
       .filter((i) => i.dono === "nina")
       .map((i) => TEXTOS_ITEM[i.id].rotulo.toLowerCase());
     const metaOk = itens.filter((i) => i.dono === "meta").every((i) => i.estado === "ok");
-    return `Falta na Nina: ${nomes.join(", ")}.${metaOk ? " A Meta já libera ligações no seu número." : ""}`;
+    return `Falta na Ciranda: ${nomes.join(", ")}.${metaOk ? " A Meta já libera ligações no seu número." : ""}`;
   }
   if (fase === "ajustar") return primeiraFrase(textoFalta(falta[0]!));
   if (fase === "liberada" && estado.elegibilidade)
@@ -522,7 +522,7 @@ export function resumoDaFase(
 
 /** A frase do "configurar" quando a Meta já liberou o número (a verificação passou na Meta). */
 export const APOIO_CONFIGURAR_META_OK =
-  "A Meta libera ligações no seu número. Falta só configurar a Nina.";
+  "A Meta libera ligações no seu número. Falta só configurar a Ciranda.";
 
 /** A dica debaixo do botão desligado: sem a conexão da Meta, não há número para verificar. */
 export const DICA_SEM_META = "Conecte o WhatsApp oficial da Meta para verificar.";

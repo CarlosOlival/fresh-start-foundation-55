@@ -113,7 +113,7 @@ const ABAS: readonly [RecorteTabela, string][] = [
   ["todos", "Todos"],
   ["precisam", "Precisam de você"],
   ["novos_hoje", "Novos hoje"],
-  ["com_nina", "Com a Nina"],
+  ["com_nina", "Com a Ciranda"],
   ["comigo", "Comigo"],
 ];
 

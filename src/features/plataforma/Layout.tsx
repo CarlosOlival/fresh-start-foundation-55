@@ -223,9 +223,9 @@ function telaCheiaAgora(): boolean {
 
 /**
  * A casca da plataforma (a t6 do F): o menu das 8 áreas, o topo, a área aberta (Outlet), o tour e o
- * botão da Nina no canto com o painel "Fale com a Nina".
+ * botão da Ciranda no canto com o painel "Fale com a Ciranda".
  *
- * Chegada: vindo do preparo, há um símbolo da Nina em voo (`useVooNina().ativo`). A plataforma
+ * Chegada: vindo do preparo, há um símbolo da Ciranda em voo (`useVooNina().ativo`). A plataforma
  * começa fechada no círculo do canto, o símbolo voa até o guia do tour, o guia aparece por baixo
  * dele, o símbolo sai e a plataforma abre a partir do canto; então o tour começa. Sem voo (página
  * recarregada, link direto), a plataforma já aparece aberta, e o tour começa sozinho uma vez por
@@ -260,7 +260,7 @@ export interface PropsLayoutBanco {
   /** O tour uma vez por pessoa, por `vistos.tour` e `marcar_visto`. Padrão: TOUR_POR_PESSOA (sim). */
   tourPorPessoa?: boolean | undefined;
   /**
-   * A Nina consultora (spec): a pergunta livre e o estado. A rota passa
+   * A Ciranda consultora (spec): a pergunta livre e o estado. A rota passa
    * `servidorDaConsultora`; sem ela (testes), o painel fica com as sugestões e os atalhos.
    */
   consultora?: ServidorConsultora | undefined;
@@ -287,15 +287,15 @@ export function respostasDoContexto(contexto: VersaoContextoBanco | null | undef
   return respostas;
 }
 
-/** O aviso do atendente enquanto o admin não conclui o onboarding (decisão 2): a Nina ainda não atende. */
-export const AVISO_ONBOARDING_ABERTO = "O admin ainda está configurando a Nina.";
+/** O aviso do atendente enquanto o admin não conclui o onboarding (decisão 2): a Ciranda ainda não atende. */
+export const AVISO_ONBOARDING_ABERTO = "O admin ainda está configurando a Ciranda.";
 
 /**
  * O aviso do admin com o onboarding da empresa aberto (decisão 2). Ele chega a /app sem concluir: o
  * admin convidado (o /convite leva direto a /app) e quem abre /app/... pelo endereço ou por um
  * favorito (a rota /app só exige o Eu, spec 2.2).
  */
-export const AVISO_ONBOARDING_ADMIN = "O onboarding ainda não foi concluído: a Nina não atende.";
+export const AVISO_ONBOARDING_ADMIN = "O onboarding ainda não foi concluído: a Ciranda não atende.";
 
 /** O aviso do topo da área. `irParaOnboarding`: mostra o botão que leva ao /onboarding (só o admin). */
 export interface AvisoCasca {
@@ -304,7 +304,7 @@ export interface AvisoCasca {
 }
 
 /**
- * O aviso do topo da área enquanto `configuracao.onboarding_concluido_em` for nulo (a Nina não
+ * O aviso do topo da área enquanto `configuracao.onboarding_concluido_em` for nulo (a Ciranda não
  * atende: o pegar_rodadas devolve vazio). O atendente vê `AVISO_ONBOARDING_ABERTO` (ele lê pela
  * policy configuracao_membro_le); o admin vê `AVISO_ONBOARDING_ADMIN`, com o botão para concluir.
  * Enquanto a configuração não chega, ou se a leitura falhar, não afirma nada.
@@ -358,7 +358,7 @@ export interface PropsLayoutExemplo {
   exemplo?: EstadoBase | (() => EstadoBase) | undefined;
   /** O papel do começo (o setPapel troca). Padrão: admin. */
   papelInicial?: Papel | undefined;
-  /** A Nina consultora falsa (testes e bancada). Padrão: nenhuma (sugestões e atalhos). */
+  /** A Ciranda consultora falsa (testes e bancada). Padrão: nenhuma (sugestões e atalhos). */
   consultora?: ServidorConsultora | undefined;
 }
 
@@ -410,9 +410,9 @@ interface IdentidadeCasca {
   nomeExibido: string | null;
   /** As iniciais do avatar; null enquanto carrega. */
   iniciais: string | null;
-  /** O nome de quem usa, para o "Oi, Davi" da Nina. */
+  /** O nome de quem usa, para o "Oi, Davi" da Ciranda. */
   nome: string;
-  /** A empresa (empresa_oferta) e o tom de voz (tom_voz), para o topo e os atalhos da Nina. */
+  /** A empresa (empresa_oferta) e o tom de voz (tom_voz), para o topo e os atalhos da Ciranda. */
   respostas: Respostas;
   tour: MarcadorTour;
   /** Um aviso no topo da área (o do onboarding aberto). Nulo = nenhum. */
@@ -450,7 +450,7 @@ function useFluxoModalAberto(): boolean {
 
 /**
  * Se a etapa do Kanban está aberta como chat no celular (o EtapaChat põe o data-tela-cheia só no
- * celular, num portal para o <body>). Ela fica embaixo do dock e do botão da Nina, como no protótipo
+ * celular, num portal para o <body>). Ela fica embaixo do dock e do botão da Ciranda, como no protótipo
  * Kanban 2, então só o <main> fica inert e aria-hidden: sem isso, o Tab e o leitor de tela
  * alcançavam o topo e a barra do quadro, escondidos atrás dela.
  */
@@ -567,13 +567,13 @@ function useEsperaDaTroca(doEndereco: AreaId | null, naTela: AreaId | null): Are
   return diverge && emEspera ? doEndereco : null;
 }
 
-/** Quanto a lista precisa andar numa direção, somando os passos, para o botão da Nina trocar (px). */
+/** Quanto a lista precisa andar numa direção, somando os passos, para o botão da Ciranda trocar (px). */
 const LIMIAR_GATILHO = 8;
 
 /**
- * No celular, o botão da Nina some enquanto uma lista desce e volta quando ela sobe ou chega ao topo
+ * No celular, o botão da Ciranda some enquanto uma lista desce e volta quando ela sobe ou chega ao topo
  * (decisão A44, 02/11): parado no canto, ele cobria a foto de uma conversa. Vale para qualquer rolagem
- * fora de diálogos (o painel da Nina, a gaveta do lead); no computador, nunca some. Trocar de área ou o
+ * fora de diálogos (o painel da Ciranda, a gaveta do lead); no computador, nunca some. Trocar de área ou o
  * botão voltar à tela (fim do tour, painel fechado) mostra de novo.
  */
 function useGatilhoEscondido(caminho: string, mostrar: boolean): boolean {
@@ -633,7 +633,7 @@ function useGatilhoEscondido(caminho: string, mostrar: boolean): boolean {
   return escondido;
 }
 
-/** A fala da Nina numa recusa ou falha da pergunta livre (spec-consultora, seção 8). */
+/** A fala da Ciranda numa recusa ou falha da pergunta livre (spec-consultora, seção 8). */
 function falaDoErro(erro: ErroConsultora, papel: Papel): { texto: string; acoes?: AcaoPainel[] } {
   const config: AcaoPainel[] = papel === "admin" ? [{ area: "configuracao", botao: "Abrir a Configuração" }] : [];
   switch (erro) {
@@ -649,7 +649,7 @@ function falaDoErro(erro: ErroConsultora, papel: Papel): { texto: string; acoes?
     case "sem_credito":
       return papel === "admin"
         ? { texto: "A chave de IA está com problema (recusada ou sem crédito). Veja o cartão Cérebro da Configuração.", acoes: config }
-        : { texto: "A Nina está com um problema técnico; o admin já pode ver." };
+        : { texto: "A Ciranda está com um problema técnico; o admin já pode ver." };
     case "ia_indisponivel":
       // o atendente recebe este código também no lugar do motivo da chave (o servidor neutraliza)
       return papel === "admin"
@@ -691,7 +691,7 @@ function Casca({ identidade, consultora }: { identidade: IdentidadeCasca; consul
   tourRef.current = identidade.tour;
   const marcarTourVisto = () => tourRef.current.marcar();
   // O atendente não vê a Configuração (spec, bloco 1, item 4): ela sai do menu, do dock, dos atalhos
-  // da Nina e do tour dele. As paradas vão por ref: o tour lê dentro dos timers.
+  // da Ciranda e do tour dele. As paradas vão por ref: o tour lê dentro dos timers.
   const areasVisiveis = areasDoPapel(papel);
   const paradas = paradasDoTour(papel);
   const paradasRef = useRef(paradas);
@@ -916,9 +916,9 @@ function Casca({ identidade, consultora }: { identidade: IdentidadeCasca; consul
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [papel]);
 
-  /* ---------- Fale com a Nina (abrirNina, abrirPainel, minimizarNina, fecharNina) ---------- */
+  /* ---------- Fale com a Ciranda (abrirNina, abrirPainel, minimizarNina, fecharNina) ---------- */
 
-  // A Nina consultora (spec, seção 8): o estado (se há chave e vaga no dia), o
+  // A Ciranda consultora (spec, seção 8): o estado (se há chave e vaga no dia), o
   // histórico da pergunta livre (só na memória da aba) e a geração da conversa. A conversa é da conta
   // e do papel em que foi feita: a troca de um deles apaga tudo e descarta a resposta que ainda vem.
   const [estadoConsultora, setEstadoConsultora] = useState<{
@@ -972,7 +972,7 @@ function Casca({ identidade, consultora }: { identidade: IdentidadeCasca; consul
     later(() => {
       if (atual.current.painel === "abrindo") set({ painel: "aberto" });
     }, mov() ? 540 : 0);
-    // Enquanto a Nina responde, os atalhos não estão na tela: o foco fica no próprio painel.
+    // Enquanto a Ciranda responde, os atalhos não estão na tela: o foco fica no próprio painel.
     focar(atual.current.falando ? ID_PAINEL : idAtalho(0));
   };
 
@@ -1030,7 +1030,7 @@ function Casca({ identidade, consultora }: { identidade: IdentidadeCasca; consul
     const g = geracao.current;
     seq.current += 1;
     const eu: MensagemPainel = { id: seq.current, de: "eu", texto: sugestao.rotulo };
-    // As sugestões saem da tela enquanto a Nina fala: o foco vai antes para o painel, senão cairia
+    // As sugestões saem da tela enquanto a Ciranda fala: o foco vai antes para o painel, senão cairia
     // no body (e o Esc e o Tab preso do celular deixariam de responder).
     document.getElementById(ID_PAINEL)?.focus({ preventScroll: true });
     set((x) => ({ mensagens: [...x.mensagens, eu], falando: true }));
@@ -1058,7 +1058,7 @@ function Casca({ identidade, consultora }: { identidade: IdentidadeCasca; consul
     }, t + 40);
   };
 
-  // A pergunta livre (a Nina consultora): a resposta vem do servidor, com os números escritos por ele.
+  // A pergunta livre (a Ciranda consultora): a resposta vem do servidor, com os números escritos por ele.
   const perguntar = (pergunta: string) => {
     const servidorConsultora = consultoraRef.current;
     if (atual.current.falando || !servidorConsultora) return;
@@ -1115,7 +1115,7 @@ function Casca({ identidade, consultora }: { identidade: IdentidadeCasca; consul
 
   // O foco no título da área assim que ele aparece: a área pode ainda estar chegando (o esqueleto da
   // troca não tem o id do título). Não tira o foco de quem focou outra coisa no meio, a não ser de
-  // `podeTirarDe` (o painel da Nina que está fechando, no atalho que abriu a área).
+  // `podeTirarDe` (o painel da Ciranda que está fechando, no atalho que abriu a área).
   // Até 8 s: a troca pode esperar o login renovar pela rede (2,9 s medidos numa aba que voltou).
   const focarTituloDaArea = (area: AreaId, podeTirarDe?: string) =>
     void esperarElemento(idTituloArea(area), 8000).then((el) => {
@@ -1305,7 +1305,7 @@ function Casca({ identidade, consultora }: { identidade: IdentidadeCasca; consul
   const mostraPainel = st.painel !== "fechado";
   const fluxoModal = useFluxoModalAberto();
   const fundoOculto = (mostraPainel && st.telaCheia) || fluxoModal ? true : undefined;
-  // A etapa aberta como chat no celular esconde só a área: o dock e o botão da Nina continuam valendo.
+  // A etapa aberta como chat no celular esconde só a área: o dock e o botão da Ciranda continuam valendo.
   const etapaTelaCheia = useEtapaTelaCheia();
   const areaOculta = fundoOculto || (etapaTelaCheia ? true : undefined);
   const gatilhoEscondido = useGatilhoEscondido(caminho, mostraGatilho);
@@ -1313,7 +1313,7 @@ function Casca({ identidade, consultora }: { identidade: IdentidadeCasca; consul
   let anuncio = "";
   if (st.platRev !== "ok") anuncio = "A sua plataforma está pronta.";
   else if (st.novidade && st.painel === "fechado")
-    anuncio = "A Nina está no canto inferior esquerdo. Clique no símbolo dela para conversar.";
+    anuncio = "A Ciranda está no canto inferior esquerdo. Clique no símbolo dela para conversar.";
 
   const clicarItem = (ev: MouseEvent<HTMLAnchorElement>, indice: number) => {
     if (atual.current.tour !== "ativo") return;
@@ -1342,13 +1342,13 @@ function Casca({ identidade, consultora }: { identidade: IdentidadeCasca; consul
 
   return (
     <div data-identidade="subido" className={s.raiz}>
-      <section className={cx(s.plat, st.platRev === "0" && s.rev0, st.platRev === "abre" && s.revAbre)} aria-label="Plataforma da Nina">
+      <section className={cx(s.plat, st.platRev === "0" && s.rev0, st.platRev === "abre" && s.revAbre)} aria-label="Plataforma da Ciranda">
         <aside className={s.lado} aria-label="Menu" aria-hidden={fundoOculto} inert={fundoOculto}>
           <div className={s.ladoTopo}>
             <MarcaNina />
-            <span className={s.ladoNome}>Nina</span>
+            <span className={s.ladoNome}>Ciranda</span>
           </div>
-          {/* o modo teste ligado: perto do nome da Nina, em toda tela (spec) */}
+          {/* o modo teste ligado: perto do nome da Ciranda, em toda tela (spec) */}
           <IndicadorModoTeste papel={papel} lugar="menu" />
           {/* data-dock: o marcador estável do menu (no celular, o dock), para quem precisa escondê-lo
               sem depender do texto do aria-label (o fluxo da Configuração em tela cheia). */}
@@ -1448,7 +1448,7 @@ function Casca({ identidade, consultora }: { identidade: IdentidadeCasca; consul
           </div>
           <div className={s.platTopoM}>
             <MarcaNina />
-            <span className={s.ladoNome}>Nina</span>
+            <span className={s.ladoNome}>Ciranda</span>
             <IndicadorModoTeste papel={papel} lugar="topo" />
             {empresa ? <span className={s.trilhaEmp}>{empresa}</span> : null}
             <div className={s.topoMAcoes}>
@@ -1509,7 +1509,7 @@ function Casca({ identidade, consultora }: { identidade: IdentidadeCasca; consul
                 id="tour-ponto"
                 className={s.guiaPonto}
                 onClick={abrirNina}
-                aria-label="Encerrar o tour e falar com a Nina"
+                aria-label="Encerrar o tour e falar com a Ciranda"
               >
                 <NinaSimbolo decorativo tamanho={44} estado={guiaFala ? "fala" : "acordada"} />
               </button>
@@ -1519,7 +1519,7 @@ function Casca({ identidade, consultora }: { identidade: IdentidadeCasca; consul
               // --n: os itens do dock (o admin vê 8, o atendente 7), para a seta do balão no celular
               style={{ "--i": idxSeta, "--n": areasVisiveis.length } as CSSProperties}
               role="region"
-              aria-label="Tour da Nina"
+              aria-label="Tour da Ciranda"
             >
               {/* O "Pular tour" sobe para junto do rótulo: embaixo, o contador, o Voltar e o Próximo não
                   cabem com ele nos ~300 px do balão. */}
@@ -1566,7 +1566,7 @@ function Casca({ identidade, consultora }: { identidade: IdentidadeCasca; consul
             data-escondido={gatilhoEscondido ? "" : undefined}
             className={s.gatilho}
             onClick={abrirNina}
-            aria-label={st.novidade ? "Fale com a Nina (ela tem novidade)" : "Fale com a Nina"}
+            aria-label={st.novidade ? "Fale com a Ciranda (ela tem novidade)" : "Fale com a Ciranda"}
             aria-haspopup="dialog"
           >
             <NinaSimbolo decorativo tamanho={52} estado="acordada" />

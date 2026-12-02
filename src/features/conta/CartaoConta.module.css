@@ -1,7 +1,7 @@
 /* =============================================================================
    O conteúdo do cartão da conta (o `.tela`, `.cab`, `.nome`, `.titulo`, `.sub`, `.form`,
    `.medida`, `.olhar`, `.rodape` e `.link` do protótipo Login-A-Presenca). O cartão, a
-   sombra e a Nina gigante são do PalcoConta.module.css; o padding do cartão também.
+   sombra e a Ciranda gigante são do PalcoConta.module.css; o padding do cartão também.
    Curvas: --e-mola → --via-ease-spring.
    ============================================================================= */
 
@@ -31,7 +31,7 @@
   text-align: center;
 }
 
-/* "Nina", pequeno, acima do título: quem fala é ela. */
+/* "Ciranda", pequeno, acima do título: quem fala é ela. */
 .nome {
   margin: 0;
   font-size: var(--sb-fs-apoio);

@@ -112,7 +112,7 @@ function gatilhoFalso() {
   const b = document.createElement("button");
   b.id = "nina-gatilho";
   b.type = "button";
-  b.textContent = "Fale com a Nina";
+  b.textContent = "Fale com a Ciranda";
   document.body.appendChild(b);
   return b;
 }
@@ -135,7 +135,7 @@ function comMidia(trecho: string) {
   };
 }
 
-/** O estado do exemplo sem ninguém esperando (as conversas que esperavam voltam para a Nina). */
+/** O estado do exemplo sem ninguém esperando (as conversas que esperavam voltam para a Ciranda). */
 function semNinguemEsperando(): EstadoBase {
   const e = criarEstadoInicial(AGORA);
   return {
@@ -210,7 +210,7 @@ describe("dv · versão final: a página e os ganchos", () => {
     expect(simboloNina()).toHaveAttribute("data-visivel");
     const lugar = document.querySelector<HTMLElement>('[data-dash="nina"]')!;
     expect(lugar.style.width).toBe(lugar.style.height);
-    // o lugar da Nina é o centro do anel do "No Kanban agora" (o voo da D pousa ali)
+    // o lugar da Ciranda é o centro do anel do "No Kanban agora" (o voo da D pousa ali)
     expect(cartao("kanban")!.contains(lugar)).toBe(true);
   });
 
@@ -225,7 +225,7 @@ describe("dv · versão final: a página e os ganchos", () => {
     expect(document.querySelectorAll('[data-dash="pagina"]')).toHaveLength(1);
   });
 
-  it("no celular, a ordem é a da seção 11 com o Contexto depois do Precisa, e a Nina mora no herói", async () => {
+  it("no celular, a ordem é a da seção 11 com o Contexto depois do Precisa, e a Ciranda mora no herói", async () => {
     const restaurar = comMidia("max-width: 899px");
     try {
       montar();
@@ -235,10 +235,10 @@ describe("dv · versão final: a página e os ganchos", () => {
       expect(document.querySelector('[data-dash="pagina"]')).toHaveAttribute("data-dash-modo", "celular");
       const h1 = screen.getByRole("heading", { level: 1 });
       expect(h1.compareDocumentPosition(document.querySelector('[data-dash="nina"]')!) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
-      // a faixa do celular também tem a Nina no centro
+      // a faixa do celular também tem a Ciranda no centro
       const itens = faixa().querySelectorAll(":scope > ol > li");
       expect(itens).toHaveLength(7);
-      expect(within(itens[3] as HTMLElement).getByRole("button", { name: /Fale com a Nina/ })).toBeInTheDocument();
+      expect(within(itens[3] as HTMLElement).getByRole("button", { name: /Fale com a Ciranda/ })).toBeInTheDocument();
     } finally {
       restaurar();
     }
@@ -312,7 +312,7 @@ describe("dv · versão final: o cartão do Contexto (mudança 2)", () => {
     expect(contexto.parentElement).toBe(precisa.parentElement);
     expect(precisa.compareDocumentPosition(contexto) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     // a composição do "Precisa": o título e o atalho em cima; "6 de 8" grande, "campos" e a barrinha embaixo
-    expect(within(contexto).getByRole("heading", { level: 2 })).toHaveTextContent("Contexto da Nina");
+    expect(within(contexto).getByRole("heading", { level: 2 })).toHaveTextContent("Contexto da Ciranda");
     expect(texto(contexto)).toContain(`${CONTEXTO_EXEMPLO.preenchidos} de ${CONTEXTO_EXEMPLO.total} campos`);
     expect(within(contexto).getByRole("img", { name: "6 de 8 campos preenchidos" })).toBeInTheDocument();
     const link = within(contexto).getByRole("link", { name: "Completar o contexto" });
@@ -348,7 +348,7 @@ describe("dv · versão final: a Saúde em medidor (mudança 3)", () => {
     expect(within(saude).getByText(sonda!.painel.agora.saude.frase)).toBeInTheDocument();
     const nomes = botoesDaSaude(saude).map((b) => b.textContent);
     expect(nomes).toHaveLength(5);
-    expect(nomes.map((n) => n!.split(",")[0])).toEqual(["WhatsApp", "Nina", "Modelo", "Áudio", "Problemas"]);
+    expect(nomes.map((n) => n!.split(",")[0])).toEqual(["WhatsApp", "Ciranda", "Modelo", "Áudio", "Problemas"]);
     expect(saude.querySelectorAll("svg path[data-estado]")).toHaveLength(5);
     expect(texto(saude)).not.toMatch(/Contexto|Completar/);
     // cada parte na cor do estado do item da fundação, na mesma ordem
@@ -357,11 +357,11 @@ describe("dv · versão final: a Saúde em medidor (mudança 3)", () => {
     expect(within(saude).getByRole("link", { name: "Abrir a Configuração" })).toHaveAttribute("href", "/app/configuracao");
   });
 
-  it("atendente: 3 partes (WhatsApp, a Nina respondendo e os problemas), sem a Configuração", async () => {
+  it("atendente: 3 partes (WhatsApp, a Ciranda respondendo e os problemas), sem a Configuração", async () => {
     montar({ papel: "atendente" });
     await esperarTela();
     const saude = cartao("saude")!;
-    expect(botoesDaSaude(saude).map((b) => b.textContent!.split(",")[0])).toEqual(["WhatsApp", "Nina", "Problemas"]);
+    expect(botoesDaSaude(saude).map((b) => b.textContent!.split(",")[0])).toEqual(["WhatsApp", "Ciranda", "Problemas"]);
     expect(saude.querySelectorAll("svg path[data-estado]")).toHaveLength(3);
     expect(within(saude).queryByRole("link", { name: /Configuração/ })).toBeNull();
   });
@@ -454,10 +454,10 @@ describe("dv · versão final: os capítulos (mudança 4)", () => {
   });
 });
 
-/* ---------- mudança 5: a faixa das etapas com a Nina no centro ---------- */
+/* ---------- mudança 5: a faixa das etapas com a Ciranda no centro ---------- */
 
-describe("dv · versão final: a faixa das etapas com a Nina no centro (mudança 5)", () => {
-  it("a faixa tem a Nina no centro, com 3 itens de cada lado", async () => {
+describe("dv · versão final: a faixa das etapas com a Ciranda no centro (mudança 5)", () => {
+  it("a faixa tem a Ciranda no centro, com 3 itens de cada lado", async () => {
     montar();
     await esperarTela();
     const nav = faixa();
@@ -465,28 +465,28 @@ describe("dv · versão final: a faixa das etapas com a Nina no centro (mudança
     const itens = Array.from(nav.querySelectorAll<HTMLElement>(":scope > ol > li"));
     expect(itens).toHaveLength(7);
     const etapas = sonda!.painel.funil.etapas;
-    const esperado = [etapas[0]!.nome, etapas[1]!.nome, etapas[2]!.nome, "Nina", etapas[3]!.nome, etapas[4]!.nome, "Para onde foram"];
+    const esperado = [etapas[0]!.nome, etapas[1]!.nome, etapas[2]!.nome, "Ciranda", etapas[3]!.nome, etapas[4]!.nome, "Para onde foram"];
     itens.forEach((li, k) => {
       if (k === 3) {
-        expect(within(li).getByRole("button", { name: /^Fale com a Nina · Nina, atendendo$/ })).toBeInTheDocument();
+        expect(within(li).getByRole("button", { name: /^Fale com a Ciranda · Ciranda, atendendo$/ })).toBeInTheDocument();
         expect(within(li).queryByRole("link")).toBeNull();
       } else {
         expect(within(li).getByRole("link")).toHaveTextContent(esperado[k]!);
       }
     });
-    // as setas: entre os 3 da esquerda e entre os da direita, nunca encostadas na Nina
+    // as setas: entre os 3 da esquerda e entre os da direita, nunca encostadas na Ciranda
     expect(itens[2]!.querySelector("svg")).toBeNull();
     expect(itens[0]!.querySelector("svg")).not.toBeNull();
     expect(itens[4]!.querySelector("svg")).not.toBeNull();
   });
 
-  it("clicar na Nina da faixa clica no #nina-gatilho", async () => {
+  it("clicar na Ciranda da faixa clica no #nina-gatilho", async () => {
     const g = gatilhoFalso();
     const clique = vi.fn();
     g.addEventListener("click", clique);
     montar();
     await esperarTela();
-    const nina = within(faixa()).getByRole("button", { name: /Fale com a Nina/ });
+    const nina = within(faixa()).getByRole("button", { name: /Fale com a Ciranda/ });
     expect(nina).toHaveAttribute("aria-haspopup", "dialog");
     fireEvent.click(nina);
     expect(clique).toHaveBeenCalledTimes(1);
@@ -517,7 +517,7 @@ describe("dv · versão final: a faixa das etapas com a Nina no centro (mudança
     }
   });
 
-  it("a coreografia: as colunas andam até o chip e a Nina entra com a faixa, pelo mesmo p, sem salto", () => {
+  it("a coreografia: as colunas andam até o chip e a Ciranda entra com a faixa, pelo mesmo p, sem salto", () => {
     // antes da fase 3 nada anda nem aparece
     expect(camadas(0.8).lado).toBe(0);
     expect(camadas(0.8).nina).toBe(0);
@@ -528,14 +528,14 @@ describe("dv · versão final: a faixa das etapas com a Nina no centro (mudança
     expect(camadas(0.9).nina).toBeGreaterThan(0.8);
     expect(camadas(0.95).lado).toBe(1);
     expect(camadas(0.95).nina).toBe(1);
-    // ajuste 1: a Nina entra já na cor dela. A opacidade (min(1, nina × 12,5), Funil.module.css) fica
+    // ajuste 1: a Ciranda entra já na cor dela. A opacidade (min(1, nina × 12,5), Funil.module.css) fica
     // cheia enquanto ela ainda é um ponto (escala 0,35 + 0,65 × nina abaixo de 0,42, ~17 px): nunca o
-    // disco translúcido e grande que parece a Nina parada
+    // disco translúcido e grande que parece a Ciranda parada
     for (let p = 0.8; p <= 1.0001; p += 0.001) {
       const n = camadas(p).nina;
       if (0.35 + 0.65 * n > 0.42) expect(Math.min(1, n * 12.5), `p ${p.toFixed(3)}`).toBe(1);
     }
-    // a Nina termina de entrar antes de a faixa real assumir (sem salto na troca)
+    // a Ciranda termina de entrar antes de a faixa real assumir (sem salto na troca)
     expect(camadas(FAIXAS.troca).nina).toBe(1);
     expect(camadas(1)).toMatchObject({ lado: 1, nina: 1, ind: 1, chip: 1 });
     // as barras deitam na mesma janela em que a fileira e o cartão sobem (um tempo só)
@@ -607,7 +607,7 @@ describe("dv · versão final: a faixa das etapas com a Nina no centro (mudança
     }
   });
 
-  it("a geometria da faixa: 6 chips iguais, 16 px nas pontas e a Nina no centro exato", () => {
+  it("a geometria da faixa: 6 chips iguais, 16 px nas pontas e a Ciranda no centro exato", () => {
     for (const w of [876, 1136, 1500]) {
       const g = geometria({ v: 824, w, admin: true });
       expect(16 + 6 * g.cw + 4 * g.vao + g.nz + 16).toBeCloseTo(w, 6);
@@ -634,7 +634,7 @@ describe("dv · versão final: o funil e o período", () => {
       expect(coluna).toHaveTextContent(numero(e.chegaram));
     }
     expect(within(funil).getByRole("button", { name: /^Perdido:/ })).toBeInTheDocument();
-    // o "Pergunte à Nina" responde com a frase montada pela fundação
+    // o "Pergunte à Ciranda" responde com a frase montada pela fundação
     const pergunta = sonda!.painel.funil.perguntas[0]!;
     fireEvent.click(within(funil).getByRole("button", { name: pergunta.pergunta }));
     expect(within(funil).getByText(pergunta.resposta)).toBeInTheDocument();
@@ -688,7 +688,7 @@ describe("dv · versão final: o funil e o período", () => {
 });
 
 describe("dv · versão final: o papel e os estados", () => {
-  it("ver como atendente: nenhum 'US$', 'chave' nem 'crédito' na página inteira, e o custo vira 'Resolvidas só pela Nina'", async () => {
+  it("ver como atendente: nenhum 'US$', 'chave' nem 'crédito' na página inteira, e o custo vira 'Resolvidas só pela Ciranda'", async () => {
     const { container } = montar({ papel: "atendente" });
     await esperarTela();
     expect(sonda!.painel.papel).toBe("atendente");
@@ -710,24 +710,24 @@ describe("dv · versão final: o papel e os estados", () => {
     expect(sonda!.idPeriodo).toBe("90d");
   });
 
-  it("chave sem crédito: a linha de resumo, a Saúde vermelha e a Nina dormindo (no anel e na faixa)", async () => {
+  it("chave sem crédito: a linha de resumo, a Saúde vermelha e a Ciranda dormindo (no anel e na faixa)", async () => {
     montar({ simulacao: "chave_sem_credito" });
     await esperarTela();
-    expect(screen.getAllByText("A Nina parou às 14:28: a chave da IA ficou sem crédito").length).toBeGreaterThanOrEqual(1);
-    expect(within(cartao("saude")!).getByText("A Nina parou")).toBeInTheDocument();
+    expect(screen.getAllByText("A Ciranda parou às 14:28: a chave da IA ficou sem crédito").length).toBeGreaterThanOrEqual(1);
+    expect(within(cartao("saude")!).getByText("A Ciranda parou")).toBeInTheDocument();
     expect(simboloNina()).toHaveAttribute("data-estado", "dormindo");
-    expect(botaoNina()).toHaveAccessibleName(/Nina, parada/);
-    expect(within(faixa()).getByRole("button", { name: /Nina, parada/ })).toBeInTheDocument();
+    expect(botaoNina()).toHaveAccessibleName(/Ciranda, parada/);
+    expect(within(faixa()).getByRole("button", { name: /Ciranda, parada/ })).toBeInTheDocument();
   });
 
-  it("WhatsApp caiu: a linha de resumo, a Nina parada (no anel e na faixa) e o WhatsApp parado na Saúde", async () => {
+  it("WhatsApp caiu: a linha de resumo, a Ciranda parada (no anel e na faixa) e o WhatsApp parado na Saúde", async () => {
     montar({ simulacao: "whatsapp_caiu" });
     await esperarTela();
     const frase = sonda!.painel.textos.resumo;
     expect(frase).toMatch(/WhatsApp/);
     expect(within(cartao("precisa")!).getByText(frase)).toBeInTheDocument();
     expect(simboloNina()).toHaveAttribute("data-estado", "dormindo");
-    expect(within(faixa()).getByRole("button", { name: /Nina, parada/ })).toBeInTheDocument();
+    expect(within(faixa()).getByRole("button", { name: /Ciranda, parada/ })).toBeInTheDocument();
     const whats = within(cartao("saude")!).getByRole("button", { name: /^WhatsApp/ });
     expect(whats).toHaveAttribute("data-estado", sonda!.painel.agora.saude.itens.find((i) => i.id === "whatsapp")!.estado);
     expect(whats.getAttribute("data-estado")).not.toBe("ok");
@@ -745,7 +745,7 @@ describe("dv · versão final: o papel e os estados", () => {
     expect(lista.textContent).not.toMatch(/chave|crédito|US\$/i);
   });
 
-  it("a Nina parada é anunciada na região viva", async () => {
+  it("a Ciranda parada é anunciada na região viva", async () => {
     vi.useFakeTimers({ now: AGORA, shouldAdvanceTime: true });
     montar();
     await esperarTela();
@@ -767,9 +767,9 @@ describe("dv · versão final: o papel e os estados", () => {
   });
 });
 
-/* ---------- a Nina e o botão do canto (o voo da D) ---------- */
+/* ---------- a Ciranda e o botão do canto (o voo da D) ---------- */
 
-describe("dv · versão final: a Nina e o botão do canto", () => {
+describe("dv · versão final: a Ciranda e o botão do canto", () => {
   it("o #nina-gatilho fica escondido enquanto o Dashboard está montado e volta ao desmontar", async () => {
     const g = gatilhoFalso();
     const { unmount } = montar();
@@ -782,14 +782,14 @@ describe("dv · versão final: a Nina e o botão do canto", () => {
     expect(g).not.toHaveAttribute("aria-hidden");
   });
 
-  it("clicar no símbolo da Nina no anel clica no #nina-gatilho", async () => {
+  it("clicar no símbolo da Ciranda no anel clica no #nina-gatilho", async () => {
     const g = gatilhoFalso();
     const clique = vi.fn();
     g.addEventListener("click", clique);
     montar();
     await esperarTela();
     const botao = botaoNina();
-    expect(botao).toHaveAccessibleName(/Fale com a Nina/);
+    expect(botao).toHaveAccessibleName(/Fale com a Ciranda/);
     fireEvent.click(botao);
     expect(clique).toHaveBeenCalledTimes(1);
   });
@@ -811,7 +811,7 @@ describe("dv · versão final: a Nina e o botão do canto", () => {
     }
   });
 
-  it("com o botão do canto medível, a Nina voa até o lugar dela no anel e aparece no pouso", async () => {
+  it("com o botão do canto medível, a Ciranda voa até o lugar dela no anel e aparece no pouso", async () => {
     gatilhoFalso();
     const originalRect = Element.prototype.getBoundingClientRect;
     Element.prototype.getBoundingClientRect = () => MEDIDA;
@@ -904,7 +904,7 @@ function cenaDoPalco(v: number) {
 }
 
 describe("dv · versão final: os 4 ajustes do Davi", () => {
-  it("ajuste 1: o cartão encolhe junto com o conteúdo, a Nina entra na cor dela e o 1º capítulo aparece colado embaixo", () => {
+  it("ajuste 1: o cartão encolhe junto com o conteúdo, a Ciranda entra na cor dela e o 1º capítulo aparece colado embaixo", () => {
     for (const v of [824, 724]) {
       const { g, quadro, fimMetricas, fimQuedas } = cenaDoPalco(v);
       for (let p = 0.72; p <= 1.0001; p += 0.0025) {
@@ -931,11 +931,11 @@ describe("dv · versão final: os 4 ajustes do Davi", () => {
     expect(q(0.8).c.sai).toBe(1);
     expect(q(0.8).r.ch - q(0.8).peBarras).toBeLessThan(110);
     expect(q(0.8).c.capitulo).toBeGreaterThan(0.7);
-    // 0,85: o cartão do tamanho das barras; o capítulo inteiro embaixo; a Nina entrando, já opaca
+    // 0,85: o cartão do tamanho das barras; o capítulo inteiro embaixo; a Ciranda entrando, já opaca
     expect(q(0.85).r.ch - q(0.85).peBarras).toBeCloseTo(12, 6);
     expect(q(0.85).c.capitulo).toBe(1);
     expect(Math.min(1, q(0.85).c.nina * 12.5)).toBe(1);
-    // 0,9 e 0,95: o cartão encolhendo com as barras; a Nina perto do tamanho final
+    // 0,9 e 0,95: o cartão encolhendo com as barras; a Ciranda perto do tamanho final
     expect(q(0.9).r.ch).toBeLessThan(q(0.85).r.ch);
     expect(q(0.95).r.ch).toBeLessThan(q(0.9).r.ch);
     expect(q(0.95).c.nina).toBe(1);
@@ -1021,7 +1021,7 @@ describe("dv · versão final: os 4 ajustes do Davi", () => {
     }
   });
 
-  it("ajuste 3: o 'Precisa de você' num azul claro com o texto escuro, e o botão no azul da Nina (AA)", () => {
+  it("ajuste 3: o 'Precisa de você' num azul claro com o texto escuro, e o botão no azul da Ciranda (AA)", () => {
     const css = readFileSync(path.resolve(__dirname, "../features/plataforma/dashboard/versoes/final/Resumo.module.css"), "utf-8");
     const bloco = (seletor: string) => {
       const i = css.indexOf(`\n${seletor} {`);
@@ -1036,13 +1036,13 @@ describe("dv · versão final: os 4 ajustes do Davi", () => {
     expect(tons.length).toBeGreaterThan(0);
     for (const t of tons) expect(t).toBeLessThanOrEqual(20);
     expect(bloco(".precisaRotulo")).toMatch(/color:\s*var\(--sb-tinta\)/);
-    // o botão: o azul da Nina com o texto em azul-marinho (5,4:1); branco sobre ele seria 3,27:1
+    // o botão: o azul da Ciranda com o texto em azul-marinho (5,4:1); branco sobre ele seria 3,27:1
     const botao = bloco(".precisaBotao");
     expect(botao).toMatch(/background:\s*var\(--sb-azul\)/);
     expect(botao).toMatch(/color:\s*var\(--sb-navy\)/);
   });
 
-  it("ajuste 3: no jsdom (sem voo), as etapas, os números, o 'esfriando' e a 'Nina em N conversas' estão no cartão do anel, já no lugar", async () => {
+  it("ajuste 3: no jsdom (sem voo), as etapas, os números, o 'esfriando' e a 'Ciranda em N conversas' estão no cartão do anel, já no lugar", async () => {
     montar();
     await esperarTela();
     const kanban = cartao("kanban")!;
@@ -1056,7 +1056,7 @@ describe("dv · versão final: os 4 ajustes do Davi", () => {
     expect(esfriando).toBeGreaterThan(0);
     expect(texto(kanban)).toContain(`${numero(esfriando)} esfriando`);
     expect(ninaAtiva.conversas).toBeGreaterThan(0);
-    expect(texto(kanban)).toContain(`a Nina está em ${contagem(ninaAtiva.conversas, "conversa", "conversas")} agora`);
+    expect(texto(kanban)).toContain(`a Ciranda está em ${contagem(ninaAtiva.conversas, "conversa", "conversas")} agora`);
   });
 
   it("ajuste 3: com voo, as infos do anel esperam o pouso (na árvore, só invisíveis) e entram quando ela pousa", async () => {

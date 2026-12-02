@@ -1,5 +1,5 @@
 // @vitest-environment node
-// O modo teste no banco (spec): com o modo ligado, a Nina só atende os contatos
+// O modo teste no banco (spec): com o modo ligado, a Ciranda só atende os contatos
 // da lista numeros_teste. A trava age na chegada (o gatilho mensagens_sem_resposta), na troca de
 // estado (modo_teste_fechar, a cada mudança do modo ou da lista), na geração (pegar_rodadas,
 // retornos, ligações, pedido de permissão) e na entrega (pegar_envios, também na escolha final); a
@@ -708,7 +708,7 @@ describe.skipIf(!temFuncoes)(
   },
 );
 
-describe.skipIf(!temRegras)("banco: modo teste, a Nina", { timeout: TEMPO_TESTE }, () => {
+describe.skipIf(!temRegras)("banco: modo teste, a Ciranda", { timeout: TEMPO_TESTE }, () => {
   const t = usarBanco(base);
 
   it("modo desligado não muda nada: quem está fora da lista é atendido como hoje", async () => {
@@ -870,7 +870,7 @@ describe.skipIf(!temRegras)("banco: modo teste, a Nina", { timeout: TEMPO_TESTE 
     );
   });
 
-  it("desligar cancela a bolha da Nina ainda na fila de quem está fora, sem esperar uma passada do worker", async () => {
+  it("desligar cancela a bolha da Ciranda ainda na fila de quem está fora, sem esperar uma passada do worker", async () => {
     const b = await preparar(t);
     await definir(t, b, true);
     const e = await entrada(t, b.cx, fone(2));
@@ -894,7 +894,7 @@ describe.skipIf(!temRegras)("banco: modo teste, a Nina", { timeout: TEMPO_TESTE 
     t.igual(await envios(t), [], "nada sai depois de desligar");
   });
 
-  it("a fila confere a regra no ponto de saída: além das 200 do corte de uma passada, nenhuma bolha da Nina de quem está fora sai", async () => {
+  it("a fila confere a regra no ponto de saída: além das 200 do corte de uma passada, nenhuma bolha da Ciranda de quem está fora sai", async () => {
     const b = await preparar(t);
     await definir(t, b, true);
     await servidor(
@@ -904,7 +904,7 @@ describe.skipIf(!temRegras)("banco: modo teste, a Nina", { timeout: TEMPO_TESTE 
          from generate_series(1, 201) g`,
       [b.cx],
     );
-    // uma bolha da Nina na fila de cada uma (entradas depois do último corte)
+    // uma bolha da Ciranda na fila de cada uma (entradas depois do último corte)
     await t.sql(
       `with r as (
          insert into public.rodadas (conversa_id, status, passos, iniciada_em, terminada_em)
@@ -922,13 +922,13 @@ describe.skipIf(!temRegras)("banco: modo teste, a Nina", { timeout: TEMPO_TESTE 
     t.igual(await contar(t, canceladas), 201);
   });
 
-  it("a mensagem da equipe sai para quem está fora do teste, mesmo atrás de uma bolha da Nina na fila", async () => {
+  it("a mensagem da equipe sai para quem está fora do teste, mesmo atrás de uma bolha da Ciranda na fila", async () => {
     const b = await preparar(t);
     await definir(t, b, true);
     const e = await entrada(t, b.cx, fone(2));
     await vencer(t, e.conversa_id);
     await pegar(t);
-    // a bolha da Nina (de uma rodada administrativa, mais velha) e, depois, a da equipe
+    // a bolha da Ciranda (de uma rodada administrativa, mais velha) e, depois, a da equipe
     const [{ id: rod }] = await t.sql(
       `insert into public.rodadas (conversa_id, status, passos, iniciada_em, terminada_em)
        values ($1, 'concluida', 0, now(), now()) returning id`,
@@ -989,7 +989,7 @@ describe.skipIf(!temRegras)("banco: modo teste, a Nina", { timeout: TEMPO_TESTE 
     );
   });
 
-  it("devolver para a Nina não rearma a fala de quem estava fora, nem depois de desligar; a fala do tempo com a equipe rearma", async () => {
+  it("devolver para a Ciranda não rearma a fala de quem estava fora, nem depois de desligar; a fala do tempo com a equipe rearma", async () => {
     const b = await preparar(t);
     await definir(t, b, true);
     const e = await entrada(t, b.cx, fone(2));
@@ -1015,7 +1015,7 @@ describe.skipIf(!temRegras)("banco: modo teste, a Nina", { timeout: TEMPO_TESTE 
 
   it("com a equipe desde antes: a mensagem que chega durante o teste não é respondida nem depois de desligar e devolver", async () => {
     const b = await preparar(t);
-    // atendida pela Nina (a resposta saiu), e a equipe assume
+    // atendida pela Ciranda (a resposta saiu), e a equipe assume
     const e0 = { conversa_id: await atendida(t, b, fone(2)) };
     await comoAtendente(t, b, "select public.assumir_conversa($1)", [e0.conversa_id]);
     await definir(t, b, true);
@@ -1256,7 +1256,7 @@ describe.skipIf(!temRegras)(
   () => {
     const t = usarBanco(base);
 
-    /** A resposta da Nina já reservada pela fila ('enviando'), com o modo ainda desligado. */
+    /** A resposta da Ciranda já reservada pela fila ('enviando'), com o modo ainda desligado. */
     async function reservada(b: Preparo, quem: string) {
       const e = await entrada(t, b.cx, quem);
       await vencer(t, e.conversa_id);
@@ -1336,7 +1336,7 @@ describe.skipIf(!temRegras)("banco: modo teste, as ligações", { timeout: TEMPO
   async function agente(): Promise<string> {
     const [{ id }] = await t.sql(
       `insert into public.ligacao_agentes (nome, atende, duracao_max_s, id_externo)
-       values ('Nina', true, 600, 'agent_teste_1') returning id`,
+       values ('Ciranda', true, 600, 'agent_teste_1') returning id`,
     );
     return id as string;
   }

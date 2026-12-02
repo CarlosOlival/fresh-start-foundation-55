@@ -93,7 +93,7 @@ describe("O balão do tipo permissao_ligacao", () => {
   const EQUIPE: AutorBolha = { nome: "Equipe", papel: "Equipe" };
   const LEAD: AutorBolha = { nome: "Carlos", nomeCompleto: "Carlos Lima" };
 
-  it("o pedido é da equipe, e não da Nina: a bolinha e o nome acessível; sem Responder", () => {
+  it("o pedido é da equipe, e não da Ciranda: a bolinha e o nome acessível; sem Responder", () => {
     const responder = vi.fn();
     render(<Bolha mensagem={msg()} autor={EQUIPE} nomeLead="Carlos" aoResponder={responder} />);
     const artigo = screen.getByRole("article");
@@ -120,11 +120,11 @@ describe("O balão do tipo permissao_ligacao", () => {
     expect(screen.queryByRole("button", { name: "Responder citando esta mensagem" })).toBeNull();
   });
 
-  it("um texto da Nina continua com o Responder e como da Nina", () => {
+  it("um texto da Ciranda continua com o Responder e como da Ciranda", () => {
     render(
       <Bolha
         mensagem={msg({ tipo: "texto", texto: "Oi!" })}
-        autor={{ nome: "Nina" }}
+        autor={{ nome: "Ciranda" }}
         nomeLead="Carlos"
         aoResponder={vi.fn()}
       />,
@@ -208,7 +208,7 @@ describe("A prévia e o Kanban", () => {
     expect(deQuem({ origem: "humano_celular", tipo: "texto" })).toBe("equipe");
   });
 
-  it('a prévia da lista: "Equipe: Pedido para ligar", e não "Nina: …"', () => {
+  it('a prévia da lista: "Equipe: Pedido para ligar", e não "Ciranda: …"', () => {
     const ultima = { ...msg(), id: "m1" };
     expect(resumoMensagem(ultima as never)).toBe("Pedido para ligar");
     render(
@@ -228,7 +228,7 @@ describe("A prévia e o Kanban", () => {
       />,
     );
     expect(document.body.textContent).toContain("Equipe: Pedido para ligar");
-    expect(document.body.textContent).not.toContain("Nina: Pedido para ligar");
+    expect(document.body.textContent).not.toContain("Ciranda: Pedido para ligar");
   });
 
   it("o cartão do Kanban mostra o telefone antes da prévia", () => {
@@ -251,7 +251,7 @@ describe("A prévia e o Kanban", () => {
       ativo: false,
       digitando: false,
       frio: 0,
-      situacao: "Nina atendendo",
+      situacao: "Ciranda atendendo",
     };
     render(
       <Card
@@ -351,7 +351,7 @@ describe("O pedido na conversa do Chat", () => {
     );
   }
 
-  it('o balão do pedido diz "Equipe", e não Nina', async () => {
+  it('o balão do pedido diz "Equipe", e não Ciranda', async () => {
     render(
       <Montar>
         <Conversa conversaId={idConversa(LEAD_ID)} fichaAberta={false} onAlternarFicha={() => {}} />

@@ -77,7 +77,7 @@ const zernioMsg = {
   escolher: (contas: ContaZernio[]): ResultadoConexao => ({
     ok: false,
     erro: "escolher_conta",
-    mensagem: `Essa chave tem ${contas.length} números de WhatsApp. Escolha qual a Nina vai atender.`,
+    mensagem: `Essa chave tem ${contas.length} números de WhatsApp. Escolha qual a Ciranda vai atender.`,
     contas,
   }),
 };
@@ -114,7 +114,7 @@ function primeiroTexto(
 type ContaLida = ContaZernio & { conectada: boolean };
 
 /**
- * Uma conta da lista como a Nina usa: o id (o _id), o rótulo (o telefone, senão o nome), o nome (só
+ * Uma conta da lista como a Ciranda usa: o id (o _id), o rótulo (o telefone, senão o nome), o nome (só
  * quando diz algo além do rótulo) e se está conectada. null = sem id.
  */
 function lerContaZernio(conta: unknown): ContaLida | null {

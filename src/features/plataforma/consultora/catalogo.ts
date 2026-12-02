@@ -1,4 +1,4 @@
-// O catálogo das métricas da Nina consultora (spec, seção 3): cada métrica que
+// O catálogo das métricas da Ciranda consultora (spec, seção 3): cada métrica que
 // uma ferramenta devolve, com o tipo dela e, nas contagens, o substantivo que ela conta (singular,
 // plural e sinônimos). A lista de substantivos contáveis da conferência das referências (seção 7)
 // sai daqui: a métrica nova que conta outra coisa já traz a palavra nova para a lista.

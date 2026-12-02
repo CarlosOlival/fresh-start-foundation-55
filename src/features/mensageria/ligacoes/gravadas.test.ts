@@ -254,7 +254,7 @@ describe("o estado das ligações pela edge (spec, §5)", () => {
   it("origemLegadaValida: só https://<host> exato, fora da prévia e do Supabase", () => {
     expect(origemLegadaValida("https://nina.exemplo.com")).toBe("https://nina.exemplo.com");
     expect(origemLegadaValida("https://nina.exemplo.com/")).toBe("https://nina.exemplo.com");
-    expect(origemLegadaValida("https://Nina.exemplo.com")).toBeNull();
+    expect(origemLegadaValida("https://Ciranda.exemplo.com")).toBeNull();
     expect(origemLegadaValida("https://u:s@nina.exemplo.com")).toBeNull();
     expect(origemLegadaValida("")).toBeNull();
   });

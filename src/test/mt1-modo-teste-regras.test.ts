@@ -53,13 +53,13 @@ describe("os textos", () => {
   it("o indicador: a contagem e a pausa com a lista vazia", () => {
     expect(textoIndicador(2)).toBe("Modo teste · 2 números");
     expect(textoIndicador(1)).toBe("Modo teste · 1 número");
-    expect(textoIndicador(0)).toBe("Modo teste · Nina pausada");
+    expect(textoIndicador(0)).toBe("Modo teste · Ciranda pausada");
     expect(quantosNumeros(0)).toBe("nenhum número");
     expect(ariaIndicador(0, true)).toMatch(
       /lista está vazia.*não responde ninguém.*Abrir o modo teste/,
     );
     expect(ariaIndicador(3, false)).toBe(
-      "Modo teste ligado: a Nina só responde 3 números da lista.",
+      "Modo teste ligado: a Ciranda só responde 3 números da lista.",
     );
   });
 
@@ -90,7 +90,7 @@ describe("os textos", () => {
 });
 
 describe("o modo teste no exemplo", () => {
-  it("nasce desligado e vazio, e a Nina atende todo mundo", () => {
+  it("nasce desligado e vazio, e a Ciranda atende todo mundo", () => {
     const e = base();
     expect(estadoModoTesteNoExemplo(e)).toEqual({ ligado: false, desde: null, numeros: [] });
     for (const cv of e.conversas) expect(ninaAtendeNoExemplo(e, cv.id)).toBe(true);

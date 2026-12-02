@@ -1,13 +1,13 @@
 -- nina_ligacao_aviso_falha (17/11/2026): a ligação que o lead fez e não completou vira mensagem no
--- chat. Sem isto, a pessoa ligava, a ligação não completava e nada mais acontecia (na Nina
+-- chat. Sem isto, a pessoa ligava, a ligação não completava e nada mais acontecia (na Ciranda
 -- vitrine, nos picos de 13 e 14/11/2026, cerca de 40 pessoas nunca foram atendidas). Quando a
 -- ElevenLabs avisa a falha (o pós-chamada com status failed, o call_initiation_failure ou o
 -- fechamento das presas), o servidor chama a ligacao_avisar_falha com o texto pronto, e ela põe a
--- mensagem na fila como da Nina, com uma rodada já concluída.
--- Só ligação de entrada: numa ligação que a Nina fizer (direção 'saida'), "vi que você me ligou"
+-- mensagem na fila como da Ciranda, com uma rodada já concluída.
+-- Só ligação de entrada: numa ligação que a Ciranda fizer (direção 'saida'), "vi que você me ligou"
 -- seria falso. A ligação do lead abre a janela de 24 h da Meta mesmo sem ser atendida, e a
 -- mensagem de entrada da ligação já atualiza conversas.ultima_do_lead_em.
--- Trazido da Nina vitrine (base 0040 de lá), com a condição da direção.
+-- Trazido da Ciranda vitrine (base 0040 de lá), com a condição da direção.
 -- Depende de: nina_ligacoes_tabelas (base 0023), que criou public.ligacoes. Ordem: sozinho.
 -- Uma coluna nova, que aceita nulo, e uma função nova; só o servidor chama (service_role).
 -- Nenhuma tabela entra no tempo real e nada é semeado: a preparar_copia() não muda.
@@ -26,7 +26,7 @@ begin
 end;
 $$;
 
--- Quando a Nina avisou no chat que esta ligação não completou (nulo = não avisou).
+-- Quando a Ciranda avisou no chat que esta ligação não completou (nulo = não avisou).
 alter table public.ligacoes add column if not exists aviso_falha_em timestamptz;
 
 -- ---------------------------------------------------------------------
@@ -96,7 +96,7 @@ begin
   v_conexao := coalesce(v_conexao, v_c.conexao_id);
 
   begin
-    -- a rodada só dá a rodada que a mensagem da Nina exige; nada a rodar
+    -- a rodada só dá a rodada que a mensagem da Ciranda exige; nada a rodar
     insert into public.rodadas (conversa_id, status, contexto_versao_id, provedor, modelo,
                                 passos, tentativa, passou_humano, iniciada_em, terminada_em)
     values (v_c.id, 'concluida', (select max(cv.id) from public.contexto_versoes cv), null, null,

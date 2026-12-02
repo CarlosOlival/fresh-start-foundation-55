@@ -517,7 +517,7 @@ describe("sem as ligações ativas: só a linha muda", () => {
 describe("com as ligações ativas: cada agente é um agente na ElevenLabs (L10)", () => {
   beforeEach(() => {
     falso.ligacoes = ativas();
-    falso.agentes = [agente({ id: "ag_nina", nome: "Nina", atende: true, idExterno: "agent_1" })];
+    falso.agentes = [agente({ id: "ag_nina", nome: "Ciranda", atende: true, idExterno: "agent_1" })];
   });
 
   it("o agente ainda ligado ao tronco (um Atender pela metade) não vira Ativo (Opus, PR #26)", async () => {
@@ -550,7 +550,7 @@ describe("com as ligações ativas: cada agente é um agente na ElevenLabs (L10)
       };
       platform_settings: { call_limits: { agent_concurrency_limit: number; daily_limit: number } };
     };
-    expect(corpo.name).toBe("Nina (ligações) c0ffee00 · Vendas");
+    expect(corpo.name).toBe("Ciranda (ligações) c0ffee00 · Vendas");
     expect(corpo.conversation_config.tts.voice_id).toBe("vozVendas");
     expect(corpo.conversation_config.agent.prompt.llm).toBe("gemini-3.1-flash-lite");
     expect(corpo.conversation_config.agent.prompt.prompt).toContain("Ofereça o plano anual.");
@@ -593,7 +593,7 @@ describe("com as ligações ativas: cada agente é um agente na ElevenLabs (L10)
       ok: true,
       id: "ag_nina",
     });
-    expect(chamadas[0]!.corpo).toMatchObject({ name: "Nina (ligações) c0ffee00 · Vendas" });
+    expect(chamadas[0]!.corpo).toMatchObject({ name: "Ciranda (ligações) c0ffee00 · Vendas" });
     expect(falso.agentes[0]).toMatchObject({ nome: "Vendas", versaoConfig: VERSAO_AGENTE });
 
     const r = await salvarAgenteLigacaoLogica(
@@ -810,7 +810,7 @@ describe("o início que vai no agente sai do estado gravado (spec, §5)", () => 
 
   beforeEach(() => {
     falso.agentes = [
-      agente({ id: "ag_nina", nome: "Nina", atende: true, idExterno: "agent_1" }),
+      agente({ id: "ag_nina", nome: "Ciranda", atende: true, idExterno: "agent_1" }),
       agente({ id: "ag_v", idExterno: "agent_2" }),
     ];
   });
@@ -910,7 +910,7 @@ describe("L34: a linha que atende sem id_externo adota o agente do tronco", () =
 describe("L33: sincronias do mesmo agente ao mesmo tempo", () => {
   beforeEach(() => {
     falso.ligacoes = ativas();
-    falso.agentes = [agente({ id: "ag_nina", nome: "Nina", atende: true, idExterno: "agent_1" })];
+    falso.agentes = [agente({ id: "ag_nina", nome: "Ciranda", atende: true, idExterno: "agent_1" })];
   });
 
   it("outra sincronia grava no meio: relê e refaz o PATCH com o Contexto mais novo; o carimbo é dele", async () => {
@@ -962,7 +962,7 @@ describe("L33: sincronias do mesmo agente ao mesmo tempo", () => {
 describe("L36: o agente criado lá que não chega a uma linha", () => {
   beforeEach(() => {
     falso.ligacoes = ativas();
-    falso.agentes = [agente({ id: "ag_nina", nome: "Nina", atende: true, idExterno: "agent_1" })];
+    falso.agentes = [agente({ id: "ag_nina", nome: "Ciranda", atende: true, idExterno: "agent_1" })];
   });
 
   it("a gravação do id falha: o agente criado sai lá e a linha nova também", async () => {
@@ -1001,7 +1001,7 @@ describe("L24 e L11: o Atender e o Apagar com o tronco", () => {
   beforeEach(() => {
     falso.ligacoes = ativas();
     falso.agentes = [
-      agente({ id: "ag_nina", nome: "Nina", atende: true, idExterno: "agent_1" }),
+      agente({ id: "ag_nina", nome: "Ciranda", atende: true, idExterno: "agent_1" }),
       agente({ id: "ag_v", idExterno: "agent_2" }),
     ];
   });
@@ -1088,7 +1088,7 @@ describe("L43: as ligações da primeira versão (ativas, sem nenhuma linha)", (
     falso.ligacoes = ativas();
   });
 
-  it("nasce a linha Nina, que adota o agente do tronco com a configuração nova e o Contexto", async () => {
+  it("nasce a linha Ciranda, que adota o agente do tronco com a configuração nova e o Contexto", async () => {
     const { fetch, chamadas } = rede({ [PATCH]: [{ status: 200, corpo: {} }] });
     const r = await adotarAgenteDoTroncoLogica(contexto(), { fetch });
     expect(r).toEqual({ ok: true, id: "ag_1" });
@@ -1100,7 +1100,7 @@ describe("L43: as ligações da primeira versão (ativas, sem nenhuma linha)", (
     expect(promptDe(chamadas[0]!)).toContain("Consultoria de IA");
     expect(falso.agentes).toEqual([
       expect.objectContaining({
-        nome: "Nina",
+        nome: "Ciranda",
         atende: true,
         vozId: null,
         idExterno: "agent_1",
@@ -1273,7 +1273,7 @@ describe("a sincronia não mexe no webhook pós-chamada (spec, seção 23)", () 
     beforeEach(() => {
       falso.ligacoes = { ...ativas(), ...(reenvio ? { reenvio } : {}) };
       falso.agentes = [
-        agente({ id: "ag_nina", nome: "Nina", atende: true, idExterno: "agent_1" }),
+        agente({ id: "ag_nina", nome: "Ciranda", atende: true, idExterno: "agent_1" }),
         agente({ id: "ag_v", nome: "Vendas", idExterno: "agent_2" }),
       ];
     });

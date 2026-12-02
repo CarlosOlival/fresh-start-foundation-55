@@ -67,7 +67,7 @@ const JANELA_REFERENCIA_MS = 6 * 3600_000;
 /**
  * O dia de onde "amanhã", "sexta" etc. são contados: o do último que o lead disse (o momento da
  * entrada, que na ligação é o começo da chamada), limitado ao agora. Sem entrada, sem momento
- * legível ou com a entrada de mais de 6 h antes (conversa devolvida à Nina), o agora.
+ * legível ou com a entrada de mais de 6 h antes (conversa devolvida à Ciranda), o agora.
  */
 export function referenciaDaRodada(
   entradas: readonly { momento?: string | null }[],

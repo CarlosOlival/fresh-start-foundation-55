@@ -616,7 +616,7 @@ const EVO_GUARDADA: ConexaoServidor = {
 };
 
 const MSG_DIFERENTE =
-  "Um celular de outro número leu o QR code, e a Nina desconectou ele. Leia o QR code com o celular do número desta conexão.";
+  "Um celular de outro número leu o QR code, e a Ciranda desconectou ele. Leia o QR code com o celular do número desta conexão.";
 
 describe("conferirConexao: o número no conserto", () => {
   it("Z-API lida por outro número: desconecta o celular, grava numero_diferente e recusa", async () => {

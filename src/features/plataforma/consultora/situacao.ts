@@ -1,4 +1,4 @@
-// A situação da Nina e os dados das sugestões, a partir do que a casca já lê (spec,
+// A situação da Ciranda e os dados das sugestões, a partir do que a casca já lê (spec,
 // seção 5). A situação usa a mesma função do Dashboard (situacaoDoBanco, estaParada, soAtrasada):
 // o atendente não lê a chave, e a IA parada vem da inferência pelas conversas paradas.
 import { useEffect, useState } from "react";
@@ -19,7 +19,7 @@ import {
 
 /**
  * A foto de agora mínima para a situacaoDoBanco: a espera (o motivo e desde quando) e a última
- * resposta da Nina, que separa a conversa parada pela chave de agora da que parou antes de a IA voltar.
+ * resposta da Ciranda, que separa a conversa parada pela chave de agora da que parou antes de a IA voltar.
  */
 function agoraDaEspera(aguardando: readonly Conversa[], ultimaDaNinaEm: string | null): AgoraBanco {
   return {
@@ -54,14 +54,14 @@ export function situacaoDaCasca(x: {
   chaves: readonly ChaveIA[];
   configuracao: ConfiguracaoDados | undefined;
   motor: PendenciasMotor | undefined;
-  /** A última resposta da Nina: undefined = não se sabe (aí o atendente não infere a IA parada). */
+  /** A última resposta da Ciranda: undefined = não se sabe (aí o atendente não infere a IA parada). */
   ultimaDaNinaEm: string | null | undefined;
   agoraMs: number;
 }): SituacaoPainel | null {
   // sem a conexão nem a configuração lidas, não afirma nada
   if (x.conexao === undefined || !x.configuracao) return null;
   const admin = x.papel === "admin";
-  // sem a última resposta da Nina, a inferência do atendente diria "parada" por conversa antiga
+  // sem a última resposta da Ciranda, a inferência do atendente diria "parada" por conversa antiga
   const espera = !admin && x.ultimaDaNinaEm === undefined ? [] : x.aguardando;
   const sit = situacaoDoBanco({
     agora: agoraDaEspera(espera, x.ultimaDaNinaEm ?? null),
@@ -134,7 +134,7 @@ export async function lerRetornosHoje(
   return { total: lista.length, proximo: futuros[0] ?? null };
 }
 
-/** A última resposta da Nina (a mais recente de todas as conversas), pelo login da pessoa. */
+/** A última resposta da Ciranda (a mais recente de todas as conversas), pelo login da pessoa. */
 export async function lerUltimaDaNina(cliente: ClienteSupabase): Promise<string | null> {
   const { data, error } = await cliente
     .from("conversas")
@@ -154,7 +154,7 @@ export interface LeiturasDoPainel {
 }
 
 /**
- * O que as sugestões leem além da casca: os retornos de hoje e a última resposta da Nina. Só no banco
+ * O que as sugestões leem além da casca: os retornos de hoje e a última resposta da Ciranda. Só no banco
  * e a cada vez que o painel abre (leituras pequenas, pelo login da pessoa: RLS de membro). No exemplo,
  * nada.
  */

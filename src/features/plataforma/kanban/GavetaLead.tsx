@@ -62,7 +62,7 @@ import { corDaEtapa, nomeDaEtapa } from "./Coluna";
 import estilos from "./GavetaLead.module.css";
 
 // A gaveta do lead do Kanban 2 (o `.gaveta` do Kanban-2.dc.html): à esquerda, quem é o lead e o que
-// a Nina descobriu; à direita, maior, a conversa com ele. As duas metades também servem à etapa
+// a Ciranda descobriu; à direita, maior, a conversa com ele. As duas metades também servem à etapa
 // que vira chat (EtapaChat), "encaixadas" ao lado da lista, com a conversa primeiro.
 // Tudo vem da camada de dados (useDados e as leituras de conversa de dados/conversa.ts, as mesmas do
 // Chat e dos Contatos): no modo banco, o banco de verdade; no exemplo (os testes), o estado em memória.
@@ -243,17 +243,17 @@ function useAnuncio(): readonly [string, (texto: string) => void, () => void] {
   return [texto, anunciar, parar] as const;
 }
 
-/** Por que devolver pode não adiantar: a falha que tirou a Nina (o diálogo "Devolver mesmo assim?").
+/** Por que devolver pode não adiantar: a falha que tirou a Ciranda (o diálogo "Devolver mesmo assim?").
     O mesmo texto do Chat (chat/Conversa.tsx), que não o exporta. */
 const AVISO_FALHA: Partial<Record<MotivoHumano, string>> = {
-  chave_invalida: "A chave de IA está inválida. A Nina volta a falhar até alguém trocar a chave na Configuração.",
-  sem_credito: "A chave de IA está sem crédito. A Nina volta a falhar até alguém resolver na Configuração.",
+  chave_invalida: "A chave de IA está inválida. A Ciranda volta a falhar até alguém trocar a chave na Configuração.",
+  sem_credito: "A chave de IA está sem crédito. A Ciranda volta a falhar até alguém resolver na Configuração.",
   audio_sem_transcricao:
-    "A Nina não conseguiu transcrever o último áudio. Se ele for importante, vale responder antes de devolver.",
-  limite_passos: "A Nina chegou ao limite de passos nesta conversa e pode parar de novo.",
-  erro_provedor: "O provedor de IA deu erro. Se ele continuar fora do ar, a Nina volta a falhar.",
+    "A Ciranda não conseguiu transcrever o último áudio. Se ele for importante, vale responder antes de devolver.",
+  limite_passos: "A Ciranda chegou ao limite de passos nesta conversa e pode parar de novo.",
+  erro_provedor: "O provedor de IA deu erro. Se ele continuar fora do ar, a Ciranda volta a falhar.",
   envio_falhou:
-    "A mensagem da Nina pode não ter chegado ao lead. Confira no WhatsApp antes de devolver. Se o problema for a conexão do WhatsApp, a Nina volta a falhar até alguém resolver na Configuração.",
+    "A mensagem da Ciranda pode não ter chegado ao lead. Confira no WhatsApp antes de devolver. Se o problema for a conexão do WhatsApp, a Ciranda volta a falhar até alguém resolver na Configuração.",
 };
 
 /** De onde a conversa vem quando alguém assume: muda a frase do anúncio (como no Chat). */
@@ -263,10 +263,10 @@ function textoAssumiu(de: DeOnde, nomeAntes: string): string {
   if (de === "espera") return "A conversa esperava atendimento e agora está com você.";
   if (de === "outro") return `A conversa passou de ${nomeAntes || "outra pessoa"} para você.`;
   if (de === "celular") return "Antes respondida pelo celular da empresa, agora segue pela plataforma com você.";
-  return "A Nina saiu desta conversa e só volta se alguém devolver.";
+  return "A Ciranda saiu desta conversa e só volta se alguém devolver.";
 }
 
-/** O símbolo da Nina, estático e pequeno (rótulos, histórico, "O que a Nina descobriu"). */
+/** O símbolo da Ciranda, estático e pequeno (rótulos, histórico, "O que a Ciranda descobriu"). */
 function MarcaNina({ tamanho }: { tamanho: number }) {
   return <NinaSimbolo tamanho={tamanho} decorativo />;
 }
@@ -364,9 +364,9 @@ type PropsInfo = {
   idNome?: string | undefined;
 };
 
-/** Quem moveu, como no histórico do protótipo: "pela Nina", "por Marina", "na chegada, pelo sistema". */
+/** Quem moveu, como no histórico do protótipo: "pela Ciranda", "por Marina", "na chegada, pelo sistema". */
 function quemMoveu(pessoas: Pessoas, h: HistoricoContato): string {
-  if (h.ator === "nina") return "pela Nina";
+  if (h.ator === "nina") return "pela Ciranda";
   if (h.ator === "sistema") return "na chegada, pelo sistema";
   const nome = nomeDe(pessoas, h.membro_id);
   return nome === "Você" ? "por você" : `por ${nome || "alguém da equipe"}`;
@@ -386,33 +386,33 @@ function textoSituacao(
     const motivo = conversa.motivo_humano;
     const texto =
       motivo && MOTIVOS_FALHA.includes(motivo)
-        ? `Falha: ${MOTIVO_LONGO[motivo]}. Assuma a conversa, ou devolva para a Nina depois de resolver.`
+        ? `Falha: ${MOTIVO_LONGO[motivo]}. Assuma a conversa, ou devolva para a Ciranda depois de resolver.`
         : motivo === "nina_passou" || !motivo
-          ? "A Nina pediu ajuda da equipe nesta conversa."
-          : `A Nina passou a vez: ${MOTIVO_LONGO[motivo]}.`;
+          ? "A Ciranda pediu ajuda da equipe nesta conversa."
+          : `A Ciranda passou a vez: ${MOTIVO_LONGO[motivo]}.`;
     return { titulo: `Esperando a equipe há ${espera}`, texto, alerta: true };
   }
   if (selo === "nina") {
     const texto = !ultima
-      ? "A Nina ainda não trocou mensagem com este lead."
+      ? "A Ciranda ainda não trocou mensagem com este lead."
       : ultima.origem === "lead"
         ? `O lead falou por último, ${tempoRelativo(ultima.momento, agora)}.`
         : frioNoQuadro({ contato, conversa, ultima }, etapas, agora) > 0 && conversa.ultima_do_lead_em
           ? `O lead não responde desde ${quandoCurto(conversa.ultima_do_lead_em, agora)}.`
           : `Última mensagem ${tempoRelativo(ultima.momento, agora)}.`;
-    return { titulo: "A Nina está atendendo", texto, alerta: false };
+    return { titulo: "A Ciranda está atendendo", texto, alerta: false };
   }
   if (selo === "celular") {
     return {
       titulo: "Com o celular da empresa",
-      texto: "Alguém respondeu pelo WhatsApp do celular, e a Nina saiu da conversa.",
+      texto: "Alguém respondeu pelo WhatsApp do celular, e a Ciranda saiu da conversa.",
       alerta: false,
     };
   }
   const nome = nomeDe(pessoas, conversa.responsavel_id);
   return {
     titulo: nome === "Você" ? "Com você" : `Com ${nome}`,
-    texto: "A Nina não responde enquanto alguém da equipe estiver com a conversa.",
+    texto: "A Ciranda não responde enquanto alguém da equipe estiver com a conversa.",
     alerta: false,
   };
 }
@@ -511,7 +511,7 @@ export function InfoLead({ contato, conversa, agora, aoApagar, idNome }: PropsIn
       })()
     : null;
 
-  // O que a Nina coletou do lead: as colunas que ela preenche no contato (o banco ainda não tem
+  // O que a Ciranda coletou do lead: as colunas que ela preenche no contato (o banco ainda não tem
   // campos livres). Vazio = ela ainda não descobriu.
   const email = contato.email?.trim() || null;
   const arroba = email ? email.indexOf("@") : -1;
@@ -610,12 +610,12 @@ export function InfoLead({ contato, conversa, agora, aoApagar, idNome }: PropsIn
         </p>
       </section>
 
-      <section className={s.glDescobriu} aria-label="O que a Nina descobriu">
+      <section className={s.glDescobriu} aria-label="O que a Ciranda descobriu">
         <div className={s.glDescobriuCab}>
           <MarcaNina tamanho={28} />
-          <h3>O que a Nina descobriu</h3>
+          <h3>O que a Ciranda descobriu</h3>
         </div>
-        <p className={s.glResumo}>{contato.resumo_nina?.trim() || "A Nina ainda está conhecendo este lead."}</p>
+        <p className={s.glResumo}>{contato.resumo_nina?.trim() || "A Ciranda ainda está conhecendo este lead."}</p>
         <dl className={s.glCampos}>
           {campos.map(([rotulo, valor]) => (
             <div key={rotulo} className={s.glCampo}>
@@ -660,7 +660,7 @@ export function InfoLead({ contato, conversa, agora, aoApagar, idNome }: PropsIn
                   <span>
                     {quemMoveu(pessoas, h)} · {quandoCurto(h.criado_em, agora)}
                   </span>
-                  {/* O movimento mais recente, se foi da Nina e o lead ainda está lá, dá para desfazer. */}
+                  {/* O movimento mais recente, se foi da Ciranda e o lead ainda está lá, dá para desfazer. */}
                   {i === 0 && h.ator === "nina" && h.de_etapa_id && contato.etapa_id === h.para_etapa_id ? (
                     <button type="button" className={s.glLink} onClick={() => void mover(h.de_etapa_id!)}>
                       Desfazer: voltar para {nomeDaEtapa(etapasTodas.find((e) => e.id === h.de_etapa_id))}
@@ -756,7 +756,7 @@ export function InfoLead({ contato, conversa, agora, aoApagar, idNome }: PropsIn
 
 function textoEtapa(pessoas: Pessoas, etapas: readonly Etapa[], h: HistoricoContato): string {
   const para = nomeDaEtapa(etapas.find((e) => e.id === h.para_etapa_id));
-  if (h.ator === "nina") return `A Nina moveu para ${para}`;
+  if (h.ator === "nina") return `A Ciranda moveu para ${para}`;
   const quem = nomeDe(pessoas, h.membro_id) || "Alguém da equipe";
   return `${quem} moveu para ${para}`;
 }
@@ -766,9 +766,9 @@ function autorDe(pessoas: Pessoas, contato: ContatoDados, m: MensagemDados): Aut
     const nome = nomeDoContato(contato);
     return { nome: primeiroNome(nome), nomeCompleto: nome, cor: corDoLead(contato.id) };
   }
-  // o pedido de permissão para ligar é da equipe (o membro que pediu), mesmo gravado como da Nina
+  // o pedido de permissão para ligar é da equipe (o membro que pediu), mesmo gravado como da Ciranda
   const origem = origemVisivel(m);
-  if (origem === "nina") return { nome: "Nina" };
+  if (origem === "nina") return { nome: "Ciranda" };
   if (origem === "humano_celular") return { nome: "Celular da empresa" };
   const membro = pessoas.membros.find((x) => x.id === m.autor_membro_id);
   return {
@@ -788,7 +788,7 @@ type ItemLinha =
  * A linha do tempo da conversa (a mesma regra de `linhaDaConversa`): as mensagens carregadas, as
  * passagens e as mudanças de etapa (sem a entrada em Novo pelo sistema). Com mensagens mais antigas
  * ainda por carregar, as passagens e as etapas de antes da mais antiga carregada ficam para depois.
- * As linhas dos retornos (`linhasDosRetornos`) entram encaixadas na rodada da Nina que fez o fato
+ * As linhas dos retornos (`linhasDosRetornos`) entram encaixadas na rodada da Ciranda que fez o fato
  * (`ancorar`); na gaveta são só linhas, sem a faixa nem o "Cancelar" (que ficam no Chat e no perfil).
  */
 function montarLinha(
@@ -896,7 +896,7 @@ export function ConversaLead({ contato, conversa, agora, aoFechar, mostrarNome =
 
   const eu = pessoas.eu;
   const selo = seloDaConversa(conversa);
-  // A Nina trabalhando nesta conversa (a rodada rodando; no exemplo, "digitando").
+  // A Ciranda trabalhando nesta conversa (a rodada rodando; no exemplo, "digitando").
   const digitando = !foraDoTeste && conversa.modo === "nina" && trabalhando.includes(conversa.id);
   const comVoce = conversa.modo === "humano" && conversa.responsavel_id === eu.id;
   // Quem conduz, nos 4 estados do bastão do Chat (o mesmo componente, no topo da conversa).
@@ -918,12 +918,12 @@ export function ConversaLead({ contato, conversa, agora, aoFechar, mostrarNome =
   let tom: "ativo" | "alerta" | undefined;
   let comEmpresa = false;
   if (digitando) {
-    estadoTexto = "Nina digitando…";
+    estadoTexto = "Ciranda digitando…";
     tom = "ativo";
   } else if (selo === "nina") {
-    // fora do modo teste, a Nina não está conversando (ela não responde)
+    // fora do modo teste, a Ciranda não está conversando (ela não responde)
     const ativa = !foraDoTeste && ninaAtivaNoQuadro({ contato, conversa, ultima }, etapasTodas, trabalhando, agora);
-    estadoTexto = ativa ? "A Nina está conversando agora" : empresaEtapa;
+    estadoTexto = ativa ? "A Ciranda está conversando agora" : empresaEtapa;
     comEmpresa = !ativa;
     tom = ativa ? "ativo" : undefined;
   } else if (selo === "aguardando" || selo === "falha") {
@@ -947,18 +947,18 @@ export function ConversaLead({ contato, conversa, agora, aoFechar, mostrarNome =
         : janelaFechada({ conexao }, conversa, new Date(agora))
           ? ("janela_fechada" as const)
           : null;
-  // A regra do Chat da rodada 2: a faixa só aparece com outra pessoa atendendo e com a Nina parada
+  // A regra do Chat da rodada 2: a faixa só aparece com outra pessoa atendendo e com a Ciranda parada
   // por falha. Nos outros casos, quem avisa que enviar troca de mãos é o texto do campo (a dica).
   let faixa: FaixaCaixa | null = null;
   const motivo = conversa.motivo_humano;
   if (estadoBastao === "espera" && motivo && MOTIVOS_FALHA.includes(motivo)) {
-    faixa = { tom: "falha", texto: `${MOTIVO_CURTO[motivo]}: a Nina parou. Ao responder, você assume.` };
+    faixa = { tom: "falha", texto: `${MOTIVO_CURTO[motivo]}: a Ciranda parou. Ao responder, você assume.` };
   } else if (estadoBastao === "humano" && !comVoce) {
     // Responder sem assumir mantém quem já estava com a conversa: para ficar com ela, é o "Assumir de…".
     faixa = { tom: "pessoa", texto: `${nomeResp} está atendendo. Se você enviar, a conversa continua com ${nomeResp}.` };
   }
 
-  // Com a Nina, esperando sem falha e no celular, enviar passa a conversa para você: o campo avisa.
+  // Com a Ciranda, esperando sem falha e no celular, enviar passa a conversa para você: o campo avisa.
   // O texto longo só quando cabe numa linha do campo; senão vai o curto, que guarda o aviso.
   const assumeAoEnviar = estadoBastao === "nina" || estadoBastao === "celular" || (estadoBastao === "espera" && !faixa);
   const dicaLonga = `Escreva para ${primeiro} · você assume ao enviar`;
@@ -1010,14 +1010,14 @@ export function ConversaLead({ contato, conversa, agora, aoFechar, mostrarNome =
         n.delete(conversa.id);
         return n;
       });
-      anunciar(`A conversa com ${nome} voltou para a Nina.`);
+      anunciar(`A conversa com ${nome} voltou para a Ciranda.`);
       focarCampo();
     } else {
-      avisarFalha(textoFalhou("devolver para a Nina", r.erro));
+      avisarFalha(textoFalhou("devolver para a Ciranda", r.erro));
     }
   };
   const devolver = () => {
-    // Esperando por uma falha: a Nina pode parar de novo pelo mesmo motivo. Confirma antes (como no Chat).
+    // Esperando por uma falha: a Ciranda pode parar de novo pelo mesmo motivo. Confirma antes (como no Chat).
     if (estadoBastao === "espera" && motivo && MOTIVOS_FALHA.includes(motivo)) {
       abriuDialogo.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setConfirmar(true);
@@ -1027,7 +1027,7 @@ export function ConversaLead({ contato, conversa, agora, aoFechar, mostrarNome =
   };
   const cancelarDevolver = () => {
     setConfirmar(false);
-    // O foco volta para quem abriu o diálogo (o lado da Nina no bastão); sem ele, para o campo.
+    // O foco volta para quem abriu o diálogo (o lado da Ciranda no bastão); sem ele, para o campo.
     const antes = abriuDialogo.current;
     abriuDialogo.current = null;
     if (antes) window.setTimeout(() => (antes.isConnected ? antes.focus() : focarCampo()), 0);
@@ -1207,7 +1207,7 @@ export function ConversaLead({ contato, conversa, agora, aoFechar, mostrarNome =
           {aoFechar ? <FecharGaveta aoFechar={aoFechar} rotulo="Fechar a conversa (Esc)" className={s.glFecharD} /> : null}
         </div>
       </header>
-      {/* o modo teste ligado: se a Nina responde este contato, e o Incluir/Tirar do admin */}
+      {/* o modo teste ligado: se a Ciranda responde este contato, e o Incluir/Tirar do admin */}
       <FaixaModoTeste conversaId={conversa.id} contatoId={contato.id} primeiroNome={primeiro} />
 
       <div className={s.glRolo}>
@@ -1235,7 +1235,7 @@ export function ConversaLead({ contato, conversa, agora, aoFechar, mostrarNome =
           )}
           {digitando ? (
             <div className={s.glDigitando}>
-              <NinaSimbolo tamanho={28} estado="fala" digitando rotulo="A Nina está digitando" />
+              <NinaSimbolo tamanho={28} estado="fala" digitando rotulo="A Ciranda está digitando" />
             </div>
           ) : null}
         </div>
@@ -1245,9 +1245,9 @@ export function ConversaLead({ contato, conversa, agora, aoFechar, mostrarNome =
         {avisoAssumiu ? (
           <div className={s.glAviso} role="status">
             <div>
-              <b>Você assumiu a conversa.</b> A Nina parou de responder este lead.{" "}
+              <b>Você assumiu a conversa.</b> A Ciranda parou de responder este lead.{" "}
               <button type="button" className={s.glLink} data-via-event="devolver_para_nina" onClick={devolver}>
-                Devolver para a Nina
+                Devolver para a Ciranda
               </button>
             </div>
           </div>
@@ -1310,10 +1310,10 @@ export function ConversaLead({ contato, conversa, agora, aoFechar, mostrarNome =
             }}
           >
             <h2 id={idDialogoT} className={s.glDialogoTitulo}>
-              Devolver para a Nina mesmo assim?
+              Devolver para a Ciranda mesmo assim?
             </h2>
             <p id={idDialogoD} className={s.glDialogoTexto}>
-              {(motivo && AVISO_FALHA[motivo]) || "A Nina pode parar de novo pelo mesmo motivo."}
+              {(motivo && AVISO_FALHA[motivo]) || "A Ciranda pode parar de novo pelo mesmo motivo."}
             </p>
             <div className={s.glDialogoAcoes}>
               <Botao variante="discreto" onClick={cancelarDevolver}>

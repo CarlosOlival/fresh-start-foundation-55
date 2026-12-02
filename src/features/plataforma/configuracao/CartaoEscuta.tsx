@@ -51,16 +51,16 @@ export function CartaoEscuta({ admin, esc, agora, bloqueado, realce, oculto, aoC
             ? "Ativa, usando a chave da voz"
             : "Usando a chave da voz"
           : "Não configurada";
-  // sem escuta, a Nina pede para o lead escrever (decisão 1 das lacunas); o áudio de novo vai para a equipe
+  // sem escuta, a Ciranda pede para o lead escrever (decisão 1 das lacunas); o áudio de novo vai para a equipe
   const estado = !esc.conhecida
     ? "Só quem administra vê"
     : chaveParada
       ? `${NOME_SITUACAO_C[esc.chave!.status]} · ${
-          !esc.ok ? "a Nina pede texto" : esc.viaCerebro ? "transcreve com a chave do cérebro" : "transcreve com a chave da voz"
+          !esc.ok ? "a Ciranda pede texto" : esc.viaCerebro ? "transcreve com a chave do cérebro" : "transcreve com a chave da voz"
         }`
       : esc.ok
         ? "Entende áudios"
-        : "Sem escuta · a Nina pede texto";
+        : "Sem escuta · a Ciranda pede texto";
 
   return (
     <section
@@ -98,7 +98,7 @@ export function CartaoEscuta({ admin, esc, agora, bloqueado, realce, oculto, aoC
       {viaCerebro && (
         <>
           <p className={c.cfApoio}>
-            Sem uma chave só para áudio, a Nina transcreve com a chave do cérebro ({esc.nomeViaCerebro}). Os áudios dos leads
+            Sem uma chave só para áudio, a Ciranda transcreve com a chave do cérebro ({esc.nomeViaCerebro}). Os áudios dos leads
             já viram texto.
           </p>
           <dl className={c.cfBlkDl}>
@@ -120,8 +120,8 @@ export function CartaoEscuta({ admin, esc, agora, bloqueado, realce, oculto, aoC
         <>
           <p className={c.cfApoio}>
             {esc.ok
-              ? "Sem uma chave só para áudio, a Nina transcreve com a chave da voz (ElevenLabs). Os áudios dos leads já viram texto."
-              : "Sem uma chave só para áudio, a Nina transcreve com a chave da voz (ElevenLabs), que está parada: a Nina pede para o lead escrever. Veja o cartão Voz da Nina."}
+              ? "Sem uma chave só para áudio, a Ciranda transcreve com a chave da voz (ElevenLabs). Os áudios dos leads já viram texto."
+              : "Sem uma chave só para áudio, a Ciranda transcreve com a chave da voz (ElevenLabs), que está parada: a Ciranda pede para o lead escrever. Veja o cartão Voz da Ciranda."}
           </p>
           <dl className={c.cfBlkDl}>
             <LinhaDl rotulo="Quem transcreve">ElevenLabs, com a chave da voz</LinhaDl>
@@ -156,7 +156,7 @@ export function CartaoEscuta({ admin, esc, agora, bloqueado, realce, oculto, aoC
           <div className={c.cfVazioTxt}>
             <h3 className={c.cfHCartao}>Os áudios dos leads ainda não viram texto</h3>
             <p className={c.cfApoio}>
-              Quando um lead manda só áudio, a Nina não entende e pede para ele escrever. Se ele mandar áudio de novo, a conversa
+              Quando um lead manda só áudio, a Ciranda não entende e pede para ele escrever. Se ele mandar áudio de novo, a conversa
               vai para a equipe. Com uma chave da OpenAI, da Groq ou da ElevenLabs, ela ouve e responde sozinha.
             </p>
             {admin ? (
@@ -187,7 +187,7 @@ export function CartaoEscuta({ admin, esc, agora, bloqueado, realce, oculto, aoC
                 <span>
                   terminada em <span className={c.cfMono}>{esc.chave!.ultimos4}</span>
                   {/* a mesma chave da ElevenLabs nos dois cartões (E2): cada um guarda a sua */}
-                  {esc.mesmaChaveDaVoz && " · Mesma chave da Voz da Nina"}
+                  {esc.mesmaChaveDaVoz && " · Mesma chave da Voz da Ciranda"}
                 </span>
               </LinhaDl>
             )}

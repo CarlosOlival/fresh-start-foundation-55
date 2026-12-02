@@ -307,7 +307,7 @@ export function esperarJanelaDoToque(vistoEm: number, ateEm?: number): Promise<v
 }
 
 /**
- * Passar o bastão (spec, "A parada do worker"; medido na Nina vitrine em
+ * Passar o bastão (spec, "A parada do worker"; medido na Ciranda vitrine em
  * 13/11/2026): nos últimos ~22 s a chamada não começa rodada nova (FOLGA_RODADA_MS), e o webhook
  * que chega nesse trecho leva "recente" e não chama outra. A mensagem ficava parada até a chamada
  * acabar e a próxima ligar (até 17,6 s). Nesse trecho, a chamada pede a próxima já, quando há

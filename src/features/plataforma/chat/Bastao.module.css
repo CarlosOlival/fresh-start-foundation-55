@@ -5,10 +5,10 @@
    Os rótulos curtos entram pelas container queries do cabeçalho (o container é o .cvCab da
    Conversa.module.css): até 600 px, rótulos curtos. Daí para baixo, depende do que a frente mostra
    (o data-frente do grupo):
-   - um estado (a Nina ou você atendendo): até 480 px, a frente fica só com o ícone ou o avatar, para
+   - um estado (a Ciranda ou você atendendo): até 480 px, a frente fica só com o ícone ou o avatar, para
      o nome e o estado do cabeçalho terem espaço; até 440 px, o de trás fica só com a palavra;
    - uma ação (esperando, outra pessoa, celular): a frente nunca perde a palavra; até 440 px, o de
-     trás (o "Devolver") fica só com o símbolo da Nina, com o nome acessível inteiro. */
+     trás (o "Devolver") fica só com o símbolo da Ciranda, com o nome acessível inteiro. */
 
 .baBastao {
   display: flex;
@@ -62,13 +62,13 @@
   cursor: default;
 }
 
-/* A Nina atende: azul claro. */
+/* A Ciranda atende: azul claro. */
 .baLado[data-tom='nina'] {
   background: var(--sb-azul-claro);
   color: var(--sb-azul-texto);
 }
 
-/* Fora do modo teste: a conversa é da Nina, mas ela não responde. Neutro, sem o tom do ativo. */
+/* Fora do modo teste: a conversa é da Ciranda, mas ela não responde. Neutro, sem o tom do ativo. */
 .baLado[data-tom='nina'][data-teste] {
   background: var(--via-navy-05);
   color: var(--sb-tinta-2);
@@ -191,7 +191,7 @@
 }
 
 /* Bem estreito (o celular): com a frente num estado, o de trás fica só com a palavra; com a frente
-   numa ação, o de trás ("Devolver") fica só com o símbolo da Nina, e a frente com a palavra. */
+   numa ação, o de trás ("Devolver") fica só com o símbolo da Ciranda, e a frente com a palavra. */
 @container (max-width: 440px) {
   .baBastao[data-frente='estado'] > .baLado[data-lado='tras'] {
     padding: 0 12px;

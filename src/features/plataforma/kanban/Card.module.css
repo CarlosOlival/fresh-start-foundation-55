@@ -58,7 +58,7 @@
   animation: kc-pousa 0.9s var(--sb-ease-assentar) both;
 }
 
-/* Nas mãos da Nina: o contorno azul e o símbolo dela no canto, como um colega levando o card. */
+/* Nas mãos da Ciranda: o contorno azul e o símbolo dela no canto, como um colega levando o card. */
 .kcCard[data-voando] {
   z-index: 4;
   box-shadow:
@@ -160,7 +160,7 @@
   font-size: 0.84375rem;
 }
 
-/* O modo teste ligado e o contato fora da lista: discreto, antes da prévia (a Nina não responde). */
+/* O modo teste ligado e o contato fora da lista: discreto, antes da prévia (a Ciranda não responde). */
 .kcTeste {
   flex: none;
   padding: 0 6px;
@@ -445,14 +445,14 @@
   }
 }
 
-/* No celular, o menu rola até ficar acima da barra de baixo (~84 px) e do botão da Nina (até 152 px). */
+/* No celular, o menu rola até ficar acima da barra de baixo (~84 px) e do botão da Ciranda (até 152 px). */
 @media (max-width: 899px) {
   .kcMenu {
     scroll-margin-bottom: 168px;
   }
 }
 
-/* ---------- a decisão da Nina: por 3 s o card vira o momento dela, com tempo para vetar ---------- */
+/* ---------- a decisão da Ciranda: por 3 s o card vira o momento dela, com tempo para vetar ---------- */
 
 .kcDecisao {
   position: relative;
@@ -489,7 +489,7 @@
   line-height: 20px;
 }
 
-/* O símbolo da Nina (navy) sobre o fundo navy: um anel branco translúcido, como no protótipo. */
+/* O símbolo da Ciranda (navy) sobre o fundo navy: um anel branco translúcido, como no protótipo. */
 .kcDecTitulo > :first-child {
   border-radius: 50%;
   box-shadow: 0 0 0 1.5px color-mix(in srgb, #fff 40%, transparent);

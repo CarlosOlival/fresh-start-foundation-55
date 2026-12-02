@@ -92,14 +92,14 @@ export interface DadosCard {
   /** O tipo da última mensagem, quando não é texto (o ícone antes da prévia). */
   tipoUltima: TipoMensagem | "apagada" | null;
   naoLidas: number;
-  /** A Nina trocou mensagem nos últimos 5 min ou está digitando: o anel azul. */
+  /** A Ciranda trocou mensagem nos últimos 5 min ou está digitando: o anel azul. */
   ativo: boolean;
   digitando: boolean;
   /** 0 = não esfriou; 1 a 3 a cada 24 h sem o lead responder. */
   frio: number;
   /** A situação por extenso (leitor de tela e a etapa em chat). */
   situacao: string;
-  /** O modo teste ligado e o contato fora da lista (com a Nina): "Fora do teste", discreto. */
+  /** O modo teste ligado e o contato fora da lista (com a Ciranda): "Fora do teste", discreto. */
   foraDoTeste?: boolean | undefined;
 }
 
@@ -108,12 +108,12 @@ function primeiroNome(nome: string): string {
   return nome.trim().split(/\s+/)[0] ?? nome;
 }
 
-/** O que o card precisa além da linha do quadro: as etapas, a equipe, quem olha e onde a Nina trabalha agora. */
+/** O que o card precisa além da linha do quadro: as etapas, a equipe, quem olha e onde a Ciranda trabalha agora. */
 export interface ContextoCard {
   etapas: readonly Etapa[];
   membros: readonly Pick<Membro, "id" | "nome">[];
   euId: string;
-  /** As conversas em que a Nina está trabalhando agora (as rodadas rodando; no exemplo, "digitando"). */
+  /** As conversas em que a Ciranda está trabalhando agora (as rodadas rodando; no exemplo, "digitando"). */
   trabalhando: readonly string[];
   /** O modo teste ligado: as conversas de quem está fora da lista (spec). */
   foraDoTeste?: ReadonlySet<string> | undefined;
@@ -128,7 +128,7 @@ export function montarCard(ctx: ContextoCard, linha: LinhaQuadro, agora: number)
   const selo = seloDaConversa(conversa);
   const esperando = selo === "aguardando" || selo === "falha";
   const etapa = ctx.etapas.find((e) => e.id === contato.etapa_id);
-  // o modo teste ligado e o contato fora da lista: a Nina não responde (nem "conversando agora")
+  // o modo teste ligado e o contato fora da lista: a Ciranda não responde (nem "conversando agora")
   const fora = selo === "nina" && !!ctx.foraDoTeste?.has(conversa.id);
   const digitando = !fora && selo === "nina" && ctx.trabalhando.includes(conversa.id);
   const ativo = !fora && (digitando || ninaAtivaNoQuadro(linha, ctx.etapas, ctx.trabalhando, agora));
@@ -159,10 +159,10 @@ export function montarCard(ctx: ContextoCard, linha: LinhaQuadro, agora: number)
   else if (etapa?.tipo === "perdido") situacao = etapa.nome;
   else if (esperando)
     situacao = `Esperando a equipe há ${esperaLonga(esperaS ?? 0)}${motivo ? ` (${selo === "falha" ? "falha: " : ""}${MOTIVO_LONGO[motivo]})` : ""}`;
-  else if (digitando) situacao = "Nina digitando…";
-  else if (ativo) situacao = "Nina conversando agora";
+  else if (digitando) situacao = "Ciranda digitando…";
+  else if (ativo) situacao = "Ciranda conversando agora";
   else if (frio > 0) situacao = `Lead sem responder ${tempoRelativo(conversa.ultima_do_lead_em ?? momento ?? agora, agora)}`;
-  else if (selo === "nina") situacao = fora ? "Fora do teste" : "Nina atendendo";
+  else if (selo === "nina") situacao = fora ? "Fora do teste" : "Ciranda atendendo";
   else if (selo === "celular") situacao = "Respondida pelo celular da empresa";
   else situacao = conversa.responsavel_id === estado.eu.id ? "Com você" : `Com ${primeiroNome(responsavel?.nome ?? "a equipe")}`;
 
@@ -235,7 +235,7 @@ function IconeTipo({ tipo }: { tipo: DadosCard["tipoUltima"] }) {
   }
 }
 
-/** "A Nina pode mover para cá": o símbolo da Nina só em contorno (o cheio fica para "quem atende"). */
+/** "A Ciranda pode mover para cá": o símbolo da Ciranda só em contorno (o cheio fica para "quem atende"). */
 export function IconeNinaContorno({ className }: { className?: string | undefined }) {
   return (
     <svg className={className} viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth={1.8}>
@@ -248,7 +248,7 @@ export function IconeNinaContorno({ className }: { className?: string | undefine
 /* ---------- o card ---------- */
 
 export interface DecisaoCard {
-  /** O nome da etapa para onde a Nina vai levar o lead. */
+  /** O nome da etapa para onde a Ciranda vai levar o lead. */
   paraNome: string;
   motivo: string;
   /** Quanto tempo a equipe tem para vetar (a barra esvazia). */
@@ -270,7 +270,7 @@ type Props = {
   dados: DadosCard;
   /** Ganho e Perdido: a mesma linha, menor. */
   compacto?: boolean | undefined;
-  /** Quem moveu por último ("A Nina moveu para cá às 14:46"): só no rótulo do leitor de tela. O card
+  /** Quem moveu por último ("A Ciranda moveu para cá às 14:46"): só no rótulo do leitor de tela. O card
       visível fica em 2 linhas (rodada 2); o resto está no histórico da gaveta e no "Desde que você saiu". */
   rastro?: string | null | undefined;
   decisao?: DecisaoCard | null | undefined;
@@ -279,7 +279,7 @@ type Props = {
   aoAlternarMenu: () => void;
   opcoes: readonly OpcaoMover[];
   aoMover: (etapaId: string) => void;
-  /** A Nina acabou de mover: o "Desfazer" fica no menu por 10 s. */
+  /** A Ciranda acabou de mover: o "Desfazer" fica no menu por 10 s. */
   desfazerPara?: string | null | undefined;
   aoDesfazer?: (() => void) | undefined;
   aoAbrir: () => void;
@@ -290,7 +290,7 @@ type Props = {
   arrastando?: boolean | undefined;
   /** Destaque do pouso (acabou de chegar à coluna). */
   pousou?: boolean | undefined;
-  /** O card está voando nas mãos da Nina: o símbolo dela no canto. */
+  /** O card está voando nas mãos da Ciranda: o símbolo dela no canto. */
   voando?: boolean | undefined;
   /** O mouse parou no card ou saiu dele (a prévia flutuante da conversa). */
   aoEntrar?: (() => void) | undefined;
@@ -323,7 +323,7 @@ export function Card({
   const esperando = d.esperaS !== null;
 
   // Ao abrir o menu, o foco vai para o "Desfazer" (se houver) ou para a primeira etapa possível. O menu
-  // inteiro rola para a vista (no celular ele abre perto da dobra, embaixo da barra e do botão da Nina).
+  // inteiro rola para a vista (no celular ele abre perto da dobra, embaixo da barra e do botão da Ciranda).
   useEffect(() => {
     if (!menuAberto) return;
     const menu = menuRef.current;
@@ -406,7 +406,7 @@ export function Card({
             </span>
             <ArrowRight className={s.kcDecSeta} aria-hidden="true" strokeWidth={2.2} />
             <span className={s.kcDecEtapa}>
-              <span className={s.kcSr}>A Nina vai mover {d.nome} para </span>
+              <span className={s.kcSr}>A Ciranda vai mover {d.nome} para </span>
               {decisao.paraNome}
             </span>
           </p>

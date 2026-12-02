@@ -38,7 +38,7 @@ export const msgLigacoes = {
       "Cadastre a chave da ElevenLabs no cartão Voz antes de ativar as ligações.",
     ),
   semVoz: () =>
-    falhaLigacoes("sem_voz", "Escolha a voz da Nina no cartão Voz antes de ativar as ligações."),
+    falhaLigacoes("sem_voz", "Escolha a voz da Ciranda no cartão Voz antes de ativar as ligações."),
   /**
    * O ativar sem os endereços da edge desta cópia (o ref do .env fora do formato): nada é criado
    * (spec, §5).
@@ -46,7 +46,7 @@ export const msgLigacoes = {
   semEnderecoDasLigacoes: () =>
     falhaLigacoes(
       "endereco_indisponivel",
-      "Não conseguimos montar o endereço que a ElevenLabs chama nas ligações desta Nina, e nada foi criado. Tente de novo em instantes.",
+      "Não conseguimos montar o endereço que a ElevenLabs chama nas ligações desta Ciranda, e nada foi criado. Tente de novo em instantes.",
     ),
   /**
    * O estado gravado não monta os endereços dos callbacks (viaEdge com origem, sem ref válido, ou o

@@ -138,7 +138,7 @@ describe("a escuta com a ElevenLabs (modo exemplo)", () => {
       .map((b) => b.id)
       .filter((id) => id.startsWith("cfg-it-"));
     expect(nomes).toEqual(["cfg-it-openai", "cfg-it-groq", "cfg-it-elevenlabs"]);
-    expect(within(f).getByText("Transcreve com o Scribe. A mesma chave também pode dar a voz da Nina.")).toBeInTheDocument();
+    expect(within(f).getByText("Transcreve com o Scribe. A mesma chave também pode dar a voz da Ciranda.")).toBeInTheDocument();
     fireEvent.click(within(f).getByRole("button", { name: /^ElevenLabs/ }));
     expect(within(f).getByText(AJUDA_CHAVE_ESCUTA_ELEVENLABS)).toBeInTheDocument();
     fireEvent.change(within(f).getByLabelText("Chave da ElevenLabs"), { target: { value: CHAVE } });
@@ -148,19 +148,19 @@ describe("a escuta com a ElevenLabs (modo exemplo)", () => {
     expect(f.textContent).toContain("Falando com a ElevenLabs");
     expect(f.textContent).not.toContain("Conferindo se a chave transcreve áudio");
     await andar(1500);
-    expect(within(f).getByRole("heading", { name: "A Nina já entende áudios." })).toBeInTheDocument();
+    expect(within(f).getByRole("heading", { name: "A Ciranda já entende áudios." })).toBeInTheDocument();
   });
 
   it("sem voz: a pergunta com o texto exato, o anúncio, o foco no 'Sim'; o 'Não' conclui", async () => {
     montarExemplo();
     const f = await validarEscuta();
     expect(within(f).getByText("Usar esta chave também na voz?")).toBeInTheDocument();
-    expect(within(f).getByText("Com a mesma chave, a Nina também responde por áudio. Em seguida, você escolhe a voz.")).toBeInTheDocument();
+    expect(within(f).getByText("Com a mesma chave, a Ciranda também responde por áudio. Em seguida, você escolhe a voz.")).toBeInTheDocument();
     const sim = document.getElementById("val-pri")!;
     const nao = document.getElementById("val-sec")!;
     expect(sim).toHaveTextContent("Sim, usar na voz também");
     expect(nao).toHaveTextContent("Não, só na escuta");
-    expect(anuncio(f)).toBe("A Nina já entende áudios. chave terminada em ABCD Usar esta chave também na voz?");
+    expect(anuncio(f)).toBe("A Ciranda já entende áudios. chave terminada em ABCD Usar esta chave também na voz?");
     await andar(300);
     expect(document.activeElement).toBe(sim);
     // a chave saiu do campo e não está em lugar nenhum da página
@@ -170,7 +170,7 @@ describe("a escuta com a ElevenLabs (modo exemplo)", () => {
     fireEvent.click(nao);
     await andar(300);
     expect(fluxo()).toBeNull();
-    expect(screen.getAllByText("Escuta ligada. A Nina já entende os áudios.").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Escuta ligada. A Ciranda já entende os áudios.").length).toBeGreaterThan(0);
     // o "Não" não mexe na voz
     expect(within(cartao("voz")).getByRole("heading", { name: "Não configurada" })).toBeInTheDocument();
   });
@@ -182,8 +182,8 @@ describe("a escuta com a ElevenLabs (modo exemplo)", () => {
     await andar(900);
     expect(fluxo()).toBe(f);
     expect(f).toHaveAttribute("data-fluxo", "escuta");
-    expect(within(f).getByRole("heading", { level: 2, name: "Escolher a voz da Nina" })).toBeInTheDocument();
-    expect(within(f).getByText("Ouça e escolha a voz que a Nina usa nos áudios.")).toBeInTheDocument();
+    expect(within(f).getByRole("heading", { level: 2, name: "Escolher a voz da Ciranda" })).toBeInTheDocument();
+    expect(within(f).getByText("Ouça e escolha a voz que a Ciranda usa nos áudios.")).toBeInTheDocument();
     expect(within(f).queryByRole("button", { name: "Voltar" })).not.toBeInTheDocument();
     expect(within(f).getByRole("radiogroup", { name: "Vozes da conta da ElevenLabs" })).toBeInTheDocument();
     const depois = document.getElementById("cfg-vozes-depois")!;
@@ -206,7 +206,7 @@ describe("a escuta com a ElevenLabs (modo exemplo)", () => {
     await andar(300);
     expect(fluxo()).toBeNull();
     expect(
-      screen.getAllByText("Escuta ligada, e a voz usa a mesma chave. Escolha a voz no cartão Voz da Nina.").length,
+      screen.getAllByText("Escuta ligada, e a voz usa a mesma chave. Escolha a voz no cartão Voz da Ciranda.").length,
     ).toBeGreaterThan(0);
     const v = cartao("voz");
     expect(v.textContent).toContain("terminada em ABCD");
@@ -222,21 +222,21 @@ describe("a escuta com a ElevenLabs (modo exemplo)", () => {
     await andar(300);
     expect(fluxo()).toBeNull();
     expect(
-      screen.getAllByText("Escuta ligada, e a voz usa a mesma chave. A Nina continua com a voz Voz de exemplo A.").length,
+      screen.getAllByText("Escuta ligada, e a voz usa a mesma chave. A Ciranda continua com a voz Voz de exemplo A.").length,
     ).toBeGreaterThan(0);
-    expect(screen.queryByText(/Escolha a voz no cartão Voz da Nina/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Escolha a voz no cartão Voz da Ciranda/)).not.toBeInTheDocument();
   });
 
   it("a voz já usa a mesma chave (P6): sem pergunta, a linha nova e o fim de sempre", async () => {
     montarExemplo([chaveEleven("voz", "ABCD")]);
     const f = await validarEscuta();
     expect(within(f).queryByText("Usar esta chave também na voz?")).not.toBeInTheDocument();
-    expect(within(f).getByText("A Voz da Nina já usa esta chave.")).toBeInTheDocument();
+    expect(within(f).getByText("A Voz da Ciranda já usa esta chave.")).toBeInTheDocument();
     expect(document.getElementById("val-sec")).toBeNull();
-    expect(anuncio(f)).toBe("A Nina já entende áudios. chave terminada em ABCD");
+    expect(anuncio(f)).toBe("A Ciranda já entende áudios. chave terminada em ABCD");
     fireEvent.click(botao("Voltar para a Configuração", f));
     await andar(300);
-    expect(screen.getAllByText("Escuta ligada. A Nina já entende os áudios.").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Escuta ligada. A Ciranda já entende os áudios.").length).toBeGreaterThan(0);
   });
 
   it("a voz com outra chave: o detalhe diz qual chave a voz usa hoje", async () => {
@@ -252,10 +252,10 @@ describe("a voz com a pergunta da escuta (modo exemplo)", () => {
   it("'Sim' e 'Salvar a voz'", async () => {
     montarExemplo();
     const f = await validarVoz();
-    expect(anuncio(f)).toBe("A voz da Nina está conectada. chave terminada em ABCD Usar esta chave na escuta também?");
+    expect(anuncio(f)).toBe("A voz da Ciranda está conectada. chave terminada em ABCD Usar esta chave na escuta também?");
     fireEvent.click(botao("Sim, usar na escuta também", f));
     await andar(900);
-    expect(within(f).getByRole("heading", { level: 2, name: "Escolher a voz da Nina" })).toBeInTheDocument();
+    expect(within(f).getByRole("heading", { level: 2, name: "Escolher a voz da Ciranda" })).toBeInTheDocument();
     await salvarVozB(f);
     expect(screen.getAllByText("Voz salva. A escuta também usa esta chave.").length).toBeGreaterThan(0);
     // a escuta ganhou a chave própria, a mesma da voz
@@ -280,7 +280,7 @@ describe("a voz com a pergunta da escuta (modo exemplo)", () => {
     const f = await validarVoz();
     fireEvent.click(botao("Não, só na voz", f));
     await andar(900);
-    expect(within(f).getByRole("heading", { level: 2, name: "Escolher a voz da Nina" })).toBeInTheDocument();
+    expect(within(f).getByRole("heading", { level: 2, name: "Escolher a voz da Ciranda" })).toBeInTheDocument();
     fireEvent.click(botao("Escolher depois", f));
     await andar(300);
     expect(screen.getAllByText("Voz conectada. Escolha a voz quando quiser.").length).toBeGreaterThan(0);
@@ -289,8 +289,8 @@ describe("a voz com a pergunta da escuta (modo exemplo)", () => {
   });
 
   it.each([
-    ["Não, só na voz", "Voz conectada. A Nina continua com a voz Voz de exemplo A."],
-    ["Sim, usar na escuta também", "Voz conectada, e a escuta também usa esta chave. A Nina continua com a voz Voz de exemplo A."],
+    ["Não, só na voz", "Voz conectada. A Ciranda continua com a voz Voz de exemplo A."],
+    ["Sim, usar na escuta também", "Voz conectada, e a escuta também usa esta chave. A Ciranda continua com a voz Voz de exemplo A."],
   ])("trocar a chave com a voz de antes ainda na conta, '%s' e 'Escolher depois': a voz continua", async (resposta, mensagem) => {
     montarExemplo([chaveEleven("voz", "VOZ1")], VOZ_A);
     const f = await validarVoz();
@@ -455,7 +455,7 @@ describe("a escuta com a ElevenLabs (modo banco)", () => {
     await carregar();
     expect(servidor.salvarChaveIA).toHaveBeenCalledWith({ finalidade: "transcricao", provedor: "elevenlabs", modelo: "scribe_v2", chave: CHAVE });
     expect(within(f).getByText("Usar esta chave também na voz?")).toBeInTheDocument();
-    expect(within(f).queryByText("A Voz da Nina já usa esta chave.")).not.toBeInTheDocument();
+    expect(within(f).queryByText("A Voz da Ciranda já usa esta chave.")).not.toBeInTheDocument();
     expect(document.body.innerHTML).not.toContain(CHAVE);
     expect(document.body.textContent).not.toContain(CHAVE);
     expect((document.getElementById("cfg-f-chave") as HTMLInputElement | null)?.value ?? "").toBe("");
@@ -465,7 +465,7 @@ describe("a escuta com a ElevenLabs (modo banco)", () => {
     await andar(900);
     expect(servidor.usarChaveElevenLabs).toHaveBeenCalledTimes(1);
     expect(servidor.usarChaveElevenLabs).toHaveBeenCalledWith({ para: "voz" });
-    expect(within(f).getByRole("heading", { level: 2, name: "Escolher a voz da Nina" })).toBeInTheDocument();
+    expect(within(f).getByRole("heading", { level: 2, name: "Escolher a voz da Ciranda" })).toBeInTheDocument();
     await carregar();
     expect(servidor.listarVozes).toHaveBeenCalled();
     fireEvent.click(within(f).getByRole("radio", { name: /Bruna/ }));
@@ -507,7 +507,7 @@ describe("a escuta com a ElevenLabs (modo banco)", () => {
     await carregar();
     await andar(900);
     expect(servidor.usarChaveElevenLabs).toHaveBeenCalledTimes(2);
-    expect(within(f).getByRole("heading", { level: 2, name: "Escolher a voz da Nina" })).toBeInTheDocument();
+    expect(within(f).getByRole("heading", { level: 2, name: "Escolher a voz da Ciranda" })).toBeInTheDocument();
   });
 
   it("a voz já usa a mesma chave, com o final em minúsculas no banco (P6): sem pergunta, a linha nova", async () => {
@@ -517,12 +517,12 @@ describe("a escuta com a ElevenLabs (modo banco)", () => {
     const f = await validarEscuta();
     await carregar();
     expect(within(f).queryByText("Usar esta chave também na voz?")).not.toBeInTheDocument();
-    expect(within(f).getByText("A Voz da Nina já usa esta chave.")).toBeInTheDocument();
+    expect(within(f).getByText("A Voz da Ciranda já usa esta chave.")).toBeInTheDocument();
     expect(document.getElementById("val-sec")).toBeNull();
   });
 
   it("sem os acessos (sem_permissao): a recusa segue a da voz, com a frase do servidor", async () => {
-    const mensagem = "A chave existe, mas não tem os acessos que a Nina usa. Na ElevenLabs, edite a chave e ligue User e Speech to Text.";
+    const mensagem = "A chave existe, mas não tem os acessos que a Ciranda usa. Na ElevenLabs, edite a chave e ligue User e Speech to Text.";
     const servidor = servidorFalso();
     servidor.salvarChaveIA.mockResolvedValueOnce({ ok: false, erro: "sem_permissao", mensagem });
     montarBanco([], servidor);
@@ -530,7 +530,7 @@ describe("a escuta com a ElevenLabs (modo banco)", () => {
     const f = await validarEscuta();
     const alerta = within(f).getByRole("alert");
     expect(within(alerta).getByText("Chave recusada")).toBeInTheDocument();
-    expect(within(alerta).getByRole("heading", { name: "A chave existe, mas não tem os acessos que a Nina usa." })).toBeInTheDocument();
+    expect(within(alerta).getByRole("heading", { name: "A chave existe, mas não tem os acessos que a Ciranda usa." })).toBeInTheDocument();
     fireEvent.click(botao("Corrigir a chave", f));
     await andar(1500);
     expect(f.textContent).not.toContain("Copie de novo, inteira");
@@ -549,7 +549,7 @@ describe("a voz com a pergunta da escuta (modo banco)", () => {
     await carregar();
     await andar(900);
     expect(servidor.usarChaveElevenLabs).toHaveBeenCalledWith({ para: "transcricao" });
-    expect(within(f).getByRole("heading", { level: 2, name: "Escolher a voz da Nina" })).toBeInTheDocument();
+    expect(within(f).getByRole("heading", { level: 2, name: "Escolher a voz da Ciranda" })).toBeInTheDocument();
     fireEvent.click(botao("Escolher depois", f));
     await andar(300);
     expect(fluxo()).toBeNull();
@@ -578,6 +578,6 @@ describe("a voz com a pergunta da escuta (modo banco)", () => {
     await carregar();
     await andar(900);
     expect(servidor.usarChaveElevenLabs).not.toHaveBeenCalled();
-    expect(within(f).getByRole("heading", { level: 2, name: "Escolher a voz da Nina" })).toBeInTheDocument();
+    expect(within(f).getByRole("heading", { level: 2, name: "Escolher a voz da Ciranda" })).toBeInTheDocument();
   });
 });

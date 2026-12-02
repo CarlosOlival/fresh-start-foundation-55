@@ -211,7 +211,7 @@ export type DocumentoDescrito = Pick<
 >;
 
 /**
- * mensagem: sem_ia (a Nina sem chave de IA), chave_invalida, sem_credito, grande (passa dos 300
+ * mensagem: sem_ia (a Ciranda sem chave de IA), chave_invalida, sem_credito, grande (passa dos 300
  * mil tokens ou do que o modelo aceita), modelo_recusou (o modelo não lê o arquivo), demorou,
  * arquivo_indisponivel, tipo_invalido ou ia_indisponivel.
  */
@@ -253,7 +253,7 @@ async function motivoDaDescricao(erro: unknown, provedor: string): Promise<strin
 
 /**
  * Registra o documento que o admin acabou de guardar no bucket 'contexto' (o arquivo tem o nome
- * do id): chama o modelo da Nina com o documento anexado, pedindo a descrição; os tokens de
+ * do id): chama o modelo da Ciranda com o documento anexado, pedindo a descrição; os tokens de
  * entrada dessa chamada são o tamanho do documento para o teto (spec).
  * O mesmo id de novo devolve o registro sem chamar a IA. Só admin. Só o servidor grava a tabela.
  */
@@ -364,7 +364,7 @@ export type EntradaTranscreverResposta = {
 };
 
 /**
- * mensagem: sem_chave (nenhuma chave desta Nina transcreve), grande (passa de 1 MiB ou de 2 min),
+ * mensagem: sem_chave (nenhuma chave desta Ciranda transcreve), grande (passa de 1 MiB ou de 2 min),
  * formato (vazio, num formato que a transcrição não aceita ou com bytes que não são do tipo
  * informado), ocupado (transcrições demais ao mesmo
  * tempo), chave_recusada (o provedor recusou a chave, que ficou marcada como inválida), sem_credito,

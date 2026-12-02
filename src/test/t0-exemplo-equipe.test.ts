@@ -248,7 +248,7 @@ describe("o estavaCom só vale enquanto a conversa espera", () => {
     expect(dela(r.estado).responsavel_id).toBe(IDS.voce);
   });
 
-  it("devolver para a Nina apaga a marca", () => {
+  it("devolver para a Ciranda apaga a marca", () => {
     const r = rodar(voltou(), { tipo: "devolverParaNina", conversaId: patricia });
     expect(dela(r.estado).estavaCom).toBeNull();
   });

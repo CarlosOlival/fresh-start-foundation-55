@@ -1,6 +1,6 @@
 /* =============================================================================
    Dashboard · o topo da versão final, vindo da D ("Órbita"; o funil da D não veio: o palco é o da B
-   em Palco.module.css): a Nina no centro da 2ª fileira, como o eixo de onde os números
+   em Palco.module.css): a Ciranda no centro da 2ª fileira, como o eixo de onde os números
    saem; os cartões brancos do Subido em volta; o funil embaixo, espiando na borda da dobra.
 
    Medidas da dobra 1 (as fileiras são FIXAS: o conteúdo não as estica):
@@ -94,7 +94,7 @@
   font-weight: var(--sb-peso-medio);
 }
 
-/* O lugar da Nina no herói só existe no celular. */
+/* O lugar da Ciranda no herói só existe no celular. */
 .dvd-heroNina {
   display: none;
 }
@@ -322,7 +322,7 @@
   min-width: 0;
 }
 
-/* o complemento discreto do rótulo ("· 89% pela Nina"), que empurra o (i) para a direita */
+/* o complemento discreto do rótulo ("· 89% pela Ciranda"), que empurra o (i) para a direita */
 .dvd-rotuloExtra {
   flex: 0 1 auto;
   overflow: hidden;
@@ -763,14 +763,14 @@
   font-size: var(--sb-fs-apoio);
 }
 
-/* ---------- o lugar da Nina: o anel do Kanban agora ---------- */
+/* ---------- o lugar da Ciranda: o anel do Kanban agora ---------- */
 
 .dvd-hub {
   --dvd-anel: 144px;
   gap: 8px;
 }
 
-/* a Nina no centro exato da fileira: o anel no meio, uma pilha de legenda de cada lado (cada pilha
+/* a Ciranda no centro exato da fileira: o anel no meio, uma pilha de legenda de cada lado (cada pilha
    com pelo menos 84 px: "Em qualificação" e "Em negociação" cabem numa linha em 1440) */
 .dvd-hubCorpo {
   display: grid;
@@ -808,14 +808,14 @@
   stroke: var(--sb-linha);
 }
 
-/* no celular a Nina mora no herói: o centro do anel fica com o ícone do Kanban */
+/* no celular a Ciranda mora no herói: o centro do anel fica com o ícone do Kanban */
 .dvd-anelCentro {
   display: grid;
   place-items: center;
   color: var(--sb-tinta-3);
 }
 
-/* O botão da Nina: do tamanho do símbolo (nunca abaixo de 44), sem moldura; o símbolo some até o pouso. */
+/* O botão da Ciranda: do tamanho do símbolo (nunca abaixo de 44), sem moldura; o símbolo some até o pouso. */
 .dvd-nina {
   position: relative;
   display: grid;
@@ -959,7 +959,7 @@
 }
 
 /* o rodapé em uma linha só: nada de parágrafo apertado contra o "Abrir o Kanban" (o texto inteiro fica
-   no title do trecho da Nina, que corta com reticências quando falta espaço) */
+   no title do trecho da Ciranda, que corta com reticências quando falta espaço) */
 .dvd-hubPe {
   display: flex;
   flex: 1 1 auto;
@@ -989,7 +989,7 @@
   text-overflow: ellipsis;
 }
 
-/* ---------- a chegada da Nina no anel (ajuste 3 do Davi) ----------
+/* ---------- a chegada da Ciranda no anel (ajuste 3 do Davi) ----------
    Enquanto ela voa, as partes do anel, as etapas e o rodapé esperam invisíveis (só a opacidade: os
    textos continuam na árvore); o trilho claro fica, marcando o lugar do pouso. No pouso, o anel se
    desenha em volta dela, parte por parte e na ordem do traço (uma parte a cada 60 ms, 0,36 s cada), as
@@ -1343,7 +1343,7 @@
   margin-bottom: 0;
 }
 
-/* a barra dividida da autonomia (a Nina em azul, a equipe em navy) */
+/* a barra dividida da autonomia (a Ciranda em azul, a equipe em navy) */
 .dvd-numBarra {
   display: block;
   width: 100%;

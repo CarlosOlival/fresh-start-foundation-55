@@ -45,7 +45,7 @@ const s = estilos as Classes<
 >;
 
 /**
- * O palco do login (proposta A, "Presença"): a Nina, dormindo, é um disco cinza gigante atrás do
+ * O palco do login (proposta A, "Presença"): a Ciranda, dormindo, é um disco cinza gigante atrás do
  * cartão, e o cartão é o ponto de fala dela. Fica na rota de layout de Entrar e Criar conta, para a
  * bola não remontar na troca entre as duas telas: o cartão é o mesmo elemento nas duas.
  *
@@ -666,7 +666,7 @@ export function PalcoConta({ children }: { children: ReactNode }): JSX.Element {
         onPointerLeave={motor.sairPonteiro}
       >
         <div className={s.palco}>
-          {/* A Nina, dormindo, do tamanho da tela. Decoração: o leitor de tela não a vê. */}
+          {/* A Ciranda, dormindo, do tamanho da tela. Decoração: o leitor de tela não a vê. */}
           <div className={s.gigante} aria-hidden="true">
             <div ref={discoPos} className={s.discoPos}>
               <div ref={dom.disco} id={IDS_PALCO.disco} className={s.disco}>
@@ -693,7 +693,7 @@ export function PalcoConta({ children }: { children: ReactNode }): JSX.Element {
         <NinaSimbolo
           estado="carregando"
           tamanho={TAMANHO_NINA}
-          rotulo="Nina, carregando"
+          rotulo="Ciranda, carregando"
           className={s.carregando}
           data-palco-carregando=""
           style={{ left: fim.x, top: fim.y }}

@@ -654,7 +654,7 @@ describe("banco: equipe e contexto (0009)", { timeout: TEMPO_TESTE }, () => {
     );
   });
 
-  it("contexto: a versão atual é a de maior id (a mesma da Nina), mesmo com id e numero em ordem trocada", async () => {
+  it("contexto: a versão atual é a de maior id (a mesma da Ciranda), mesmo com id e numero em ordem trocada", async () => {
     const { uAdmin, mAdmin } = await equipe(t);
     await t.sql(
       `insert into public.contexto_versoes (preco, criado_por) values ('a', $1), ('b', $1)`,
@@ -671,9 +671,9 @@ describe("banco: equipe e contexto (0009)", { timeout: TEMPO_TESTE }, () => {
     const [{ id: idA }] = await t.sql(
       `select id::int from public.contexto_versoes where preco = 'a'`,
     );
-    // a Nina usa a de maior id
+    // a Ciranda usa a de maior id
     const [{ m }] = await t.sql(`select max(id)::int as m from public.contexto_versoes`);
-    t.igual(m, idB, "Nina: b");
+    t.igual(m, idB, "Ciranda: b");
     await t.como("authenticated", uAdmin, async (q) => {
       // p_base = a (maior numero) mudando preco: a atual é b, que mudou o preco depois de a
       await t.erro(q(SALVAR, [idA, '{"preco":"c"}']), "contexto_mudou");

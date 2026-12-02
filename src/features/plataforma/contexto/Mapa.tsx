@@ -72,7 +72,7 @@ export interface PropsMapa {
   ensinarAberto: boolean;
   /** O raio que corre pela curva até a linha descoberta pelo Ensinar (`n` muda a cada envio). */
   raio?: { alvo: Alvo; n: number } | null | undefined;
-  /** Celular: a Nina pequena no alto e os grupos em coluna, sem curvas. */
+  /** Celular: a Ciranda pequena no alto e os grupos em coluna, sem curvas. */
   estreita: boolean;
   /**
    * O balão de ensinar (Ensinar.tsx), posto acima da peça. É uma função que recebe onde ele aparece
@@ -97,7 +97,7 @@ interface Geo {
   c: Ponto;
   d: number;
   hubs: Record<GrupoId, Ponto>;
-  /** A ponta de cada curva: o contorno do círculo do ícone, no lado virado para a Nina. */
+  /** A ponta de cada curva: o contorno do círculo do ícone, no lado virado para a Ciranda. */
   pontas: Partial<Record<Alvo, Ponto>>;
 }
 
@@ -257,7 +257,7 @@ function mesmoAceso(a: Aceso, b: Aceso): boolean {
 
 const NOME_GRUPO: Record<GrupoId, string> = { oferta: "Sobre a oferta", conversa: "Como conversar", livres: "Perguntas livres" };
 const POSICAO_DISCO: Record<GrupoId, string> = { oferta: "Disco de cima", conversa: "Disco do meio", livres: "Disco de baixo" };
-const ESTADO_ARIA: Record<Situacao, string> = { sabe: "a Nina sabe", vazio: "ainda vazio", nao_salvo: "mudanças não salvas" };
+const ESTADO_ARIA: Record<Situacao, string> = { sabe: "a Ciranda sabe", vazio: "ainda vazio", nao_salvo: "mudanças não salvas" };
 
 /** A versão na tela é diferente da atual neste alvo? (só vendo uma versão antiga) */
 function mudaDaAtual(estado: EstadoContexto, alvo: Alvo): boolean {
@@ -584,7 +584,7 @@ export function Mapa({
     </h2>
   );
 
-  /* ---- a Nina: a pilha, a legenda e o balão de ensinar ---- */
+  /* ---- a Ciranda: a pilha, a legenda e o balão de ensinar ---- */
   const camadaNina = (
     <div className={s.nina} data-ctx-nina="">
       <span ref={ancoraRef} className={s.ancora} data-ancora="" aria-hidden="true" />
@@ -605,7 +605,7 @@ export function Mapa({
         </div>
       </div>
       <div className={s.leg} data-visivel={solto ? "" : undefined}>
-        <b className={s.legTit}>Conhecimento da Nina</b>
+        <b className={s.legTit}>Conhecimento da Ciranda</b>
         <span className={s.pilula}>{vendo ? `Versão ${versao.numero} · só leitura` : `Versão ${versao.numero} em uso`}</span>
       </div>
       {comVaga ? <span ref={vagaRef} className={s.vaga} data-vaga="" aria-hidden="true" /> : null}
@@ -686,10 +686,10 @@ export function Mapa({
       onFocus={aoPassar}
       onBlur={aoTirarFoco}
     >
-      {/* a Nina fica sempre neste lugar da árvore, e a coluna da esquerda é que troca de lado: cruzar
+      {/* a Ciranda fica sempre neste lugar da árvore, e a coluna da esquerda é que troca de lado: cruzar
           os 899 px com o Ensinar aberto não desmonta o balão (o texto digitado, a fase e o foco ficam).
-          No computador, a coluna vem antes da Nina: o Tab segue a leitura, da esquerda para a direita
-          (a pintura não muda: o z-index é explícito). No celular, a Nina vem primeiro (no alto) */}
+          No computador, a coluna vem antes da Ciranda: o Tab segue a leitura, da esquerda para a direita
+          (a pintura não muda: o z-index é explícito). No celular, a Ciranda vem primeiro (no alto) */}
       {!estreita ? colunaEsq : null}
       {camadaNina}
       {estreita ? colunaEsq : null}

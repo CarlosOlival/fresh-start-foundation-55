@@ -36,7 +36,7 @@ const ESTADO_SR: Record<ItemElegibilidade["estado"], string> = {
 };
 
 /**
- * A lista da verificação (spec, seção 21): três grupos, "Na Nina", "Regras da
+ * A lista da verificação (spec, seção 21): três grupos, "Na Ciranda", "Regras da
  * Meta" e "Na ElevenLabs", para o cliente ver de quem é cada regra. Cada item mostra a regra antes
  * de conferir, o valor quando ajuda (o limite de hoje) e, quando falta, o que fazer. O limite da
  * Meta que falta, o caso comum, ganha o bloco próprio (LimiteMeta.tsx) no alto da lista, com o

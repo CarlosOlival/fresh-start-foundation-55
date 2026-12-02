@@ -102,7 +102,7 @@ describe("AbaMidias", () => {
     // documento: a extensão
     const doc = cartoes.find((c) => c.getAttribute("data-tipo") === "documento")!;
     expect(within(doc).getByText("PDF")).toBeInTheDocument();
-    expect(within(doc).getByText(/^Documento · Nina · /)).toBeInTheDocument();
+    expect(within(doc).getByText(/^Documento · Ciranda · /)).toBeInTheDocument();
     unmount();
 
     montar(<AbaMidias {...props(ALINE)} />);

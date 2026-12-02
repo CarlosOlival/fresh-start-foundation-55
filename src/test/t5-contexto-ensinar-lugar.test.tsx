@@ -471,7 +471,7 @@ describe("o miolo: só o apoio (ou a conversa) rola; a caixa fica inteira", () =
     expect(rolo.textContent).toContain("Conte algo solto sobre a empresa");
     expect(rolo.contains(caixa)).toBe(false);
     expect(caixa.previousElementSibling).toBe(rolo);
-    expect(caixa.querySelector('button[aria-label="Mandar para a Nina"]')).not.toBeNull();
+    expect(caixa.querySelector('button[aria-label="Mandar para a Ciranda"]')).not.toBeNull();
     // o cabeçalho também fica fora do rolo
     expect(rolo.contains(ens.querySelector("#ctx-ens-tit"))).toBe(false);
     expect(document.activeElement).toBe(document.getElementById("ens-in"));
@@ -533,7 +533,7 @@ describe("a folha do celular prende o Tab, como a folha da seção (Secao.tsx)",
     const fechar = document.getElementById("ens-fechar")!;
     // com texto, o enviar liga e passa a ser o último
     fireEvent.change(caixa, { target: { value: "Abrimos aos sábados" } });
-    const enviar = ens.querySelector<HTMLElement>('button[aria-label="Mandar para a Nina"]')!;
+    const enviar = ens.querySelector<HTMLElement>('button[aria-label="Mandar para a Ciranda"]')!;
     act(() => enviar.focus());
     expect(fireEvent.keyDown(enviar, { key: "Tab" })).toBe(false);
     expect(document.activeElement).toBe(fechar);

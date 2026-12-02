@@ -5,7 +5,7 @@
 -- ---------------------------------------------------------------------
 -- Trava: sem o L1, este envio para aqui. O plpgsql só confere o valor do enum
 -- quando a função roda; sem a trava, o L3 entraria sem erro e, na 1ª bolha da
--- Nina que falhasse, o gatilho daria 22P02 e travaria o pegar_envios (nenhuma
+-- Ciranda que falhasse, o gatilho daria 22P02 e travaria o pegar_envios (nenhuma
 -- mensagem sairia mais). A trava só lê o catálogo e não usa o valor novo.
 -- ---------------------------------------------------------------------
 do $$
@@ -24,8 +24,8 @@ $$;
 
 
 -- ---------------------------------------------------------------------
--- Gatilho mensagens_envio_falhou (decisão 2): uma bolha da Nina que fica em
--- 'falhou' leva a conversa para a equipe com o motivo envio_falhou, e a Nina
+-- Gatilho mensagens_envio_falhou (decisão 2): uma bolha da Ciranda que fica em
+-- 'falhou' leva a conversa para a equipe com o motivo envio_falhou, e a Ciranda
 -- para nela. Cobre todo caminho que grava 'falhou': falhar_envio, as duas
 -- saídas de pegar_envios (sem_resposta_do_envio e conexao_inativa) e
 -- atualizar_status (falha_no_gateway).
@@ -33,18 +33,18 @@ $$;
 -- quando ela ainda está em modo nina, marca a rodada com foi_para_equipe e
 -- grava o evento 'passou'. Conversa fora de nina (a equipe já assumiu, ou
 -- outra bolha já passou) fica como está.
--- A Nina para nela: as outras bolhas dela que ainda estão 'na_fila' nessa
+-- A Ciranda para nela: as outras bolhas dela que ainda estão 'na_fila' nessa
 -- conversa são canceladas, como no assumir_conversa (o lead não recebe a 2ª
 -- parte sem a 1ª). O cancelamento não dispara este gatilho de novo (o WHEN
 -- exige 'falhou'). Pula a bolha travada por outra transação (skip locked):
 -- assim este gatilho nunca espera uma mensagem enquanto segura a conversa.
--- A rodada da Nina que ainda está rodando nessa conversa (o lead escreveu de
+-- A rodada da Ciranda que ainda está rodando nessa conversa (o lead escreveu de
 -- novo depois da bolha) é cancelada e solta as entradas, como no
 -- assumir_conversa: sem isso, um passar_para_humano dela marcaria passou_humano
 -- e o concluir_rodada poria a despedida na fila. Também com skip locked (o
 -- concluir_rodada trava a rodada e depois a conversa): a rodada que o
 -- concluir_rodada segura termina com as respostas canceladas, porque a conversa
--- já está em humano; a que uma ferramenta da Nina segura naquele instante
+-- já está em humano; a que uma ferramenta da Ciranda segura naquele instante
 -- (passar_para_humano, mover etapa) segue rodando (caso raro). As entradas
 -- também com skip locked: o tg_mensagens_apos_atualizar de uma entrada que o
 -- lead apagou trava a entrada e depois a conversa; a entrada pulada fica ligada
@@ -84,7 +84,7 @@ begin
          responder_apos = null
    where c.id = new.conversa_id;
 
-  -- a Nina para nela: as outras bolhas dela na fila não saem
+  -- a Ciranda para nela: as outras bolhas dela na fila não saem
   update public.mensagens m
      set status = 'cancelada', status_em = now()
    where m.id in (select f.id
@@ -93,7 +93,7 @@ begin
                      and f.origem = 'nina' and f.status = 'na_fila'
                      for update skip locked);
 
-  -- a Nina para nela: a rodada que ainda roda nessa conversa é cancelada e solta as entradas
+  -- a Ciranda para nela: a rodada que ainda roda nessa conversa é cancelada e solta as entradas
   with canceladas as (
     update public.rodadas r
        set status = 'cancelada', terminada_em = now()

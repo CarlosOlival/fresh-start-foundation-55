@@ -45,7 +45,7 @@ export type AgenteDaLigacao = {
   uso: UsoAgente;
 };
 
-/** O agente da Nina que tem este id na ElevenLabs. null = nenhum (o agente da primeira versão). */
+/** O agente da Ciranda que tem este id na ElevenLabs. null = nenhum (o agente da primeira versão). */
 export async function lerAgenteDaLigacao(idExterno: string): Promise<AgenteDaLigacao | null> {
   const { data, error } = await supabaseAdmin
     .from("ligacao_agentes")
@@ -70,7 +70,7 @@ export type ContextoAtual = {
   criadoEm: string | null;
 };
 
-/** A versão mais recente do Contexto (a de maior id, a mesma que a Nina de texto usa). */
+/** A versão mais recente do Contexto (a de maior id, a mesma que a Ciranda de texto usa). */
 export async function lerContextoAtual(): Promise<ContextoAtual> {
   const { data, error } = await supabaseAdmin
     .from("contexto_versoes")
@@ -385,16 +385,16 @@ export async function lerLeadDaLigacao(
           ligacao: { resumo: lig?.resumo ?? null, transcricao: [], ...(saida ? { saida } : {}) },
         }
       : l;
-    // a ligação feita pela empresa é gravada como entrada, mas quem ligou foi a Nina (Opus, PR #24)
-    if (saida) return { quem: "Nina", texto: marcadorDe(m, neutralizar) };
+    // a ligação feita pela empresa é gravada como entrada, mas quem ligou foi a Ciranda (Opus, PR #24)
+    if (saida) return { quem: "Ciranda", texto: marcadorDe(m, neutralizar) };
     if (m.direcao === "entrada") return { quem: "Lead", texto: marcadorDe(m, neutralizar) };
     if (m.origem === "nina" && m.tipo === "audio") {
-      return { quem: "Nina", texto: (m.transcricao ?? "").trim() };
+      return { quem: "Ciranda", texto: (m.transcricao ?? "").trim() };
     }
     // o pedido de permissão para ligar é gravado com origem "nina", mas quem pede é a equipe (como
     // no histórico de texto, historico.server.ts)
     const daNina = m.origem === "nina" && m.tipo !== "permissao_ligacao";
-    return { quem: daNina ? "Nina" : "Equipe", texto: marcadorDe(m) };
+    return { quem: daNina ? "Ciranda" : "Equipe", texto: marcadorDe(m) };
   });
 
   const nome = contato.data?.nome ?? contato.data?.nome_whatsapp ?? null;

@@ -102,7 +102,7 @@ type Props = {
 
 /**
  * Uma etapa do quadro: o cabeçalho enxuto (o ponto da cor, o nome, o contador, o ícone discreto de
- * "a Nina pode mover para cá" e o botão de abrir a etapa como chat) e a lista de cards. Recebe o card
+ * "a Ciranda pode mover para cá" e o botão de abrir a etapa como chat) e a lista de cards. Recebe o card
  * arrastado (HTML5). Fechada (Ganho e Perdido no computador), vira um trilho vertical que também recebe.
  */
 export function Coluna({
@@ -160,7 +160,7 @@ export function Coluna({
         type="button"
         className={s.kbTrilho}
         data-sobre={ativoSobre || undefined}
-        aria-label={`Abrir ${nome}: ${filtrado ? `${plural(mostrados)} de ${total} com o filtro` : plural(total)}${recorte ? ` ${recorte}` : ""}${etapa.nina_pode_mover ? ". A Nina pode mover leads para cá" : ""}`}
+        aria-label={`Abrir ${nome}: ${filtrado ? `${plural(mostrados)} de ${total} com o filtro` : plural(total)}${recorte ? ` ${recorte}` : ""}${etapa.nina_pode_mover ? ". A Ciranda pode mover leads para cá" : ""}`}
         onClick={aoAbrirTrilho}
         {...alvo}
       >
@@ -214,9 +214,9 @@ export function Coluna({
           {filtrado ? `${mostrados} de ${total}` : total}
         </span>
         {etapa.nina_pode_mover ? (
-          <span className={s.kbColNina} title="A Nina pode mover leads para cá">
+          <span className={s.kbColNina} title="A Ciranda pode mover leads para cá">
             <IconeNinaContorno />
-            <span className={s.kbSr}>A Nina pode mover leads para cá</span>
+            <span className={s.kbSr}>A Ciranda pode mover leads para cá</span>
           </span>
         ) : null}
         <button

@@ -4,10 +4,10 @@ import { areaVisivelPara, type AreaId } from "./areas";
 import type { PapelMembro } from "./exemplo/tipos";
 import { curto, minusc, semPontoFinal } from "./texto";
 
-// Os atalhos do "Fale com a Nina" (spec do onboarding, decisão 4, revista pela spec):
-// desde a Nina consultora, eles completam as sugestões por regra quando não há conversa por texto
+// Os atalhos do "Fale com a Ciranda" (spec do onboarding, decisão 4, revista pela spec):
+// desde a Ciranda consultora, eles completam as sugestões por regra quando não há conversa por texto
 // (sem a chave do cérebro, ou no modo exemplo), sem o "Pause o atendimento" (consultora/sugestoes.ts).
-// Cada um leva a Nina a responder com uma frase fixa e um botão que abre a área certa. Sem IA. A única
+// Cada um leva a Ciranda a responder com uma frase fixa e um botão que abre a área certa. Sem IA. A única
 // parte variável é o tom de voz, que vem da resposta do onboarding. As respostas dizem onde fica cada
 // coisa, sem prometer o que a tela não faz: não há pausa na Configuração.
 

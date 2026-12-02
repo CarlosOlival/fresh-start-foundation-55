@@ -196,7 +196,7 @@ describe("a área Ligações", () => {
     montar({ papel: "atendente", estado: exemploPronto(true) });
     await carregar();
     expect(
-      screen.getByRole("heading", { level: 2, name: `Ativas no ${NUMERO} · quem atende: Nina` }),
+      screen.getByRole("heading", { level: 2, name: `Ativas no ${NUMERO} · quem atende: Ciranda` }),
     ).toBeInTheDocument();
     expect(screen.getByLabelText("As ligações em números")).toHaveTextContent("Ligações hoje4");
   });
@@ -244,7 +244,7 @@ describe("o topo", () => {
     expect(document.getElementById("lg-cartao")).toBeNull();
     const topo = document.querySelector<HTMLElement>("[data-lg-topo='ativas']")!;
     expect(within(topo).getByRole("heading", { level: 2 })).toHaveTextContent(
-      `Ativas no ${NUMERO} · quem atende: Nina`,
+      `Ativas no ${NUMERO} · quem atende: Ciranda`,
     );
     const numeros = within(topo).getByLabelText("As ligações em números");
     const valor = (rotulo: string) =>
@@ -262,9 +262,9 @@ describe("o topo", () => {
     await carregar();
     expect(document.getElementById("lg-cartao")).toBeNull();
     expect(
-      screen.getByRole("heading", { level: 2, name: `Ativas no ${NUMERO} · quem atende: Nina` }),
+      screen.getByRole("heading", { level: 2, name: `Ativas no ${NUMERO} · quem atende: Ciranda` }),
     ).toBeInTheDocument();
-    expect(status()).toHaveTextContent(`Ligações ativadas. A Nina atende no ${NUMERO}.`);
+    expect(status()).toHaveTextContent(`Ligações ativadas. A Ciranda atende no ${NUMERO}.`);
   });
 });
 
@@ -286,7 +286,7 @@ describe("o Histórico", () => {
     ]);
     const ricardo = linhas()[1]!;
     expect(ricardo).toHaveAccessibleName(
-      "Ricardo Menezes, concluída, 14:35, 2 min 54 s, atendida por Nina",
+      "Ricardo Menezes, concluída, 14:35, 2 min 54 s, atendida por Ciranda",
     );
     expect(within(ricardo).getByText("Concluída")).toBeInTheDocument();
     expect(within(linhas()[0]!).getByText("Em andamento")).toBeInTheDocument();
@@ -398,14 +398,14 @@ describe("o Histórico", () => {
     expect(detalhe).toHaveTextContent("Ricardo quer trocar as luminárias do mercado por LED");
     const fato = (rotulo: string) =>
       within(detalhe).getByText(rotulo, { selector: "dt" }).nextElementSibling!.textContent;
-    expect(fato("Quem atendeu")).toBe("Nina");
+    expect(fato("Quem atendeu")).toBe("Ciranda");
     expect(fato("Duração")).toBe("2 min 54 s");
     expect(fato("Por que terminou")).toBe("O contato desligou");
     const falas = within(
       within(detalhe).getByRole("list", { name: "Falas da ligação" }),
     ).getAllByRole("listitem");
     expect(falas).toHaveLength(7);
-    expect(falas[0]).toHaveTextContent("0:01NinaOi, Ricardo! Aqui é a Nina. Como posso te ajudar?");
+    expect(falas[0]).toHaveTextContent("0:01NinaOi, Ricardo! Aqui é a Ciranda. Como posso te ajudar?");
     expect(falas[1]).toHaveTextContent("0:06Ricardo");
     expect(falas[6]).toHaveTextContent("2:48");
   });
@@ -444,7 +444,7 @@ describe("os Agentes", () => {
   it("os cartões: quem atende tem o selo; o outro, o botão; e o aviso de atualização", async () => {
     montar();
     await abrirAba("Agentes");
-    const nina = cartaoDoAgente("Nina");
+    const nina = cartaoDoAgente("Ciranda");
     const suporte = cartaoDoAgente("Suporte");
     expect(nina).toHaveTextContent("Atende as ligações");
     expect(within(nina).queryByRole("button", { name: /Atender as ligações/ })).toBeNull();
@@ -482,15 +482,15 @@ describe("os Agentes", () => {
     const simbolo = (nome: string) =>
       cartaoDoAgente(nome).querySelector("[data-estado]")!.getAttribute("data-estado");
     // quem atende está acordada e falando; o outro, em repouso
-    expect(simbolo("Nina")).toBe("fala");
+    expect(simbolo("Ciranda")).toBe("fala");
     expect(simbolo("Suporte")).toBe("dormindo");
     fireEvent.click(screen.getByRole("button", { name: "Atender as ligações com Suporte" }));
     await carregar();
     expect(cartaoDoAgente("Suporte")).toHaveTextContent("Atende as ligações");
     expect(simbolo("Suporte")).toBe("fala");
-    expect(simbolo("Nina")).toBe("dormindo");
+    expect(simbolo("Ciranda")).toBe("dormindo");
     expect(
-      within(cartaoDoAgente("Nina")).getByRole("button", { name: "Atender as ligações com Nina" }),
+      within(cartaoDoAgente("Ciranda")).getByRole("button", { name: "Atender as ligações com Ciranda" }),
     ).toBeInTheDocument();
     expect(status()).toHaveTextContent("Agora Suporte atende as ligações.");
     expect(
@@ -664,7 +664,7 @@ describe("os Agentes", () => {
     fireEvent.click(within(dlg).getByRole("radio", { name: /^Ativa/ }));
     expect(within(dlg).getByRole("textbox", { name: "Saudação" })).toHaveValue(SAUDACAO_LIGAR);
     expect(within(dlg).getByRole("radio", { name: "Vendas" })).toBeChecked();
-    expect(within(dlg).getByRole("radio", { name: /Igual à Nina de texto/ })).toBeChecked();
+    expect(within(dlg).getByRole("radio", { name: /Igual à Ciranda de texto/ })).toBeChecked();
     expect(within(dlg).getByRole("radio", { name: /^Recomendado/ })).toBeChecked();
     expect(
       within(within(dlg).getByRole("group", { name: "Duração máxima" })).getByText("10"),
@@ -672,7 +672,7 @@ describe("os Agentes", () => {
     expect(
       within(within(dlg).getByRole("group", { name: "Desligar no silêncio" })).getByText("25"),
     ).toBeInTheDocument();
-    // a voz escolhida da Nina já vem marcada, da lista da conta
+    // a voz escolhida da Ciranda já vem marcada, da lista da conta
     expect(within(dlg).getByRole("radio", { name: /Voz de exemplo A/ })).toHaveAttribute(
       "aria-checked",
       "true",
@@ -750,9 +750,9 @@ describe("os Agentes", () => {
   it("o agente que atende não vira Ativo: a opção fica desabilitada, com o motivo", async () => {
     montar({ estado: exemploPronto() });
     await abrirAba("Agentes");
-    fireEvent.click(screen.getByRole("button", { name: "Editar Nina" }));
+    fireEvent.click(screen.getByRole("button", { name: "Editar Ciranda" }));
     await carregar();
-    let dlg = screen.getByRole("dialog", { name: "Editar Nina" });
+    let dlg = screen.getByRole("dialog", { name: "Editar Ciranda" });
     expect(within(dlg).getByRole("radio", { name: /^Receptiva/ })).toBeChecked();
     expect(within(dlg).getByRole("radio", { name: /^Ativa/ })).toBeDisabled();
     expect(dlg).toHaveTextContent(
@@ -813,9 +813,9 @@ describe("os Agentes", () => {
   it("editar: regras próprias pedem texto; salvar muda o cartão e foca nele", async () => {
     montar({ estado: exemploPronto() });
     await abrirAba("Agentes");
-    fireEvent.click(screen.getByRole("button", { name: "Editar Nina" }));
+    fireEvent.click(screen.getByRole("button", { name: "Editar Ciranda" }));
     await carregar();
-    const dlg = screen.getByRole("dialog", { name: "Editar Nina" });
+    const dlg = screen.getByRole("dialog", { name: "Editar Ciranda" });
     fireEvent.click(within(dlg).getByRole("radio", { name: /Regras próprias/ }));
     fireEvent.click(within(dlg).getByRole("button", { name: "Salvar" }));
     await carregar();
@@ -829,13 +829,13 @@ describe("os Agentes", () => {
       },
     );
     fireEvent.change(within(dlg).getByRole("textbox", { name: "Nome" }), {
-      target: { value: "Nina vendas" },
+      target: { value: "Ciranda vendas" },
     });
     fireEvent.click(within(dlg).getByRole("radio", { name: "Suporte" }));
     fireEvent.click(within(dlg).getByRole("button", { name: "Salvar" }));
     await carregar();
     expect(screen.queryByRole("dialog")).toBeNull();
-    const cartao = cartaoDoAgente("Nina vendas");
+    const cartao = cartaoDoAgente("Ciranda vendas");
     expect(cartao).toHaveTextContent("Atende as ligações");
     expect(cartao.querySelector("[data-objetivo]")).toHaveTextContent(/^Suporte$/);
     expect(cartao.querySelector("[data-objetivo]")?.previousElementSibling).toHaveTextContent(
@@ -848,9 +848,9 @@ describe("os Agentes", () => {
   it("apagar: o que atende não tem o botão; o outro pede confirmação e sai, e o histórico fica sem o nome", async () => {
     montar();
     await abrirAba("Agentes");
-    fireEvent.click(screen.getByRole("button", { name: "Editar Nina" }));
+    fireEvent.click(screen.getByRole("button", { name: "Editar Ciranda" }));
     await carregar();
-    let dlg = screen.getByRole("dialog", { name: "Editar Nina" });
+    let dlg = screen.getByRole("dialog", { name: "Editar Ciranda" });
     expect(within(dlg).queryByRole("button", { name: "Apagar agente" })).toBeNull();
     expect(dlg).toHaveTextContent(
       "Este agente atende as ligações: para apagar, escolha outro antes.",
@@ -889,7 +889,7 @@ describe("os Ajustes", () => {
     montar({ estado: exemploPronto(true) });
     await abrirAba("Ajustes");
     const numero = screen.getByRole("region", { name: "Número" });
-    expect(numero).toHaveTextContent(`A Nina atende as ligações no ${NUMERO}, desde 03/11/2026.`);
+    expect(numero).toHaveTextContent(`A Ciranda atende as ligações no ${NUMERO}, desde 03/11/2026.`);
     const limites = screen.getByRole("region", { name: "Limites" });
     const valor = (rotulo: string) =>
       within(within(limites).getByRole("group", { name: rotulo })).getByText(/^\d/).textContent;
@@ -1072,7 +1072,7 @@ describe("as regras da área", () => {
     expect(camposPadrao(null, "ligar").saudacao).toBe(SAUDACAO_LIGAR);
   });
 
-  it("o primeiro agente criado atende; a ativação sem agente cria o Nina", () => {
+  it("o primeiro agente criado atende; a ativação sem agente cria a Ciranda", () => {
     const vazio = { ...exemploPronto(), ligacaoAgentes: [] };
     const criado = fazer(vazio, {
       tipo: "criarAgenteLigacao",
@@ -1093,7 +1093,7 @@ describe("as regras da área", () => {
     expect(ativado.ligacaoAgentes).toEqual([
       expect.objectContaining({
         id: ID_AGENTE_NINA,
-        nome: "Nina",
+        nome: "Ciranda",
         atende: true,
         vozId: "exemplo-voz-a",
         regrasEquipe: null,

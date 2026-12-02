@@ -11,12 +11,12 @@ import type { AvisoVoz } from "./leitura";
 
 /** O aviso do cartão Voz: por que a resposta sai em texto (spec-voz-uso, C3). */
 export const TEXTO_AVISO_VOZ: Record<AvisoVoz, string> = {
-  sem_credito: "Sem crédito na ElevenLabs. A Nina está respondendo em texto até a conta ser recarregada.",
-  invalida: "Chave inválida. A Nina está respondendo em texto: troque a chave da ElevenLabs.",
+  sem_credito: "Sem crédito na ElevenLabs. A Ciranda está respondendo em texto até a conta ser recarregada.",
+  invalida: "Chave inválida. A Ciranda está respondendo em texto: troque a chave da ElevenLabs.",
   sem_permissao:
-    "Chave inválida: falta um acesso. Na ElevenLabs, edite a chave e ligue User, Text to Speech, Speech to Text e Voices; depois, troque a chave aqui. Até lá, a Nina responde em texto.",
-  voz_nao_encontrada: "A voz escolhida não existe mais na conta. Escolha outra; até lá, a Nina responde em texto.",
-  sem_voz: "Escolha a voz da Nina. Sem voz, ela responde em texto.",
+    "Chave inválida: falta um acesso. Na ElevenLabs, edite a chave e ligue User, Text to Speech, Speech to Text e Voices; depois, troque a chave aqui. Até lá, a Ciranda responde em texto.",
+  voz_nao_encontrada: "A voz escolhida não existe mais na conta. Escolha outra; até lá, a Ciranda responde em texto.",
+  sem_voz: "Escolha a voz da Ciranda. Sem voz, ela responde em texto.",
 };
 
 /** As 3 opções do grupo "Responder em áudio", na ordem da tela. */
@@ -28,7 +28,7 @@ export const OPCOES_MODO_VOZ: readonly { modo: ModoVoz; rotulo: string }[] = [
 
 /**
  * O conserto lido pelo celular de outro número (spec-qr-whatsapp, seção 8, decisão 4). A frase é
- * neutra porque o mesmo código fica gravado quando o desconectar falha: dizer "a Nina desconectou"
+ * neutra porque o mesmo código fica gravado quando o desconectar falha: dizer "a Ciranda desconectou"
  * seria falso nesse caso. A frase exata (desconectou ou não) só vem na `mensagem` do servidor.
  */
 const NUMERO_DIFERENTE =
@@ -66,7 +66,7 @@ export function textoErroConexao(codigo: string | null | undefined, gateway: Gat
     case "tempo_esgotado":
       return `A ${curto} demorou demais para responder. Tente conferir de novo em instantes.`;
     case "nao_suportado":
-      return `A ${curto} respondeu de um jeito que a Nina não reconhece. Cole os dados de novo.`;
+      return `A ${curto} respondeu de um jeito que a Ciranda não reconhece. Cole os dados de novo.`;
     case "numero_diferente":
       return NUMERO_DIFERENTE;
     default:
@@ -141,7 +141,7 @@ export function textoFalhaAcao(erro: string, mensagem?: string | undefined, gate
     case "tempo_esgotado":
       return "Demorou demais para responder. Tente de novo em instantes.";
     case "nao_suportado":
-      return "O gateway respondeu de um jeito que a Nina não reconhece.";
+      return "O gateway respondeu de um jeito que a Ciranda não reconhece.";
     case "numero_diferente":
       return NUMERO_DIFERENTE;
     case "chave_invalida":
@@ -176,15 +176,15 @@ export function textoWebhookAnterior(aviso: string, gateway: Gateway): string {
 }
 
 /**
- * O webhook que a Nina não trocou porque não é desta conexão (spec-nina-na-edge, §4.1 e §4.2). Na
+ * O webhook que a Ciranda não trocou porque não é desta conexão (spec-nina-na-edge, §4.1 e §4.2). Na
  * Zernio, o endereço é desta conexão, mas a conta do webhook não é só a deste número; na Evolution,
  * a instância manda para outro endereço.
  */
 export function textoWebhookEmConflito(gateway: Gateway): string {
   const curto = provDe(gateway)?.curto ?? "provedora";
   if (gateway === "zernio")
-    return "A Zernio já tem um webhook com o endereço desta conexão, mas sem ser só da conta deste número, e a Nina não mexeu nele. No painel da Zernio, deixe esse webhook só com a conta deste número e salve de novo.";
-  return `O webhook desta conexão na ${curto} já manda as mensagens para outro endereço, e a Nina não o trocou, para não tirar as mensagens de quem usa. Se esse endereço não é mais usado, cole o endereço abaixo no painel da ${curto}.`;
+    return "A Zernio já tem um webhook com o endereço desta conexão, mas sem ser só da conta deste número, e a Ciranda não mexeu nele. No painel da Zernio, deixe esse webhook só com a conta deste número e salve de novo.";
+  return `O webhook desta conexão na ${curto} já manda as mensagens para outro endereço, e a Ciranda não o trocou, para não tirar as mensagens de quem usa. Se esse endereço não é mais usado, cole o endereço abaixo no painel da ${curto}.`;
 }
 
 /** Os avisos de quem salvou a conexão (salvarConexao): o webhook que não configurou ou que é de outro, e o WABA que não conferiu. */

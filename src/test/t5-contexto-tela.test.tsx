@@ -134,7 +134,7 @@ describe("cabeçalho e rodapé", () => {
     expect(tela).toContain("3 itens livres");
     // sem anexos na v1 (decisão 11a)
     expect(tela).not.toMatch(/anexo/i);
-    expect(tela).toContain("A Nina sabe");
+    expect(tela).toContain("A Ciranda sabe");
     expect(tela).toContain("Ainda vazio");
     expect(tela).toContain("Não salvo");
     expect(tela).toContain("Versão 6");
@@ -594,7 +594,7 @@ describe("cruzar os 899 px com o Ensinar aberto (a janela redimensionada, o tabl
     expect(document.activeElement).toBe(caixa);
   });
 
-  it("no meio do “Lendo e procurando…”, a frase não se perde: a Nina termina e a põe no campo", async () => {
+  it("no meio do “Lendo e procurando…”, a frase não se perde: a Ciranda termina e a põe no campo", async () => {
     const texto = "Abrimos aos sábados das 9h às 13h";
     const { largura, caixa } = await abrirComTexto(texto);
     fireEvent.keyDown(caixa, { key: "Enter" });

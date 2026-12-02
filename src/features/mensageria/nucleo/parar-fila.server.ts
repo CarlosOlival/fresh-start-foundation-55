@@ -7,7 +7,7 @@ import {
 } from "../configuracao/banco.server";
 
 /**
- * As mensagens na fila da conexão desligada: as bolhas da Nina viram canceladas (não disparam o
+ * As mensagens na fila da conexão desligada: as bolhas da Ciranda viram canceladas (não disparam o
  * gatilho do envio que falhou) e as da equipe pela tela viram "não enviada", com o "Tentar de
  * novo". Tenta as duas; devolve o código de cada uma que falhou. Nunca lança.
  */

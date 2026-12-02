@@ -24,11 +24,11 @@ import type {
 
 // O reducer puro do modo exemplo: (estado, comando) → (estado novo, resultado). Nada vai ao banco.
 // As regras seguem as do banco (0000 e 0002) e as decisões da spec das telas:
-// - mandar mensagem pela tela tira a Nina e cancela o que ela tinha na fila; o responsável fica
+// - mandar mensagem pela tela tira a Ciranda e cancela o que ela tinha na fila; o responsável fica
 //   quem já estava, ou quem mandou (gatilho tg_mensagens_apos_inserir: coalesce);
 // - assumir põe a conversa com quem assumiu, mesmo vinda de outra pessoa (assumir_conversa);
-// - devolver para a Nina, qualquer membro (devolver_para_nina);
-// - mover etapa: o membro move para qualquer etapa; a Nina só para as que `nina_pode_mover`;
+// - devolver para a Ciranda, qualquer membro (devolver_para_nina);
+// - mover etapa: o membro move para qualquer etapa; a Ciranda só para as que `nina_pode_mover`;
 // - apagar contato, editar etapas, trocar conexão, chave ou ritmo: só o admin;
 // - na Equipe (spec da Equipe, F2), só o admin convida, troca o papel, desativa e reativa; ninguém
 //   mexe em si mesmo e a equipe nunca fica sem admin ativo (gatilho membros_ultimo_admin);
@@ -120,7 +120,7 @@ export function reduzir(estado: EstadoBase, comando: Comando): Reduzido {
     }
 
     case "reagir": {
-      // Reagir não tira a Nina (Chat final, premissas).
+      // Reagir não tira a Ciranda (Chat final, premissas).
       const m = estado.mensagens.find((x) => x.id === acao.mensagemId);
       if (!m) return recusa(estado, "nao_encontrado");
       return { estado: mudarMensagem(estado, m.id, { reacao: acao.emoji }), resultado: { ok: true } };
@@ -402,7 +402,7 @@ export function reduzir(estado: EstadoBase, comando: Comando): Reduzido {
       const c = estado.conexao;
       if (!c || !c.ativa || c.gateway !== "meta") return recusa(estado, "sem_conexao_ativa");
       if (estado.ligacoes) return igual(estado);
-      // a ativação cria o agente "Nina" quando não há nenhum (spec-ligacoes-tela, 2.2)
+      // a ativação cria o agente "Ciranda" quando não há nenhum (spec-ligacoes-tela, 2.2)
       return { estado: comAgenteNina({ ...estado, ligacoes: { ativadaEm: agora } }, agora), resultado: { ok: true } };
     }
 
@@ -492,7 +492,7 @@ function enviar(estado: EstadoBase, conversaId: string, nova: NovaMensagem, eu: 
   if (janelaFechada(estado, cv, agora)) return recusa(estado, "janela_fechada");
 
   const texto = nova.texto?.trim() ? nova.texto.trim() : null;
-  // Nada para mandar (texto vazio e sem anexo): não sai nada nem tira a Nina.
+  // Nada para mandar (texto vazio e sem anexo): não sai nada nem tira a Ciranda.
   if (!texto && !nova.midia) return igual(estado);
   const id = novoId(estado, "msg");
   const m: Mensagem = {
@@ -521,7 +521,7 @@ function enviar(estado: EstadoBase, conversaId: string, nova: NovaMensagem, eu: 
     duracaoS: nova.midia?.duracaoS ?? null,
   };
 
-  // "Responder sem assumir" (spec, bloco 2): a mensagem tira a Nina, a espera ou o celular da
+  // "Responder sem assumir" (spec, bloco 2): a mensagem tira a Ciranda, a espera ou o celular da
   // conversa. Como no banco, o responsável fica quem já estava (outra pessoa continua com ela).
   const assume = cv.modo === "nina" || !cv.responsavel_id;
   const de = assume ? origemDaPassagem(cv) : null;
@@ -556,7 +556,7 @@ function mover(estado: EstadoBase, contatoId: string, etapaId: string, membro: M
   const etapa = estado.etapas.find((e) => e.id === etapaId);
   if (!c || !etapa) return recusa(estado, "nao_encontrado");
   if (etapa.arquivada) return recusa(estado, "sem_permissao");
-  // A Nina só move para as etapas que ela pode (nina_mover_etapa: etapa_nao_permitida).
+  // A Ciranda só move para as etapas que ela pode (nina_mover_etapa: etapa_nao_permitida).
   if (!membro && !etapa.nina_pode_mover) return recusa(estado, "sem_permissao");
   if (c.etapa_id === etapaId) return igual(estado);
   return {
@@ -687,7 +687,7 @@ function simular(estado: EstadoBase, ev: EventoSimulado, agora: string): Reduzid
     case "nina_responde": {
       const cv = conversa(estado, ev.conversaId);
       if (!cv) return recusa(estado, "nao_encontrado");
-      // A Nina não fala numa conversa que está com uma pessoa.
+      // A Ciranda não fala numa conversa que está com uma pessoa.
       // (o "digitando" já sai em assumir, enviar e celular_responde)
       if (cv.modo !== "nina") return recusa(estado, "sem_permissao");
       // Nem com quem está fora do modo teste (a simulação só segue em silêncio)
@@ -797,7 +797,7 @@ function simular(estado: EstadoBase, ev: EventoSimulado, agora: string): Reduzid
         citaId: null,
         duracaoS: null,
       };
-      // Como no banco: tira a Nina; o responsável continua quem estava (o celular não tem um).
+      // Como no banco: tira a Ciranda; o responsável continua quem estava (o celular não tem um).
       const saiuDaNina = cv.modo === "nina" || !cv.responsavel_id;
       let novo = mudarConversa({ ...estado, mensagens: [...estado.mensagens, m] }, cv.id, {
         modo: "humano",
@@ -860,7 +860,7 @@ function conversa(estado: EstadoBase, id: string): Conversa | undefined {
 
 function mudarConversa(estado: EstadoBase, id: string, mudanca: Partial<Conversa>): EstadoBase {
   // O `estavaCom` só vale enquanto a conversa espera desde a desativação de alguém: quem mexe no
-  // responsável ou na espera sem gravar a marca (assumir, devolver, responder, a Nina, o celular) apaga.
+  // responsável ou na espera sem gravar a marca (assumir, devolver, responder, a Ciranda, o celular) apaga.
   const apaga = ("responsavel_id" in mudanca || "aguardando_humano_desde" in mudanca) && !("estavaCom" in mudanca);
   return {
     ...estado,
@@ -874,7 +874,7 @@ function mudarMensagem(estado: EstadoBase, id: string, mudanca: Partial<Mensagem
   return { ...estado, mensagens: estado.mensagens.map((m) => (m.id === id ? { ...m, ...mudanca } : m)) };
 }
 
-/** Como assumir_conversa e o gatilho de saída humana: o que a Nina tinha na fila é cancelado. */
+/** Como assumir_conversa e o gatilho de saída humana: o que a Ciranda tinha na fila é cancelado. */
 function cancelarFilaDaNina(estado: EstadoBase, conversaId: string): EstadoBase {
   const tem = estado.mensagens.some((m) => m.conversa_id === conversaId && m.origem === "nina" && m.status === "na_fila");
   if (!tem) return estado;

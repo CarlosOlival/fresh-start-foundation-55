@@ -75,7 +75,7 @@ const s = estilos as Classes<
 >;
 
 // A linha de ferramentas do Kanban 2 (rodada 2): à esquerda a busca e UM botão de filtro; à direita a
-// faixa fina "Nina ao vivo" (o que ela fez por último, com o símbolo), o "Desde que você saiu" (com o
+// faixa fina "Ciranda ao vivo" (o que ela fez por último, com o símbolo), o "Desde que você saiu" (com o
 // contador e o "Rever no quadro", que reencena o dia) e, só para o admin, "Editar etapas". Aqui também
 // moram a régua do "Rever no quadro" e a caixa de editar etapas.
 
@@ -93,11 +93,11 @@ export interface ItemDesde {
 }
 
 export interface NinaAoVivo {
-  /** "Nina ao vivo" ou "Revendo o dia" (só para o leitor de tela). */
+  /** "Ciranda ao vivo" ou "Revendo o dia" (só para o leitor de tela). */
   olho: string;
   acao: string;
   alvo: string;
-  /** A Nina está agindo agora: o símbolo fala. */
+  /** A Ciranda está agindo agora: o símbolo fala. */
   falando: boolean;
 }
 
@@ -111,11 +111,11 @@ export interface ResumoDesde {
   respostas: number;
   movidos: number;
   passados: number;
-  /** "Rever no quadro" bloqueado (a Nina está decidindo na tela). */
+  /** "Rever no quadro" bloqueado (a Ciranda está decidindo na tela). */
   reverBloqueado: boolean;
   /**
    * A leitura do período ainda não chegou (ou falhou): o painel mostra o esqueleto ou o erro com
-   * "Tentar de novo", e não os zeros nem "a Nina ainda não mexeu em nada", que seriam falsos. Sem os
+   * "Tentar de novo", e não os zeros nem "a Ciranda ainda não mexeu em nada", que seriam falsos. Sem os
    * dados, o "Rever no quadro" e o "Marcar como visto" ficam escondidos (marcar sem ver perderia o período).
    */
   carregando?: boolean | undefined;
@@ -230,7 +230,7 @@ export function BarraKanban({
       />
 
       <div className={s.kfDir}>
-        {/* Um parágrafo comum: a frase muda a cada passo da Nina e não deve ser lida sozinha. Os avisos que
+        {/* Um parágrafo comum: a frase muda a cada passo da Ciranda e não deve ser lida sozinha. Os avisos que
             importam saem pelo anúncio da tela e pela decisão no card. */}
         <p className={s.kfVivo} title={`${aoVivo.olho}: ${aoVivo.acao} ${aoVivo.alvo}`}>
           <NinaSimbolo estado={aoVivo.falando ? "fala" : "acordada"} digitando={aoVivo.falando} tamanho={20} decorativo />
@@ -285,7 +285,7 @@ export function BarraKanban({
                     Desde {desde.saidaDia ? `${desde.saidaDia}, ` : ""}as {desde.saida}, quando você saiu
                   </p>
                   <h2 className={s.kfDesdeTitulo} id={`${idDesde}-tit`}>
-                    O que a Nina fez por você
+                    O que a Ciranda fez por você
                   </h2>
                 </div>
                 <button type="button" className={s.kfFechar} aria-label="Fechar" onClick={fecharDesde}>
@@ -294,13 +294,13 @@ export function BarraKanban({
               </div>
               {desde.erro ? (
                 <ErroLeitura
-                  titulo="Não deu para ver o que a Nina fez"
+                  titulo="Não deu para ver o que a Ciranda fez"
                   erro={desde.erro}
                   tentarDeNovo={() => desde.tentarDeNovo?.()}
                   compacto
                 />
               ) : desde.carregando ? (
-                <Carregando forma="texto" quantos={3} rotulo="Carregando o que a Nina fez" />
+                <Carregando forma="texto" quantos={3} rotulo="Carregando o que a Ciranda fez" />
               ) : (
                 <>
               <p className={s.kfResumo}>
@@ -326,7 +326,7 @@ export function BarraKanban({
                     </button>
                   ))
                 ) : (
-                  <p className={s.kfDica}>A Nina ainda não mexeu em nada desde que você saiu.</p>
+                  <p className={s.kfDica}>A Ciranda ainda não mexeu em nada desde que você saiu.</p>
                 )}
               </div>
               <div className={s.kfAcoes}>
@@ -391,7 +391,7 @@ type PropsReplay = {
   min: number;
   max: number;
   valor: number;
-  /** As decisões da Nina na régua (minutos, no mesmo eixo de `min` e `max`). */
+  /** As decisões da Ciranda na régua (minutos, no mesmo eixo de `min` e `max`). */
   marcas: readonly { em: number; tipo: "mover" | "passar" }[];
   /** As setas pulam de uma decisão para a outra. */
   aoPasso: (direcao: 1 | -1) => void;
@@ -435,7 +435,7 @@ export function ReplayKanban({ hora, texto, tocando, aoTocar, min, max, valor, m
           ))}
         </div>
         <label htmlFor={idRegua} className={s.kfSr}>
-          Horário mostrado no quadro. As setas pulam de uma decisão da Nina para a outra.
+          Horário mostrado no quadro. As setas pulam de uma decisão da Ciranda para a outra.
         </label>
         <input
           id={idRegua}
@@ -588,7 +588,7 @@ export function EditarEtapas({ etapas, leadsPorEtapa, acoes, aoFechar }: PropsEt
             <h2 className={s.kfDlgTitulo} id={idTit}>
               Editar etapas
             </h2>
-            <p className={s.kfApoio}>Renomeie, troque a cor, mude a ordem, arquive e diga para onde a Nina pode mover.</p>
+            <p className={s.kfApoio}>Renomeie, troque a cor, mude a ordem, arquive e diga para onde a Ciranda pode mover.</p>
           </div>
           <button type="button" className={s.kfFechar} aria-label="Fechar" onClick={aoFechar}>
             <X aria-hidden="true" size={20} strokeWidth={2} />
@@ -694,7 +694,7 @@ export function EditarEtapas({ etapas, leadsPorEtapa, acoes, aoFechar }: PropsEt
                   >
                     <span className={s.kfTrocaTrilho} aria-hidden="true" />
                     <IconeNinaContorno />
-                    <span>A Nina pode mover para cá</span>
+                    <span>A Ciranda pode mover para cá</span>
                   </button>
                   {dica ? <span className={s.kfDica}>{dica}</span> : null}
                   {erro?.etapaId === e.id ? (

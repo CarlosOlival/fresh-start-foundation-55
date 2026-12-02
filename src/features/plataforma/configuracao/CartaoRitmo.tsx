@@ -32,10 +32,10 @@ export function mudarHoras(a: AjusteLembrete, delta: 1 | -1): AjusteLembrete {
   return { ...a, horas: Math.max(min, Math.min(max, a.horas + delta)) };
 }
 
-const AJUDA_LIGADO = "Se o lead não responder à Nina nesse tempo, ela manda um lembrete. Uma vez só, entre 8h e 20h.";
-const AJUDA_DESLIGADO = "A Nina não lembra quem parou de responder. Os retornos combinados com o lead continuam valendo.";
+const AJUDA_LIGADO = "Se o lead não responder à Ciranda nesse tempo, ela manda um lembrete. Uma vez só, entre 8h e 20h.";
+const AJUDA_DESLIGADO = "A Ciranda não lembra quem parou de responder. Os retornos combinados com o lead continuam valendo.";
 
-/** O símbolo da Nina pequeno e parado (o da linha do tempo e da legenda). */
+/** O símbolo da Ciranda pequeno e parado (o da linha do tempo e da legenda). */
 function NinaPequena({ tamanho }: { tamanho: number }) {
   return (
     <svg width={tamanho} height={tamanho} viewBox="0 0 48 48" aria-hidden="true" style={{ display: "block", flex: "none" }}>
@@ -46,7 +46,7 @@ function NinaPequena({ tamanho }: { tamanho: number }) {
 }
 
 /**
- * A linha do tempo do "Ver como funciona": o lead manda 3 mensagens em 5 s e a Nina responde
+ * A linha do tempo do "Ver como funciona": o lead manda 3 mensagens em 5 s e a Ciranda responde
  * depois da espera (ou no teto). Eixo quebrado: os primeiros segundos em escala real, um corte
  * "…" e o teto no fim.
  */
@@ -61,7 +61,7 @@ function LinhaDoTempo({ r }: { r: Ritmo }) {
   const f2 = (n: number) => n.toFixed(2);
   const pIni = pct(ultimo);
   const pResp = pct(resp);
-  const legenda = `Exemplo: o lead manda 3 mensagens em 5 s. A Nina responde ${
+  const legenda = `Exemplo: o lead manda 3 mensagens em 5 s. A Ciranda responde ${
     resp < r.teto ? `${resp} s depois da primeira.` : `no limite de ${r.teto} s.`
   }`;
   return (
@@ -108,7 +108,7 @@ function LinhaDoTempo({ r }: { r: Ritmo }) {
         </span>
         <span>
           <NinaPequena tamanho={12} />
-          Resposta da Nina
+          Resposta da Ciranda
         </span>
         <span>
           <i className={c.cfLgTeto} />
@@ -197,9 +197,9 @@ interface Props {
   aoAlternarTempo: () => void;
   realce: "flash" | "nasce" | null;
   oculto: boolean;
-  /** A Nina está atendendo (a Saúde): sem isso, o estado sai do verde. */
+  /** A Ciranda está atendendo (a Saúde): sem isso, o estado sai do verde. */
   saudavel?: boolean | undefined;
-  /** Só o atraso do motor (a Nina segue respondendo, com demora): "Atrasada agora", antes do `saudavel`. */
+  /** Só o atraso do motor (a Ciranda segue respondendo, com demora): "Atrasada agora", antes do `saudavel`. */
   atrasada?: boolean | undefined;
   /** O interruptor e as horas do lembrete automático (quadros 20 a 24). */
   lembrete?: PropsLembrete | undefined;
@@ -291,7 +291,7 @@ export function CartaoRitmo(props: Props) {
       campo: "espera" as const,
       rotulo: "Espera depois da última mensagem",
       valor: r.espera,
-      ajuda: "Se o lead mandar outra mensagem nesse tempo, a Nina espera de novo.",
+      ajuda: "Se o lead mandar outra mensagem nesse tempo, a Ciranda espera de novo.",
       noMinimo: salvando || r.espera <= E.min,
       noMaximo: salvando || r.espera >= Math.min(E.max, r.teto - folga),
       menosAria: "Esperar 1 segundo a menos",
@@ -328,7 +328,7 @@ export function CartaoRitmo(props: Props) {
             24 horas, todos os dias
           </h2>
         </div>
-        {/* o verde depende da Saúde (decisão 10d): com a Nina parada, o "24 horas" não está valendo */}
+        {/* o verde depende da Saúde (decisão 10d): com a Ciranda parada, o "24 horas" não está valendo */}
         {props.atrasada ? (
           <LinhaEstado tom="atencao" icone={IC.triangulo}>
             Atrasada agora
@@ -344,7 +344,7 @@ export function CartaoRitmo(props: Props) {
         )}
       </header>
       <p className={c.cfApoio}>
-        A Nina junta as mensagens que o lead manda em sequência e responde tudo de uma vez, como uma pessoa faria.
+        A Ciranda junta as mensagens que o lead manda em sequência e responde tudo de uma vez, como uma pessoa faria.
       </p>
       <div className={c.cfRegs}>
         {regs.map((g) => (

@@ -152,7 +152,7 @@ beforeEach(() => {
   m.destinoDoContato.mockResolvedValue([{ tipo: "telefone", valor: "5511999990000" }]);
   m.baixarMidia.mockResolvedValue({ bytes: new Uint8Array([1, 2, 3]), mime: "audio/ogg" });
   m.transcrever.mockResolvedValue({ erro: "audio_sem_transcricao" });
-  // o modo teste desligado (ou o contato na lista): a Nina atende
+  // o modo teste desligado (ou o contato na lista): a Ciranda atende
   m.ninaAtende.mockResolvedValue(true);
   m.enviar.mockResolvedValue({ id_externo: "W1", id_gateway: "G1" });
   m.urlAssinada.mockResolvedValue("https://assinada.exemplo/x");
@@ -292,11 +292,11 @@ describe("rodarCiclo", () => {
     expect(m.falharEnvio).not.toHaveBeenCalled();
   });
 
-  // Regressão do áudio da Nina sem legenda: o concluir_rodada (0014) grava o áudio dela com
+  // Regressão do áudio da Ciranda sem legenda: o concluir_rodada (0014) grava o áudio dela com
   // texto nulo (a fala fica em transcricao) e o pedido só leva texto quando m.texto existe. A
   // Zernio manda o texto do pedido em "message" junto da nota de voz: se o texto chegasse aqui,
   // o lead receberia a legenda.
-  it("áudio da Nina (texto nulo, fala na transcrição) sai sem texto no pedido", async () => {
+  it("áudio da Ciranda (texto nulo, fala na transcrição) sai sem texto no pedido", async () => {
     m.pegarEnvios.mockResolvedValueOnce([
       mensagem(1, {
         tipo: "audio",
@@ -443,7 +443,7 @@ describe("rodarCiclo", () => {
     expect(m.falharRodada).not.toHaveBeenCalled();
   });
 
-  it("3ª tentativa que lança erro com a Nina atendendo: falhar_rodada, como sempre", async () => {
+  it("3ª tentativa que lança erro com a Ciranda atendendo: falhar_rodada, como sempre", async () => {
     m.pegarRodadasComRetornos.mockResolvedValueOnce([
       { id: "rod-3", conversa_id: CONVERSA, tentativa: 3 },
     ]);

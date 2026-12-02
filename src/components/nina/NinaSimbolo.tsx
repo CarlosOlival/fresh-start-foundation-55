@@ -20,11 +20,11 @@ export const ESTADOS_NINA: readonly EstadoNina[] = [
 ];
 
 const ROTULOS: Record<EstadoNina, string> = {
-  dormindo: "Nina, em repouso",
-  carregando: "Nina, carregando",
-  check: "Nina, tudo certo",
-  acordada: "Nina",
-  fala: "Nina, falando",
+  dormindo: "Ciranda, em repouso",
+  carregando: "Ciranda, carregando",
+  check: "Ciranda, tudo certo",
+  acordada: "Ciranda",
+  fala: "Ciranda, falando",
 };
 
 type Props = {
@@ -33,9 +33,9 @@ type Props = {
   tamanho?: number | undefined;
   /** Só em `fala`: os três pontos pulam em onda (o "digitando" do chat). */
   digitando?: boolean | undefined;
-  /** Nome acessível. Padrão (também com ""): o do estado ("Nina, carregando"). */
+  /** Nome acessível. Padrão (também com ""): o do estado ("Ciranda, carregando"). */
   rotulo?: string | undefined;
-  /** Ao lado do nome "Nina" já escrito, o símbolo é decoração: `aria-hidden`. */
+  /** Ao lado do nome "Ciranda" já escrito, o símbolo é decoração: `aria-hidden`. */
   decorativo?: boolean | undefined;
   className?: string | undefined;
   style?: CSSProperties | undefined;
@@ -44,12 +44,12 @@ type Props = {
 };
 
 /**
- * O símbolo da Nina. Um componente só para todos os estados: trocar `estado` faz a
+ * O símbolo da Ciranda. Um componente só para todos os estados: trocar `estado` faz a
  * transição contínua copiada do F (a cor do disco, o canto do balão, o ponto e o
  * check animam entre si). Com `prefers-reduced-motion`, vai direto ao estado final.
  *
  * Dentro de um botão com `data-nina-gatilho`, o símbolo vira o balão de fala no hover
- * e no foco (o botão do canto "Fale com a Nina").
+ * e no foco (o botão do canto "Fale com a Ciranda").
  */
 export function NinaSimbolo({
   estado = "acordada",
@@ -66,7 +66,7 @@ export function NinaSimbolo({
     : ({
         role: "img",
         // `||`, não `??`: rótulo vazio cai no do estado (para esconder, use `decorativo`).
-        "aria-label": rotulo || (estado === "fala" && digitando ? "Nina, digitando" : ROTULOS[estado]),
+        "aria-label": rotulo || (estado === "fala" && digitando ? "Ciranda, digitando" : ROTULOS[estado]),
       } as const);
 
   return (

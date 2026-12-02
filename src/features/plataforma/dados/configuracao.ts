@@ -189,7 +189,7 @@ export interface AcoesConfiguracao {
   trocarModelo(finalidade: FinalidadeIA, modelo: string): Promise<ResultadoConfiguracao<{ modelo: string }>>;
   /** Só a chave de áudio: sem ela, a transcrição volta a usar a do cérebro (quando ela transcreve). */
   removerChaveAudio(): Promise<ResultadoConfiguracao>;
-  /** A chave da voz (ElevenLabs): sem ela, a Nina fica sem voz. */
+  /** A chave da voz (ElevenLabs): sem ela, a Ciranda fica sem voz. */
   removerChaveVoz(): Promise<ResultadoConfiguracao>;
   /**
    * Só o admin. Com `lembrete` (o interruptor e as horas, de 1 a 23), grava também o lembrete
@@ -204,7 +204,7 @@ export interface AcoesConfiguracao {
   listarVozes(): Promise<ResultadoListaVozes>;
   /** Grava a voz (o servidor confere na ElevenLabs e guarda o nome que veio de lá). */
   escolherVoz(vozId: string): Promise<ResultadoConfiguracao<{ voz: VozEscolhida }>>;
-  /** Quando a Nina responde em áudio. */
+  /** Quando a Ciranda responde em áudio. */
   salvarModoVoz(modo: ModoVoz): Promise<ResultadoConfiguracao<{ modo: ModoVoz }>>;
   /**
    * Usa a chave da ElevenLabs do outro cartão também neste (`para`: a voz copia da escuta, e a escuta
@@ -376,7 +376,7 @@ export function opcoesConexaoConfiguracao(cliente: ClienteSupabase) {
 const RELER: Record<"conexao" | "chaves" | "configuracao" | "voz" | "ligacoes", readonly ChaveRaiz[]> = {
   conexao: ["conexao", "auditoria"],
   // ativar e desativar as ligações gravam em conexoes.parametros (a tela não lê, mas a conexão muda)
-  // e nos agentes de voz (a linha "Nina" nasce; o id_externo entra e sai)
+  // e nos agentes de voz (a linha "Ciranda" nasce; o id_externo entra e sai)
   ligacoes: ["conexao", "auditoria", "ligacoes"],
   chaves: ["chaves", "auditoria"],
   configuracao: ["configuracao", "auditoria"],
@@ -855,8 +855,8 @@ export function estadoLigacoesExemplo(e: EstadoParaLigacoes): EstadoLigacoes {
 /** O primeiro requisito que falta, como a recusa do servidor; null com todos cumpridos. */
 function faltaLigacoes(r: RequisitosLigacoes): FalhaConfiguracao | null {
   if (!r.conexaoMeta) return falha("sem_conexao_meta", "Conecte o WhatsApp oficial da Meta para ativar as ligações.");
-  if (!r.chaveVoz) return falha("sem_chave_voz", "Conecte a chave da ElevenLabs no cartão Voz da Nina.");
-  if (!r.vozEscolhida) return falha("sem_voz", "Escolha a voz da Nina no cartão Voz da Nina.");
+  if (!r.chaveVoz) return falha("sem_chave_voz", "Conecte a chave da ElevenLabs no cartão Voz da Ciranda.");
+  if (!r.vozEscolhida) return falha("sem_voz", "Escolha a voz da Ciranda no cartão Voz da Ciranda.");
   return null;
 }
 
@@ -864,7 +864,7 @@ function faltaLigacoes(r: RequisitosLigacoes): FalhaConfiguracao | null {
 const FRASE_LIMITE_EXEMPLO =
   "A Meta ainda não liberou ligações para este número. Ela só libera para empresas com limite de 2.000 conversas por dia, e a sua ainda não chegou lá.";
 
-/** O requisito da Nina de cada item da verificação (os outros a demo dá como cumpridos). */
+/** O requisito da Ciranda de cada item da verificação (os outros a demo dá como cumpridos). */
 const REQUISITO_EXEMPLO: Partial<Record<IdItemElegibilidade, keyof RequisitosLigacoes>> = {
   conexao_meta: "conexaoMeta",
   chave_voz: "chaveVoz",
@@ -872,7 +872,7 @@ const REQUISITO_EXEMPLO: Partial<Record<IdItemElegibilidade, keyof RequisitosLig
 };
 
 /**
- * A verificação da demo (spec-ligacoes, seção 21): os requisitos da Nina como estão no exemplo; na
+ * A verificação da demo (spec-ligacoes, seção 21): os requisitos da Ciranda como estão no exemplo; na
  * Meta, tudo certo ou o caso comum do número novo, com o limite de 250 ("Simular limite de 250"); a
  * chave da ElevenLabs só se confere com a chave cadastrada.
  */
@@ -1078,7 +1078,7 @@ function useConfiguracaoExemplo(): DadosConfiguracao {
         // sem a conexão da Meta não há número para verificar
         if (!antes.requisitos.conexaoMeta) return faltaLigacoes(antes.requisitos)!;
         // a verificação vem antes de tudo: reprovada, nada é criado (como no servidor, a lista vem
-        // inteira mesmo com um requisito da Nina faltando)
+        // inteira mesmo com um requisito da Ciranda faltando)
         const eleg = elegibilidadeExemplo(!!sim?.falhar, antes.requisitos);
         elegRef.current = eleg;
         if (!eleg.elegivel) {

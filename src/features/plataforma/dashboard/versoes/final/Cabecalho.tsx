@@ -8,7 +8,7 @@ import estilos from "./Topo.module.css";
 // O cabeçalho da versão final, vindo da D (spec 5.2): a saudação (o h1 que a casca foca) e a linha de resumo à
 // esquerda; o seletor de período em segmentos, com o personalizado (duas datas validadas pela
 // fundação) num painel sobreposto preso ao segmento, para a dobra não mudar de altura; e embaixo
-// "comparado com..." e "atualizado às..." à direita. No celular, o lugar da Nina (40 px) fica aqui,
+// "comparado com..." e "atualizado às..." à direita. No celular, o lugar da Ciranda (40 px) fica aqui,
 // ao lado da saudação.
 
 const s = estilos as Classes<

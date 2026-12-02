@@ -8,7 +8,7 @@
 //   await salvarChaveIA({ data: { finalidade, provedor, modelo, chave, workspace_id? } })
 //     → { ok: true, ultimos4, status: "ativa" }
 //     workspace_id ausente mantém o gravado (mesmo provedor); "" ou null apaga.
-//     A voz da Nina: { finalidade: "voz", provedor: "elevenlabs", modelo: "", chave }.
+//     A voz da Ciranda: { finalidade: "voz", provedor: "elevenlabs", modelo: "", chave }.
 //   await verSegredoGerado({ data: { conexao_id, nome } }) → { ok: true, valor }
 // Com o que já está guardado (a lógica em configuracao/acoes.server.ts):
 //   await desconectarConexao({ data: {} }) → { ok: true, conexao_id, aviso? }

@@ -30,7 +30,7 @@ import { MOTOR_ATRASADO_APOS_MS } from "@/features/plataforma/dados/tipos";
 import { criarEstadoInicial } from "@/features/plataforma/exemplo";
 
 // C2 do motor acordado pelos acontecimentos (spec, "Telas"): a leitura do
-// motor na camada de dados, o conserto sozinho (decisão 2) e o toque depois de devolver para a Nina
+// motor na camada de dados, o conserto sozinho (decisão 2) e o toque depois de devolver para a Ciranda
 // e de concluir o onboarding. O cliente do Supabase e as funções de servidor são falsos: nada vai à
 // rede nem ao banco. Os textos da Saúde e do Dashboard estão em c5 e d0.
 
@@ -197,7 +197,7 @@ describe("a leitura do motor (motor_pendencias)", () => {
   });
 });
 
-describe("devolver para a Nina pede o toque, sem esperar", () => {
+describe("devolver para a Ciranda pede o toque, sem esperar", () => {
   it("deu certo: chama acordarMotor uma vez, e a ação volta sem esperar a resposta", async () => {
     const f = criarClienteFalso();
     const acordarMotor = vi.fn(() => new Promise<unknown>(() => {}));

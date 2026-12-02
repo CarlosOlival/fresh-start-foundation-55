@@ -1,4 +1,4 @@
-// As ferramentas da Nina consultora (spec, seções 3 e 7): sem dado pessoal, com a
+// As ferramentas da Ciranda consultora (spec, seções 3 e 7): sem dado pessoal, com a
 // neutralização por papel do Dashboard, o id de cada chamada, o corte e o orçamento da pergunta.
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

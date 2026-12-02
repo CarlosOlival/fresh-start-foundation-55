@@ -45,7 +45,7 @@ export function nomeDoModelo(n: number): string {
   return n <= 1 ? NOME_MODELO_PEDIDO : `${NOME_MODELO_PEDIDO}_${n}`;
 }
 
-/** O número do nome (pedido_permissao_ligacao = 1, _2 = 2...); null = não é um nome da Nina. */
+/** O número do nome (pedido_permissao_ligacao = 1, _2 = 2...); null = não é um nome da Ciranda. */
 export function numeroDoNome(nome: string): number | null {
   if (nome === NOME_MODELO_PEDIDO) return 1;
   const m = new RegExp(`^${NOME_MODELO_PEDIDO}_(\\d{1,4})$`).exec(nome);
@@ -54,7 +54,7 @@ export function numeroDoNome(nome: string): number | null {
 }
 
 /**
- * O estado do modelo como a Nina conta:
+ * O estado do modelo como a Ciranda conta:
  * - sem_waba: a conexão não tem o ID da conta do WhatsApp Business (o modelo mora nela);
  * - sem_modelo: ainda não foi criado (ou foi apagado na Meta);
  * - em_analise: PENDING ou IN_APPEAL (a análise leva até 24 h);
@@ -62,8 +62,8 @@ export function numeroDoNome(nome: string): number | null {
  * - recusado: REJECTED (o motivo vem no rejected_reason);
  * - pausado: PAUSED (as respostas ruins dos clientes);
  * - desativado: DISABLED, LIMIT_EXCEEDED ou ARCHIVED (a Meta não deixa editar: só criar outro);
- * - incompativel: o modelo foi mudado fora da Nina e não é mais só o corpo fixo e o pedido de
- *   permissão (tem variável, cabeçalho, rodapé ou botão): ele não sai como a Nina o manda, sem
+ * - incompativel: o modelo foi mudado fora da Ciranda e não é mais só o corpo fixo e o pedido de
+ *   permissão (tem variável, cabeçalho, rodapé ou botão): ele não sai como a Ciranda o manda, sem
  *   variáveis, e o texto não seria o que a tela e o chat mostram (revisão do Sol, PR #40, achado 4);
  * - nao_conferido: não deu para ler o modelo na Meta agora.
  */
@@ -80,7 +80,7 @@ export const ESTADOS_MODELO = [
 ] as const;
 export type EstadoModeloPedido = (typeof ESTADOS_MODELO)[number];
 
-/** O status da Meta (WhatsAppBusinessHSMStatus) como a Nina conta. */
+/** O status da Meta (WhatsAppBusinessHSMStatus) como a Ciranda conta. */
 export function estadoDoModeloMeta(status: string | null | undefined): EstadoModeloPedido {
   switch ((status ?? "").trim().toUpperCase()) {
     case "APPROVED":
@@ -115,7 +115,7 @@ const MOTIVOS_RECUSA: Record<string, string> = {
   TAG_CONTENT_MISMATCH: "o texto não combina com o tipo de modelo",
 };
 
-/** O motivo da recusa em português; null sem motivo (NONE) ou com um que a Nina não conhece. */
+/** O motivo da recusa em português; null sem motivo (NONE) ou com um que a Ciranda não conhece. */
 export function motivoDaRecusa(v: unknown): string | null {
   return typeof v === "string" ? (MOTIVOS_RECUSA[v.trim().toUpperCase()] ?? null) : null;
 }
@@ -148,7 +148,7 @@ export type ModeloGravado = {
    */
   edicoes: string[];
   /**
-   * A revisão do texto que a Nina mandou: sobe a cada criação ou edição feita pela Nina. O envio
+   * A revisão do texto que a Ciranda mandou: sobe a cada criação ou edição feita pela Ciranda. O envio
    * pelo modelo confere que ela não mudou entre a leitura e o envio (revisão do Sol, PR #40).
    */
   revisao: number;
@@ -173,7 +173,7 @@ export type PermissaoGravada = {
   /** null = o modelo ainda não foi criado (ou sumiu da Meta). */
   modelo: ModeloGravado | null;
   /**
-   * O nome do último modelo da Nina em cada conta (WABA → nome), mesmo quando ele some da Meta: a
+   * O nome do último modelo da Ciranda em cada conta (WABA → nome), mesmo quando ele some da Meta: a
    * recriação começa no nome seguinte (3ª conferência do Sol, PR #40, item 2; recomeçar no nome base
    * podia religar um modelo antigo). Um nome por conta (4ª conferência, item 2): criar na conta B não
    * apaga o último nome da A.
@@ -534,8 +534,8 @@ export function edicoesRecentes(edicoes: readonly string[], agoraMs: number): st
 }
 
 /**
- * Quando a Meta volta a deixar editar o modelo aprovado (ISO 8601), pelas edições que a Nina fez;
- * null = já dá. A edição feita fora da Nina (no Gerenciador do WhatsApp) não conta aqui: a recusa da
+ * Quando a Meta volta a deixar editar o modelo aprovado (ISO 8601), pelas edições que a Ciranda fez;
+ * null = já dá. A edição feita fora da Ciranda (no Gerenciador do WhatsApp) não conta aqui: a recusa da
  * Meta, se vier, diz o mesmo.
  */
 export function edicaoLiberadaEm(edicoes: readonly string[], agoraMs: number): string | null {
@@ -655,7 +655,7 @@ export function porQueOModeloNaoSai(estado: EstadoModeloPedido, motivo: string |
     case "desativado":
       return "a Meta desativou o modelo, e ele não sai mais. Um admin cria outro em Ligações → Ajustes.";
     case "incompativel":
-      return "o modelo foi mudado fora da Nina (com variável, cabeçalho, rodapé ou botão) e não serve mais. Um admin cria outro em Ligações → Ajustes.";
+      return "o modelo foi mudado fora da Ciranda (com variável, cabeçalho, rodapé ou botão) e não serve mais. Um admin cria outro em Ligações → Ajustes.";
     default:
       return "não deu para conferir o modelo na Meta agora. Tente de novo em alguns minutos.";
   }
@@ -737,7 +737,7 @@ export const msgPedido = {
     ok: false,
     erro: "tempo_esgotado",
     mensagem:
-      "A Meta demorou para responder à criação do modelo, e a Nina parou de tentar nomes. Tente de novo em alguns minutos: o que já foi criado é achado pelo nome.",
+      "A Meta demorou para responder à criação do modelo, e a Ciranda parou de tentar nomes. Tente de novo em alguns minutos: o que já foi criado é achado pelo nome.",
   }),
   /** O ID da conta guardado não é a conta (WABA) do número da conexão. */
   wabaDeOutroNumero: (): FalhaPedidoDeLigacao => ({
@@ -749,7 +749,7 @@ export const msgPedido = {
   nomeOcupado: (de = 1, ate = NOMES_MODELO_TENTADOS): FalhaPedidoDeLigacao => ({
     ok: false,
     erro: "nome_ocupado",
-    mensagem: `A conta da Meta já tem outros modelos com todos os nomes que a Nina tentou (de ${nomeDoModelo(de)} a ${nomeDoModelo(ate)}). Apague os que não usa no Gerenciador do WhatsApp e tente de novo.`,
+    mensagem: `A conta da Meta já tem outros modelos com todos os nomes que a Ciranda tentou (de ${nomeDoModelo(de)} a ${nomeDoModelo(ate)}). Apague os que não usa no Gerenciador do WhatsApp e tente de novo.`,
   }),
   /**
    * O modelo novo teria o mesmo corpo e o mesmo rodapé do que está sendo trocado: a Meta recusa o

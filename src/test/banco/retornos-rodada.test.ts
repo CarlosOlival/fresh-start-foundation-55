@@ -1,5 +1,5 @@
 // @vitest-environment node
-// Retornos da Nina (spec), o fim da rodada que leva um retorno ou um lembrete:
+// Retornos da Ciranda (spec), o fim da rodada que leva um retorno ou um lembrete:
 // - nina_retornos_rodada: concluir_rodada e falhar_rodada recriadas e o gatilho das bolhas
 //   (mensagens_saida_do_retorno);
 // - nina_retornos_relogio: a versão do relógio na preparar_copia;
@@ -219,7 +219,7 @@ describe.skipIf(!temRodada)(
         r.enviado_em instanceof Date && r.resolvido_em instanceof Date,
         "enviado_em e resolvido_em",
       );
-      t.igual((await conversaDe(t, c.conversa)).modo, "nina", "a conversa continua com a Nina");
+      t.igual((await conversaDe(t, c.conversa)).modo, "nina", "a conversa continua com a Ciranda");
     });
 
     it("gatilho: a bolha do retorno que falha deixa o retorno não enviado (envio recusado); a conversa vai para a equipe como hoje", async () => {
@@ -241,7 +241,7 @@ describe.skipIf(!temRodada)(
       );
     });
 
-    it("rodada pura: sem conexão ativa no insert, o erro não sobe; o retorno volta em 30 s e a conversa fica com a Nina", async () => {
+    it("rodada pura: sem conexão ativa no insert, o erro não sobe; o retorno volta em 30 s e a conversa fica com a Ciranda", async () => {
       const c = await cena(t);
       const { rodada, retorno: rt } = await rodadaCom(t, c.conversa, "retorno");
       await t.sql("update public.conexoes set ativa = false");
@@ -253,7 +253,7 @@ describe.skipIf(!temRodada)(
       const falta = daqui(r.tentar_apos) ?? 0;
       t.ok(falta > 20_000 && falta <= 30_000, `tentar_apos em ~30 s (veio ${falta} ms)`);
       const cv = await conversaDe(t, c.conversa);
-      t.igual([cv.modo, cv.responder_apos], ["nina", null], "a conversa com a Nina, sem armar");
+      t.igual([cv.modo, cv.responder_apos], ["nina", null], "a conversa com a Ciranda, sem armar");
       t.igual(await eventos(t, c.conversa), [], "nenhuma passagem");
     });
 
@@ -451,7 +451,7 @@ describe.skipIf(!temDashboard)(
         "insert into public.rodadas (conversa_id, status, iniciada_em, terminada_em) values ($1, 'concluida', now() - interval '2 hours', now() - interval '2 hours') returning id",
         [c.conversa],
       );
-      // o lead às T - 2 h; a Nina responde 30 s depois (rodada comum)
+      // o lead às T - 2 h; a Ciranda responde 30 s depois (rodada comum)
       await t.sql(
         "update public.mensagens set momento = now() - interval '2 hours', rodada_id = $1 where id = $2",
         [comum, c.entrada],

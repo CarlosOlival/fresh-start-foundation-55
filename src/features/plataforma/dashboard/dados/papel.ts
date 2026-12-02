@@ -1,4 +1,4 @@
-// O que o Dashboard esconde de cada papel, em funções puras: a tela e a Nina consultora usam as
+// O que o Dashboard esconde de cada papel, em funções puras: a tela e a Ciranda consultora usam as
 // mesmas (spec, seção 3).
 import { MOTIVO_CURTO } from "../../comum/LinhaConversa";
 

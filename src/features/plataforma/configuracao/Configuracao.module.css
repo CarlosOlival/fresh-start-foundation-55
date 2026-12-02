@@ -1,6 +1,6 @@
 /* =========================================================
    Configuração 3 · O caminho da mensagem (protótipo).
-   À esquerda, a saúde da Nina: o símbolo dela mostra se está atendendo, e um fio liga as 4 peças
+   À esquerda, a saúde da Ciranda: o símbolo dela mostra se está atendendo, e um fio liga as 4 peças
    (Recebe, Escuta, Espera, Responde). À direita, um cartão por peça. Trocar reabre a lista e a
    validação do onboarding (as classes delas vêm de onboarding/lista/Lista.module.css).
    Tokens --sb-* de src/styles/subido.css. Classes com o prefixo "cf".
@@ -230,7 +230,7 @@
 }
 
 /* =========================================================
-   A grade: a saúde da Nina (fio) à esquerda, as peças à direita
+   A grade: a saúde da Ciranda (fio) à esquerda, as peças à direita
    ========================================================= */
 .cfRaiz {
   display: flex;
@@ -846,7 +846,7 @@
   margin-top: 6px;
 }
 
-/* atendimento: o ritmo da Nina */
+/* atendimento: o ritmo da Ciranda */
 .cfRegs {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
@@ -1010,7 +1010,7 @@
   background: var(--sb-branco);
   box-shadow: inset 0 0 0 1.5px var(--sb-borda-campo);
 }
-/* o colchete da espera e a Nina andam só com transform: cada peça vive numa "capa" da largura do
+/* o colchete da espera e a Ciranda andam só com transform: cada peça vive numa "capa" da largura do
    trilho, e translateX(%) da capa é % do trilho */
 .cfTgCapa {
   position: absolute;
@@ -1189,14 +1189,14 @@
   /* o .secao da lista alinha no começo (align-self: flex-start), e uma caixa fixa alinhada assim
      fica da altura do conteúdo, passa do fim da tela e não rola: esticada, ela fica do tamanho da tela */
   align-self: stretch;
-  /* acima do dock (10) e do painel da Nina (60), abaixo do véu (70) e do aviso (80) */
+  /* acima do dock (10) e do painel da Ciranda (60), abaixo do véu (70) e do aviso (80) */
   z-index: 65;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 12px 16px calc(48px + env(safe-area-inset-bottom));
   background: var(--sb-canvas);
 }
-/* com o fluxo em tela cheia aberto, o botão da Nina e o dock das áreas saem, como no protótipo:
+/* com o fluxo em tela cheia aberto, o botão da Ciranda e o dock das áreas saem, como no protótipo:
    o dock fixo cobria os botões do fim do painel (Conectar, Validar) e continuava clicável. O dock é
    achado pelo data-dock que o Layout põe no <nav> (não pelo texto do aria-label, que pode mudar). */
 html:has(.cfFluxo[aria-modal='true']) [data-nina-gatilho],
@@ -1609,7 +1609,7 @@ html:has(.cfFluxo[aria-modal='true']) [data-dock] {
   .cfEstVerbo {
     font-size: var(--sb-fs-micro);
   }
-  /* com 5 nós, a 599 px cada nó do fio tem ~100 px; "Voz da Nina" quebra no espaço e "mensagens"
+  /* com 5 nós, a 599 px cada nó do fio tem ~100 px; "Voz da Ciranda" quebra no espaço e "mensagens"
      hifeniza (o <html> tem lang="pt-BR"); o corte em qualquer ponto fica só como último recurso.
      Abaixo de 400 px, as regras seguintes apertam o fio para "WhatsApp" caber inteiro. */
   .cfEst {

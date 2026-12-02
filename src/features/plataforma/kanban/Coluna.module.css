@@ -104,7 +104,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* "A Nina pode mover para cá": o símbolo só em contorno, discreto. */
+/* "A Ciranda pode mover para cá": o símbolo só em contorno, discreto. */
 .kbColNina {
   display: inline-flex;
   flex: none;

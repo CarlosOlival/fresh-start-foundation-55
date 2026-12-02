@@ -1,7 +1,7 @@
 // @vitest-environment node
 // As corridas do modo teste (spec, seção 2, "A trava do modo teste"): a troca de
 // estado (ligar, desligar, incluir, tirar) com a trava consultiva exclusiva, e quem produz uma bolha
-// da Nina na fila ou decide uma saída automática com a compartilhada, da mesma chave. A troca espera
+// da Ciranda na fila ou decide uma saída automática com a compartilhada, da mesma chave. A troca espera
 // quem está no meio, e quem vem depois vê o estado novo.
 // O PGlite tem uma sessão só e não as reproduz: este arquivo roda num PostgreSQL de verdade, só
 // quando NINA_PG_URL aponta para um servidor descartável (como o permissao-corrida.test.ts). Sem ela,
@@ -363,7 +363,7 @@ describe.skipIf(!banco?.temModoTeste)(
       const { uid, cx } = await preparar(su);
       await definir(su, uid, false);
       const e = await entrada(a, cx, fone());
-      // uma bolha da Nina na fila do contato (que vai ficar fora)
+      // uma bolha da Ciranda na fila do contato (que vai ficar fora)
       const [rod] = await su`
         insert into public.rodadas (conversa_id, status, passos, iniciada_em, terminada_em)
         values (${e.conversa}, 'concluida', 1, now(), now()) returning id`;
@@ -485,7 +485,7 @@ describe.skipIf(!banco?.temModoTeste)(
       const sv = conectar();
       const [t1, t2, t3] = [fone(), fone(), fone()];
       await comoAdmin(su, uid, (tx) => tx`select public.numero_teste_incluir(${t1}, null)`);
-      // X: na lista, com a rodada rodando; Y: fora, com a Nina; Z: uma ligação em curso
+      // X: na lista, com a rodada rodando; Y: fora, com a Ciranda; Z: uma ligação em curso
       const x = await entrada(sv, cx, t1);
       await su`update public.conversas set responder_apos = now() - interval '1 second' where id = ${x.conversa}`;
       const rs = await sv`select * from public.pegar_rodadas(50)`;
@@ -795,7 +795,7 @@ describe.skipIf(!banco?.temModoTeste)(
       expect([r!["status"], r!["nao_enviado_motivo"]]).toEqual(["nao_enviado", "fora_do_teste"]);
     });
 
-    it("deadlock: trocas de estado sem parar (com a inclusão e a retirada de um contato só com BSUID) junto com Assumir, Devolver, a Nina marcando e cancelando retorno, a varredura, a equipe escrevendo, o worker e o lead escrevendo, editando, apagando e recebendo status", async () => {
+    it("deadlock: trocas de estado sem parar (com a inclusão e a retirada de um contato só com BSUID) junto com Assumir, Devolver, a Ciranda marcando e cancelando retorno, a varredura, a equipe escrevendo, o worker e o lead escrevendo, editando, apagando e recebendo status", async () => {
       const su = conectar(false);
       const tg = conectar(false);
       const { uid, cx } = await preparar(su);
@@ -1010,7 +1010,7 @@ describe.skipIf(!banco?.temModoTeste)(
             }
             await su`update public.mensagens set enviar_apos = now() - interval '1 second'
                       where direcao = 'saida' and status = 'na_fila'`;
-            // a fila e a leitura do modo na mesma transação: com o modo ligado, nada da Nina sai
+            // a fila e a leitura do modo na mesma transação: com o modo ligado, nada da Ciranda sai
             const lote = await w.begin(async (tx) => {
               const env = await tx`select id, origem::text as origem from public.pegar_envios(50)`;
               const [cf] = await tx`select modo_teste from public.configuracao`;

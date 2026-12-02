@@ -49,7 +49,7 @@ const s = estilos as Classes<
 
 export type FasePainel = "fechado" | "abrindo" | "aberto" | "fechando";
 
-/** Um botão de tela de uma resposta da Nina ("Abrir o Dashboard"). */
+/** Um botão de tela de uma resposta da Ciranda ("Abrir o Dashboard"). */
 export interface AcaoPainel {
   area: AreaId;
   botao: string;
@@ -63,7 +63,7 @@ export interface MensagemPainel {
   acoes?: AcaoPainel[];
 }
 
-/** A conversa por texto livre (a Nina consultora, spec, seção 8). */
+/** A conversa por texto livre (a Ciranda consultora, spec, seção 8). */
 export interface ConsultoraPainel {
   /** O campo de texto aparece: há chave e vaga no dia. */
   disponivel: boolean;
@@ -76,7 +76,7 @@ export interface ConsultoraPainel {
 export const ID_PAINEL = "nina-painel";
 export const ID_CAMPO = "np-campo";
 export const idAtalho = (i: number) => `np-atalho-${i}`;
-/** O botão "Abrir o …" da resposta da Nina: o foco vai para o 1º quando a resposta de um atalho chega. */
+/** O botão "Abrir o …" da resposta da Ciranda: o foco vai para o 1º quando a resposta de um atalho chega. */
 export const idAcao = (idMensagem: number, i = 0) => (i === 0 ? `np-acao-${idMensagem}` : `np-acao-${idMensagem}-${i}`);
 
 /** A linha das perguntas restantes, só a partir de 10 (decisão 17). */
@@ -112,7 +112,7 @@ function ehEnviar(ev: KeyboardEvent<HTMLTextAreaElement>): boolean {
 }
 
 /**
- * "Fale com a Nina": a mesma linguagem do chat do onboarding (E4). As sugestões por regra respondem
+ * "Fale com a Ciranda": a mesma linguagem do chat do onboarding (E4). As sugestões por regra respondem
  * sem IA; com a consultora, o campo de texto manda a pergunta livre (spec, seção 8).
  */
 export function PainelNina({
@@ -199,7 +199,7 @@ export function PainelNina({
           </button>
           <NinaSimbolo decorativo tamanho={40} estado={digitando ? "fala" : "acordada"} digitando={digitando} />
           <div className={s.cabTexto}>
-            <h2 id="np-titulo">Fale com a Nina</h2>
+            <h2 id="np-titulo">Fale com a Ciranda</h2>
             <p>{digitando ? "digitando…" : consultora.disponivel ? "Online" : "Online · atalhos para as áreas"}</p>
             {/* no celular o painel é a tela cheia e cobre o topo: o indicador do modo teste (S5) */}
             <IndicadorModoTesteCheia />
@@ -212,7 +212,7 @@ export function PainelNina({
           </button>
         </header>
         <div className={s.rolo}>
-          <div className={s.lista} role="log" aria-live="polite" aria-label="Conversa com a Nina">
+          <div className={s.lista} role="log" aria-live="polite" aria-label="Conversa com a Ciranda">
             <div className={s.boas}>
               <p className={s.olho}>{olho}</p>
               <h3 className={s.saudacao}>{saudacao}</h3>
@@ -223,11 +223,11 @@ export function PainelNina({
                 {m.de === "nina" && novoTurno ? (
                   <p className={s.autor}>
                     <NinaSimbolo decorativo tamanho={20} />
-                    <span>Nina</span>
+                    <span>Ciranda</span>
                   </p>
                 ) : null}
                 <p className={s.texto}>
-                  <span className={s.sr}>{m.de === "eu" ? "Você: " : "Nina: "}</span>
+                  <span className={s.sr}>{m.de === "eu" ? "Você: " : "Ciranda: "}</span>
                   {m.texto}
                 </p>
                 {m.acoes?.length ? (
@@ -254,7 +254,7 @@ export function PainelNina({
                   <i />
                   <i />
                 </span>
-                <span className={s.sr}>A Nina está digitando</span>
+                <span className={s.sr}>A Ciranda está digitando</span>
               </div>
             ) : null}
           </div>
@@ -275,7 +275,7 @@ export function PainelNina({
                       document.getElementById(ID_CAMPO)?.focus({ preventScroll: true });
                       return;
                     }
-                    // as sugestões saem da tela enquanto a Nina responde: o foco espera no painel, e não no
+                    // as sugestões saem da tela enquanto a Ciranda responde: o foco espera no painel, e não no
                     // body, até ir para o botão "Abrir o …" da resposta
                     document.getElementById(ID_PAINEL)?.focus({ preventScroll: true });
                     aoSugestao(sug);

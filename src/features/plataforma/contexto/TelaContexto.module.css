@@ -320,7 +320,7 @@
   visibility: hidden;
 }
 
-/* as colunas e as curvas (tudo menos a camada da Nina, [data-ctx-nina], que no DOM fica entre as colunas) */
+/* as colunas e as curvas (tudo menos a camada da Ciranda, [data-ctx-nina], que no DOM fica entre as colunas) */
 .mapaSai[id] > :not([data-ctx-nina]) {
   opacity: 0;
   transform: translateY(4px);

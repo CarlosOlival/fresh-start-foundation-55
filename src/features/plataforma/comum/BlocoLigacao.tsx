@@ -30,7 +30,7 @@ const s = estilos as Classes<
 >;
 
 type Fase = "andamento" | "concluida" | "falhou";
-type Fala = { quem: "Lead" | "Nina" | ""; fala: string };
+type Fala = { quem: "Lead" | "Ciranda" | ""; fala: string };
 
 interface PropsVista {
   titulo: string;
@@ -141,7 +141,7 @@ export function BlocoLigacao({
   const titulo = tituloDoRegistro(texto, momento, agoraMs ?? Date.now()) ?? "Ligação";
   const falas = transcricao?.trim()
     ? falasDaTranscricao(transcricao).map((f) => ({
-        quem: (f.quem === "Lead" || f.quem === "Nina" ? f.quem : "") as Fala["quem"],
+        quem: (f.quem === "Lead" || f.quem === "Ciranda" ? f.quem : "") as Fala["quem"],
         fala: f.fala,
       }))
     : [];
@@ -207,7 +207,7 @@ export function BlocoLigacaoDaMensagem({
         ? "falhou"
         : "concluida";
   const falas: Fala[] = (l?.transcricao ?? []).map((f) => ({
-    quem: f.papel === "lead" ? "Lead" : "Nina",
+    quem: f.papel === "lead" ? "Lead" : "Ciranda",
     fala: f.texto,
   }));
   const desde = l?.iniciadaEm ?? momento;

@@ -236,7 +236,7 @@ begin
 
   -- a mensagem do pedido: de saída e já enviada (o gatilho não a põe na fila nem confere a janela);
   -- origem 'nina' não muda o modo da conversa; o status da Meta casa pelo id_gateway. A mensagem da
-  -- Nina exige rodada (mensagens_nina_rodada): uma rodada já concluída, sem passos, como a do aviso
+  -- Ciranda exige rodada (mensagens_nina_rodada): uma rodada já concluída, sem passos, como a do aviso
   -- de ligação não completada (base 0028). É uma rodada administrativa (sem passos, sem retorno e sem
   -- entrada do lead): a tentativa da pegar_rodadas e da pegar_rodadas_com_retornos, a pilha andando
   -- da relogio_retornos e o pedido de texto do áudio (no servidor) não a contam

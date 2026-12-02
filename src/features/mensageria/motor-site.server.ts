@@ -1,4 +1,4 @@
-// O motor visto do site (TanStack Start), desde a ativação da Nina na edge (spec,
+// O motor visto do site (TanStack Start), desde a ativação da Ciranda na edge (spec,
 // §3 e §8, PR 4). O destino do motor é sempre a nina-worker da edge desta cópia, pelo ref do .env
 // (refDoSite): o site registra esse endereço (motor_endereco_edge) e toca o motor (acordar_motor),
 // nunca grava a origem do pedido nem chama a motor_endereco antiga, e não há fallback para o site.

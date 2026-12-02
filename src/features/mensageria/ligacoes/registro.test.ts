@@ -84,13 +84,13 @@ describe("registro da ligação", () => {
 
   it("transcrição: uma linha por fala, sem vazias nem papéis desconhecidos", () => {
     const t = transcricaoDaLigacao([
-      { role: "agent", message: "Oi! Aqui é a Nina." },
+      { role: "agent", message: "Oi! Aqui é a Ciranda." },
       { role: "user", message: "  quero   saber o preço " },
       { role: "agent", message: null, tool_calls: [{ tool_name: "nina_passar_para_equipe" }] },
       { role: "system", message: "x" },
       "lixo",
     ]);
-    expect(t).toBe("Nina: Oi! Aqui é a Nina.\nLead: quero saber o preço");
+    expect(t).toBe("Ciranda: Oi! Aqui é a Ciranda.\nLead: quero saber o preço");
     expect(transcricaoDaLigacao(undefined)).toBe("");
     const longa = transcricaoDaLigacao(
       Array.from({ length: 2000 }, () => ({ role: "user", message: "a".repeat(50) })),

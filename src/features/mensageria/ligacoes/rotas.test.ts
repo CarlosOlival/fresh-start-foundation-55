@@ -114,7 +114,7 @@ const TELEFONE = "5511912345678";
 const AGORA_MS = Date.UTC(2026, 10, 11, 15, 0, 0);
 const AGORA_S = Math.floor(AGORA_MS / 1000);
 const CONVERSA_ANA = "11111111-2222-4333-8444-555555555555";
-/** O agente "Nina" da tela de Ligações: a linha de ligacao_agentes com o id da ElevenLabs. */
+/** O agente "Ciranda" da tela de Ligações: a linha de ligacao_agentes com o id da ElevenLabs. */
 const AGENTE_VENDAS = "agent_vendas_2";
 /** A versão mais recente do Contexto e a sincronia do agente, depois dela. */
 const CONTEXTO_EM = "2026-11-10T10:00:00.000Z";
@@ -446,7 +446,7 @@ function estadoInicial() {
       {
         id: "ag_nina",
         id_externo: AGENTE,
-        saudacao: "Oi, {nome}! Aqui é a Nina. Como posso te ajudar?",
+        saudacao: "Oi, {nome}! Aqui é a Ciranda. Como posso te ajudar?",
         sincronizado_em: SINCRONIZADO_EM,
         duracao_max_s: 1800,
       },
@@ -585,7 +585,7 @@ describe("início", () => {
     expect(status).toBe(200);
     expect(corpo["type"]).toBe("conversation_initiation_client_data");
     const v = corpo["dynamic_variables"] as Variaveis;
-    expect(v["nina_saudacao"]).toBe("Oi, Ana! Aqui é a Nina. Como posso te ajudar?");
+    expect(v["nina_saudacao"]).toBe("Oi, Ana! Aqui é a Ciranda. Como posso te ajudar?");
     // o agente em dia com o Contexto já o tem no prompt (L14): o nina_contexto vai vazio
     expect(v["nina_contexto"]).toBe("");
     expect(v["nina_lead"]).toBe(
@@ -657,7 +657,7 @@ describe("início", () => {
     expect(lead).not.toContain("Quanto é o anual?");
   });
 
-  it("a ligação de saída anterior entra no nina_lead como da Nina, dizendo quem ligou (Opus, PR #24)", async () => {
+  it("a ligação de saída anterior entra no nina_lead como da Ciranda, dizendo quem ligou (Opus, PR #24)", async () => {
     banco.tabelas["mensagens"]!.push(
       mensagemAntiga("m3", 40, {
         tipo: "ligacao",
@@ -677,7 +677,7 @@ describe("início", () => {
     });
     const { corpo } = await chamar("inicio", corpoInicio());
     const lead = (corpo["dynamic_variables"] as Variaveis)["nina_lead"]!;
-    expect(lead).toContain("Nina: ");
+    expect(lead).toContain("Ciranda: ");
     expect(lead).toContain("ligação feita pela empresa] não completada");
     expect(lead).not.toMatch(/Lead: \S*ligação/);
   });
@@ -711,7 +711,7 @@ describe("início", () => {
     const { status, corpo } = await chamar("inicio", corpoInicio());
     expect(status).toBe(200);
     const v = corpo["dynamic_variables"] as Variaveis;
-    expect(v["nina_saudacao"]).toBe("Oi, Ana! Aqui é a Nina. Como posso te ajudar?");
+    expect(v["nina_saudacao"]).toBe("Oi, Ana! Aqui é a Ciranda. Como posso te ajudar?");
     expect(v["nina_contexto"]).toContain("Consultoria de IA");
     expect(ligacoesGravadas()[0]).toMatchObject({ agente_id: null });
   });
@@ -728,7 +728,7 @@ describe("início", () => {
     const { status, corpo } = await chamar("inicio", corpoInicio({ sip_headers: {} }));
     expect(status).toBe(200);
     const v = corpo["dynamic_variables"] as Variaveis;
-    expect(v["nina_saudacao"]).toBe("Oi! Aqui é a Nina. Como posso te ajudar?");
+    expect(v["nina_saudacao"]).toBe("Oi! Aqui é a Ciranda. Como posso te ajudar?");
     expect(v["nina_lead"]).toContain("Últimas mensagens: (nenhuma)");
     expect(banco.tabelas["contato_identificadores"]).toContainEqual(
       expect.objectContaining({ tipo: "telefone", valor: TELEFONE }),
@@ -831,7 +831,7 @@ describe("início", () => {
     expect(status).toBe(200);
     const v = corpo["dynamic_variables"] as Variaveis;
     expect(v).toMatchObject({
-      nina_saudacao: "Oi! Aqui é a Nina. Como posso te ajudar?",
+      nina_saudacao: "Oi! Aqui é a Ciranda. Como posso te ajudar?",
       nina_contexto: "",
       nina_lead: "",
     });
@@ -870,7 +870,7 @@ describe("início", () => {
       expect(r.status).toBe(200);
       const v = ((await r.json()) as Record<string, unknown>)["dynamic_variables"] as Variaveis;
       expect(v).toMatchObject({
-        nina_saudacao: "Oi! Aqui é a Nina. Como posso te ajudar?",
+        nina_saudacao: "Oi! Aqui é a Ciranda. Como posso te ajudar?",
         nina_contexto: "",
         nina_lead: "",
       });
@@ -974,7 +974,7 @@ describe("início", () => {
       const r = resposta as unknown as Response;
       expect(r.status).toBe(200);
       const v = ((await r.json()) as Record<string, unknown>)["dynamic_variables"] as Variaveis;
-      expect(v["nina_saudacao"]).toBe("Oi! Aqui é a Nina. Como posso te ajudar?");
+      expect(v["nina_saudacao"]).toBe("Oi! Aqui é a Ciranda. Como posso te ajudar?");
       expect(v["secret__nina_sessao"]).not.toBe("");
     } finally {
       estado.esperaConexao = null;
@@ -1037,7 +1037,7 @@ describe("equipe", () => {
     // a ligação gravada pelo trabalho de banco que seguiu depois da resposta
     await chamar("inicio", corpoInicio());
     const degradada = await assinarSessao(TOKEN, CONVERSA_PENDENTE, "conv_ligacao_1", AGORA_S, 60);
-    const r = await chamar("equipe", "", { ...AUT, "X-Nina-Sessao": degradada });
+    const r = await chamar("equipe", "", { ...AUT, "X-Ciranda-Sessao": degradada });
     expect(r).toMatchObject({ status: 200, corpo: { ok: true, mensagem: MENSAGEM_EQUIPE } });
     expect(conversaAna()).toMatchObject({ modo: "humano" });
   });
@@ -1058,7 +1058,7 @@ describe("equipe", () => {
       passou_equipe: false,
     });
     const s = await assinarSessao(TOKEN, CONVERSA_ANA, `saida-${SAIDA}`, AGORA_S, 600);
-    const r = await chamar("equipe", "", { ...AUT, "X-Nina-Sessao": s });
+    const r = await chamar("equipe", "", { ...AUT, "X-Ciranda-Sessao": s });
     expect(r).toMatchObject({ status: 200, corpo: { ok: true, mensagem: MENSAGEM_EQUIPE } });
     expect(ligacoesGravadas()[0]).toMatchObject({ passou_equipe: true });
     expect(conversaAna()).toMatchObject({ modo: "humano" });
@@ -1071,7 +1071,7 @@ describe("equipe", () => {
 
   it("passa a conversa da sessão para a equipe pela ligacao_passar_para_equipe, uma vez só", async () => {
     const s = await sessao();
-    const cab = { ...AUT, "X-Nina-Sessao": s };
+    const cab = { ...AUT, "X-Ciranda-Sessao": s };
     const r1 = await chamar("equipe", "", cab);
     expect(r1).toMatchObject({ status: 200, corpo: { ok: true, mensagem: MENSAGEM_EQUIPE } });
     expect(conversaAna()).toMatchObject({
@@ -1096,13 +1096,13 @@ describe("equipe", () => {
 
   it("sem Bearer ou sem sessão válida: 401 e nada muda", async () => {
     const s = await sessao();
-    expect((await chamar("equipe", "", { "X-Nina-Sessao": s })).status).toBe(401);
+    expect((await chamar("equipe", "", { "X-Ciranda-Sessao": s })).status).toBe(401);
     expect((await chamar("equipe", "", AUT)).status).toBe(401);
-    expect((await chamar("equipe", "", { ...AUT, "X-Nina-Sessao": "" })).status).toBe(401);
-    expect((await chamar("equipe", "", { ...AUT, "X-Nina-Sessao": `${s}0` })).status).toBe(401);
+    expect((await chamar("equipe", "", { ...AUT, "X-Ciranda-Sessao": "" })).status).toBe(401);
+    expect((await chamar("equipe", "", { ...AUT, "X-Ciranda-Sessao": `${s}0` })).status).toBe(401);
     // o agente dura até 30 min: a sessão vence depois disso mais a folga
     const vencida = await processarLigacao(
-      pedido("equipe", "", { ...AUT, "X-Nina-Sessao": s }),
+      pedido("equipe", "", { ...AUT, "X-Ciranda-Sessao": s }),
       CONEXAO,
       "equipe",
       { agoraMs: AGORA_MS + 36 * 60_000 },
@@ -1114,7 +1114,7 @@ describe("equipe", () => {
   it("L40: a sessão vale a duração máxima do agente: o lead pede uma pessoa aos 28 min de uma ligação de 30", async () => {
     const s = await sessao();
     const r = await processarLigacao(
-      pedido("equipe", "", { ...AUT, "X-Nina-Sessao": s }),
+      pedido("equipe", "", { ...AUT, "X-Ciranda-Sessao": s }),
       CONEXAO,
       "equipe",
       { agoraMs: AGORA_MS + 28 * 60_000 },
@@ -1127,7 +1127,7 @@ describe("equipe", () => {
     const { corpo } = await chamar("inicio", corpoInicio({ agent_id: AGENTE_VENDAS }));
     const s = (corpo["dynamic_variables"] as Variaveis)["secret__nina_sessao"]!;
     const depois = await processarLigacao(
-      pedido("equipe", "", { ...AUT, "X-Nina-Sessao": s }),
+      pedido("equipe", "", { ...AUT, "X-Ciranda-Sessao": s }),
       CONEXAO,
       "equipe",
       { agoraMs: AGORA_MS + 16 * 60_000 },
@@ -1139,13 +1139,13 @@ describe("equipe", () => {
     const s = await sessao();
     vi.spyOn(console, "error").mockImplementation(() => undefined);
     banco.tabelas["ligacoes"] = [];
-    expect((await chamar("equipe", "", { ...AUT, "X-Nina-Sessao": s })).status).toBe(503);
+    expect((await chamar("equipe", "", { ...AUT, "X-Ciranda-Sessao": s })).status).toBe(503);
     expect(conversaAna()["modo"]).toBe("nina");
   });
 
   it("corpo que não é JSON: 400", async () => {
     const s = await sessao();
-    expect((await chamar("equipe", "nao json", { ...AUT, "X-Nina-Sessao": s })).status).toBe(400);
+    expect((await chamar("equipe", "nao json", { ...AUT, "X-Ciranda-Sessao": s })).status).toBe(400);
     expect(conversaAna()["modo"]).toBe("nina");
   });
 });
@@ -1355,7 +1355,7 @@ describe("pós-chamada", () => {
     expect(ligacoesGravadas()).toHaveLength(1);
   });
 
-  it("a ligação que o início recusou (a despedida): o pós-chamada não grava nem arma a Nina (Opus, PR #26)", async () => {
+  it("a ligação que o início recusou (a despedida): o pós-chamada não grava nem arma a Ciranda (Opus, PR #26)", async () => {
     const r = await postar(
       evento({
         conversation_initiation_client_data: {
@@ -1368,7 +1368,7 @@ describe("pós-chamada", () => {
     expect(banco.rpcs.map((x) => x.nome)).not.toContain("ligacao_iniciar");
   });
 
-  it("a despedida neutra do modo teste: o pós-chamada também não grava nem arma a Nina", async () => {
+  it("a despedida neutra do modo teste: o pós-chamada também não grava nem arma a Ciranda", async () => {
     const r = await postar(
       evento({
         conversation_initiation_client_data: {
@@ -1846,7 +1846,7 @@ describe("pós-chamada", () => {
     expect(escrito).not.toContain("conv_ligacao_1");
   });
 
-  it("D32: o início degradado não grava nada; só o pós-chamada assinado põe a ligação no histórico e arma a Nina", async () => {
+  it("D32: o início degradado não grava nada; só o pós-chamada assinado põe a ligação no histórico e arma a Ciranda", async () => {
     vi.spyOn(console, "error").mockImplementation(() => undefined);
     const falha = Promise.reject(new Error("conexao_ler:XX000"));
     falha.catch(() => undefined);
@@ -1866,7 +1866,7 @@ describe("pós-chamada", () => {
     }
     // sem a linha, o worker das presas não tem o que conferir: só o pós-chamada recupera
     // o reenvio assinado, com a conexão de volta: grava a ligação pelo caminho do início que
-    // falhou, fecha e arma a Nina
+    // falhou, fecha e arma a Ciranda
     expect(await postar(evento())).toMatchObject({ status: 200, corpo: { ok: true } });
     expect(banco.rpcs.map((x) => x.nome)).toEqual([
       "ligacao_iniciar",

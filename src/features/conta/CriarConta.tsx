@@ -219,7 +219,7 @@ export function CriarConta() {
       idTitulo="t0-titulo"
       refTitulo={titulo}
       titulo="Crie sua conta"
-      subtitulo="Depois você conecta o WhatsApp e acorda a Nina, a vendedora que vai atender os seus leads."
+      subtitulo="Depois você conecta o WhatsApp e acorda a Ciranda, a vendedora que vai atender os seus leads."
       anuncio={anuncio}
     >
       <form className={s.form} onSubmit={criarConta} noValidate>

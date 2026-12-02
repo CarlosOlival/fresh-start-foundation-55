@@ -120,9 +120,9 @@ describe("a seção em 3 colunas", () => {
     expect(tituloEditor()).toBe("Objeções");
     expect(item("objecoes")).toHaveAttribute("aria-current", "true");
     expect(item("objecoes").getAttribute("aria-label")).toContain("ainda vazio");
-    expect(item("tom_voz").getAttribute("aria-label")).toContain("a Nina sabe");
+    expect(item("tom_voz").getAttribute("aria-label")).toContain("a Ciranda sabe");
     expect(within(editor()).getByText("Ainda vazio")).toBeInTheDocument();
-    expect(within(editor()).getByText("A Nina ainda não sabe nada sobre Objeções.")).toBeInTheDocument();
+    expect(within(editor()).getByText("A Ciranda ainda não sabe nada sobre Objeções.")).toBeInTheDocument();
   });
 
   it("um alvo de fora da área abre o 1º item", () => {
@@ -141,7 +141,7 @@ describe("a seção em 3 colunas", () => {
     expect(item("preco")).toHaveAttribute("data-sem-anel");
     // sem anexos nem links na v1 (decisão 11a)
     expect(within(editor()).queryByText("Anexos e links")).toBeNull();
-    expect(within(editor()).queryByText("A Nina aprendeu:")).toBeNull();
+    expect(within(editor()).queryByText("A Ciranda aprendeu:")).toBeNull();
     expect(q("#ctx-secao")).toBeInTheDocument();
   });
 
@@ -229,7 +229,7 @@ describe("o editor de um campo (admin)", () => {
   it("mandar um texto põe 'Não salvo', e 'Salvar versão 7' cria a v7", async () => {
     montar({ grupo: "conversa", alvo: "horario" });
     expect(q("[data-acao=salvar]")).toBeNull();
-    const caixa = screen.getByLabelText("Mandar para a Nina sobre Horário");
+    const caixa = screen.getByLabelText("Mandar para a Ciranda sobre Horário");
     fireEvent.change(caixa, { target: { value: "Atendemos de segunda a sexta, das 9h às 18h" } });
     fireEvent.keyDown(caixa, { key: "Enter" });
     expect(within(editor()).getByText("Atendemos de segunda a sexta, das 9h às 18h.")).toBeInTheDocument();
@@ -246,7 +246,7 @@ describe("o editor de um campo (admin)", () => {
     // o aviso visual não é região viva; quem fala é a região que já existia na seção
     expect(q("#ctx-secao [aria-live='polite']")!.textContent).toBe("Versão 7 salva");
     expect(q("#ctx-secao [role=status]")).toBeNull();
-    expect(within(editor()).getByText("A Nina sabe")).toBeInTheDocument();
+    expect(within(editor()).getByText("A Ciranda sabe")).toBeInTheDocument();
     expect(q("[data-acao=salvar]")).toBeNull();
   });
 
@@ -254,7 +254,7 @@ describe("o editor de um campo (admin)", () => {
     montar({ grupo: "conversa", alvo: "objecoes" });
     const viva = q("#ctx-secao [aria-live='polite']")!;
     expect(viva.textContent).toBe("");
-    const caixa = screen.getByLabelText("Mandar para a Nina sobre Objeções");
+    const caixa = screen.getByLabelText("Mandar para a Ciranda sobre Objeções");
     fireEvent.change(caixa, { target: { value: "Quando acham caro, falamos do parcelamento" } });
     fireEvent.keyDown(caixa, { key: "Enter" });
     expect(viva.textContent).toBe("Anotei em Objeções. Salve para eu começar a usar.");
@@ -266,7 +266,7 @@ describe("o editor de um campo (admin)", () => {
   it("o contador mostra as letras do campo; acima de 2.000, Salvar trava e o aviso diz para cortar (11d)", () => {
     montar({ grupo: "oferta", alvo: "cliente_ideal" });
     fireEvent.click(screen.getByRole("button", { name: "Editar texto" }));
-    const area = screen.getByLabelText("O que a Nina sabe sobre Cliente ideal");
+    const area = screen.getByLabelText("O que a Ciranda sabe sobre Cliente ideal");
     fireEvent.change(area, { target: { value: "a".repeat(2000) } });
     expect(within(editor()).getByText("2.000 de 2.000 letras")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Salvar versão 7" })).toBeEnabled();
@@ -280,7 +280,7 @@ describe("o editor de um campo (admin)", () => {
   it("o contador e o limite contam o emoji como 1 letra, como o banco (char_length)", () => {
     montar({ grupo: "oferta", alvo: "cliente_ideal" });
     fireEvent.click(screen.getByRole("button", { name: "Editar texto" }));
-    const area = screen.getByLabelText("O que a Nina sabe sobre Cliente ideal");
+    const area = screen.getByLabelText("O que a Ciranda sabe sobre Cliente ideal");
     // 1.990 letras e 10 emojis: 2.010 no .length, 2.000 no banco
     const texto = "a".repeat(1990) + "😀".repeat(10);
     expect(texto.length).toBe(2010);
@@ -295,7 +295,7 @@ describe("o editor de um campo (admin)", () => {
   it("'O Contexto mudou enquanto você editava': mostra o texto do outro admin e deixa salvar de novo (11b)", async () => {
     montar({ grupo: "oferta", alvo: "preco" });
     fireEvent.click(screen.getByRole("button", { name: "Editar texto" }));
-    fireEvent.change(screen.getByLabelText("O que a Nina sabe sobre Preço"), { target: { value: "O meu preço" } });
+    fireEvent.change(screen.getByLabelText("O que a Ciranda sabe sobre Preço"), { target: { value: "O meu preço" } });
     // outro admin grava o Preço a partir da mesma v6
     const atual = versaoAtual(lerContexto());
     act(() => {
@@ -328,11 +328,11 @@ describe("o editor de um campo (admin)", () => {
   it("'Editar texto' troca o texto inteiro, e Descartar volta ao salvo", () => {
     montar({ grupo: "oferta", alvo: "cliente_ideal" });
     fireEvent.click(screen.getByRole("button", { name: "Editar texto" }));
-    const area = screen.getByLabelText("O que a Nina sabe sobre Cliente ideal") as HTMLTextAreaElement;
+    const area = screen.getByLabelText("O que a Ciranda sabe sobre Cliente ideal") as HTMLTextAreaElement;
     expect(area.value).toContain("Donos de empresas");
     fireEvent.change(area, { target: { value: "Clínicas pequenas " } });
     // o que o admin digita não é aparado
-    expect((screen.getByLabelText("O que a Nina sabe sobre Cliente ideal") as HTMLTextAreaElement).value).toBe("Clínicas pequenas ");
+    expect((screen.getByLabelText("O que a Ciranda sabe sobre Cliente ideal") as HTMLTextAreaElement).value).toBe("Clínicas pequenas ");
     expect(screen.getByRole("button", { name: "Salvar versão 7" })).toBeEnabled();
     fireEvent.click(screen.getByRole("button", { name: "Descartar" }));
     expect(lerContexto().rascunhos.cliente_ideal).toBeUndefined();

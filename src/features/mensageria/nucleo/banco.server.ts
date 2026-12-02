@@ -410,7 +410,7 @@ export async function marcarWorkerVisto(agora: Date = new Date()): Promise<boole
 }
 
 /**
- * A Nina pode atender esta conversa agora (a nina_atende do modo teste, spec:
+ * A Ciranda pode atender esta conversa agora (a nina_atende do modo teste, spec:
  * o modo desligado, ou o contato na lista). null = a leitura falhou. Nunca lança.
  */
 export async function ninaAtende(conversaId: string): Promise<boolean | null> {

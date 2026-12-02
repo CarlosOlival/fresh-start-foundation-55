@@ -1,4 +1,4 @@
-// O que as três funções da Nina na edge têm em comum (nina-whatsapp, nina-worker e nina-ligacoes;
+// O que as três funções da Ciranda na edge têm em comum (nina-whatsapp, nina-worker e nina-ligacoes;
 // spec, §2 e §6). Cada uma é um pacote gerado de src/edge/<nome>.server.ts
 // por scripts/edge/gerar.mjs, servido por Deno.serve(tratar) no Supabase da própria cópia.
 // - O caminho: o runtime entrega /<função>/... (sem /functions/v1, provado em 26/11/2026); o

@@ -440,7 +440,7 @@ describe("traduzir", () => {
     const comGroupId = entrada({ text: "oi", groupId: "g1" });
     expect(a.traduzir(comGroupId, conexao)[0]).toMatchObject({ tipo: "ignorar" });
   });
-  it("histórico importado (já lido e antigo) não arma a Nina", () => {
+  it("histórico importado (já lido e antigo) não arma a Ciranda", () => {
     const antiga = entrada({ text: "oi", isRead: true, sentAt: "2026-06-01T10:00:00Z" });
     expect(a.traduzir(antiga, conexao)).toEqual([{ tipo: "ignorar", motivo: "historico" }]);
     // lida, mas recente: entra
@@ -625,7 +625,7 @@ describe("enviar", () => {
       voiceNote: true,
     });
   });
-  // Regressão do áudio da Nina (decisão da sessão da voz): nota de voz, sem legenda.
+  // Regressão do áudio da Ciranda (decisão da sessão da voz): nota de voz, sem legenda.
   it("áudio ogg/opus sai como nota de voz", async () => {
     const f = falso(200, { data: { messageId: "wamid.V" } });
     await a.enviar(
@@ -876,7 +876,7 @@ describe("marcarLida (só o lido)", () => {
 const REF = "abcdefghij0123456789";
 const REF_OUTRO = "zzzzzzzzzz9876543210";
 const POSSE = { ref: REF };
-/** Outra cópia da Nina com a mesma chave: o id começa igual (o nome "Nina 11111111" colide). */
+/** Outra cópia da Ciranda com a mesma chave: o id começa igual (o nome "Ciranda 11111111" colide). */
 const ID_OUTRA = "11111111-9999-4999-8999-999999999999";
 const URL_SITE = `https://app.exemplo.com.br/api/public/whatsapp/zernio/${conexao.id}`;
 const URL_PREVIA = `https://id-preview--abc.lovable.app/api/public/whatsapp/zernio/${conexao.id}`;
@@ -940,21 +940,21 @@ function item(id: string, url: string | undefined, extra: Record<string, unknown
 /** Os webhooks da outra cópia (mesma chave, mesma conta, mesmo nome) e de um terceiro. */
 const DA_OUTRA_COPIA = [
   item("b_site", `https://copia-b.lovable.app/api/public/whatsapp/zernio/${ID_OUTRA}`, {
-    name: "Nina 11111111",
+    name: "Ciranda 11111111",
   }),
   item("b_edge", `https://${REF_OUTRO}.supabase.co/functions/v1/nina-whatsapp/zernio/${ID_OUTRA}`, {
-    name: "Nina 11111111",
+    name: "Ciranda 11111111",
   }),
   // o id desta conexão no host de outro ref: não é desta cópia
   item(
     "b_ref",
     `https://${REF_OUTRO}.supabase.co/functions/v1/nina-whatsapp/zernio/${conexao.id}`,
     {
-      name: "Nina 11111111",
+      name: "Ciranda 11111111",
     },
   ),
   // o nome igual sem URL nenhuma
-  item("b_nome", undefined, { name: "Nina 11111111" }),
+  item("b_nome", undefined, { name: "Ciranda 11111111" }),
   { _id: "terceiro", name: "n8n", url: "https://n8n.exemplo/hook", accountIds: [], isActive: true },
 ];
 
@@ -1070,7 +1070,7 @@ describe("configurarWebhook", () => {
   });
 
   it.each(AMBIGUAS)("URL ambígua não prova posse: %s", async (ambigua) => {
-    const z = zernioFalsa([[item("w_amb", ambigua, { name: "Nina 11111111" })]]);
+    const z = zernioFalsa([[item("w_amb", ambigua, { name: "Ciranda 11111111" })]]);
     await a.configurarWebhook!(conexao, url, POSSE);
     expect(z.metodos()).toEqual(["GET", "POST"]);
   });
@@ -1200,7 +1200,7 @@ describe("desligarWebhook", () => {
   });
 
   it.each(AMBIGUAS)("URL ambígua não é desligada: %s", async (ambigua) => {
-    const z = zernioFalsa([[item("w_amb", ambigua, { name: "Nina 11111111" })]]);
+    const z = zernioFalsa([[item("w_amb", ambigua, { name: "Ciranda 11111111" })]]);
     await a.desligarWebhook!(conexao, POSSE);
     expect(z.metodos()).toEqual(["GET"]);
   });

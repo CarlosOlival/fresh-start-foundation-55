@@ -1,5 +1,5 @@
 // @vitest-environment node
-// A robustez das ligações recebidas (spec, "Porte da vitrine"; trazido da Nina
+// A robustez das ligações recebidas (spec, "Porte da vitrine"; trazido da Ciranda
 // vitrine em 17/11/2026), os quatro envios juntos:
 // - nina_ligacao_aviso_falha: a ligação de entrada que não completou vira mensagem no chat, uma
 //   vez por ligação e no máximo uma a cada 10 min por conversa;
@@ -15,7 +15,7 @@ const base = await montarBase();
 const t = usarBanco(base);
 const temEstrutura = temFuncao(base, "ligacao_avisar_falha");
 
-const TEXTO = "Oi, Ana! Aqui é a Nina. Sua ligação não completou. Pode me ligar de novo?";
+const TEXTO = "Oi, Ana! Aqui é a Ciranda. Sua ligação não completou. Pode me ligar de novo?";
 
 let seq = 0;
 function ids() {
@@ -44,7 +44,7 @@ async function ligar(t: Banco, cx: string, ext: string, quem: string, momento = 
   const [{ id: ag }] = await t.sql(
     `with novo as (
        insert into public.ligacao_agentes (nome, atende, duracao_max_s)
-       select 'Nina', true, 600 where not exists (select 1 from public.ligacao_agentes where atende)
+       select 'Ciranda', true, 600 where not exists (select 1 from public.ligacao_agentes where atende)
        returning id)
      select id from novo union all select id from public.ligacao_agentes where atende limit 1`,
   );
@@ -81,7 +81,7 @@ describe.skipIf(!temEstrutura)(
   "banco: o aviso da ligação que não completou",
   { timeout: TEMPO_TESTE },
   () => {
-    it("põe o aviso na fila como mensagem da Nina, com rodada concluída, e marca a ligação", async () => {
+    it("põe o aviso na fila como mensagem da Ciranda, com rodada concluída, e marca a ligação", async () => {
       const cx = await preparar(t);
       const quem = ids();
       const lig = await ligar(t, cx, "conv_aviso_1", quem);
@@ -188,7 +188,7 @@ describe.skipIf(!temEstrutura)(
       await t.erro(avisar(t, lig.ligacao_id, "   "), "texto_invalido");
       await t.erro(avisar(t, lig.ligacao_id, "x".repeat(501)), "texto_invalido");
     });
-    it("não avisa ligação de saída (a Nina ligou: \"vi que você me ligou\" seria falso)", async () => {
+    it("não avisa ligação de saída (a Ciranda ligou: \"vi que você me ligou\" seria falso)", async () => {
       const cx = await preparar(t);
       const lig = await ligar(t, cx, "conv_aviso_11", ids());
       await falhar(t, "conv_aviso_11");

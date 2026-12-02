@@ -83,7 +83,7 @@ describe("Cartão Escuta vazio: uma frase só e os 3 logos (T7)", () => {
     expect(within(cartao).getByRole("heading", { name: "Não configurada" })).toBeInTheDocument();
     expect(cartao).toHaveTextContent("Com uma chave da OpenAI, da Groq ou da ElevenLabs, ela ouve e responde sozinha.");
     expect(cartao.textContent).not.toMatch(/OpenAI ou da Groq/);
-    expect(cartao.textContent).not.toMatch(/no cartão Voz da Nina/);
+    expect(cartao.textContent).not.toMatch(/no cartão Voz da Ciranda/);
   });
 
   it("os 3 logos pequenos de TRANSCRITORES, ao lado de \"Conectar uma chave\"", () => {
@@ -107,10 +107,10 @@ describe("Linha \"Chave\": a mesma chave nos dois cartões (E2, P5)", () => {
     chave("voz", "elevenlabs", "EL11"),
   ];
 
-  it("Escuta, admin: \"terminada em EL11 · Mesma chave da Voz da Nina\"", () => {
+  it("Escuta, admin: \"terminada em EL11 · Mesma chave da Voz da Ciranda\"", () => {
     const cartao = montarEscuta(mesma());
     expect(within(cartao).getByRole("heading", { name: "Ativa, com a ElevenLabs" })).toBeInTheDocument();
-    expect(cartao).toHaveTextContent("terminada em EL11 · Mesma chave da Voz da Nina");
+    expect(cartao).toHaveTextContent("terminada em EL11 · Mesma chave da Voz da Ciranda");
   });
 
   it("Voz, admin: \"terminada em EL11 · Mesma chave da Escuta de áudio\"", () => {
@@ -144,7 +144,7 @@ describe("Linha \"Chave\": a mesma chave nos dois cartões (E2, P5)", () => {
 describe("O aviso do cérebro da Anthropic sem escuta (T7)", () => {
   it("cita a ElevenLabs na Escuta", () => {
     expect(AVISO_ANTHROPIC_SEM_ESCUTA).toBe(
-      "Com a Anthropic, a Nina não entende áudio. Adicione uma chave de Escuta (OpenAI, Groq ou ElevenLabs) ou a da voz (ElevenLabs).",
+      "Com a Anthropic, a Ciranda não entende áudio. Adicione uma chave de Escuta (OpenAI, Groq ou ElevenLabs) ou a da voz (ElevenLabs).",
     );
   });
 });
@@ -190,12 +190,12 @@ describe("Remover a chave de voz com a mesma chave na Escuta (T7)", () => {
     montarTela([chave("transcricao", "elevenlabs", "EL11"), chave("voz", "elevenlabs", "EL11")]);
     const v = cartao("voz");
     expect(v).toHaveTextContent("Mesma chave da Escuta de áudio");
-    expect(cartao("escuta")).toHaveTextContent("Mesma chave da Voz da Nina");
+    expect(cartao("escuta")).toHaveTextContent("Mesma chave da Voz da Ciranda");
 
     fireEvent.click(botao("Remover a chave de voz", v));
     const dlg = screen.getByRole("alertdialog", { name: "Remover a chave de voz?" });
     expect(dlg).toHaveTextContent(
-      "A chave sai da voz: a Nina passa a responder só em texto. A Escuta de áudio continua com a mesma chave. Dá para conectar de novo quando quiser.",
+      "A chave sai da voz: a Ciranda passa a responder só em texto. A Escuta de áudio continua com a mesma chave. Dá para conectar de novo quando quiser.",
     );
     fireEvent.click(botao("Remover", dlg));
     await andar(50);
@@ -217,7 +217,7 @@ describe("Remover a chave de voz com a mesma chave na Escuta (T7)", () => {
     fireEvent.click(botao("Remover a chave de voz", v));
     const dlg = screen.getByRole("alertdialog", { name: "Remover a chave de voz?" });
     expect(dlg).toHaveTextContent(
-      "A chave da ElevenLabs sai da Nina: ela passa a responder só em texto. Dá para conectar de novo quando quiser.",
+      "A chave da ElevenLabs sai da Ciranda: ela passa a responder só em texto. Dá para conectar de novo quando quiser.",
     );
     expect(dlg.textContent).not.toMatch(/continua com a mesma chave/);
     fireEvent.click(botao("Remover", dlg));

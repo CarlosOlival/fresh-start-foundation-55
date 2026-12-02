@@ -1,5 +1,5 @@
 // @vitest-environment node
-// Desde o PR 4 da Nina na edge (spec, §3 e §8), o site registra o endereço da
+// Desde o PR 4 da Ciranda na edge (spec, §3 e §8), o site registra o endereço da
 // edge e toca o motor por ela, sem a origem do pedido e sem a motor_endereco antiga, e sem fallback
 // para o site. O núcleo que vai nos pacotes da edge (src/edge e o que ele alcança) guarda o ramo
 // antigo do site (acordarMotor(origem), AMBIENTE_SITE) só para os bytes dos pacotes não mudarem:

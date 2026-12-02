@@ -85,7 +85,7 @@ export function duracaoFala(n: number): number {
 }
 
 /**
- * Um texto dito pela Nina: as palavras entram uma a uma (como as letras do título do despertar).
+ * Um texto dito pela Ciranda: as palavras entram uma a uma (como as letras do título do despertar).
  * `desde` é quantas palavras de outra fala vêm antes desta (para encadear título e texto).
  * Os espaços ficam como texto, então o nome acessível e o textContent continuam normais.
  */
@@ -123,7 +123,7 @@ interface EstadoPreparo {
   simbolo: EstadoNina;
   /** O símbolo em voo ainda não pousou aqui: o deste palco fica escondido. */
   esconde: boolean;
-  /** A Nina puxa o fio de volta (a ida para a plataforma). */
+  /** A Ciranda puxa o fio de volta (a ida para a plataforma). */
   puxando: boolean;
   soltos: number[];
   contas: ContaVoo[];
@@ -133,9 +133,9 @@ interface EstadoPreparo {
 const TOTAL = PREPARO.length;
 
 /**
- * Etapa 5 do onboarding: a Nina no meio, um passo grande por vez e um fio de cinco nós (E6).
+ * Etapa 5 do onboarding: a Ciranda no meio, um passo grande por vez e um fio de cinco nós (E6).
  * O símbolo pousa no centro, ela fala o título e o texto, e só então o preparo anda. No fim, cada nó
- * solta a sua conta, que volta para a Nina; ela diz a frase final, fica em trânsito (VooNina) e a
+ * solta a sua conta, que volta para a Ciranda; ela diz a frase final, fica em trânsito (VooNina) e a
  * plataforma assume (o Layout faz o voo até o canto).
  */
 export function EtapaPreparando({ avancar }: PropsEtapa) {
@@ -211,7 +211,7 @@ export function EtapaPreparando({ avancar }: PropsEtapa) {
     );
   };
 
-  /* ---------- 5 → 6 (E6): a Nina puxa o fio; cada conta volta para ela ---------- */
+  /* ---------- 5 → 6 (E6): a Ciranda puxa o fio; cada conta volta para ela ---------- */
   const puxarFio = async () => {
     const src = movimentoReduzido() ? null : await rolarAteEMedir("p-simbolo");
     if (!montado.current) return;
@@ -220,7 +220,7 @@ export function EtapaPreparando({ avancar }: PropsEtapa) {
       despedir(null);
       return;
     }
-    // 1) cada nó do fio solta a sua conta, que volta para a Nina; o ponto gira como um carretel.
+    // 1) cada nó do fio solta a sua conta, que volta para a Ciranda; o ponto gira como um carretel.
     // A plataforma não tem a barra do onboarding: ela sobe agora (o mesmo recolher da validação),
     // em vez de sumir num quadro só quando a rota muda.
     recolherBarra(true);
@@ -255,7 +255,7 @@ export function EtapaPreparando({ avancar }: PropsEtapa) {
     set({ fase: "preparo", prep: 0, simbolo: "carregando", puxando: false, soltos: [], contas: [], pousa: false });
     for (let i = 1; i <= TOTAL; i++) later(() => set({ prep: i }), passo * i);
     const fim = passo * TOTAL;
-    // pronto: o ponto gira para dentro e o check aparece; depois ela volta a ser a Nina
+    // pronto: o ponto gira para dentro e o check aparece; depois ela volta a ser a Ciranda
     later(() => set({ fase: "fim", simbolo: "check" }), fim + (mov ? 120 : 0));
     later(() => set({ simbolo: "acordada" }), fim + (mov ? 1100 : 40));
     later(() => void puxarFio(), fim + (mov ? 1700 : 120));
@@ -375,7 +375,7 @@ export function EtapaPreparando({ avancar }: PropsEtapa) {
         <p className={cx(s.conta, !mostraPassos && s.escondido)} data-some={some}>
           {terminou ? `${TOTAL} de ${TOTAL} concluídos` : `Passo ${st.prep + 1} de ${TOTAL}`}
         </p>
-        {/* 4d: a frase final, grande e logo abaixo do símbolo, como o "Oi! Eu sou a Nina." do despertar.
+        {/* 4d: a frase final, grande e logo abaixo do símbolo, como o "Oi! Eu sou a Ciranda." do despertar.
             Fica numa camada por cima do lugar do título: não muda a altura da coluna. */}
         <div
           className={s.falaFinal}

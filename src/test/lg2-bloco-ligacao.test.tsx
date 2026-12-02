@@ -106,7 +106,7 @@ describe("O bloco da ligação (Bolha)", () => {
         .map((p) => p.textContent),
     ).toEqual([
       "Ricardo: Oi, queria saber do plano anual.",
-      "Nina: Claro! Posso te passar para a equipe.",
+      "Ciranda: Claro! Posso te passar para a equipe.",
     ]);
     fireEvent.click(ver);
     expect(ver).toHaveAttribute("aria-expanded", "false");
@@ -181,7 +181,7 @@ describe("O título do registro na prévia", () => {
   it("a transcrição em falas: linha sem quem fica inteira, linhas vazias saem", () => {
     expect(falasDaTranscricao("Lead: oi\n\nNina: olá\ncontinuação")).toEqual([
       { quem: "Lead", fala: "oi" },
-      { quem: "Nina", fala: "olá" },
+      { quem: "Ciranda", fala: "olá" },
       { quem: "", fala: "continuação" },
     ]);
   });
@@ -268,7 +268,7 @@ function conferirBloco(dentro: HTMLElement) {
   const ver = within(b).getByRole("button", { name: "Ver transcrição" });
   fireEvent.click(ver);
   expect(within(b).getByRole("region", { name: "Transcrição da ligação" })).toHaveTextContent(
-    "Nina: Claro!",
+    "Ciranda: Claro!",
   );
   fireEvent.click(ver);
   expect(within(b).queryByRole("region")).toBeNull();

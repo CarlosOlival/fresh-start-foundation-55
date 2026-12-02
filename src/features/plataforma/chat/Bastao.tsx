@@ -13,8 +13,8 @@ const s = estilos as Classes<
 
 /**
  * Quem conduz a conversa, nos 4 estados do Chat:
- * - `nina`: a Nina atende;
- * - `espera`: a Nina passou e ninguém assumiu;
+ * - `nina`: a Ciranda atende;
+ * - `espera`: a Ciranda passou e ninguém assumiu;
  * - `humano`: uma pessoa assumiu pela tela;
  * - `celular`: respondida pelo celular da empresa, sem responsável.
  */
@@ -34,7 +34,7 @@ type Props = {
   aoDevolver: () => void;
   /**
    * O modo teste ligado e o contato fora da lista (spec, seção 5): no lugar de
-   * "Nina atendendo", "Fora do teste" (a Nina não vai responder).
+   * "Ciranda atendendo", "Fora do teste" (a Ciranda não vai responder).
    */
   foraDoTeste?: boolean | undefined;
   className?: string | undefined;
@@ -59,9 +59,9 @@ function semMovimento(): boolean {
 /**
  * O bastão do Chat: dois botões pequenos, lado a lado. Na frente (à esquerda), destacado, o lado de
  * quem está com a conversa; atrás (à direita), em contorno, o outro lado, como ação ("Assumir",
- * "Devolver à Nina"). Quando a conversa troca de mãos, os dois trocam de lugar deslizando (~250 ms;
+ * "Devolver à Ciranda"). Quando a conversa troca de mãos, os dois trocam de lugar deslizando (~250 ms;
  * sem animação com "reduzir movimento"). A ordem no DOM segue a da tela. Quando o cabeçalho fica
- * estreito, os rótulos encurtam ("Com a Nina", "Assumir", "Com você", "Com Marina", "Devolver"); o
+ * estreito, os rótulos encurtam ("Com a Ciranda", "Assumir", "Com você", "Com Marina", "Devolver"); o
  * nome acessível começa pelo rótulo que se vê e guarda o texto inteiro. Um duplo clique não desfaz
  * a troca: o 2º clique, que cairia no botão que acabou de chegar, é ignorado.
  */
@@ -131,25 +131,25 @@ export function Bastao({
     fazer();
   };
 
-  /* ---------- o lado da Nina ---------- */
+  /* ---------- o lado da Ciranda ---------- */
 
   // O nome acessível começa pelo rótulo que se vê (o longo, que contém o curto): quem usa voz diz o
   // que lê no botão.
-  // com o modo teste ligado e o contato fora da lista, a conversa está com a Nina, mas ela não responde
+  // com o modo teste ligado e o contato fora da lista, a conversa está com a Ciranda, mas ela não responde
   const teste = comNina && foraDoTeste;
-  const ninaLongo = teste ? "Fora do teste" : comNina ? "Nina atendendo" : "Devolver à Nina";
-  const ninaCurto = teste ? "Fora do teste" : comNina ? "Com a Nina" : "Devolver";
+  const ninaLongo = teste ? "Fora do teste" : comNina ? "Ciranda atendendo" : "Devolver à Ciranda";
+  const ninaCurto = teste ? "Fora do teste" : comNina ? "Com a Ciranda" : "Devolver";
   const ninaAria = teste
-    ? "Fora do teste. Com o modo teste ligado, a Nina não responde este contato"
+    ? "Fora do teste. Com o modo teste ligado, a Ciranda não responde este contato"
     : comNina
-      ? "Nina atendendo. Esta conversa está com a Nina"
-      : "Devolver à Nina. Ela volta a atender esta conversa";
+      ? "Ciranda atendendo. Esta conversa está com a Ciranda"
+      : "Devolver à Ciranda. Ela volta a atender esta conversa";
 
   /* ---------- o lado da pessoa ---------- */
 
   let pessoaLongo = "Assumir";
   let pessoaCurto = "Assumir";
-  let pessoaAria = "Assumir conversa. A Nina sai dela";
+  let pessoaAria = "Assumir conversa. A Ciranda sai dela";
   let pessoaDica: string | undefined;
   let pessoaTom: "acao" | "voce" | "outro" | "espera" | "celular" = "acao";
   if (estado === "espera") {
@@ -213,7 +213,7 @@ export function Bastao({
       disabled={comNina}
       aria-label={ninaAria}
       // No celular, com a frente numa ação, o "Devolver" fica só com o símbolo: a dica diz o que é.
-      title={comNina ? undefined : "Devolver à Nina"}
+      title={comNina ? undefined : "Devolver à Ciranda"}
       data-via-event="devolver_para_nina"
       onClick={clique(aoDevolver)}
     >
@@ -243,7 +243,7 @@ export function Bastao({
     </button>
   );
 
-  // A frente mostra um estado (a Nina ou você atendendo) ou uma ação (esperando, outra pessoa,
+  // A frente mostra um estado (a Ciranda ou você atendendo) ou uma ação (esperando, outra pessoa,
   // celular): só o estado pode encolher até o ícone; a ação mantém a palavra em qualquer largura.
   const frenteEstado = comNina || comVoce;
 

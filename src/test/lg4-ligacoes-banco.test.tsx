@@ -98,14 +98,14 @@ const CONTEXTO_EM = "2026-11-12T12:00:00.000Z";
 function agente(o: Record<string, unknown>) {
   return {
     id: "ag-nina",
-    nome: "Nina",
+    nome: "Ciranda",
     objetivo: "vendas",
     instrucoes: "",
     regras_equipe: null,
     voz_id: "v1",
     voz_nome: "Voz de teste",
     perfil: "recomendado",
-    saudacao: "Oi, {nome}! Aqui é a Nina. Como posso te ajudar?",
+    saudacao: "Oi, {nome}! Aqui é a Ciranda. Como posso te ajudar?",
     duracao_max_s: 600,
     silencio_s: 25,
     atende: true,
@@ -216,7 +216,7 @@ function clienteDo(banco: Banco) {
           if (porMensagem) {
             const l = banco.ligacoes.find((x) => x["mensagem_id"] === porMensagem[2]);
             return {
-              data: l ? { ...l, ligacao_agentes: { nome: "Nina" } } : null,
+              data: l ? { ...l, ligacao_agentes: { nome: "Ciranda" } } : null,
               error: null,
             };
           }
@@ -336,7 +336,7 @@ describe("Histórico no banco", () => {
     const linha = document.querySelector('[data-ligacao="lg-1"]') as HTMLElement;
     expect(linha).toHaveTextContent("Ricardo Lima");
     expect(linha).toHaveTextContent("2 min 54 s");
-    expect(linha).toHaveTextContent("Nina");
+    expect(linha).toHaveTextContent("Ciranda");
     fireEvent.click(linha);
     await carregar();
     const detalhe = document.querySelector('[data-lg-detalhe="lg-1"]') as HTMLElement;
@@ -389,7 +389,7 @@ describe("Histórico no banco", () => {
     montar(bancoPadrao(), servidorFalso(), "atendente");
     await carregar();
     expect(
-      screen.getByRole("heading", { level: 2, name: `Ativas no ${NUMERO} · quem atende: Nina` }),
+      screen.getByRole("heading", { level: 2, name: `Ativas no ${NUMERO} · quem atende: Ciranda` }),
     ).toBeTruthy();
   });
 
@@ -523,7 +523,7 @@ describe("a ligação no Chat (tipo ligacao, L16)", () => {
     expect(bloco).toHaveTextContent("Ricardo quer orçamento para a loja nova.");
     fireEvent.click(within(bloco).getByRole("button", { name: "Ver transcrição" }));
     const transc = within(bloco).getByRole("region", { name: "Transcrição da ligação" });
-    expect(transc).toHaveTextContent("Nina: Oi, Ricardo!");
+    expect(transc).toHaveTextContent("Ciranda: Oi, Ricardo!");
     expect(transc).toHaveTextContent("Ricardo: Quero um orçamento.");
     expect(transc).not.toHaveTextContent("[excited]");
   });
@@ -598,7 +598,7 @@ describe("a ligação viva (L23)", () => {
     const bloco = document.querySelector("[data-ligacao]") as HTMLElement;
     expect(bloco).toHaveAttribute("data-vivo");
     expect(bloco.querySelector("[data-equalizador]")).toHaveAttribute("aria-hidden", "true");
-    expect(bloco).toHaveTextContent("Nina atende · 1 min 5 s até agora");
+    expect(bloco).toHaveTextContent("Ciranda atende · 1 min 5 s até agora");
     await andar(2000);
     expect(bloco).toHaveTextContent("1 min 7 s até agora");
     // o pós-chamada chega (o tempo real relê a linha)
@@ -641,14 +641,14 @@ describe("a ligação viva (L23)", () => {
 });
 
 describe("os cartões dos agentes", () => {
-  it("sem voz própria, o cartão mostra a voz da Nina (o cartão Voz, L37)", async () => {
+  it("sem voz própria, o cartão mostra a voz da Ciranda (o cartão Voz, L37)", async () => {
     const b = bancoPadrao();
     b.agentes = [agente({ voz_id: null, voz_nome: null })];
     montar(b);
     await carregar();
     await abrirAba("Agentes");
     expect(document.querySelector('[data-agente="ag-nina"]')).toHaveTextContent(
-      "VozVoz de teste (a voz da Nina)",
+      "VozVoz de teste (a voz da Ciranda)",
     );
   });
 });
@@ -698,7 +698,7 @@ describe("o Contexto salvo leva os agentes (L14)", () => {
 });
 
 describe("L43: as ligações da primeira versão (ativas, sem nenhum agente na lista)", () => {
-  it("o admin abre a área: o app traz o agente do tronco como Nina, uma vez, sem clicar em nada", async () => {
+  it("o admin abre a área: o app traz o agente do tronco como Ciranda, uma vez, sem clicar em nada", async () => {
     const b = bancoPadrao();
     b.agentes = [];
     let soltar: () => void = () => undefined;

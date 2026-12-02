@@ -1,8 +1,8 @@
 -- nina_modo_teste_regras_5 (parte 5 de 5 do 4º envio do modo teste, 28/11/2026: a entrada do webhook e os gatilhos).
--- A trava do modo teste no banco (docs/spec-modo-teste.md, seções 2 e 3): com o modo ligado, a Nina
+-- A trava do modo teste no banco (docs/spec-modo-teste.md, seções 2 e 3): com o modo ligado, a Ciranda
 -- não manda nada automático a quem está fora da lista. A trava consultiva do modo teste (a chave
 -- hashtextextended('nina_modo_teste', 0)): a troca de estado (as funções do admin e a
--- modo_teste_fechar, do nina_modo_teste_funcoes) pega a exclusiva; quem produz uma bolha da Nina na
+-- modo_teste_fechar, do nina_modo_teste_funcoes) pega a exclusiva; quem produz uma bolha da Ciranda na
 -- fila, decide uma saída automática ou trava linhas que a troca também trava pega a compartilhada
 -- como primeira instrução, antes de qualquer linha, e só depois lê o modo e a lista.
 -- O 4º envio vai em 5 partes, cada uma numa mensagem ao agente do Lovable, em ordem: 1. a fila e as
@@ -26,7 +26,7 @@
 -- permissão). S14: elas travam o contato, a mensagem ou o pedido antes da conversa, a ordem inversa
 -- da troca. E o gatilho mensagens_trava_modo_teste (antes de inserir mensagem da equipe: a trava
 -- compartilhada, antes de o mensagens_apos_inserir travar a conversa e cancelar as bolhas e a
--- rodada da Nina; vale para a mensagem que a tela grava direto) e o gatilho mensagens_sem_resposta
+-- rodada da Ciranda; vale para a mensagem que a tela grava direto) e o gatilho mensagens_sem_resposta
 -- (depois de inserir entrada: o registro sem resposta na chegada). Com eles no banco, o
 -- modo_teste_definir passa a aceitar ligar o modo.
 -- Depende de: nina_modo_teste_regras_4 (e das anteriores). Ordem: a 5ª das 5.
@@ -178,7 +178,7 @@ begin
   if v_msg is null then
     -- Apagamento de mensagem que nunca foi gravada (enviada antes da conexao, ou a
     -- original ainda em nova tentativa): nao cria contato, conversa nem mensagem
-    -- (nao arma a Nina nem conta lead novo).
+    -- (nao arma a Ciranda nem conta lead novo).
     if coalesce((p_msg ->> 'apagada')::boolean, false) then
       return query select null::uuid, null::uuid, false;
       return;
@@ -430,7 +430,7 @@ begin
     return 1;
   end if;
 
-  -- o de antes: a resposta ao pedido não arma a Nina de texto, não abre a janela de 24 h (não
+  -- o de antes: a resposta ao pedido não arma a Ciranda de texto, não abre a janela de 24 h (não
   -- está confirmado que a Meta a abre) e não põe a conversa em "Precisam de você"
   -- (novo (permissão no chat): o ultima_do_lead_em e o aguardando_humano_desde, além do responder_apos).
   -- v10: a conversa já está travada; vale para cada resposta
@@ -478,7 +478,7 @@ grant execute on function public.ligacao_permissao_responder_destino(uuid, text,
 -- O gatilho mensagens_trava_modo_teste (novo; a função tg_mensagens_trava_modo_teste é do
 -- nina_modo_teste_funcoes): antes de inserir uma mensagem da equipe (pela tela, que grava direto, ou
 -- pelo celular), a trava compartilhada do modo teste, antes de o mensagens_apos_inserir travar a
--- conversa e cancelar as bolhas e a rodada da Nina. Quem grava mensagem da equipe dentro de uma
+-- conversa e cancelar as bolhas e a rodada da Ciranda. Quem grava mensagem da equipe dentro de uma
 -- função que já trava linhas (a registrar_saida_celular) pega a trava no começo dela.
 -- ---------------------------------------------------------------------
 create or replace trigger mensagens_trava_modo_teste
@@ -490,7 +490,7 @@ create or replace trigger mensagens_trava_modo_teste
 -- ---------------------------------------------------------------------
 -- O gatilho mensagens_sem_resposta (novo; a função tg_mensagens_sem_resposta é do
 -- nina_modo_teste_funcoes): com o modo ligado, a entrada de quem está fora do teste é registrada sem
--- direito a resposta na chegada (modo_teste_registrar_entradas), com a conversa com a Nina ou com a
+-- direito a resposta na chegada (modo_teste_registrar_entradas), com a conversa com a Ciranda ou com a
 -- equipe: nem o Devolver, nem o desligar, nem o processamento depois a fazem ser respondida. Pela
 -- ordem do nome, roda depois do mensagens_apos_inserir (que arma a conversa): o armado some na
 -- mesma transação. Com o modo desligado, sai na primeira leitura.

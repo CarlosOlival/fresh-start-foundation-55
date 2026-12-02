@@ -198,8 +198,8 @@ export function AbaMidias({ contatoId, verNaConversa }: PropsAba) {
   const estado = perfil.dados;
   const banco = useModoDados() === "banco";
   const midias = useMemo(() => (estado ? midiasDoContato(estado, contatoId) : []), [estado, contatoId]);
-  // As mídias que a Nina mandou, pela origem da mensagem (não pelo nome do autor: um lead pode se
-  // chamar "Nina"). O áudio dela leva "Texto falado: "; o dos outros, "Transcrição: ".
+  // As mídias que a Ciranda mandou, pela origem da mensagem (não pelo nome do autor: um lead pode se
+  // chamar "Ciranda"). O áudio dela leva "Texto falado: "; o dos outros, "Transcrição: ".
   const daNina = useMemo(() => {
     const ids = new Set(midias.map((m) => m.mensagemId));
     return new Set((estado?.mensagens ?? []).filter((m) => m.origem === "nina" && ids.has(m.id)).map((m) => m.id));

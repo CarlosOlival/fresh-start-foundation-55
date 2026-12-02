@@ -13,7 +13,7 @@ type PropsVisuaisCartao = {
   raio?: "card" | "painel" | undefined;
   /** 24 · 20 · 0 (lista colada na borda). */
   recheio?: "padrao" | "compacto" | "nenhum" | undefined;
-  /** branco: card · canvas: bloco dentro de outro card, sem sombra · azul: destaque da Nina. */
+  /** branco: card · canvas: bloco dentro de outro card, sem sombra · azul: destaque da Ciranda. */
   tom?: "branco" | "canvas" | "azul" | undefined;
 };
 

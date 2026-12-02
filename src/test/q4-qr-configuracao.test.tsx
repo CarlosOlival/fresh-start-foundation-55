@@ -232,7 +232,7 @@ describe("troca de WhatsApp: o passo do QR no palco do Fluxo", () => {
     // nada gravado ainda: o salvarConexao só foi chamado no "Conectar"
     expect(servidor.salvarConexao).toHaveBeenCalledTimes(1);
     // o herói continua conferindo durante o passo
-    expect(screen.getByRole("img", { name: "Nina, conferindo" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Ciranda, conferindo" })).toBeInTheDocument();
 
     // o celular lê: a próxima consulta pega a conexão, e a troca salva de novo
     celular.leu = true;
@@ -299,7 +299,7 @@ describe("troca de WhatsApp: o passo do QR no palco do Fluxo", () => {
     fireEvent.click(botao("Cancelar", f));
     await andar(100);
     expect(fluxo()).toBeNull();
-    expect(screen.getByRole("img", { name: /^Nina, (parada|atendendo)/ })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /^Ciranda, (parada|atendendo)/ })).toBeInTheDocument();
 
     f = trocarParaZapi();
     fireEvent.click(botao("Conectar", f));
@@ -339,7 +339,7 @@ describe("número caído: 'Mostrar o QR code' no cartão", () => {
     expect(screen.getAllByRole("button", { name: "Mostrar o QR code" })).toHaveLength(2);
     // a frase que aponta o botão fica fora do alerta, num parágrafo comum
     const alerta = within(cartao()).getByRole("alert");
-    expect(alerta).toHaveTextContent("Falta ler o QR code de novo para a Nina voltar a atender.");
+    expect(alerta).toHaveTextContent("Falta ler o QR code de novo para a Ciranda voltar a atender.");
     expect(alerta.textContent).not.toMatch(/Mostrar o QR code/);
     expect(within(cartao()).getByText('Use o botão "Mostrar o QR code", aqui embaixo.').closest('[role="alert"]')).toBeNull();
     expect(document.body.textContent).not.toMatch(/painel da Z-API|Já li o QR code/);
@@ -377,7 +377,7 @@ describe("número caído: 'Mostrar o QR code' no cartão", () => {
     expect(servidor.conferirConexao).toHaveBeenCalledTimes(1);
     expect(within(cartao()).getByText("Conectado · testado agora")).toBeInTheDocument();
     expect(within(cartao()).queryByRole("heading", { name: TITULO_QR })).not.toBeInTheDocument();
-    expect(screen.getAllByText("WhatsApp conectado. A Nina voltou a atender.").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("WhatsApp conectado. A Ciranda voltou a atender.").length).toBeGreaterThan(0);
   });
 
   it("o botão da Saúde abre o mesmo QR no cartão; 'Cancelar' fecha e para de pedir", async () => {
@@ -413,8 +413,8 @@ describe("número caído: 'Mostrar o QR code' no cartão", () => {
     // e o foco no número
     await andar(400);
     expect(servidor.conferirConexao).toHaveBeenCalledTimes(1);
-    expect(screen.getAllByText("WhatsApp conectado. A Nina voltou a atender.").length).toBeGreaterThan(0);
-    expect(screen.getByRole("img", { name: "Nina, tudo certo" })).toBeInTheDocument();
+    expect(screen.getAllByText("WhatsApp conectado. A Ciranda voltou a atender.").length).toBeGreaterThan(0);
+    expect(screen.getByRole("img", { name: "Ciranda, tudo certo" })).toBeInTheDocument();
     expect(document.activeElement).toBe(document.getElementById("cfg-h-whats"));
   });
 
@@ -432,7 +432,7 @@ describe("número caído: 'Mostrar o QR code' no cartão", () => {
     await andar(100);
     expect(within(cartao()).queryByRole("heading", { name: TITULO_QR })).not.toBeInTheDocument();
     expect(document.activeElement).toBe(document.getElementById("cfg-h-whats"));
-    expect(screen.queryByText("WhatsApp conectado. A Nina voltou a atender.")).not.toBeInTheDocument();
+    expect(screen.queryByText("WhatsApp conectado. A Ciranda voltou a atender.")).not.toBeInTheDocument();
   });
 
   it("conectando: o aviso não muda ao abrir o QR, a Saúde aponta para o cartão, e o QR fecha quando um fluxo de troca abre", async () => {
@@ -554,7 +554,7 @@ describe("Evolution na Configuração: criar a instância (spec-qr-whatsapp, se�
       ok: false,
       erro: "nao_encontrado",
       campo: "instanceName",
-      mensagem: "Para a Nina criar a instância, use no nome só letras, números, hífen e sublinhado, sem espaço.",
+      mensagem: "Para a Ciranda criar a instância, use no nome só letras, números, hífen e sublinhado, sem espaço.",
     });
     montar(CONEXAO, servidor);
     await carregar();
@@ -565,7 +565,7 @@ describe("Evolution na Configuração: criar a instância (spec-qr-whatsapp, se�
     fireEvent.click(botao("Corrigir os dados", f));
     await andar(400);
     expect(within(f).getByLabelText("Nome da instância (opcional)")).toHaveAttribute("aria-invalid", "true");
-    expect(f.textContent).toContain("Para a Nina criar a instância, use no nome só letras, números, hífen e sublinhado, sem espaço.");
+    expect(f.textContent).toContain("Para a Ciranda criar a instância, use no nome só letras, números, hífen e sublinhado, sem espaço.");
   });
 
   it("'Colar os dados de novo' numa Evolution caída já vem com o nome da instância atual", async () => {
@@ -600,7 +600,7 @@ describe("o número do WhatsApp na Configuração (spec-qr-whatsapp, seção 8, 
     mensagem: FRASE_DIFERENTE,
   };
   const MSG_CONSERTO =
-    "Um celular de outro número leu o QR code, e a Nina desconectou ele. Leia o QR code com o celular do número desta conexão.";
+    "Um celular de outro número leu o QR code, e a Ciranda desconectou ele. Leia o QR code com o celular do número desta conexão.";
   const DIFERENTE_CONSERTO = {
     ok: false,
     erro: "numero_diferente",
@@ -638,7 +638,7 @@ describe("o número do WhatsApp na Configuração (spec-qr-whatsapp, seção 8, 
     await andar(6000);
     expect(servidor.pedirQrConexao).not.toHaveBeenCalled();
     // o herói continua conferindo, como no passo do QR
-    expect(screen.getByRole("img", { name: "Nina, conferindo" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Ciranda, conferindo" })).toBeInTheDocument();
 
     fireEvent.click(botao(`Usar o ${CONECTADO}`, f));
     await andar(1600);
@@ -887,7 +887,7 @@ describe("o número do WhatsApp na Configuração (spec-qr-whatsapp, seção 8, 
     expect(servidor.pedirQrConexaoGuardada.mock.calls.length).toBeGreaterThan(pedidos + 1);
     expect(within(cartao()).getByRole("img", { name: ALT })).toHaveAttribute("src", IMAGEM);
     // nada de "conectado"
-    expect(screen.queryByText("WhatsApp conectado. A Nina voltou a atender.")).not.toBeInTheDocument();
+    expect(screen.queryByText("WhatsApp conectado. A Ciranda voltou a atender.")).not.toBeInTheDocument();
 
     // "Cancelar" fecha o QR e o aviso some; abrir de novo vem sem ele
     fireEvent.click(botao("Cancelar", cartao()));
@@ -945,12 +945,12 @@ describe("o número do WhatsApp na Configuração (spec-qr-whatsapp, seção 8, 
     expect(within(cartao()).getByText(MSG_CONSERTO)).toBeInTheDocument();
     await andar(400);
     expect(document.activeElement).toBe(titulo);
-    expect(screen.queryByText("WhatsApp conectado. A Nina voltou a atender.")).not.toBeInTheDocument();
+    expect(screen.queryByText("WhatsApp conectado. A Ciranda voltou a atender.")).not.toBeInTheDocument();
   });
 
   it("conserto: o celular errado não saiu (desconectado false): o QR não reabre, e nada entra em laço", async () => {
     const MSG_NAO_SAIU =
-      "Um celular de outro número leu o QR code, e a Nina não conseguiu desconectar ele. Desconecte pelo celular e leia o QR code de novo.";
+      "Um celular de outro número leu o QR code, e a Ciranda não conseguiu desconectar ele. Desconecte pelo celular e leia o QR code de novo.";
     const servidor = servidorFalso();
     servidor.conferirConexao.mockResolvedValue({ ...DIFERENTE_CONSERTO, desconectado: false, mensagem: MSG_NAO_SAIU });
     montar(CAIDA_COM_NUMERO, servidor);

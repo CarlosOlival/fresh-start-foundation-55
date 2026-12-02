@@ -88,10 +88,10 @@ export function CartaoWhats(props: Props) {
 
   const avisoTitulo =
     w.situacao === "erro"
-      ? "O WhatsApp está com erro. As respostas da Nina não saem."
+      ? "O WhatsApp está com erro. As respostas da Ciranda não saem."
       : w.manual
-        ? "WhatsApp desconectado. A Nina não recebe nem responde mensagens."
-        : "O WhatsApp desconectou. A Nina não recebe nem responde mensagens.";
+        ? "WhatsApp desconectado. A Ciranda não recebe nem responde mensagens."
+        : "O WhatsApp desconectou. A Ciranda não recebe nem responde mensagens.";
 
   // só a Meta pede para colar o endereço e o token no painel dela
   const temWebhook = admin && !!prov && prov.id === "meta" && !temAviso && !w.conectando && !!w.conexao;
@@ -140,7 +140,7 @@ export function CartaoWhats(props: Props) {
         </AvisoCartao>
       )}
       {!prov && (
-        <AvisoCartao tom="erro" icone={IC.alerta} titulo="Nenhum WhatsApp conectado. A Nina não recebe nem responde mensagens.">
+        <AvisoCartao tom="erro" icone={IC.alerta} titulo="Nenhum WhatsApp conectado. A Ciranda não recebe nem responde mensagens.">
           {!admin && <span>Avise quem administra a conta.</span>}
         </AvisoCartao>
       )}
@@ -162,7 +162,7 @@ export function CartaoWhats(props: Props) {
               ? "Usando os dados guardados. Nada precisa ser colado de novo."
               : GATEWAY_QR[prov.id]
                 ? `Falta ler o QR code com o celular do número.${admin ? "" : " Avise quem administra a conta."}`
-                : `Esperando a ${prov.curto} confirmar a conexão. Assim que o número conectar, a Nina volta a atender.${
+                : `Esperando a ${prov.curto} confirmar a conexão. Assim que o número conectar, a Ciranda volta a atender.${
                     admin ? "" : " Avise quem administra a conta."
                   }`}
           </span>

@@ -1,4 +1,4 @@
-// Resposta da Nina numa rodada (tarefa F2 da spec da mensageria). O ciclo do worker chama esta
+// Resposta da Ciranda numa rodada (tarefa F2 da spec da mensageria). O ciclo do worker chama esta
 // função para cada rodada que pegar_rodadas devolver. Ela termina a rodada sempre por
 // concluir_rodada ou falhar_rodada e grava uma linha de custo por passo em ia_chamadas, mesmo
 // quando a rodada falha. Se lançar erro, o ciclo marca a rodada como falha passageira.
@@ -9,18 +9,18 @@
 // seguinte, em vez de ficar presa em "rodando"; o custo dos passos que já terminaram é gravado
 // do mesmo jeito. O passo que estava em andamento no abort não grava linha de custo: o AI SDK
 // não devolve uso de pedido abortado, e o provedor pode ter cobrado a entrada dele (limite
-// conhecido). Se a Nina já passou para humano antes do abort, a rodada é concluída sem bolhas
+// conhecido). Se a Ciranda já passou para humano antes do abort, a rodada é concluída sem bolhas
 // (a conversa já está com a equipe; falhar_rodada não faria nada nela). Isso vale também quando o
 // abort chega com a ferramenta passar_para_humano em execução: a rodada espera as ferramentas que
 // já começaram a gravar no passo interrompido e as põe na auditoria (rodadas.ferramentas).
 // Nada do lead, da resposta nem da chave vai para log ou para o texto de um erro.
-// Modo fala (spec, C1): quando a Nina responde em áudio (deveFalar), as
+// Modo fala (spec, C1): quando a Ciranda responde em áudio (deveFalar), as
 // instruções ganham o bloco de fala, "responder" recebe { fala, textos? } e a IA cede 6 s do
 // prazo (se ainda sobrarem 10 s). A fala vira um áudio no bucket midias (<conversa>/<id>) e o
 // concluir_rodada recebe o item de áudio seguido dos textos. Se a fala ou a gravação falhar, a
 // resposta vai em texto na hora (bolhasSemFala), sem nova tentativa.
 // Áudio sem transcrição (spec, decisão 1): com algo para ler junto, a
-// rodada segue normal (o histórico marca "[áudio sem transcrição]"). Só áudio: a Nina pede em
+// rodada segue normal (o histórico marca "[áudio sem transcrição]"). Só áudio: a Ciranda pede em
 // texto para o lead escrever (bolha fixa, sem o modelo, nunca no modo fala); se a rodada anterior
 // dela já pediu e o lead mandou áudio de novo depois de a bolha do pedido sair (decisão 9), sem
 // escrever, a conversa vai para a equipe. Áudio ainda pendente (a cópia ou a transcrição vai ser tentada de novo) não é áudio sem
@@ -284,7 +284,7 @@ async function falaSemResposta(conversaId: string, rodadaId: string): Promise<Fa
   if (!fala) return null;
   // a fala do tempo do modo teste (rodada suprimida: registrada sem direito a resposta) não é
   // retomada, nem por uma mais antiga, como o devolver_para_nina (spec, seção 7):
-  // senão, depois de desligar, a resposta do lead a um pedido de permissão faria a Nina responder a
+  // senão, depois de desligar, a resposta do lead a um pedido de permissão faria a Ciranda responder a
   // fala do tempo do teste
   if (fala.rodada_id) {
     const r = await supabaseAdmin
@@ -311,7 +311,7 @@ function audioPendente(e: Entrada): boolean {
 }
 
 /**
- * A rodada não tem nada que a Nina consiga ler: tem áudio sem transcrição e o resto é só texto
+ * A rodada não tem nada que a Ciranda consiga ler: tem áudio sem transcrição e o resto é só texto
  * vazio. Imagem, documento, texto ou áudio transcrito junto = segue normal.
  */
 function soAudioSemTranscricao(entradas: Entrada[]): boolean {
@@ -344,7 +344,7 @@ function emMicros(iso: string | null | undefined): number {
 
 /** O que fazer com a rodada que é só áudio sem transcrição. */
 type DepoisDoPedido =
-  /** a Nina não pediu, ou o pedido não vale mais: pede em texto */
+  /** a Ciranda não pediu, ou o pedido não vale mais: pede em texto */
   | "pedir"
   /** pediu, e o lead mandou áudio de novo depois de a bolha do pedido sair: vai para a equipe */
   | "insistiu"
@@ -368,8 +368,8 @@ function rodadaDaBolha(ferramentas: unknown, rodadaId: string): string | null {
 }
 
 /**
- * Olha a última rodada concluída da Nina nesta conversa. O pedido (pedir_texto) só vale se veio
- * depois da última devolução para a Nina (devolvida_em, que também zera as tentativas no
+ * Olha a última rodada concluída da Ciranda nesta conversa. O pedido (pedir_texto) só vale se veio
+ * depois da última devolução para a Ciranda (devolvida_em, que também zera as tentativas no
  * pegar_rodadas), se a bolha dele existe, não foi cancelada nem falhou, e se o lead não mandou
  * texto depois. "Depois" do texto é pelo criado_em da rodada: as entradas que chegaram depois de
  * a rodada ser criada não são dela (pegar_rodadas liga as soltas na criação). Insistir é mandar
@@ -822,7 +822,7 @@ export const DEPOIS_DA_LIGACAO_MS = 30 * 60 * 1000;
 // Fim da rodada
 // ---------------------------------------------------------------------------
 
-/** O áudio da Nina, no formato do item de áudio do concluir_rodada (migration 0014). */
+/** O áudio da Ciranda, no formato do item de áudio do concluir_rodada (migration 0014). */
 export type RespostaAudio = {
   tipo: "audio";
   id: string;
@@ -940,7 +940,7 @@ export { ehBastidor };
  * A resposta inteira da rodada parece bastidor: tudo o que iria ao lead (a fala e os textos do modo
  * fala, as bolhas do responder ou o texto final) parece raciocínio (ehBastidor). Só vai ao log: o
  * texto do modelo nunca é descartado por parecer bastidor, porque o mesmo texto pode ser resposta
- * legítima (quem vende CRM fala de lead; a Ana pode pedir notícia de outra Ana), como na Nina de
+ * legítima (quem vende CRM fala de lead; a Ana pode pedir notícia de outra Ana), como na Ciranda de
  * 11/11 (5ª a 9ª conferências do Sol, 25/11/2026). Puro.
  */
 export function respostaDeBastidor(
@@ -1166,7 +1166,7 @@ export async function responderRodada(rodada: Rodada, opcoes: OpcoesRodada = {})
   }
 
   // Depois de uma ligação concluída (spec, seção 7): a rodada só começa quando a
-  // ligação termina (uma Nina por vez, no banco) e manda o que a voz combinou mandar por escrito,
+  // ligação termina (uma Ciranda por vez, no banco) e manda o que a voz combinou mandar por escrito,
   // ou termina sem mensagem (sem_resposta). Só registros de ligação que não terminaram bem (D7):
   // a rodada termina vazia, sem IA, sem chave, sem "lida" e sem "digitando".
   const depoisDaLigacao = await ligacaoConcluidaNaRodada(
@@ -1178,7 +1178,7 @@ export async function responderRodada(rodada: Rodada, opcoes: OpcoesRodada = {})
   // ligação que não terminaram bem (o lead deu a permissão e não atendeu a ligação), a rodada
   // termina vazia; com ela e só áudio sem transcrição, continua "só áudio". Só com ela, a rodada é
   // a de sem entrada: a retomada da fala do lead que ficou sem resposta (a equipe devolveu a
-  // conversa depois de a resposta da Nina falhar ou de assumir no meio da rodada, e a fala ficou
+  // conversa depois de a resposta da Ciranda falhar ou de assumir no meio da rodada, e a fala ficou
   // ligada à rodada anterior), com a resposta ao pedido como contexto no histórico. Sem fala sem
   // resposta (a rodada nasceu só da resposta), termina vazia. A rodada com retorno que só leu a
   // resposta também termina vazia: o retorno volta e sai pela faixa 1 (com a v4 do 3º envio, o banco
@@ -1214,7 +1214,7 @@ export async function responderRodada(rodada: Rodada, opcoes: OpcoesRodada = {})
   }
   const chave = lida.chave;
 
-  // 2. Só áudio sem transcrição: a Nina pede em texto para o lead escrever (a lida e o
+  // 2. Só áudio sem transcrição: a Ciranda pede em texto para o lead escrever (a lida e o
   // "digitando" como numa resposta normal, sem o modelo e sem custo de IA). Se ela já pediu na
   // rodada anterior e o lead mandou áudio de novo depois do pedido, sem escrever, vai para a
   // equipe (sem "digitando"). Áudio que chegou antes de a bolha do pedido sair não é insistência:
@@ -1262,7 +1262,7 @@ export async function responderRodada(rodada: Rodada, opcoes: OpcoesRodada = {})
   }
 
   // O retorno da rodada do lead: a pendente lê o retorno marcado da conversa; a mista lê o que o
-  // banco levou junto (sem os dados, a Nina não saberia do retorno que o banco vai fechar como
+  // banco levou junto (sem os dados, a Ciranda não saberia do retorno que o banco vai fechar como
   // "saiu": erro lança, falha passageira). Depois dos ramos de hoje, que terminam sem IA e sem ligar
   // o retorno: ele continua pendente para a faixa dos retornos.
   if (!pura) {
@@ -1277,7 +1277,7 @@ export async function responderRodada(rodada: Rodada, opcoes: OpcoesRodada = {})
   // 3. Lida e digitando: começa agora, em paralelo com a IA (sem esperar antes de chamá-la), e
   // só é esperado no fim, com teto de 3 s (o gateway pode segurar o pedido por segundos). Depois da
   // ligação, não: muitas vezes não sobra nada a mandar (sem_resposta), e o lead veria "digitando…"
-  // seguido de silêncio (teste real da Nina vitrine, 13/11/2026). Na rodada pura também não: não
+  // seguido de silêncio (teste real da Ciranda vitrine, 13/11/2026). Na rodada pura também não: não
   // há mensagem do lead para marcar como lida, e "digitando…" seguido de sem_resposta seria silêncio.
   const lidaDigitando =
     depoisDaLigacao || pura ? Promise.resolve() : marcarLidaEDigitando(rodada, dados);

@@ -160,10 +160,10 @@ afterEach(() => {
 describe("Etapa Voz: o cartão", () => {
   it("mostra o olho, o título, o subtítulo, a linha do Cérebro, o painel da ElevenLabs e a ajuda", () => {
     montar();
-    expect(screen.getByText("A voz da Nina")).toBeInTheDocument();
+    expect(screen.getByText("A voz da Ciranda")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1, name: "Conecte a ElevenLabs" })).toBeInTheDocument();
     expect(
-      screen.getByText("Com ela, a Nina escuta os áudios dos leads e responde por áudio. Dá para trocar depois na Configuração."),
+      screen.getByText("Com ela, a Ciranda escuta os áudios dos leads e responde por áudio. Dá para trocar depois na Configuração."),
     ).toBeInTheDocument();
     expect(screen.getByText("Cérebro")).toBeInTheDocument();
     expect(screen.getByText("Conectado via Anthropic")).toBeInTheDocument();
@@ -224,10 +224,10 @@ describe("Etapa Voz: validar a chave", () => {
     expect(screen.getByText("Conferindo os créditos da conta")).toBeInTheDocument();
     await passar(3000);
     expect(screen.getByText("Chave aceita")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "A voz da Nina está conectada." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "A voz da Ciranda está conectada." })).toBeInTheDocument();
     expect(screen.getByText(/chave terminada em/)).toHaveTextContent("chave terminada em abcd");
     expect(screen.getByText("A chave fica guardada com segurança e nunca é mostrada de novo.")).toBeInTheDocument();
-    expect(anunciar).toHaveBeenCalledWith("Chave aceita. A voz da Nina está conectada.");
+    expect(anunciar).toHaveBeenCalledWith("Chave aceita. A voz da Ciranda está conectada.");
     expect(screen.getByRole("button", { name: "Próximo" })).toHaveFocus();
     expect(campo().value).toBe("");
     expect(document.body.innerHTML).not.toContain(CHAVE);
@@ -278,7 +278,7 @@ describe("Etapa Voz: validar a chave", () => {
   });
 
   it.each([
-    ["sem_permissao", "A chave existe, mas não tem os acessos que a Nina usa. Na ElevenLabs, edite a chave.", "Chave recusada", "Colar outra chave"],
+    ["sem_permissao", "A chave existe, mas não tem os acessos que a Ciranda usa. Na ElevenLabs, edite a chave.", "Chave recusada", "Colar outra chave"],
     ["sem_credito", "A conta da ElevenLabs está sem créditos. Recarregue a conta.", "Chave recusada", "Colar outra chave"],
     ["provedor_fora", "A ElevenLabs não respondeu agora. Tente de novo em instantes.", "Não validou", "Voltar"],
     ["tempo_esgotado", "A ElevenLabs demorou demais para responder. Tente de novo.", "Não validou", "Voltar"],
@@ -305,7 +305,7 @@ describe("Etapa Voz: validar a chave", () => {
     await passar(3000);
     expect(salvarChaveIA).toHaveBeenCalledTimes(2);
     expect(salvarChaveIA).toHaveBeenLastCalledWith({ finalidade: "voz", provedor: "elevenlabs", modelo: "", chave: CHAVE });
-    expect(screen.getByRole("heading", { level: 2, name: "A voz da Nina está conectada." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "A voz da Ciranda está conectada." })).toBeInTheDocument();
   });
 
   it("a chamada foi recusada porque a sessão terminou: pede para entrar de novo", async () => {
@@ -319,7 +319,7 @@ describe("Etapa Voz: validar a chave", () => {
 });
 
 describe("Etapa Voz: passagens", () => {
-  it("Próximo: rola até o disco, a Nina pousa acordada sobre o check e a etapa avança uma vez 240 ms depois", async () => {
+  it("Próximo: rola até o disco, a Ciranda pousa acordada sobre o check e a etapa avança uma vez 240 ms depois", async () => {
     const { avancar } = await validarChave();
     await passar(3000);
     rolarAteEMedir.mockClear();
@@ -422,7 +422,7 @@ describe("Etapa Voz: passagens", () => {
   it("quem volta com a chave vê o ok com terminada em; Trocar chave volta ao formulário vazio, com o foco no campo", async () => {
     naAba("wxyz");
     montar();
-    expect(screen.getByRole("heading", { level: 2, name: "A voz da Nina está conectada." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "A voz da Ciranda está conectada." })).toBeInTheDocument();
     expect(screen.getByText(/chave terminada em/)).toHaveTextContent("chave terminada em wxyz");
     await passar(100);
     expect(screen.getByRole("button", { name: "Próximo" })).toHaveFocus();
@@ -457,7 +457,7 @@ describe("Etapa Voz: a chave também na escuta (T8)", () => {
     // a cópia é no servidor: a chave não vai junto
     expect(JSON.stringify(usarChaveElevenLabs.mock.calls)).not.toContain("sk_teste");
     // os textos da etapa não mudam
-    expect(anunciar).toHaveBeenCalledWith("Chave aceita. A voz da Nina está conectada.");
+    expect(anunciar).toHaveBeenCalledWith("Chave aceita. A voz da Ciranda está conectada.");
     expect(anunciar.mock.calls.flat().join(" ")).not.toMatch(/escuta/i);
     await passar(1000);
     expect(usarChaveElevenLabs).toHaveBeenCalledTimes(1);
@@ -480,7 +480,7 @@ describe("Etapa Voz: a chave também na escuta (T8)", () => {
     await passar(3000);
     expect(usarChaveElevenLabs).toHaveBeenCalledTimes(1);
     expect(screen.getByText("Chave aceita")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "A voz da Nina está conectada." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "A voz da Ciranda está conectada." })).toBeInTheDocument();
     expect(screen.queryByRole("alert")).toBeNull();
     expect(screen.getByRole("button", { name: "Próximo" })).toHaveFocus();
     expect(lerEstadoOnboarding().voz).toEqual({ ultimos4: "abcd", pulou: false });
@@ -540,11 +540,11 @@ describe("Etapa Voz: a lista de vozes no Chave aceita (C4)", () => {
     expect(listarVozes).not.toHaveBeenCalled();
     await passar(3000);
     expect(listarVozes).toHaveBeenCalledTimes(1);
-    const grupo = screen.getByRole("group", { name: "Escolha a voz da Nina" });
-    expect(grupo).toContainElement(screen.getByRole("radiogroup", { name: "Voz da Nina" }));
+    const grupo = screen.getByRole("group", { name: "Escolha a voz da Ciranda" });
+    expect(grupo).toContainElement(screen.getByRole("radiogroup", { name: "Voz da Ciranda" }));
     expect(screen.getAllByRole("radio")).toHaveLength(3);
     // o radiogroup só tem radios (o "Ouvir", quando há prévia, fica numa coluna irmã)
-    for (const filho of screen.getByRole("radiogroup", { name: "Voz da Nina" }).children) {
+    for (const filho of screen.getByRole("radiogroup", { name: "Voz da Ciranda" }).children) {
       expect(filho).toHaveAttribute("role", "radio");
     }
     expect(radio("Ana")).toHaveAttribute("aria-checked", "false");
@@ -635,7 +635,7 @@ describe("Etapa Voz: a lista de vozes no Chave aceita (C4)", () => {
     await passar(1000);
     expect(avancar).not.toHaveBeenCalled();
     expect(voo.pousar).not.toHaveBeenCalled();
-    const grupo = screen.getByRole("group", { name: "Escolha a voz da Nina" });
+    const grupo = screen.getByRole("group", { name: "Escolha a voz da Ciranda" });
     expect(grupo).toHaveTextContent("A voz escolhida não existe mais na conta. Escolha outra voz.");
     // o Chave aceita continua, com o Próximo e a voz marcada
     expect(screen.getByText("Chave aceita")).toBeInTheDocument();
@@ -657,7 +657,7 @@ describe("Etapa Voz: a lista de vozes no Chave aceita (C4)", () => {
     fireEvent.click(proximo());
     await passar(500);
     expect(avancar).not.toHaveBeenCalled();
-    expect(screen.getByRole("group", { name: "Escolha a voz da Nina" })).toHaveTextContent(
+    expect(screen.getByRole("group", { name: "Escolha a voz da Ciranda" })).toHaveTextContent(
       "Não conseguimos salvar a voz agora. Confira a sua internet e tente de novo em instantes.",
     );
   });
@@ -671,7 +671,7 @@ describe("Etapa Voz: a lista de vozes no Chave aceita (C4)", () => {
     fireEvent.click(proximo());
     await passar(500);
     expect(avancar).not.toHaveBeenCalled();
-    const grupo = screen.getByRole("group", { name: "Escolha a voz da Nina" });
+    const grupo = screen.getByRole("group", { name: "Escolha a voz da Ciranda" });
     expect(grupo).toHaveTextContent("Sua sessão terminou.");
     expect(screen.getByRole("button", { name: "Entrar de novo" })).toBeInTheDocument();
   });
@@ -680,7 +680,7 @@ describe("Etapa Voz: a lista de vozes no Chave aceita (C4)", () => {
     responderVozes = () => Promise.reject(new Error("rede"));
     const { avancar } = await validarChave();
     await passar(3000);
-    const grupo = screen.getByRole("group", { name: "Escolha a voz da Nina" });
+    const grupo = screen.getByRole("group", { name: "Escolha a voz da Ciranda" });
     expect(grupo).toHaveTextContent("Não conseguimos buscar as vozes agora.");
     expect(screen.getByRole("button", { name: "Tentar de novo" })).toBeInTheDocument();
     expect(screen.getByText("Chave aceita")).toBeInTheDocument();
@@ -698,7 +698,7 @@ describe("Etapa Voz: a lista de vozes no Chave aceita (C4)", () => {
     });
     await validarChave();
     await passar(3000);
-    expect(screen.getByRole("group", { name: "Escolha a voz da Nina" })).toHaveTextContent("A chave não tem o acesso Voices.");
+    expect(screen.getByRole("group", { name: "Escolha a voz da Ciranda" })).toHaveTextContent("A chave não tem o acesso Voices.");
     expect(proximo()).toBeInTheDocument();
   });
 
@@ -709,7 +709,7 @@ describe("Etapa Voz: a lista de vozes no Chave aceita (C4)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Trocar chave" }));
     await passar(400);
     expect(screen.queryAllByRole("radio", { hidden: true })).toHaveLength(0);
-    expect(screen.queryByRole("group", { name: "Escolha a voz da Nina", hidden: true })).toBeNull();
+    expect(screen.queryByRole("group", { name: "Escolha a voz da Ciranda", hidden: true })).toBeNull();
 
     fireEvent.change(campo(), { target: { value: CHAVE } });
     fireEvent.click(botaoValidar());

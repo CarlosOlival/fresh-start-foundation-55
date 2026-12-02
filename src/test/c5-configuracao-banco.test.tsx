@@ -253,35 +253,35 @@ describe("Configuração ligada ao banco: leituras e estados", () => {
     expect(f.consultas.filter((c) => c.tabela === "ia_chaves").every((c) => c.valor !== "*")).toBe(true);
   });
 
-  it("com tudo em dia: a Nina atende, o ritmo fica verde e não há caixa de 'Simular'", async () => {
+  it("com tudo em dia: a Ciranda atende, o ritmo fica verde e não há caixa de 'Simular'", async () => {
     montar();
     await carregar();
-    expect(screen.getByRole("heading", { name: "A Nina está atendendo" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "A Ciranda está atendendo" })).toBeInTheDocument();
     expect(within(cartao("ritmo")).getByText("Sempre ligada")).toBeInTheDocument();
     expect(within(cartao("whats")).getByRole("heading", { name: "(11) 91234-5678" })).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/Simular/);
   });
 });
 
-describe("spec-motor-acordado: o atraso da Nina (motor_pendencias) e o verde do ritmo", () => {
+describe("spec-motor-acordado: o atraso da Ciranda (motor_pendencias) e o verde do ritmo", () => {
   const SUB_ATRASADA =
-    "As mensagens chegam, mas a resposta está demorando. A Nina já foi chamada de novo; se continuar, confira a conexão e as chaves.";
+    "As mensagens chegam, mas a resposta está demorando. A Ciranda já foi chamada de novo; se continuar, confira a conexão e as chaves.";
   const atrasado = (min: number) => ({
     ...MOTOR_VAZIO,
     vencido_desde: minAtras(min),
     atrasado_desde: minAtras(min),
   });
 
-  it("trabalho esperando há mais de 3 min: 'A Nina está atrasada há X min', e o ritmo sai do verde", async () => {
+  it("trabalho esperando há mais de 3 min: 'A Ciranda está atrasada há X min', e o ritmo sai do verde", async () => {
     montar({ motor: atrasado(10) });
     await carregar();
     expect(
-      screen.getByRole("heading", { name: "A Nina está atrasada há 10 min" }),
+      screen.getByRole("heading", { name: "A Ciranda está atrasada há 10 min" }),
     ).toBeInTheDocument();
     expect(screen.getByText(SUB_ATRASADA)).toBeInTheDocument();
-    // o atraso não é parada (decisão do Davi, 03/11): a Nina não dorme, e o Ritmo diz "Atrasada agora"
-    expect(screen.getByRole("img", { name: "Nina, atrasada" })).toBeInTheDocument();
-    expect(screen.queryByRole("img", { name: "Nina, parada" })).not.toBeInTheDocument();
+    // o atraso não é parada (decisão do Davi, 03/11): a Ciranda não dorme, e o Ritmo diz "Atrasada agora"
+    expect(screen.getByRole("img", { name: "Ciranda, atrasada" })).toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: "Ciranda, parada" })).not.toBeInTheDocument();
     expect(within(cartao("ritmo")).getByText("Atrasada agora")).toBeInTheDocument();
     expect(within(cartao("ritmo")).queryByText("Parada agora")).not.toBeInTheDocument();
     expect(within(cartao("ritmo")).queryByText("Sempre ligada")).not.toBeInTheDocument();
@@ -296,21 +296,21 @@ describe("spec-motor-acordado: o atraso da Nina (motor_pendencias) e o verde do 
   it("atraso junto com o WhatsApp caído ou o cérebro sem chave: continua parada", async () => {
     montar({ motor: atrasado(10), conexao: { ...CONEXAO, status: "desconectada" } });
     await carregar();
-    expect(screen.getByRole("img", { name: "Nina, parada" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Ciranda, parada" })).toBeInTheDocument();
     expect(within(cartao("ritmo")).getByText("Parada agora")).toBeInTheDocument();
     expect(within(cartao("ritmo")).queryByText("Atrasada agora")).not.toBeInTheDocument();
     cleanup();
     montar({ motor: atrasado(10), chaves: [] });
     await carregar();
-    expect(screen.getByRole("img", { name: "Nina, parada" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Ciranda, parada" })).toBeInTheDocument();
     expect(within(cartao("ritmo")).getByText("Parada agora")).toBeInTheDocument();
-    expect(screen.queryByRole("img", { name: "Nina, atrasada" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: "Ciranda, atrasada" })).not.toBeInTheDocument();
   });
 
   it("dia calmo não avisa: o worker parado há 10 min sem nada pendente, ou um item vencido há 2 min, é 'atendendo'", async () => {
     montar({ config: { ...CONFIG, worker_visto_em: minAtras(10) } });
     await carregar();
-    expect(screen.getByRole("heading", { name: "A Nina está atendendo" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "A Ciranda está atendendo" })).toBeInTheDocument();
     expect(
       screen.getByRole("button", {
         name: "Espera, Junta as mensagens: Espera 8 s, no máximo 60 s. Ver os detalhes.",
@@ -319,20 +319,20 @@ describe("spec-motor-acordado: o atraso da Nina (motor_pendencias) e o verde do 
     cleanup();
     montar({ motor: atrasado(2) });
     await carregar();
-    expect(screen.getByRole("heading", { name: "A Nina está atendendo" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "A Ciranda está atendendo" })).toBeInTheDocument();
     expect(screen.queryByText(SUB_ATRASADA)).not.toBeInTheDocument();
   });
 
-  it("aguardando (o motor nunca rodou e nada pendente): não é aviso, e o ritmo diz que a Nina liga sozinha", async () => {
+  it("aguardando (o motor nunca rodou e nada pendente): não é aviso, e o ritmo diz que a Ciranda liga sozinha", async () => {
     montar({ config: { ...CONFIG, worker_visto_em: null } });
     await carregar();
-    expect(screen.getByRole("heading", { name: "A Nina está atendendo" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "A Ciranda está atendendo" })).toBeInTheDocument();
     // a frase também no sub, que aparece no celular (o detalhe do nó some abaixo de 600 px)
-    expect(screen.getByText(/A Nina liga sozinha quando chegar a primeira mensagem\.$/)).toBeInTheDocument();
+    expect(screen.getByText(/A Ciranda liga sozinha quando chegar a primeira mensagem\.$/)).toBeInTheDocument();
     expect(screen.queryByText("Precisa de você")).not.toBeInTheDocument();
     expect(
       screen.getByRole("button", {
-        name: "Espera, Junta as mensagens: A Nina liga sozinha quando chegar a primeira mensagem. Ver os detalhes.",
+        name: "Espera, Junta as mensagens: A Ciranda liga sozinha quando chegar a primeira mensagem. Ver os detalhes.",
       }),
     ).toBeInTheDocument();
     expect(within(cartao("ritmo")).getByText("Sempre ligada")).toBeInTheDocument();
@@ -344,16 +344,16 @@ describe("spec-motor-acordado: o atraso da Nina (motor_pendencias) e o verde do 
       motor: { ...MOTOR_VAZIO, proximo_em: new Date(AGORA.getTime() + 5000).toISOString() },
     });
     await carregar();
-    expect(screen.queryByRole("button", { name: /A Nina liga sozinha/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /A Ciranda liga sozinha/ })).not.toBeInTheDocument();
   });
 
   it("o relógio anda sozinho: sem ninguém mexer, o aviso aparece depois dos 3 min", async () => {
     montar({ motor: atrasado(2.5) });
     await carregar();
-    expect(screen.getByRole("heading", { name: "A Nina está atendendo" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "A Ciranda está atendendo" })).toBeInTheDocument();
     await andar(60_000);
     expect(
-      screen.getByRole("heading", { name: "A Nina está atrasada há 3 min" }),
+      screen.getByRole("heading", { name: "A Ciranda está atrasada há 3 min" }),
     ).toBeInTheDocument();
   });
 
@@ -361,7 +361,7 @@ describe("spec-motor-acordado: o atraso da Nina (motor_pendencias) e o verde do 
     const { b, f } = montar({ motor: atrasado(10) });
     await carregar();
     expect(
-      screen.getByRole("heading", { name: "A Nina está atrasada há 10 min" }),
+      screen.getByRole("heading", { name: "A Ciranda está atrasada há 10 min" }),
     ).toBeInTheDocument();
     const antes = f.rpcs.filter((r) => r.nome === "motor_pendencias_com_retornos").length;
     b.motor = MOTOR_VAZIO;
@@ -370,26 +370,26 @@ describe("spec-motor-acordado: o atraso da Nina (motor_pendencias) e o verde do 
     expect(f.rpcs.filter((r) => r.nome === "motor_pendencias_com_retornos").length).toBeGreaterThanOrEqual(
       antes + 3,
     );
-    expect(screen.queryByRole("heading", { name: /A Nina está atrasada/ })).not.toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "A Nina está atendendo" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: /A Ciranda está atrasada/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "A Ciranda está atendendo" })).toBeInTheDocument();
   });
 
   it("a leitura do motor em erro não afirma nada: nem o atraso de antes, nem 'aguardando'", async () => {
     const { b } = montar({ motor: atrasado(10) });
     await carregar();
     expect(
-      screen.getByRole("heading", { name: "A Nina está atrasada há 10 min" }),
+      screen.getByRole("heading", { name: "A Ciranda está atrasada há 10 min" }),
     ).toBeInTheDocument();
     b.motorFalha = true;
     await andar(60_000);
     await carregar();
-    expect(screen.queryByRole("heading", { name: /A Nina está atrasada/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: /A Ciranda está atrasada/ })).not.toBeInTheDocument();
     cleanup();
     montar({ config: { ...CONFIG, worker_visto_em: null }, motorFalha: true });
     await carregar();
-    expect(screen.queryByRole("button", { name: /A Nina liga sozinha/ })).not.toBeInTheDocument();
-    expect(screen.queryByText(/A Nina liga sozinha/)).not.toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "A Nina está atendendo" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /A Ciranda liga sozinha/ })).not.toBeInTheDocument();
+    expect(screen.queryByText(/A Ciranda liga sozinha/)).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "A Ciranda está atendendo" })).toBeInTheDocument();
   });
 
   it("sem uma leitura válida do motor, o nó do ritmo fica neutro (sem o verde de 'em dia')", () => {
@@ -410,7 +410,7 @@ describe("spec-motor-acordado: o atraso da Nina (motor_pendencias) e o verde do 
     expect(nosEmRepouso(w, esc, cer, lerMotor(undefined, AGORA, false))[2]).toBe("ok");
   });
 
-  it("a Nina atrasada deixa o nó do ritmo em atenção, não em erro; o onboarding aberto continua em erro", () => {
+  it("a Ciranda atrasada deixa o nó do ritmo em atenção, não em erro; o onboarding aberto continua em erro", () => {
     const w = { ok: true } as Parameters<typeof nosEmRepouso>[0];
     const esc = { conhecida: true, ok: true } as Parameters<typeof nosEmRepouso>[1];
     const cer = { conhecida: true, ok: true } as Parameters<typeof nosEmRepouso>[2];
@@ -429,14 +429,14 @@ describe("spec-motor-acordado: o atraso da Nina (motor_pendencias) e o verde do 
   it("onboarding_concluido_em nulo conta como parada, com os textos de hoje, mesmo com o motor em dia", async () => {
     montar({ config: { ...CONFIG, onboarding_concluido_em: null } });
     await carregar();
-    expect(screen.getByRole("heading", { name: "A Nina ainda não atende" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "A Ciranda ainda não atende" })).toBeInTheDocument();
     expect(
-      screen.getByText(/O onboarding ainda não foi concluído: a Nina não atende/),
+      screen.getByText(/O onboarding ainda não foi concluído: a Ciranda não atende/),
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("heading", { name: "A Nina está atendendo" }),
+      screen.queryByRole("heading", { name: "A Ciranda está atendendo" }),
     ).not.toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "Nina, parada" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Ciranda, parada" })).toBeInTheDocument();
     expect(within(cartao("ritmo")).getByText("Parada agora")).toBeInTheDocument();
     expect(
       screen.getByRole("button", {
@@ -446,7 +446,7 @@ describe("spec-motor-acordado: o atraso da Nina (motor_pendencias) e o verde do 
     expect(document.body.textContent).not.toMatch(/agendamento/i);
   });
 
-  it("Conferir tudo com a Nina atrasada para no ritmo, sem falar em agendamento", async () => {
+  it("Conferir tudo com a Ciranda atrasada para no ritmo, sem falar em agendamento", async () => {
     const servidor = servidorFalso();
     montar({ motor: atrasado(10) }, servidor);
     await carregar();
@@ -500,7 +500,7 @@ describe("spec-motor-acordado: o atraso da Nina (motor_pendencias) e o verde do 
       minutos: 0,
     });
     expect(lerMotor(p(ms - 600_000), AGORA, false, true, null).estado).toBe("desconhecido");
-    // o que para a Nina: o atraso e o onboarding (o aguardando não é aviso)
+    // o que para a Ciranda: o atraso e o onboarding (o aguardando não é aviso)
     expect(motorParado(lerMotor(p(ms - 600_000), AGORA, true))).toBe(true);
     expect(motorParado(lerMotor(p(null), AGORA, true, true))).toBe(true);
     expect(motorParado(lerMotor(p(null), AGORA, true, false, null))).toBe(false);
@@ -555,7 +555,7 @@ describe("spec-motor-acordado, decisão 2: o conserto sozinho pela tela aberta",
     await andar(30_000);
     expect(acordarMotor).toHaveBeenCalledTimes(1);
     // um evento do webhook vencido não vira aviso (só o atraso sem eventos avisa)
-    expect(screen.getByRole("heading", { name: "A Nina está atendendo" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "A Ciranda está atendendo" })).toBeInTheDocument();
     cleanup();
     acordarMotor.mockClear();
     montar({}, servidorFalso(), { acordarMotor });
@@ -662,7 +662,7 @@ describe("ações pelo servidor da mensageria", () => {
     await carregar();
     expect(servidor.desconectarConexao).toHaveBeenCalledTimes(1);
     expect(f.consultas.filter((c) => c.tabela === "conexoes").length).toBeGreaterThan(antes);
-    expect(screen.getAllByText("WhatsApp desconectado. A Nina parou de atender.").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("WhatsApp desconectado. A Ciranda parou de atender.").length).toBeGreaterThan(0);
   });
 
   it("Testar a conexão agora faz a conferência grátis (conferirConexao); a recusa vira texto", async () => {
@@ -730,7 +730,7 @@ describe("ações pelo servidor da mensageria", () => {
     fireEvent.click(botao("Salvar o ritmo", r));
     await andar(200);
     expect(servidor.salvarRitmo).toHaveBeenCalledWith({ espera: 9, teto: 60 });
-    expect(screen.getAllByText("Ritmo salvo. A Nina espera 9 s depois da última mensagem, até 60 s.").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Ritmo salvo. A Ciranda espera 9 s depois da última mensagem, até 60 s.").length).toBeGreaterThan(0);
 
     servidor.salvarRitmo.mockResolvedValueOnce({ ok: false, erro: "sem_acesso" });
     fireEvent.click(botao("Esperar 1 segundo a mais", r));
@@ -786,7 +786,7 @@ describe("ações pelo servidor da mensageria", () => {
       modelo: "claude-haiku-5-5",
       chave: "sk-ant-nova-ABCD9",
     });
-    expect(within(f).getByRole("heading", { name: "A Nina já usa a chave nova." })).toBeInTheDocument();
+    expect(within(f).getByRole("heading", { name: "A Ciranda já usa a chave nova." })).toBeInTheDocument();
     expect(within(f).getByText("chave terminada em ABCD")).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/sk-ant-nova/);
   });
@@ -831,7 +831,7 @@ describe("ações pelo servidor da mensageria", () => {
     fireEvent.click(botao("Salvar o modelo", f));
     await andar(200);
     expect(servidor.trocarModeloIA).toHaveBeenCalledWith({ finalidade: "resposta", modelo: "claude-novo-6" });
-    expect(screen.getAllByText("A Nina passou a responder com o Claude Novo 6.").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("A Ciranda passou a responder com o Claude Novo 6.").length).toBeGreaterThan(0);
   });
 
   it("Trocar de provedor: a chave nova é conferida pela lista do provedor, e só grava ao escolher o modelo", async () => {
@@ -870,7 +870,7 @@ describe("ações pelo servidor da mensageria", () => {
       modelo: "gpt-5.5",
       chave: "sk-proj-nova-QWER",
     });
-    expect(screen.getAllByText("A Nina passou a responder com o GPT-5.5.").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("A Ciranda passou a responder com o GPT-5.5.").length).toBeGreaterThan(0);
   });
 
   it("conectar a Meta: salvarConexao, e no fim o endereço da edge, o verify token e a instrução da Meta", async () => {
@@ -906,7 +906,7 @@ describe("ações pelo servidor da mensageria", () => {
     const fim = within(f).getByTestId("cfg-ok-conexao");
     expect(fim).toHaveTextContent("https://abcdefghij0123456789.supabase.co/functions/v1/nina-whatsapp/meta/cx-2");
     expect(fim).toHaveTextContent("vt-gerado-xyz");
-    // a Meta: assinar messages e publicar o app da Meta; nada de publicar a Nina nem salvar de novo
+    // a Meta: assinar messages e publicar o app da Meta; nada de publicar a Ciranda nem salvar de novo
     expect(fim).toHaveTextContent("assine o campo messages e publique o app da Meta");
     expect(fim).not.toHaveTextContent(/prévia|publicar o site|salve esta conexão de novo/);
     expect(within(fim).getAllByRole("button", { name: /^Copiar/ })).toHaveLength(2);
@@ -983,7 +983,7 @@ describe("ações pelo servidor da mensageria", () => {
     const escolher = {
       ok: false,
       erro: "escolher_conta",
-      mensagem: "Essa chave tem 2 números de WhatsApp. Escolha qual a Nina vai atender.",
+      mensagem: "Essa chave tem 2 números de WhatsApp. Escolha qual a Ciranda vai atender.",
       contas: [
         { id: "6a8cb2ed77555aae011c6521", rotulo: "+55 47 9999-0000", nome: "Loja Exemplo" },
         { id: "6a8cb2ed77555aae011c6522", rotulo: "+55 47 8888-0000", nome: "Filial" },
@@ -1069,7 +1069,7 @@ describe("ações pelo servidor da mensageria", () => {
     const escolher = {
       ok: false,
       erro: "escolher_conta",
-      mensagem: "Essa chave tem 2 números de WhatsApp. Escolha qual a Nina vai atender.",
+      mensagem: "Essa chave tem 2 números de WhatsApp. Escolha qual a Ciranda vai atender.",
       contas: [
         { id: "6a8cb2ed77555aae011c6521", rotulo: "+55 47 9999-0000" },
         { id: "6a8cb2ed77555aae011c6522", rotulo: "+55 47 8888-0000" },
@@ -1224,7 +1224,7 @@ describe("decisão 10a: a escuta de áudio", () => {
     fireEvent.click(botao("Remover", dlg));
     await carregar();
     expect(servidor.removerChaveIA).toHaveBeenCalledWith({ finalidade: "transcricao" });
-    expect(screen.getAllByText("Chave de áudio removida. Sem escuta, a Nina pede para o lead escrever.").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Chave de áudio removida. Sem escuta, a Ciranda pede para o lead escrever.").length).toBeGreaterThan(0);
   });
 
   it("Voz: conectar a ElevenLabs grava com salvarChaveIA, finalidade voz e modelo vazio", async () => {
@@ -1250,7 +1250,7 @@ describe("decisão 10a: a escuta de áudio", () => {
       modelo: "",
       chave: "sk_teste_1234567890abcd",
     });
-    expect(within(f).getByRole("heading", { name: "A voz da Nina está conectada." })).toBeInTheDocument();
+    expect(within(f).getByRole("heading", { name: "A voz da Ciranda está conectada." })).toBeInTheDocument();
     expect(within(f).getByText("chave terminada em ABCD")).toBeInTheDocument();
     // a escuta não tem a mesma chave: o "Chave aceita" pergunta, e nada é copiado sem o "Sim"
     expect(within(f).getByText("Usar esta chave na escuta também?")).toBeInTheDocument();
@@ -1266,7 +1266,7 @@ describe("decisão 10a: a escuta de áudio", () => {
 
   it("Voz: sem os acessos (sem_permissao), a tela diz quais ligar, antes e depois do 'Corrigir a chave'", async () => {
     const mensagem =
-      "A chave existe, mas não tem os acessos que a Nina usa. Na ElevenLabs, edite a chave e ligue User, Text to Speech, Speech to Text e Voices.";
+      "A chave existe, mas não tem os acessos que a Ciranda usa. Na ElevenLabs, edite a chave e ligue User, Text to Speech, Speech to Text e Voices.";
     const servidor = servidorFalso();
     servidor.salvarChaveIA.mockResolvedValueOnce({ ok: false, erro: "sem_permissao", mensagem });
     montar({}, servidor);
@@ -1280,14 +1280,14 @@ describe("decisão 10a: a escuta de áudio", () => {
     // o palco: chave recusada, com a primeira frase do servidor no título e a lista de acessos no texto
     const alerta = within(f).getByRole("alert");
     expect(within(alerta).getByText("Chave recusada")).toBeInTheDocument();
-    expect(within(alerta).getByRole("heading", { name: "A chave existe, mas não tem os acessos que a Nina usa." })).toBeInTheDocument();
+    expect(within(alerta).getByRole("heading", { name: "A chave existe, mas não tem os acessos que a Ciranda usa." })).toBeInTheDocument();
     expect(alerta.textContent).toContain("ligue User, Text to Speech, Speech to Text e Voices");
     expect(alerta.textContent).not.toMatch(/agora\./);
     // corrigir: o campo diz o que ligar, no lugar do "Copie de novo, inteira"
     fireEvent.click(botao("Corrigir a chave", f));
     await andar(1500);
     expect(f.textContent).not.toContain("Copie de novo, inteira");
-    expect(f.textContent).toContain("A chave existe, mas não tem os acessos que a Nina usa.");
+    expect(f.textContent).toContain("A chave existe, mas não tem os acessos que a Ciranda usa.");
     const campo = within(f).getByLabelText("Chave da ElevenLabs");
     expect(campo).toHaveAttribute("aria-invalid", "true");
     const erroId = campo.getAttribute("aria-describedby")!;
@@ -1337,7 +1337,7 @@ describe("decisão 10a: a escuta de áudio", () => {
     expect(servidor.removerChaveIA).toHaveBeenCalledTimes(1);
     expect(servidor.removerChaveIA).toHaveBeenCalledWith({ finalidade: "voz" });
     // era a voz quem transcrevia (cérebro da Anthropic, sem chave de áudio)
-    expect(screen.getAllByText("Chave de voz removida. Sem escuta, a Nina pede para o lead escrever.").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Chave de voz removida. Sem escuta, a Ciranda pede para o lead escrever.").length).toBeGreaterThan(0);
   });
 
   it("Voz: remover com as ligações ativas mostra a frase do servidor (D22 da spec-ligacoes)", async () => {
@@ -1377,7 +1377,7 @@ describe("decisão 10a: a escuta de áudio", () => {
       "Responde",
       "Fala",
     ]);
-    expect(within(saude).getByRole("button", { name: "Fala, Voz da Nina: Ativa · Ana. Ver os detalhes." })).toBeInTheDocument();
+    expect(within(saude).getByRole("button", { name: "Fala, Voz da Ciranda: Ativa · Ana. Ver os detalhes." })).toBeInTheDocument();
     fireEvent.click(botao("Conferir tudo agora"));
     await andar(1500);
     expect(servidor.revalidarChaveIA).toHaveBeenCalledWith({ finalidade: "voz" });
@@ -1386,7 +1386,7 @@ describe("decisão 10a: a escuta de áudio", () => {
     expect(servidor.revalidarChaveIA.mock.calls.some(([d]) => (d as { finalidade: string }).finalidade === "transcricao")).toBe(false);
     // a voz que sumiu da conta é atenção, nunca para a conferência
     expect(screen.getByRole("heading", { name: "Tudo certo nas cinco peças" })).toBeInTheDocument();
-    const no = within(saude).getByRole("button", { name: /^Fala, Voz da Nina: Sem fala: a resposta iria em texto/ });
+    const no = within(saude).getByRole("button", { name: /^Fala, Voz da Ciranda: Sem fala: a resposta iria em texto/ });
     expect(no.querySelector("[data-estado]")).toHaveAttribute("data-estado", "atencao");
     // a escuta via voz fica ok: a chave respondeu, mesmo com a voz escolhida fora da conta
     expect(within(saude).getByRole("button", { name: /^Escuta, Áudios em texto: / }).querySelector("[data-estado]")).toHaveAttribute("data-estado", "ok");
@@ -1401,7 +1401,7 @@ describe("decisão 10a: a escuta de áudio", () => {
     expect(servidor.revalidarChaveIA).not.toHaveBeenCalledWith({ finalidade: "voz" });
     expect(screen.getByRole("heading", { name: "Tudo certo nas cinco peças" })).toBeInTheDocument();
     // neutro: o nó sem data-estado (nem ok, nem atenção, nem erro)
-    const no = screen.getByRole("button", { name: /^Fala, Voz da Nina: Não configurada/ });
+    const no = screen.getByRole("button", { name: /^Fala, Voz da Ciranda: Não configurada/ });
     expect(no.querySelector("[data-estado]")).toBeNull();
   });
 
@@ -1410,7 +1410,7 @@ describe("decisão 10a: a escuta de áudio", () => {
     montar({ chaves: [CHAVE_RESPOSTA, CHAVE_VOZ] }, servidor);
     await carregar();
     const v = cartao("voz");
-    expect(within(v).getByText("Escolha a voz da Nina. Sem voz, ela responde em texto.")).toBeInTheDocument();
+    expect(within(v).getByText("Escolha a voz da Ciranda. Sem voz, ela responde em texto.")).toBeInTheDocument();
     fireEvent.click(within(v).getByRole("radio", { name: "Sempre" }));
     await carregar();
     expect(servidor.salvarModoVoz).toHaveBeenCalledTimes(1);
@@ -1465,7 +1465,7 @@ describe("decisão 10a: a escuta de áudio", () => {
     montar({ chaves: [CHAVE_RESPOSTA, CHAVE_VOZ], config: { ...CONFIG, voz_id: "voz-x", voz_nome: "Rachel", voz_erro: "voz_nao_encontrada" } });
     await carregar();
     const v = cartao("voz");
-    expect(within(v).getByText("A voz escolhida não existe mais na conta. Escolha outra; até lá, a Nina responde em texto.")).toBeInTheDocument();
+    expect(within(v).getByText("A voz escolhida não existe mais na conta. Escolha outra; até lá, a Ciranda responde em texto.")).toBeInTheDocument();
     expect(within(v).getByText("Voz não encontrada").closest("p")).toHaveAttribute("data-tom", "atencao");
     expect(within(v).getByText("Rachel")).toBeInTheDocument();
   });

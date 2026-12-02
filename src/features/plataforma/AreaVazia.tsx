@@ -11,7 +11,7 @@ const s = estilos as Classes<
   "vista" | "cab" | "titulo" | "descricao" | "vazioPlat" | "esboco" | "curto" | "vazioTitulo" | "vazioTexto"
 >;
 
-/** Id do título de uma área: o foco vai para ele quando um atalho da Nina abre a área. */
+/** Id do título de uma área: o foco vai para ele quando um atalho da Ciranda abre a área. */
 export function idTituloArea(area: AreaId): string {
   return `area-${area}`;
 }
@@ -74,7 +74,7 @@ function barrasDoEsboco(forma: FormaVazio): readonly boolean[] {
 
 /**
  * A vista de uma área (o `.vista` e o `.vista-cab` do F): o título (h1, alvo do foco quando um
- * atalho da Nina abre a área), a frase do F e o conteúdo.
+ * atalho da Ciranda abre a área), a frase do F e o conteúdo.
  */
 export function VistaArea({ area, children }: { area: AreaId; children: ReactNode }) {
   const a = areaPorId(area);

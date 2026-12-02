@@ -10,7 +10,7 @@
   min-height: 0;
 }
 
-/* A VistaArea dá o h1 da área (alvo do tour e dos atalhos da Nina). Como no protótipo e no Chat, o
+/* A VistaArea dá o h1 da área (alvo do tour e dos atalhos da Ciranda). Como no protótipo e no Chat, o
    cabeçalho da vista fica só para o leitor de tela, e a barra de ferramentas é a primeira coisa da tela. */
 .kbRaiz > section {
   gap: 0;

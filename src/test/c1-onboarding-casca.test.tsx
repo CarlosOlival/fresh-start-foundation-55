@@ -86,7 +86,7 @@ const etapaFalsa = vi.hoisted(() => (titulo: string, ultima = false) => {
 });
 vi.mock("@/features/onboarding/conexao", () => ({ EtapaConexao: etapaFalsa("WhatsApp") }));
 vi.mock("@/features/onboarding/cerebro", () => ({ EtapaCerebro: etapaFalsa("Cérebro") }));
-vi.mock("@/features/onboarding/despertar", () => ({ EtapaDespertar: etapaFalsa("Nina") }));
+vi.mock("@/features/onboarding/despertar", () => ({ EtapaDespertar: etapaFalsa("Ciranda") }));
 vi.mock("@/features/onboarding/voz", () => ({ EtapaVoz: etapaFalsa("Voz") }));
 vi.mock("@/features/onboarding/conversa", () => ({ EtapaConversa: etapaFalsa("Conversa") }));
 vi.mock("@/features/onboarding/preparando", () => ({ EtapaPreparando: etapaFalsa("Preparo", true) }));
@@ -127,7 +127,7 @@ describe("casca do onboarding", () => {
     expect(rotulos.map((r) => r?.getAttribute("data-texto"))).toEqual([
       "WhatsApp",
       "Cérebro",
-      "Nina",
+      "Ciranda",
       "Voz",
       "Conversa",
       "Preparo",
@@ -150,10 +150,10 @@ describe("casca do onboarding", () => {
     expect(within(nav).getAllByRole("button")).toHaveLength(1);
   });
 
-  it("a marca mostra 'Nina, em repouso' nas etapas 1 e 2 e sai da barra no despertar (uma marca só)", () => {
+  it("a marca mostra 'Ciranda, em repouso' nas etapas 1 e 2 e sai da barra no despertar (uma marca só)", () => {
     render(<Onboarding aoConcluir={() => {}} dados={dadosTeste()} />);
     const barra = document.getElementById("onb-nav")!;
-    expect(within(barra).getByText("Nina", { selector: "b" })).toBeInTheDocument();
+    expect(within(barra).getByText("Ciranda", { selector: "b" })).toBeInTheDocument();
     expect(within(barra).getByText("em repouso")).toBeInTheDocument();
     // A arte fixa do F (parada, cinza em repouso), não o símbolo animado.
     const arte = barra.querySelector("svg[data-dorme]");
@@ -173,9 +173,9 @@ describe("casca do onboarding", () => {
     render(<Onboarding aoConcluir={() => {}} dados={dadosTeste()} />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Voz");
     const barra = document.getElementById("onb-nav")!;
-    expect(within(barra).getByText("Nina", { selector: "b" })).toBeInTheDocument();
+    expect(within(barra).getByText("Ciranda", { selector: "b" })).toBeInTheDocument();
     expect(within(barra).getByText("online")).toBeInTheDocument();
-    // depois do despertar a Nina está acordada: a arte não dorme
+    // depois do despertar a Ciranda está acordada: a arte não dorme
     expect(barra.querySelector("svg[data-dorme]")).toBeNull();
 
     fireEvent.click(screen.getByRole("button", { name: "Avançar" }));
@@ -375,7 +375,7 @@ describe("casca do onboarding: o banco (C8)", () => {
         dados={criarDadosOnboardingMemoria({ gravado: { ...TUDO_GRAVADO, contexto: null } })}
       />,
     );
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Nina");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Ciranda");
     const estado = lerEstadoOnboarding();
     expect(estado.conexao).toEqual({ modo: "naooficial", gateway: "zapi", rotulo: "+55 11 90000-0000" });
     expect(estado.cerebro).toEqual({ provedor: "openai", modelo: "gpt-teste", ultimos4: "abcd" });

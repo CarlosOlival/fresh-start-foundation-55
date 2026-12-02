@@ -1,4 +1,4 @@
-// O painel "Fale com a Nina" com a Nina consultora (spec, seção 8), sobre o
+// O painel "Fale com a Ciranda" com a Ciranda consultora (spec, seção 8), sobre o
 // exemplo em memória e com as funções de servidor falsas: o campo de texto, as perguntas prontas, o
 // "digitando", a resposta com os botões de tela, as perguntas restantes só a partir de 10, as recusas
 // e a conversa apagada na troca de papel (com a resposta pendente descartada).
@@ -119,9 +119,9 @@ async function abrir(servidor: ServidorConsultora) {
   });
   render(<RouterProvider router={router} />);
   await screen.findByRole("heading", { level: 1, name: "Chat" });
-  fireEvent.click(screen.getByRole("button", { name: "Fale com a Nina" }));
+  fireEvent.click(screen.getByRole("button", { name: "Fale com a Ciranda" }));
   await passar(700);
-  return { router, painel: () => screen.getByRole("dialog", { name: "Fale com a Nina" }) };
+  return { router, painel: () => screen.getByRole("dialog", { name: "Fale com a Ciranda" }) };
 }
 
 const campo = (painel: HTMLElement) =>
@@ -142,7 +142,7 @@ afterEach(() => {
   window.sessionStorage.clear();
 });
 
-describe("o painel com a Nina consultora", () => {
+describe("o painel com a Ciranda consultora", () => {
   it("com a consultora: o campo, 'Online', as perguntas prontas (que vão para o campo, sem enviar) e as restantes só a partir de 10", async () => {
     const { servidor } = consultoraFalsa({
       ok: true,
@@ -230,7 +230,7 @@ describe("o painel com a Nina consultora", () => {
     expect(router.state.location.pathname).toBe("/app/dashboard");
   });
 
-  it("o teto: a fala da Nina, e o campo sai com o aviso", async () => {
+  it("o teto: a fala da Ciranda, e o campo sai com o aviso", async () => {
     const { servidor, pendentes } = consultoraFalsa({
       ok: true,
       disponivel: true,
@@ -258,7 +258,7 @@ describe("o painel com a Nina consultora", () => {
     ).toBeInTheDocument();
   });
 
-  it("ocupada e a IA fora: as falas da Nina, com o campo de volta", async () => {
+  it("ocupada e a IA fora: as falas da Ciranda, com o campo de volta", async () => {
     const { servidor, pendentes } = consultoraFalsa({
       ok: true,
       disponivel: true,
@@ -293,7 +293,7 @@ describe("o painel com a Nina consultora", () => {
     const { painel } = await abrir(servidor);
     fireEvent.click(screen.getByRole("button", { name: "virar atendente" }));
     await passar(100);
-    fireEvent.click(screen.getByRole("button", { name: /^Fale com a Nina/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Fale com a Ciranda/ }));
     await passar(700);
     expect(within(painel()).queryByRole("textbox")).toBeNull();
     expect(
@@ -373,7 +373,7 @@ describe("o painel com a Nina consultora", () => {
     const { painel } = await abrir(servidor);
     fireEvent.click(screen.getByRole("button", { name: "virar atendente" }));
     await passar(100);
-    fireEvent.click(screen.getByRole("button", { name: /^Fale com a Nina/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Fale com a Ciranda/ }));
     await passar(700);
     const lidas = vi.mocked(servidor.estado).mock.calls.length;
     vi.mocked(servidor.estado).mockResolvedValue({
@@ -421,7 +421,7 @@ describe("o painel com a Nina consultora", () => {
     await passar(50);
     fireEvent.click(screen.getByRole("button", { name: "virar atendente" }));
     await passar(100);
-    expect(screen.queryByRole("dialog", { name: "Fale com a Nina" })).toBeNull();
+    expect(screen.queryByRole("dialog", { name: "Fale com a Ciranda" })).toBeNull();
     // a resposta do admin chega depois da troca: some
     await act(async () =>
       pendentes[0]!.responder({
@@ -433,7 +433,7 @@ describe("o painel com a Nina consultora", () => {
         geracao: 0,
       }),
     );
-    fireEvent.click(screen.getByRole("button", { name: /^Fale com a Nina/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Fale com a Ciranda/ }));
     await passar(700);
     expect(within(within(painel()).getByRole("log")).queryByText(/US\$ 1,23/)).toBeNull();
     expect(within(within(painel()).getByRole("log")).queryByText("Quanto custou?")).toBeNull();

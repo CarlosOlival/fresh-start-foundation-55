@@ -148,9 +148,9 @@ function escopoCompativel(i: unknown, c: ConexaoServidor): boolean {
  * O predicado único de posse (spec, §4.1), para toda mutação: escolher,
  * atualizar, desativar sobra e desligar. A prova é o endereço: a URL HTTPS exata desta conexão
  * (reconhecerWebhook: na edge, o host do ref próprio; no legado, o caminho com o UUID dela; sem
- * nome "Nina …", pedaço de caminho, outro ref, porta, query ou fragmento). O UUID da conexão é
+ * nome "Ciranda …", pedaço de caminho, outro ref, porta, query ou fragmento). O UUID da conexão é
  * único por instalação (o remix não copia dados): a mesma chave da Zernio pode servir outra cópia
- * da Nina (o mesmo número, o nome igual) ou outro cliente, e o endereço os separa. Além dele, o
+ * da Ciranda (o mesmo número, o nome igual) ou outro cliente, e o endereço os separa. Além dele, o
  * id do webhook e o escopo que não contradiz a conta desta conexão (escopoCompativel).
  */
 function ehWebhookProprio(i: unknown, c: ConexaoServidor, posse: PosseWebhook): boolean {
@@ -375,7 +375,7 @@ export const adaptadorZernio: AdaptadorGateway = {
 
   async enviar(p: PedidoEnvio, c, opcoes) {
     const conversa = conversaDe(p.destino);
-    // sem conversa da Zernio só dá para abrir uma nova com template, o que a Nina não faz
+    // sem conversa da Zernio só dá para abrir uma nova com template, o que a Ciranda não faz
     if (!conversa) throw new ErroGateway("sem_conversa_zernio", true);
     const corpo: Record<string, unknown> = { accountId: c.id_externo };
     if (p.tipo === "texto") {
@@ -441,7 +441,7 @@ export const adaptadorZernio: AdaptadorGateway = {
   // Sem marcarLida de propósito: a Zernio não documenta um "lido" sem o "digitando". O único
   // jeito de mandar o azul é o POST .../typing, que mostra "digitando..." ao lead por até 25 s
   // (pesquisa, conferência da seção 2). Sem o método, marcarSoLida não pede nada e a conversa
-  // fica sem o azul no WhatsApp até o próximo marcarLidaEDigitando da Nina.
+  // fica sem o azul no WhatsApp até o próximo marcarLidaEDigitando da Ciranda.
 
   async configurarWebhook(c, url, posse) {
     const segredo = c.segredos["webhookSecret"];
@@ -461,7 +461,7 @@ export const adaptadorZernio: AdaptadorGateway = {
     const escolhido = proprios.find((i) => lerTexto(i, "url") === url) ?? proprios[0];
     const idEscolhido = escolhido ? idDoWebhook(escolhido) : undefined;
     const base = {
-      name: `Nina ${c.id.slice(0, 8)}`,
+      name: `Ciranda ${c.id.slice(0, 8)}`,
       url,
       secret: segredo,
       events: [...EVENTOS_WEBHOOK],
@@ -484,7 +484,7 @@ export const adaptadorZernio: AdaptadorGateway = {
   async desligarWebhook(c, posse) {
     if (!c.segredos["apiKey"]) throw new ErroGateway("conexao_invalida", true);
     // Desativa (isActive: false) cada webhook ainda ativo com a prova de posse
-    // (ehWebhookProprio); os de terceiros e os de outra cópia da Nina ficam como estão. Falha de
+    // (ehWebhookProprio); os de terceiros e os de outra cópia da Ciranda ficam como estão. Falha de
     // rede ou HTTP e lista indeterminada são lançadas, e o endereço desta conexão com o escopo
     // indeterminado também (posse_indeterminada): o Desconectar avisa para tirar no painel.
     const itens = await listarWebhooks(c);

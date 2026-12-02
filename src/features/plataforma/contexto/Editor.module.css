@@ -320,7 +320,7 @@
   text-wrap: pretty;
 }
 
-/* ---------- os anexos e links, cada um com "A Nina aprendeu" ---------- */
+/* ---------- os anexos e links, cada um com "A Ciranda aprendeu" ---------- */
 .anexos {
   display: flex;
   flex-direction: column;
@@ -433,7 +433,7 @@
   color: var(--sb-tinta);
 }
 
-/* a Nina pequena: o símbolo pronto, ou girando enquanto lê */
+/* a Ciranda pequena: o símbolo pronto, ou girando enquanto lê */
 .ninaSvg {
   display: block;
   flex: none;
@@ -551,7 +551,7 @@
   box-shadow: var(--sb-anel);
 }
 
-/* ---------- o pé: a Nina responde, a caixa de mandar e salvar ---------- */
+/* ---------- o pé: a Ciranda responde, a caixa de mandar e salvar ---------- */
 .pe {
   flex: none;
   display: flex;

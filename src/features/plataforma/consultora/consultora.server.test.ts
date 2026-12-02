@@ -1,4 +1,4 @@
-// O fluxo da Nina consultora no servidor (spec, seção 6), com o modelo FALSO do
+// O fluxo da Ciranda consultora no servidor (spec, seção 6), com o modelo FALSO do
 // AI SDK (MockLanguageModelV4) e o banco falso: a reserva antes do provedor, o registro do custo no
 // finally, as recusas sem provedor, a conferência das referências, o modelo barato com a volta ao do
 // cérebro, o último passo sem ferramentas e o orçamento. Nada vai a provedor nem a banco.

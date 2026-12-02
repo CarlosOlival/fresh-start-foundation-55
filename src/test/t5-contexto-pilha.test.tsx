@@ -57,7 +57,7 @@ function adiado() {
 function novoGatilho(): HTMLButtonElement {
   const g = document.createElement("button");
   g.id = "nina-gatilho";
-  g.setAttribute("aria-label", "Fale com a Nina");
+  g.setAttribute("aria-label", "Fale com a Ciranda");
   document.body.appendChild(g);
   return g;
 }
@@ -113,7 +113,7 @@ afterEach(async () => {
   document.querySelectorAll('#nina-gatilho, [data-dash="nina"], #area-contexto').forEach((el) => el.remove());
 });
 
-/** O lugar da Nina do Dashboard (dashboard/versoes/final), como ele fica quando a tela monta. */
+/** O lugar da Ciranda do Dashboard (dashboard/versoes/final), como ele fica quando a tela monta. */
 function montarDashboard(): HTMLElement {
   const lugar = document.createElement("span");
   lugar.setAttribute("data-dash", "nina");
@@ -174,7 +174,7 @@ describe("Pilha", () => {
     const aoClicarPeca = vi.fn();
     rerender(<Pilha fase="separada" d={240} aoClicarDisco={() => {}} aoClicarPeca={aoClicarPeca} pecaAberta={false} />);
     const peca = container.querySelector('[data-acao="peca"]');
-    expect(peca).toHaveAttribute("aria-label", "Ensinar algo novo à Nina");
+    expect(peca).toHaveAttribute("aria-label", "Ensinar algo novo à Ciranda");
     expect(peca).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(peca!);
     expect(aoClicarPeca).toHaveBeenCalledTimes(1);

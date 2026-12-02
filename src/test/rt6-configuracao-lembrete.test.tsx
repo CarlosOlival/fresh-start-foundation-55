@@ -20,7 +20,7 @@ import type { AjusteLembrete, Leitura } from "@/features/plataforma/dados/tipos"
 import { criarEstadoInicial, type ChaveIA } from "@/features/plataforma/exemplo";
 import { ProvedorPapel } from "@/features/plataforma/papel";
 
-// T9 (retornos da Nina): o interruptor e as horas do lembrete no cartão de ritmo (quadros 20 a 24).
+// T9 (retornos da Ciranda): o interruptor e as horas do lembrete no cartão de ritmo (quadros 20 a 24).
 // O cliente do Supabase e o servidor da Configuração são falsos: nada vai à rede nem ao banco.
 
 vi.mock("@/components/nina/VooNina", async (original) => {
@@ -180,7 +180,7 @@ describe("quadro 20 a 22: o admin liga, desliga e ajusta as horas (modo exemplo)
     expect(horas()).toBe("3h");
     expect(
       within(ritmo()).getByText(
-        "Se o lead não responder à Nina nesse tempo, ela manda um lembrete. Uma vez só, entre 8h e 20h.",
+        "Se o lead não responder à Ciranda nesse tempo, ela manda um lembrete. Uma vez só, entre 8h e 20h.",
       ),
     ).toBeInTheDocument();
     expect(within(ritmo()).queryByText("Mudanças ainda não salvas")).not.toBeInTheDocument();
@@ -196,7 +196,7 @@ describe("quadro 20 a 22: o admin liga, desliga e ajusta as horas (modo exemplo)
     expect(screen.queryByTestId("cfg-valor-horas")).not.toBeInTheDocument();
     expect(
       within(ritmo()).getByText(
-        "A Nina não lembra quem parou de responder. Os retornos combinados com o lead continuam valendo.",
+        "A Ciranda não lembra quem parou de responder. Os retornos combinados com o lead continuam valendo.",
       ),
     ).toBeInTheDocument();
     expect(within(ritmo()).getByText("Mudanças ainda não salvas")).toBeInTheDocument();
@@ -229,7 +229,7 @@ describe("quadro 20 a 22: o admin liga, desliga e ajusta as horas (modo exemplo)
     fireEvent.click(botao("Salvar o ritmo"));
     await andar(200);
     expect(
-      screen.getAllByText("Ritmo salvo. A Nina espera 9 s depois da última mensagem, até 60 s.")
+      screen.getAllByText("Ritmo salvo. A Ciranda espera 9 s depois da última mensagem, até 60 s.")
         .length,
     ).toBeGreaterThan(0);
   });
@@ -296,7 +296,7 @@ describe("salvar com o lembrete (modo banco)", () => {
     });
     expect(
       screen.getAllByText(
-        "Lembrete salvo. Se o lead não responder em 5 h, a Nina manda um lembrete.",
+        "Lembrete salvo. Se o lead não responder em 5 h, a Ciranda manda um lembrete.",
       ).length,
     ).toBeGreaterThan(0);
   });
@@ -318,7 +318,7 @@ describe("salvar com o lembrete (modo banco)", () => {
     await andar(200);
     expect(
       screen.getAllByText(
-        "Ritmo salvo. A Nina espera 9 s depois da última mensagem, até 60 s. Lembrete salvo. Se o lead não responder em 4 h, a Nina manda um lembrete.",
+        "Ritmo salvo. A Ciranda espera 9 s depois da última mensagem, até 60 s. Lembrete salvo. Se o lead não responder em 4 h, a Ciranda manda um lembrete.",
       ).length,
     ).toBeGreaterThan(0);
   });

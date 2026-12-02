@@ -124,7 +124,7 @@ type Props = {
   ultima: Mensagem | null;
   /** Quem mandou a última pela tela ("Você", "Rafael"): vira o "Rafael: " da prévia. */
   autorUltima?: string | undefined;
-  /** A Nina está escrevendo: a prévia vira "Nina digitando…". */
+  /** A Ciranda está escrevendo: a prévia vira "Ciranda digitando…". */
   digitando: boolean;
   /** Quem assumiu a conversa (para o "Com Rafael" do nome acessível). */
   responsavel: { id: string; nome: string } | null;
@@ -143,7 +143,7 @@ type Props = {
   previaBusca?: PreviaBusca | undefined;
   onFocus?: (() => void) | undefined;
   onKeyDown?: ((ev: KeyboardEvent<HTMLButtonElement>) => void) | undefined;
-  /** O modo teste ligado e o contato fora da lista: "Fora do teste", discreto, no lugar da Nina atendendo. */
+  /** O modo teste ligado e o contato fora da lista: "Fora do teste", discreto, no lugar da Ciranda atendendo. */
   foraDoTeste?: boolean | undefined;
 };
 
@@ -179,14 +179,14 @@ export function LinhaChat({
 
   // A prévia: quem mandou (menos o lead), o resumo e, se falhou, o aviso.
   const saida = !!ultima && ultima.origem !== "lead";
-  // o pedido de permissão para ligar é da equipe, mesmo gravado como da Nina
+  // o pedido de permissão para ligar é da equipe, mesmo gravado como da Ciranda
   const origemUltima = ultima ? origemVisivel(ultima) : null;
   const prefixo = !ultima
     ? ""
     : origemUltima === "lead"
       ? ""
       : origemUltima === "nina"
-        ? "Nina: "
+        ? "Ciranda: "
         : origemUltima === "humano_celular"
           ? "Celular: "
           : `${autorUltima?.trim() || "Equipe"}: `;
@@ -195,7 +195,7 @@ export function LinhaChat({
   if (previaBusca) {
     prev = previaBusca.texto;
   } else if (situacao.digitando) {
-    prev = "Nina digitando…";
+    prev = "Ciranda digitando…";
     tomPrev = "digita";
   } else if (ultima && saida && ultima.status === "falhou") {
     prev = `Não enviada: ${resumoMensagem(ultima)}`;

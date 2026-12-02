@@ -220,7 +220,7 @@ describe("Cartão Ligações no modo exemplo", () => {
     montarExemplo(exemploPronto(undefined, "voz_id"));
     await carregar();
     expect(titulo()).toHaveTextContent(TEXTO_FASE.configurar.titulo);
-    expect(cartao()).toHaveTextContent("Falta na Nina: voz escolhida.");
+    expect(cartao()).toHaveTextContent("Falta na Ciranda: voz escolhida.");
     // com a conexão da Meta, já dá para verificar o número
     expect(botao(VERIFICAR, cartao())).toBeEnabled();
     fireEvent.click(screen.getByRole("button", { name: "escolher voz de fora" }));
@@ -246,7 +246,7 @@ describe("Cartão Ligações no modo exemplo", () => {
     ).toBeInTheDocument();
   });
 
-  it("falta a voz e a Meta libera: a gaveta e o cartão dizem que só falta a Nina", async () => {
+  it("falta a voz e a Meta libera: a gaveta e o cartão dizem que só falta a Ciranda", async () => {
     montarExemplo(exemploPronto(undefined, "voz_id"));
     await carregar();
     fireEvent.click(botao(VERIFICAR, cartao()));
@@ -272,7 +272,7 @@ describe("Cartão Ligações no modo exemplo", () => {
     expect(cartao()).toHaveTextContent(DICA_TESTE_LIGACAO);
     expect(cartao().getAttribute("data-situacao")).toBe("ativa");
     expect(screen.getByRole("status")).toHaveTextContent(
-      `Ligações ativadas. A Nina atende no ${NUMERO}.`,
+      `Ligações ativadas. A Ciranda atende no ${NUMERO}.`,
     );
     // passou: a gaveta fecha sozinha
     expect(gaveta()).toBeNull();
@@ -288,7 +288,7 @@ describe("Cartão Ligações no modo exemplo", () => {
     fireEvent.click(botao("Desativar ligações", cartao()));
     const dlg = screen.getByRole("alertdialog", { name: "Desativar as ligações?" });
     expect(dlg).toHaveTextContent(
-      "A Nina deixa de atender ligações neste número. Dá para ativar de novo quando quiser.",
+      "A Ciranda deixa de atender ligações neste número. Dá para ativar de novo quando quiser.",
     );
     fireEvent.click(botao("Cancelar", dlg));
     expect(screen.queryByRole("alertdialog")).toBeNull();
@@ -325,7 +325,7 @@ describe("Cartão Ligações no modo exemplo", () => {
       TEXTO_FASE.bloqueada_meta.titulo,
     );
     // o recado uma vez só (o bloco do limite no alto); o apoio da fase não repete
-    expect(g).not.toHaveTextContent("Essa regra é da Meta, não da Nina.");
+    expect(g).not.toHaveTextContent("Essa regra é da Meta, não da Ciranda.");
     const bloco = within(g).getByRole("region", { name: BLOCO_LIMITE.titulo });
     expect(bloco).toHaveAttribute("data-bloco", "limite");
     expect(bloco).toHaveTextContent(
@@ -341,7 +341,7 @@ describe("Cartão Ligações no modo exemplo", () => {
       within(g)
         .getAllByRole("heading", { level: 3, hidden: true })
         .map((h) => h.textContent),
-    ).toEqual(["Na Nina", "Regras da Meta", "Na ElevenLabs"]);
+    ).toEqual(["Na Ciranda", "Regras da Meta", "Na ElevenLabs"]);
     // recolhida, a lista só tem os itens certos: o limite não se repete nela (está no bloco)
     expect(item("meta_limite")).toBeNull();
     // a empresa verificada pode seguir em 250 (a Meta ainda analisa): o bloco pergunta o caso antes
@@ -640,7 +640,7 @@ describe("Cartão Ligações no banco", () => {
     await carregar();
     expect(servidor.estadoLigacoes).toHaveBeenCalledTimes(1);
     expect(titulo()).toHaveTextContent(TEXTO_FASE.configurar.titulo);
-    expect(cartao()).toHaveTextContent("Falta na Nina: voz escolhida.");
+    expect(cartao()).toHaveTextContent("Falta na Ciranda: voz escolhida.");
     // a prévia ativa como o endereço publicado: nenhum item pede para abrir o publicado
     expect(cartao()).not.toHaveTextContent(/endereço publicado|prévia/i);
     expect(botao(VERIFICAR, cartao())).toBeEnabled();
@@ -903,7 +903,7 @@ describe("Cartão Ligações no banco", () => {
     montarBanco(servidor);
     await carregar();
     expect(TEXTO_ELEVEN_MANUAL).toBe(
-      "Apague no painel da ElevenLabs o que sobrou com o nome “Nina (ligações) …”: o agente, o número, a ferramenta, o webhook ou o segredo.",
+      "Apague no painel da ElevenLabs o que sobrou com o nome “Ciranda (ligações) …”: o agente, o número, a ferramenta, o webhook ou o segredo.",
     );
     expect(cartao()).toHaveTextContent(TEXTO_ELEVEN_MANUAL);
     expect(cartao()).not.toHaveTextContent(TEXTO_META_MANUAL);
@@ -1082,7 +1082,7 @@ describe("A verificação: fases e textos", () => {
     ).toBe("bloqueada_meta");
   });
 
-  it("o bloqueio da Meta vem antes do que falta na Nina; o que saiu invalida a verificação", () => {
+  it("o bloqueio da Meta vem antes do que falta na Ciranda; o que saiu invalida a verificação", () => {
     const eleg = elegDe({ meta_limite: "falta" }, { meta_limite: "TIER_250" });
     const semVoz = { requisitos: { ...REQ_OK, vozEscolhida: false }, elegibilidade: eleg };
     // liberar na Meta leva dias: o cliente precisa saber primeiro

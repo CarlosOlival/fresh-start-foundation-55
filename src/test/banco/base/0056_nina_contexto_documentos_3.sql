@@ -1,7 +1,7 @@
 -- nina_contexto_documentos_3 (documentos no Contexto, versão 2: docs/spec-contexto-documentos.md).
 -- 3º envio. Depende do 1º e do 2º (nina_contexto_documentos_1 e _2); a trava abaixo para com
 -- erro claro sem eles.
--- A versão 2 não guarda mais o texto do documento: guarda a descrição que o modelo da Nina
+-- A versão 2 não guarda mais o texto do documento: guarda a descrição que o modelo da Ciranda
 -- escreve no upload e os tokens do documento. O registro passa a ser só do servidor (service_role),
 -- que confere o arquivo e chama o modelo; a função de registro do 2º envio sai.
 -- Muda o que já existia (coluna e função apagadas, colunas obrigatórias sem default): a tabela

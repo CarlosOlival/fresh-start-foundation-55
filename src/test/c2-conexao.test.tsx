@@ -473,7 +473,7 @@ describe("Etapa conexão: webhook", () => {
 });
 
 describe("Etapa conexão: webhook de outro dono (spec-nina-na-edge, §4.1)", () => {
-  it("Zernio: o webhook que a Nina não trocou vira o passo de conferir no painel, com o endereço", async () => {
+  it("Zernio: o webhook que a Ciranda não trocou vira o passo de conferir no painel, com o endereço", async () => {
     salvarDireto = async () => ({
       ok: true,
       conexao_id: "c-zn",
@@ -490,7 +490,7 @@ describe("Etapa conexão: webhook de outro dono (spec-nina-na-edge, §4.1)", () 
     const grupo = screen.getByRole("group", {
       name: "Falta 1 passo: confira o webhook no painel da Zernio",
     });
-    expect(grupo).toHaveTextContent("a Nina não mexeu nele");
+    expect(grupo).toHaveTextContent("a Ciranda não mexeu nele");
     expect(grupo).toHaveTextContent("https://abcdefghij0123456789.supabase.co/functions/v1/nina-whatsapp/zernio/c-zn");
   });
 });
@@ -548,8 +548,8 @@ describe("Etapa conexão: gravar a conexão (C8)", () => {
       fireEvent.click(within(quadro).getByRole("button", { name: "Copiar URL do webhook" }));
       await passar(20);
       expect(within(quadro).getByRole("button", { name: "Copiado: URL do webhook" })).toBeInTheDocument();
-      // a URL é a da edge, a mesma na prévia e no publicado: nada de publicar a Nina nem salvar de novo
-      expect(screen.queryByText(/publique a Nina|publicar o app|endereço publicado|salve a conexão de novo/)).toBeNull();
+      // a URL é a da edge, a mesma na prévia e no publicado: nada de publicar a Ciranda nem salvar de novo
+      expect(screen.queryByText(/publique a Ciranda|publicar o app|endereço publicado|salve a conexão de novo/)).toBeNull();
     } finally {
       Reflect.deleteProperty(navigator, "clipboard");
     }
@@ -584,13 +584,13 @@ describe("Etapa conexão: gravar a conexão (C8)", () => {
     expect(screen.queryByRole("button", { name: /^Copiar/ })).toBeNull();
   });
 
-  it("Meta: a instrução é assinar messages e publicar o app da Meta, nunca publicar a Nina (spec-nina-na-edge, §4)", async () => {
+  it("Meta: a instrução é assinar messages e publicar o app da Meta, nunca publicar a Ciranda (spec-nina-na-edge, §4)", async () => {
     validarConexao.mockResolvedValue({ ok: true, rotulo: "+55 11 91234-5678" });
     extra = { verifyToken: "vt-123" };
     await conectarMeta();
     const quadro = screen.getByRole("group", { name: "Falta 1 passo: cole no painel da Meta" });
     expect(quadro).toHaveTextContent("assine o campo messages e publique o app da Meta");
-    expect(quadro).not.toHaveTextContent(/publique a Nina|prévia|endereço publicado/);
+    expect(quadro).not.toHaveTextContent(/publique a Ciranda|prévia|endereço publicado/);
   });
 
   it("a conta (WABA) que a Meta não conferiu agora: o sucesso avisa, com a conexão salva", async () => {
@@ -616,7 +616,7 @@ describe("Etapa conexão: gravar a conexão (C8)", () => {
   });
 
   it.each([
-    ["sem_acesso", "Sua conta não pode configurar a Nina."],
+    ["sem_acesso", "Sua conta não pode configurar a Ciranda."],
     ["erro_ao_gravar", "Não conseguimos guardar agora."],
     ["cifra_indisponivel", "O servidor não está pronto para guardar credenciais agora."],
     ["conexao_invalida", "Os dados desta conexão não fecharam."],
@@ -652,7 +652,7 @@ describe("Etapa conexão: escolher o número da Zernio", () => {
   const ESCOLHER = {
     ok: false as const,
     erro: "escolher_conta" as const,
-    mensagem: "Essa chave tem 2 números de WhatsApp. Escolha qual a Nina vai atender.",
+    mensagem: "Essa chave tem 2 números de WhatsApp. Escolha qual a Ciranda vai atender.",
     contas: [
       { id: "6a8cb2ed77555aae011c6521", rotulo: "+55 47 9999-0000", nome: "Loja Exemplo" },
       { id: "6a8cb2ed77555aae011c6522", rotulo: "+55 47 8888-0000" },
@@ -671,7 +671,7 @@ describe("Etapa conexão: escolher o número da Zernio", () => {
   it("mostra a pergunta e um botão por número (com o nome, se houver), com o foco no 1º", async () => {
     await conectarZernio(async () => ESCOLHER);
     expect(screen.getByRole("heading", { level: 2, name: "Essa chave tem 2 números de WhatsApp." })).toBeInTheDocument();
-    expect(screen.getByText("Escolha qual a Nina vai atender.")).toBeInTheDocument();
+    expect(screen.getByText("Escolha qual a Ciranda vai atender.")).toBeInTheDocument();
     expect(screen.getByText("Falta escolher o número")).toBeInTheDocument();
     expect(screen.queryByText("Não conectou")).toBeNull();
     const lista = screen.getByRole("list", { name: "Números de WhatsApp desta chave da Zernio" });
@@ -682,7 +682,7 @@ describe("Etapa conexão: escolher o número da Zernio", () => {
     // a pergunta no lugar do "Tentar de novo": só a volta ao formulário fica
     expect(screen.queryByRole("button", { name: "Tentar de novo" })).toBeNull();
     expect(screen.getByRole("button", { name: "Corrigir os dados" })).toBeInTheDocument();
-    expect(anunciar).toHaveBeenCalledWith("Essa chave tem 2 números de WhatsApp. Escolha qual a Nina vai atender.");
+    expect(anunciar).toHaveBeenCalledWith("Essa chave tem 2 números de WhatsApp. Escolha qual a Ciranda vai atender.");
     expect(lerEstadoOnboarding().conexao.rotulo).toBeNull();
   });
 
@@ -787,7 +787,7 @@ describe("Etapa conexão: chegada do login", () => {
     await passar(200);
     expect(voo.soltar).toHaveBeenCalledWith({ desvanecer: true });
     expect(secao).toHaveAttribute("data-entrada", "nascendo");
-    // enquanto o cartão nasce do símbolo, a marca da barra continua fora (uma Nina só)
+    // enquanto o cartão nasce do símbolo, a marca da barra continua fora (uma Ciranda só)
     expect(ninaNoPalco).toHaveBeenLastCalledWith(true);
     await passar(800);
     expect(secao).not.toHaveAttribute("data-entrada");

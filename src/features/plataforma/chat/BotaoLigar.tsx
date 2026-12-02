@@ -159,7 +159,7 @@ function useFolha(): boolean {
  *   indisponível desabilitado, com o motivo; o desatualizado com um aviso) e o objetivo opcional (até
  *   500 caracteres, aparado). A ação (Ligar agora ou Pedir permissão) fica no pé, sempre à vista.
  *   A permissão e os agentes só são lidos com a janela aberta; aguardando o lead, relê a cada 10 s.
- * - Pelo meu WhatsApp: o link `wa.me` do telefone do lead, numa aba nova. Não passa pela Nina nem
+ * - Pelo meu WhatsApp: o link `wa.me` do telefone do lead, numa aba nova. Não passa pela Ciranda nem
  *   pelo servidor; sem o telefone, a opção fica desabilitada.
  * Ligar fecha a janela e avisa com o nome do agente. Esc, o Fechar e o clique fora fecham.
  * O foco (revisão do Sol, PR #30): no celular a folha é modal, como a Gaveta (o Tab fica dentro dela,
@@ -536,7 +536,7 @@ export function BotaoLigar({ conversaId, nome, telefone, aoAvisar, foraDoTeste =
                   </p>
                   <ul className={s.lgrEuLista}>
                     <li>O lead vê o seu número, não o da empresa.</li>
-                    <li>A ligação não passa pela Nina e não fica na conversa.</li>
+                    <li>A ligação não passa pela Ciranda e não fica na conversa.</li>
                   </ul>
                 </div>
               ) : (

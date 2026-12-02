@@ -35,7 +35,7 @@ import estilos from "./Documentos.module.css";
 // e, para o admin na versão atual, subir (arrastando o arquivo ou escolhendo no computador) e
 // remover. Subir confere o arquivo no navegador (ler.ts), desenha a miniatura da 1ª página do PDF
 // (miniatura.ts), guarda o arquivo e pede ao servidor o registro, com a descrição que o modelo da
-// Nina escreve (dados/contexto-documentos.ts), e põe o id na versão (acoes.trocarDocumentos). Clicar
+// Ciranda escreve (dados/contexto-documentos.ts), e põe o id na versão (acoes.trocarDocumentos). Clicar
 // no documento abre o visor (VisorDocumento.tsx). Todo membro vê, abre e baixa.
 
 const s = estilos as Classes<
@@ -96,7 +96,7 @@ const NA_FASE: Record<Fase, { linha: string; andamento: (nome: string) => string
   guardando: { linha: "Guardando…", andamento: (n) => `Guardando ${n}.` },
   descrevendo: {
     linha: "Lendo e descrevendo o documento…",
-    andamento: (n) => `A Nina está lendo ${n} para descrever o documento.`,
+    andamento: (n) => `A Ciranda está lendo ${n} para descrever o documento.`,
   },
 };
 
@@ -164,7 +164,7 @@ function Conteudo({ aoFechar, agora }: Omit<Props, "aberta">) {
     return () => clearTimeout(t);
   }, [sucesso]);
   // um arquivo solto fora da área, com a gaveta aberta, não abre no navegador (o que tiraria a
-  // pessoa da Nina): o arrastar de arquivos é barrado na janela toda
+  // pessoa da Ciranda): o arrastar de arquivos é barrado na janela toda
   useEffect(() => {
     const barrar = (ev: globalThis.DragEvent) => {
       if (ev.dataTransfer?.types.includes("Files")) ev.preventDefault();
@@ -222,7 +222,7 @@ function Conteudo({ aoFechar, agora }: Omit<Props, "aberta">) {
     else if (!g || !g.ok)
       setErro(g ? textoDoErro(g.erro) : textoDaRecusaDeSubir("falha", undefined, arquivo.name));
     else
-      setSucesso(`A Nina já consulta ${arquivo.name}${g.versao ? ` (versão ${g.versao})` : ""}.`);
+      setSucesso(`A Ciranda já consulta ${arquivo.name}${g.versao ? ` (versão ${g.versao})` : ""}.`);
   };
 
   const escolheu = (ev: ChangeEvent<HTMLInputElement>) => {
@@ -286,7 +286,7 @@ function Conteudo({ aoFechar, agora }: Omit<Props, "aberta">) {
         oQueFalta="Nenhum documento ainda"
         porQueImporta={
           podeMudar
-            ? "Suba um PDF, Markdown ou TXT: a Nina consulta o documento quando o lead pergunta algo que está nele."
+            ? "Suba um PDF, Markdown ou TXT: a Ciranda consulta o documento quando o lead pergunta algo que está nele."
             : "Quando o admin subir um documento, ele aparece aqui."
         }
         acao={null}
@@ -358,7 +358,7 @@ function Conteudo({ aoFechar, agora }: Omit<Props, "aberta">) {
             </span>
             {podeMudar && removendo === d.id ? (
               <div className={s.confirma} role="group" aria-label={`Remover ${d.nome}`}>
-                <p>A Nina deixa de consultar este documento. Ele continua nas versões antigas.</p>
+                <p>A Ciranda deixa de consultar este documento. Ele continua nas versões antigas.</p>
                 <div className={s.confirmaAcoes}>
                   <Botao variante="contorno" tamanho="compacto" onClick={() => setRemovendo(null)}>
                     Cancelar
@@ -397,7 +397,7 @@ function Conteudo({ aoFechar, agora }: Omit<Props, "aberta">) {
             <p className={s.apoio}>
               {estado.vendo !== null
                 ? `Os documentos da versão ${versao.numero}, só leitura.`
-                : "A Nina consulta estes documentos quando o lead pergunta algo que está neles."}
+                : "A Ciranda consulta estes documentos quando o lead pergunta algo que está neles."}
             </p>
           </div>
           <FecharGaveta aoFechar={aoFechar} rotulo="Fechar os documentos" />
@@ -448,7 +448,7 @@ function Conteudo({ aoFechar, agora }: Omit<Props, "aberta">) {
                   </button>
                 </span>
                 <span className={s.regra}>
-                  PDF, Markdown ou TXT, até 10 MB. A Nina lê também as imagens do PDF.
+                  PDF, Markdown ou TXT, até 10 MB. A Ciranda lê também as imagens do PDF.
                 </span>
               </span>
             </div>

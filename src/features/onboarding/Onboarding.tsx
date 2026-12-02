@@ -90,7 +90,7 @@ const s = estilos as Classes<
 //   para esse <h1> (quem usa teclado ou leitor de tela não perde a posição e ouve a etapa nova).
 // - definirConexao({ rotulo }) só recebe o `nome` que veio de salvarConexao. Nunca o que a
 //   pessoa digitou: o filtro do estado não reconhece tokens sem prefixo (Z-API, Evolution).
-// - Com a Nina no palco (validação, despertar), a etapa chama useNinaNoPalco(true): a marca sai
+// - Com a Ciranda no palco (validação, despertar), a etapa chama useNinaNoPalco(true): a marca sai
 //   da barra (uma marca só). Para o leitor de tela, usePalco().anunciar(texto).
 // - Na validação (o cartão dobrando e o logo girando), a etapa chama useBarraRecolhida(true).
 // - A altura da barra fica em --onb-nav-h (4.5rem; 7.25rem abaixo de 900 px).
@@ -104,7 +104,7 @@ export interface PropsEtapa {
 export const ROTULO_DA_ETAPA: Record<Etapa, string> = {
   conexao: "WhatsApp",
   cerebro: "Cérebro",
-  despertar: "Nina",
+  despertar: "Ciranda",
   voz: "Voz",
   conversa: "Conversa",
   preparando: "Preparo",
@@ -116,7 +116,7 @@ const TRILHA: readonly { id: Etapa | "plataforma"; rotulo: string }[] = [
   { id: "plataforma", rotulo: "Plataforma" },
 ];
 
-/** As etapas com a marca "Nina" na barra (P7 da spec da voz): as que não têm a Nina no palco. */
+/** As etapas com a marca "Ciranda" na barra (P7 da spec da voz): as que não têm a Ciranda no palco. */
 const ETAPAS_COM_MARCA: readonly Etapa[] = ["conexao", "cerebro", "voz"];
 
 const COMPONENTE_DA_ETAPA: Record<Etapa, ComponentType<PropsEtapa>> = {
@@ -453,9 +453,9 @@ function OnboardingCasca({ aoConcluir }: Pick<PropsOnboarding, "aoConcluir">) {
     }
   };
 
-  // A marca da barra só aparece onde a Nina não está no palco (uma marca só, diretriz 11): nas
+  // A marca da barra só aparece onde a Ciranda não está no palco (uma marca só, diretriz 11): nas
   // etapas WhatsApp, Cérebro e Voz, fora da validação e sem o símbolo em trânsito por cima. Vale
-  // pela etapa, e não pelo índice: a Voz vem depois do despertar, onde a Nina está no palco.
+  // pela etapa, e não pelo índice: a Voz vem depois do despertar, onde a Ciranda está no palco.
   const mostraMarca = ETAPAS_COM_MARCA.includes(etapa) && !ninaNoPalco && !voo.ativo;
   const viva = indice >= 2;
 
@@ -484,7 +484,7 @@ function OnboardingCasca({ aoConcluir }: Pick<PropsOnboarding, "aoConcluir">) {
                   <path className={s.nsPonto} d="M24 13a11 11 0 1 1 0 22H13V24a11 11 0 0 1 11-11z" />
                 </svg>
                 <span className={s.ninaTxt}>
-                  <b>Nina</b>
+                  <b>Ciranda</b>
                   <span className={s.ninaEstado} data-on={viva || undefined}>
                     {viva ? "online" : "em repouso"}
                   </span>

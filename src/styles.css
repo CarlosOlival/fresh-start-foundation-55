@@ -1,7 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
-/* Tokens da identidade Subido (--sb-*), usados pelas telas da Nina. Só declaram
+/* Tokens da identidade Subido (--sb-*), usados pelas telas da Ciranda. Só declaram
    variáveis e o escopo [data-identidade='subido']: não mudam o shadcn. */
 @import "./styles/subido.css";
 

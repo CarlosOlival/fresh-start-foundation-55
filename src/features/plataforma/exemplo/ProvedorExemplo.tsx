@@ -59,9 +59,9 @@ export function ProvedorExemplo({ children, inicial, progredirEnvios = true, rel
   euRef.current = eu;
   const progredirRef = useRef(progredirEnvios);
   progredirRef.current = progredirEnvios;
-  // A pausa da simulação da Nina (o botão do topo saiu em 30/10; a ação ficou para os testes do
+  // A pausa da simulação da Ciranda (o botão do topo saiu em 30/10; a ação ficou para os testes do
   // Kanban): fica aqui, e não na tela do Kanban, para não se perder ao trocar de área. Não é dado do
-  // banco: só diz se a Nina simulada dá o próximo passo.
+  // banco: só diz se a Ciranda simulada dá o próximo passo.
   const [simulacaoPausada, setSimulacaoPausada] = useState(false);
 
   const timers = useRef(new Set<ReturnType<typeof setTimeout>>());

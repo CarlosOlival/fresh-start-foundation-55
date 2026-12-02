@@ -71,7 +71,7 @@ const DIA_MS = 86_400_000;
 /** O "Contexto" do modo exemplo: valor de exemplo constante da fundação (spec 5.3.3, item 5). */
 export const CONTEXTO_EXEMPLO = { preenchidos: 6, total: 8, versao: 6 } as const;
 
-/** Simulação "chave sem crédito": a Nina parou há 17 min e 4 conversas ficaram paradas (spec 15). */
+/** Simulação "chave sem crédito": a Ciranda parou há 17 min e 4 conversas ficaram paradas (spec 15). */
 const SIM_CHAVE = { parouHaMin: 17, conversas: 4, intervaloMin: 3 } as const;
 /** Simulação "WhatsApp caiu": caiu há 1 h 58 min; a última mensagem recebida foi 5 min antes ("há 2 h"). */
 const SIM_WHATS = { caiuHaMin: 118, ultimaAntesMin: 5 } as const;
@@ -96,7 +96,7 @@ export interface DadosPeriodo {
   mesAteHojeMicro: number | null;
   /**
    * As etapas do funil, na ordem de `atual.funil.etapas` (o banco manda). Sem elas (o gerador), as do
-   * gerador com o nome, a ordem e o "a Nina pode mover" do estado de exemplo.
+   * gerador com o nome, a ordem e o "a Ciranda pode mover" do estado de exemplo.
    */
   etapasFunil?: readonly DefEtapaFunil[] | undefined;
   /** O custo por modelo (o banco manda). Sem ele (o gerador), os dois modelos do gerador. */
@@ -153,8 +153,8 @@ export interface Situacao {
   ia: ProblemaIA | null;
   whatsCaiu: { caiuEm: number | null } | null;
   /**
-   * O trabalho da Nina espera há mais de 3 min (só no banco): `desde` é o `atrasado_desde` do motor.
-   * `onboarding` = a Nina está parada de propósito até o admin concluir o onboarding (decisão 2), e
+   * O trabalho da Ciranda espera há mais de 3 min (só no banco): `desde` é o `atrasado_desde` do motor.
+   * `onboarding` = a Ciranda está parada de propósito até o admin concluir o onboarding (decisão 2), e
    * não atrasada.
    */
   motorParado: { desde: number | null; onboarding?: boolean } | null;
@@ -164,23 +164,23 @@ export interface Situacao {
   motorSemLeitura?: boolean;
   /** A última mensagem recebida (ms), ou `null` se nenhuma. */
   ultimaRecebida: number | null;
-  /** A última resposta da Nina (ms), ou `null` se nenhuma. */
+  /** A última resposta da Ciranda (ms), ou `null` se nenhuma. */
   ultimaNina: number | null;
 }
 
 /**
- * Os motivos da chave da IA: só eles param a Nina toda. As outras falhas (como o `envio_falhou`, a
- * bolha da Nina que não saiu) param só aquela conversa: ela espera com o selo de falha, e a Nina segue.
+ * Os motivos da chave da IA: só eles param a Ciranda toda. As outras falhas (como o `envio_falhou`, a
+ * bolha da Ciranda que não saiu) param só aquela conversa: ela espera com o selo de falha, e a Ciranda segue.
  */
 export const MOTIVOS_DE_CHAVE: readonly MotivoHumano[] = ["chave_invalida", "sem_credito"];
 
 /**
- * A Nina parada: a IA, o WhatsApp ou o onboarding aberto. O atraso do motor não conta (decisão do
+ * A Ciranda parada: a IA, o WhatsApp ou o onboarding aberto. O atraso do motor não conta (decisão do
  * Davi em 03/11/2026, "atrasada"): ela segue respondendo as outras conversas, só que com demora.
  */
 export const estaParada = (sit: Situacao) => !!sit.ia || !!sit.whatsCaiu || !!sit.motorParado?.onboarding;
 
-/** Só o atraso do motor, sem a IA nem o WhatsApp parados: a Nina está atrasada, e não parada. */
+/** Só o atraso do motor, sem a IA nem o WhatsApp parados: a Ciranda está atrasada, e não parada. */
 export const soAtrasada = (sit: Situacao) =>
   !!sit.motorParado && !sit.motorParado.onboarding && !sit.ia && !sit.whatsCaiu;
 
@@ -202,7 +202,7 @@ function problemaDaChave(chaves: readonly ChaveIA[], agoraMs: number, removidaEm
   };
 }
 
-/** A atendente não lê a chave: a Nina parou se há conversa parada pela chave depois da última resposta dela. */
+/** A atendente não lê a chave: a Ciranda parou se há conversa parada pela chave depois da última resposta dela. */
 export function problemaPelasConversas(paradasDesde: readonly (string | null)[], ultimaNina: number | null): ProblemaIA | null {
   const depois = paradasDesde
     .map((d) => Date.parse(d ?? ""))
@@ -440,19 +440,19 @@ function montarSaude({ sit, admin, agoraMs, resumo, periodo, conexao, chaves, co
     itens.push(item);
   }
 
-  /* 2. A Nina respondendo (o motor). O atraso vem antes: com ele, nada sai a tempo (decisão 3). */
+  /* 2. A Ciranda respondendo (o motor). O atraso vem antes: com ele, nada sai a tempo (decisão 3). */
   if (motorParado) {
-    // só o atraso é atenção (a Nina segue respondendo, com demora); com a IA ou o WhatsApp parados, ou
+    // só o atraso é atenção (a Ciranda segue respondendo, com demora); com a IA ou o WhatsApp parados, ou
     // o onboarding aberto, é parada
     const estado = soAtrasada(sit) ? "atencao" : "parado";
-    const item: ItemSaude = { id: "motor", titulo: "A Nina respondendo", detalhe: fraseDoMotor(motorParado, agoraMs), estado };
+    const item: ItemSaude = { id: "motor", titulo: "A Ciranda respondendo", detalhe: fraseDoMotor(motorParado, agoraMs), estado };
     // com o onboarding aberto, o conserto é terminar o onboarding, e não mexer na Configuração
     if (admin && !motorParado.onboarding) item.acao = CONFIG;
     itens.push(item);
   } else if (ia) {
     itens.push({
       id: "motor",
-      titulo: "A Nina respondendo",
+      titulo: "A Ciranda respondendo",
       detalhe: admin
         ? `${ia.parouEm === null ? "Parada" : `Parada às ${horaCurta(ia.parouEm)}`} · ${FRASE_CHAVE[ia.motivo]}`
         : "Problema na IA: o admin precisa olhar",
@@ -460,18 +460,18 @@ function montarSaude({ sit, admin, agoraMs, resumo, periodo, conexao, chaves, co
     });
   } else if (whatsCaiu) {
     const desde = whatsCaiu.caiuEm ? ` desde ${horaCurta(whatsCaiu.caiuEm)}` : "";
-    itens.push({ id: "motor", titulo: "A Nina respondendo", detalhe: `Parada · sem receber mensagens${desde}`, estado: "parado" });
+    itens.push({ id: "motor", titulo: "A Ciranda respondendo", detalhe: `Parada · sem receber mensagens${desde}`, estado: "parado" });
   } else if (motorAguardando) {
     itens.push({
       id: "motor",
-      titulo: "A Nina respondendo",
+      titulo: "A Ciranda respondendo",
       detalhe: FRASE_AGUARDANDO,
       estado: "ok",
     });
   } else {
     const resposta = ultimaNina === null ? "nenhuma resposta ainda" : `última resposta ${haQuanto((agoraMs - ultimaNina) / 1000)}`;
     // sem a leitura do motor, diz só o que sabe (a última resposta), sem afirmar a fila em dia
-    itens.push({ id: "motor", titulo: "A Nina respondendo", detalhe: motorSemLeitura ? resposta : `${resposta} · fila em dia`, estado: "ok" });
+    itens.push({ id: "motor", titulo: "A Ciranda respondendo", detalhe: motorSemLeitura ? resposta : `${resposta} · fila em dia`, estado: "ok" });
   }
 
   /* 3 e 4. Cérebro e escuta (só o admin) */
@@ -502,7 +502,7 @@ function montarSaude({ sit, admin, agoraMs, resumo, periodo, conexao, chaves, co
       itens.push({
         id: "escuta",
         titulo: "Escuta de áudio",
-        detalhe: "Não configurada · a Nina pede texto",
+        detalhe: "Não configurada · a Ciranda pede texto",
         estado: "atencao",
         acao: { rotulo: "Configurar", para: "/app/configuracao" },
       });
@@ -531,21 +531,21 @@ function montarSaude({ sit, admin, agoraMs, resumo, periodo, conexao, chaves, co
 
   const parados = itens.filter((i) => i.estado === "parado").length;
   const atencao = itens.filter((i) => i.estado === "atencao").length;
-  if (parados) return { geral: "parado", frase: "A Nina parou", itens };
+  if (parados) return { geral: "parado", frase: "A Ciranda parou", itens };
   // o atraso é o ponto de atenção que mais pesa: a frase diz qual é, em vez de só contar
-  if (soAtrasada(sit)) return { geral: "atencao", frase: "A Nina está atrasada", itens };
+  if (soAtrasada(sit)) return { geral: "atencao", frase: "A Ciranda está atrasada", itens };
   if (atencao) return { geral: "atencao", frase: atencao === 1 ? "1 ponto de atenção" : `${atencao} pontos de atenção`, itens };
   return { geral: "ok", frase: "Tudo funcionando", itens };
 }
 
 /** Uma cópia nova, antes da 1ª mensagem: o motor liga sozinho (spec-motor-acordado, decisão 3). */
-const FRASE_AGUARDANDO = "A Nina liga sozinha quando chegar a primeira mensagem";
+const FRASE_AGUARDANDO = "A Ciranda liga sozinha quando chegar a primeira mensagem";
 
-/** "A Nina está atrasada há 12 min" (decisão 3), ou o onboarding aberto. */
+/** "A Ciranda está atrasada há 12 min" (decisão 3), ou o onboarding aberto. */
 function fraseDoMotor(m: NonNullable<Situacao["motorParado"]>, agoraMs: number): string {
   if (m.onboarding || m.desde === null)
-    return "A Nina começa a responder quando o onboarding terminar";
-  return `A Nina está atrasada ${haQuanto((agoraMs - m.desde) / 1000)}`;
+    return "A Ciranda começa a responder quando o onboarding terminar";
+  return `A Ciranda está atrasada ${haQuanto((agoraMs - m.desde) / 1000)}`;
 }
 
 /* ---------- o período ---------- */
@@ -593,26 +593,26 @@ export function textoProblema(inc: NumerosJanela["incidentes"][number], admin: b
       // o falha_ia vem das rodadas que falharam; o `envio_falhou` não chega aqui (a rodada já tinha
       // concluído quando a bolha falhou), e a bolha que não saiu já conta no "envio"
       if ((inc.motivo === "sem_credito" || inc.motivo === "chave_invalida") && !admin)
-        return { titulo: `A Nina ${parouPor(inc.durMin)}: problema na IA`, causa: `O admin já pode ver na Configuração. ${foram}` };
+        return { titulo: `A Ciranda ${parouPor(inc.durMin)}: problema na IA`, causa: `O admin já pode ver na Configuração. ${foram}` };
       if (inc.motivo === "sem_credito")
-        return { titulo: `A Nina ${parouPor(inc.durMin)}: a chave ficou sem crédito`, causa: `O saldo da conta de IA acabou até a recarga. ${foram}` };
+        return { titulo: `A Ciranda ${parouPor(inc.durMin)}: a chave ficou sem crédito`, causa: `O saldo da conta de IA acabou até a recarga. ${foram}` };
       if (inc.motivo === "chave_invalida")
-        return { titulo: `A Nina ${parouPor(inc.durMin)}: a chave da IA foi recusada`, causa: `A chave foi trocada ou revogada no provedor. ${foram}` };
+        return { titulo: `A Ciranda ${parouPor(inc.durMin)}: a chave da IA foi recusada`, causa: `A chave foi trocada ou revogada no provedor. ${foram}` };
       if (inc.motivo === "limite_passos")
-        return { titulo: "A Nina passou conversas por limite de passos", causa: `As conversas pediram mais passos do que o limite da Nina. ${foram}` };
+        return { titulo: "A Ciranda passou conversas por limite de passos", causa: `As conversas pediram mais passos do que o limite da Ciranda. ${foram}` };
       if (inc.motivo === "audio_sem_transcricao") {
         // a mensageria falha a rodada com este motivo quando não consegue transcrever o áudio (sem a
         // chave da Escuta, ou o formato foi recusado): o lugar de olhar é a Escuta, não o provedor
         const titulo = `${contagem(inc.quantidade, "áudio foi", "áudios foram")} para a equipe sem transcrição`;
         return admin
-          ? { titulo, causa: "A Nina não conseguiu transcrever os áudios. Confira a Escuta de áudio na Configuração." }
-          : { titulo, causa: "A Nina não conseguiu transcrever os áudios: ouça na conversa." };
+          ? { titulo, causa: "A Ciranda não conseguiu transcrever os áudios. Confira a Escuta de áudio na Configuração." }
+          : { titulo, causa: "A Ciranda não conseguiu transcrever os áudios: ouça na conversa." };
       }
-      return { titulo: `A Nina ${parouPor(inc.durMin)}: erro no provedor de IA`, causa: `O provedor de IA ficou fora do ar. ${foram}` };
+      return { titulo: `A Ciranda ${parouPor(inc.durMin)}: erro no provedor de IA`, causa: `O provedor de IA ficou fora do ar. ${foram}` };
     case "envio":
       // o banco não diz por que o envio falhou (janela de 24 h, número inválido, instabilidade): a
       // causa fica neutra e aponta para a conversa, onde o erro aparece. Também não diz quantas destas
-      // conversas foram para a equipe (o `envio_falhou`): as mensagens são da Nina e da tela juntas
+      // conversas foram para a equipe (o `envio_falhou`): as mensagens são da Ciranda e da tela juntas
       return {
         titulo: `${contagem(inc.quantidade, "mensagem não saiu", "mensagens não saíram")}`,
         causa: `O WhatsApp não aceitou ${inc.quantidade === 1 ? "o envio" : "os envios"}. Abra a conversa para ver o erro.`,
@@ -656,7 +656,7 @@ function problemasDoExemplo(dados: NumerosJanela, sit: Situacao, simulacao: Simu
       id: "pb-simulado-chave",
       quando: new Date(sit.ia.parouEm).toISOString(),
       tipo: "falha_ia",
-      titulo: admin ? "A Nina parou: a chave ficou sem crédito" : "A Nina parou: problema na IA",
+      titulo: admin ? "A Ciranda parou: a chave ficou sem crédito" : "A Ciranda parou: problema na IA",
       causa: admin ? `O saldo da conta de IA acabou. ${paradas}` : `O admin já pode ver na Configuração. ${paradas}`,
       acao: admin ? ACAO_CONFIG : ACAO_CHAT,
       soAdmin: false,
@@ -713,7 +713,7 @@ const MIN_DIAS_PREVISAO = 3;
 
 /**
  * O custo do período. `vazio` é o vazio dos custos (total zero, nada sem preço); `semAtendimento`, o do
- * atendimento. Os custos unitários dependem só dos denominadores: com conversas da Nina ou vendas, eles
+ * atendimento. Os custos unitários dependem só dos denominadores: com conversas da Ciranda ou vendas, eles
  * existem, mesmo que o custo do período seja zero (S3 do Sol, fase B da consultora).
  */
 function montarCusto(d: DadosPeriodo, vazio: boolean, semAtendimento: boolean, ganhos: number, agoraMs: number): CustoPeriodo {
@@ -809,7 +809,7 @@ function rotuloAnterior(periodo: Periodo): string {
   return `aos ${periodo.dias} dias anteriores`;
 }
 
-/** As etapas do gerador, com o nome, a ordem e o "a Nina pode mover" do estado de exemplo. */
+/** As etapas do gerador, com o nome, a ordem e o "a Ciranda pode mover" do estado de exemplo. */
 function etapasDoExemplo(estado: EstadoExemplo): DefEtapaFunil[] {
   const doEstado = new Map(estado.etapas.map((e) => [e.id, e]));
   return ETAPAS_GERADOR.map((g) => {
@@ -914,7 +914,7 @@ function montarFunil(d: DadosPeriodo, vazio: boolean, admin: boolean, defs: read
   }
   const movimentos = abertas.reduce((m, e) => ({ nina: m.nina + e.movimentos.nina, equipe: m.equipe + e.movimentos.equipe }), { nina: 0, equipe: 0 });
 
-  /* o "Pergunte à Nina" */
+  /* o "Pergunte à Ciranda" */
   const semDados = "Nenhum lead chegou neste período, então ainda não há o que responder.";
   const perguntas: Funil["perguntas"] = [];
 
@@ -1001,10 +1001,10 @@ function linhaResumo(sit: Situacao, admin: boolean, desdeOntem: number, aguardan
   if (sit.motorParado) return fraseDoMotor(sit.motorParado, agoraMs);
   if (sit.whatsCaiu) return sit.whatsCaiu.caiuEm ? `O WhatsApp desconectou às ${horaCurta(sit.whatsCaiu.caiuEm)}` : "O WhatsApp está desconectado";
   if (sit.ia) {
-    if (!admin) return "A Nina está com um problema técnico · o admin já pode ver";
+    if (!admin) return "A Ciranda está com um problema técnico · o admin já pode ver";
     return sit.ia.parouEm === null
-      ? `A Nina parou: ${FRASE_CHAVE[sit.ia.motivo]}`
-      : `A Nina parou às ${horaCurta(sit.ia.parouEm)}: ${FRASE_CHAVE[sit.ia.motivo]}`;
+      ? `A Ciranda parou: ${FRASE_CHAVE[sit.ia.motivo]}`
+      : `A Ciranda parou às ${horaCurta(sit.ia.parouEm)}: ${FRASE_CHAVE[sit.ia.motivo]}`;
   }
   if (!aguardando) return "Tudo em dia · ninguém esperando por você";
   const precisam = aguardando === 1 ? "1 precisa de você" : `${numero(aguardando)} precisam de você`;
@@ -1034,7 +1034,7 @@ const periodoVazio = (dados: DadosPeriodo) => dados.atual.leadsNovos === 0 && da
 
 /**
  * O vazio dos custos, separado do vazio do atendimento (spec-consultora, seção 6): o total zero e
- * nenhuma chamada sem preço. A Nina consultora gasta num período sem lead nem mensagem.
+ * nenhuma chamada sem preço. A Ciranda consultora gasta num período sem lead nem mensagem.
  */
 const custoVazio = (dados: DadosPeriodo) => dados.atual.custo.totalMicro === 0 && dados.atual.custo.semPreco === 0;
 

@@ -42,7 +42,7 @@ export const TEXTOS_QR = {
   titulo: "Leia o QR code com o WhatsApp do celular",
   alt: "QR code para conectar o WhatsApp",
   passos: [
-    "Abra o WhatsApp no celular do número que a Nina vai usar.",
+    "Abra o WhatsApp no celular do número que a Ciranda vai usar.",
     "Toque em ⋮ (Android) ou em Configurações (iPhone) e depois em Dispositivos conectados.",
     "Toque em Conectar dispositivo e aponte a câmera para o QR code.",
   ],

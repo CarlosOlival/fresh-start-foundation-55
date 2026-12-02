@@ -42,7 +42,7 @@ const s = estilos as Classes<
 // - abaixo de 900, a lista é a 1ª tela; a conversa abre em tela cheia com "voltar" e a ficha numa
 //   folha que sobe de baixo.
 // A conversa do meio é da task C2 (./Conversa). O h1 da área é o da VistaArea, escondido da vista:
-// o tour e os atalhos da Nina focam nele; o título visível é o da lista, como no protótipo.
+// o tour e os atalhos da Ciranda focam nele; o título visível é o da lista, como no protótipo.
 
 export type LarguraChat = "larga" | "media" | "estreita";
 
@@ -418,7 +418,7 @@ export function TelaChat({ conversaInicial }: PropsTela = {}) {
         <p className={s.tcVazioTexto}>
           {temConversas
             ? "Abra uma conversa da lista para ver as mensagens e a ficha do lead."
-            : "Quando um lead escrever, a Nina responde sozinha e a conversa aparece aqui. Você só entra quando ela chamar."}
+            : "Quando um lead escrever, a Ciranda responde sozinha e a conversa aparece aqui. Você só entra quando ela chamar."}
         </p>
       </div>
     );

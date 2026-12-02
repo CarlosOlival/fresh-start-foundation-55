@@ -46,7 +46,7 @@ export const TEXTO_META_MANUAL =
   "Desligue as ligações deste número no painel da Meta (Gerenciador do WhatsApp → o número → Ligações).";
 /** A pendência da ElevenLabs com a chave revogada (D30): só o painel da ElevenLabs apaga. */
 export const TEXTO_ELEVEN_MANUAL =
-  "Apague no painel da ElevenLabs o que sobrou com o nome “Nina (ligações) …”: o agente, o número, a ferramenta, o webhook ou o segredo.";
+  "Apague no painel da ElevenLabs o que sobrou com o nome “Ciranda (ligações) …”: o agente, o número, a ferramenta, o webhook ou o segredo.";
 
 /** O que cada pendência da desativação quer dizer. */
 const NOME_PENDENCIA: Record<PendenciaLigacoes, string> = {
@@ -164,7 +164,7 @@ export interface ControleLigacoes {
  * spec-ligacoes-tela): lê o estado ao abrir a área, quando um requisito pode ter mudado e depois de
  * cada ação. O "ativando" lido do servidor relê a cada 5 s, mesmo depois de uma leitura que falhou:
  * parado, o servidor o devolve como "com_pendencias" com abandonada (D20). A ligação nunca para a
- * Nina de texto: nada daqui entra na Saúde da Configuração.
+ * Ciranda de texto: nada daqui entra na Saúde da Configuração.
  */
 export function useControleLigacoes({
   acoes,
@@ -274,7 +274,7 @@ export function useControleLigacoes({
       setGaveta(false);
       aoAvisar(
         r.estado.numero
-          ? `Ligações ativadas. A Nina atende no ${r.estado.numero}.`
+          ? `Ligações ativadas. A Ciranda atende no ${r.estado.numero}.`
           : "Ligações ativadas.",
       );
       focar(r.estado.situacao === "ativa" ? ID_TITULO_TOPO : ID_TITULO_CARTAO);
@@ -632,7 +632,7 @@ export function CartaoLigacoes({
       {dialogo && (
         <DialogoConfirmar
           titulo="Desativar as ligações?"
-          texto="A Nina deixa de atender ligações neste número. Dá para ativar de novo quando quiser."
+          texto="A Ciranda deixa de atender ligações neste número. Dá para ativar de novo quando quiser."
           acao="Desativar"
           aoCancelar={() => {
             setDialogo(false);

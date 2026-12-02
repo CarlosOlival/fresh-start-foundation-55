@@ -111,9 +111,9 @@ describe("Kanban 2: o quadro", () => {
     fireEvent.click(screen.getByRole("button", { name: "Recolher Ganho" }));
     expect(screen.queryByRole("region", { name: "Ganho" })).not.toBeInTheDocument();
 
-    // o cabeçalho enxuto: o ícone discreto de "a Nina pode mover" só onde ela pode
-    expect(within(coluna("Em qualificação")).getByText("A Nina pode mover leads para cá")).toBeInTheDocument();
-    expect(within(coluna("Novo")).queryByText("A Nina pode mover leads para cá")).not.toBeInTheDocument();
+    // o cabeçalho enxuto: o ícone discreto de "a Ciranda pode mover" só onde ela pode
+    expect(within(coluna("Em qualificação")).getByText("A Ciranda pode mover leads para cá")).toBeInTheDocument();
+    expect(within(coluna("Novo")).queryByText("A Ciranda pode mover leads para cá")).not.toBeInTheDocument();
   });
 
   it("o card é a conversa: nome, situação no avatar, espera em âmbar, prévia com 'digitando…' em azul", () => {
@@ -150,7 +150,7 @@ describe("Kanban 2: o quadro", () => {
     fireEvent.click(screen.getByRole("button", { name: "Abrir Qualificado como chat" }));
     expect(screen.getByTestId("etapa-chat")).toHaveAttribute("data-etapa", "et-qualificado");
     expect(screen.queryByRole("region", { name: "Novo" })).not.toBeInTheDocument();
-    // a barra (busca, filtro, Nina ao vivo, "Desde que você saiu") continua em cima da etapa
+    // a barra (busca, filtro, Ciranda ao vivo, "Desde que você saiu") continua em cima da etapa
     expect(screen.getByRole("searchbox", { name: "Buscar conversa por nome, empresa ou mensagem" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^Desde que você saiu/ })).toBeInTheDocument();
     // o botão de expandir sumiu com o quadro: o foco vai para "Voltar ao quadro"
@@ -270,7 +270,7 @@ describe("Kanban 2: busca e filtro", () => {
       "Todas as conversas",
       "Aguardando humano",
       "Comigo",
-      "A Nina ativa agora",
+      "A Ciranda ativa agora",
       "Não lidas",
       "Esfriando",
     ]);
@@ -351,7 +351,7 @@ describe("Kanban 2: mover", () => {
 
   it("o 'Desfazer' do aviso não volta o lead que já mudou de etapa por fora", async () => {
     vi.useFakeTimers({ now: AGORA, shouldAdvanceTime: true });
-    /** Outra tela (a gaveta, a Nina) muda a etapa sem passar pelo aviso. */
+    /** Outra tela (a gaveta, a Ciranda) muda a etapa sem passar pelo aviso. */
     function PorFora() {
       const { acoes } = useExemplo();
       return (
@@ -437,7 +437,7 @@ describe("Kanban 2: editar etapas (só o admin)", () => {
     expect(screen.queryByRole("button", { name: "Editar etapas" })).not.toBeInTheDocument();
   });
 
-  it("o admin renomeia, liga 'A Nina pode mover', não arquiva etapa com leads e fecha com Esc", async () => {
+  it("o admin renomeia, liga 'A Ciranda pode mover', não arquiva etapa com leads e fecha com Esc", async () => {
     vi.useFakeTimers({ now: AGORA, shouldAdvanceTime: true });
     montar();
     const abrir = screen.getByRole("button", { name: "Editar etapas" });
@@ -456,13 +456,13 @@ describe("Kanban 2: editar etapas (só o admin)", () => {
     expect(await within(dlg).findByRole("alert")).toHaveTextContent("O nome da etapa não pode ficar vazio.");
     expect(coluna("Qualificado")).toBeInTheDocument();
 
-    // "A Nina pode mover para cá" em Em negociação (desligado no começo)
+    // "A Ciranda pode mover para cá" em Em negociação (desligado no começo)
     const linhaNeg = dlg.querySelector('[data-etapa="et-em-negociacao"]') as HTMLElement;
-    const troca = within(linhaNeg).getByRole("switch", { name: /A Nina pode mover para cá/ });
+    const troca = within(linhaNeg).getByRole("switch", { name: /A Ciranda pode mover para cá/ });
     expect(troca).toHaveAttribute("aria-checked", "false");
     fireEvent.click(troca);
     await waitFor(() => expect(troca).toHaveAttribute("aria-checked", "true"));
-    expect(within(coluna("Em negociação")).getByText("A Nina pode mover leads para cá")).toBeInTheDocument();
+    expect(within(coluna("Em negociação")).getByText("A Ciranda pode mover leads para cá")).toBeInTheDocument();
 
     // arquivar só etapa vazia
     expect(within(linhaNeg).getByRole("button", { name: "Arquivar" })).toBeDisabled();
@@ -498,9 +498,9 @@ describe("Kanban 2: editar etapas (só o admin)", () => {
   });
 });
 
-describe("Kanban 2: a Nina real move (decisão 5)", () => {
-  /** O que a Nina real faz chega por fora (no banco, pelo tempo real; aqui, pelo exemplo). */
-  function Nina() {
+describe("Kanban 2: a Ciranda real move (decisão 5)", () => {
+  /** O que a Ciranda real faz chega por fora (no banco, pelo tempo real; aqui, pelo exemplo). */
+  function Ciranda() {
     const { acoes } = useExemplo();
     return (
       <>
@@ -517,47 +517,47 @@ describe("Kanban 2: a Nina real move (decisão 5)", () => {
     );
   }
 
-  it("o movimento da Nina chega: o card pousa na etapa nova, sem o 'Manter aqui', e o 'Mover para…' oferece Desfazer por 10 s", async () => {
+  it("o movimento da Ciranda chega: o card pousa na etapa nova, sem o 'Manter aqui', e o 'Mover para…' oferece Desfazer por 10 s", async () => {
     vi.useFakeTimers({ now: AGORA, shouldAdvanceTime: true });
-    montar({ extra: <Nina /> });
+    montar({ extra: <Ciranda /> });
     expect(naColuna("Em qualificação", "Carla Mendes")).not.toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "nina move carla" }));
     expect(naColuna("Qualificado", "Carla Mendes")).not.toBeNull();
-    // a Nina real move na hora: sem janela de veto
+    // a Ciranda real move na hora: sem janela de veto
     expect(screen.queryByRole("button", { name: "Manter aqui" })).not.toBeInTheDocument();
     // quem moveu fica só no rótulo do card (a rodada 2 deixa o card visível em 2 linhas)
-    expect(await screen.findByRole("button", { name: /^Abrir a conversa com Carla Mendes.*A Nina moveu para cá às \d{2}:\d{2}\./ })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: /^Abrir a conversa com Carla Mendes.*A Ciranda moveu para cá às \d{2}:\d{2}\./ })).toBeInTheDocument();
     expect(card("Carla Mendes")).toHaveAttribute("data-pousou");
-    // a Nina ao vivo diz o que ela fez
-    expect(screen.getByTitle(/^Nina ao vivo: Moveu Carla para Qualificado$/)).toBeInTheDocument();
+    // a Ciranda ao vivo diz o que ela fez
+    expect(screen.getByTitle(/^Ciranda ao vivo: Moveu Carla para Qualificado$/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Mover Carla Mendes para outra etapa" }));
     fireEvent.click(screen.getByRole("button", { name: "Desfazer: voltar para Em qualificação" }));
     await waitFor(() => expect(naColuna("Em qualificação", "Carla Mendes")).not.toBeNull());
-    expect(screen.getByRole("button", { name: /^Abrir a conversa com Carla Mendes.*Você desfez o movimento da Nina/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Abrir a conversa com Carla Mendes.*Você desfez o movimento da Ciranda/ })).toBeInTheDocument();
   });
 
-  it("depois de 10 s, o Desfazer da Nina sai do menu", () => {
+  it("depois de 10 s, o Desfazer da Ciranda sai do menu", () => {
     vi.useFakeTimers({ now: AGORA, shouldAdvanceTime: true });
-    montar({ extra: <Nina /> });
+    montar({ extra: <Ciranda /> });
     fireEvent.click(screen.getByRole("button", { name: "nina move carla" }));
     act(() => vi.advanceTimersByTime(DESFAZER_NINA_MS + 100));
     fireEvent.click(screen.getByRole("button", { name: "Mover Carla Mendes para outra etapa" }));
     expect(screen.queryByRole("button", { name: /^Desfazer: voltar para/ })).not.toBeInTheDocument();
   });
 
-  it("a faixa Nina ao vivo mostra o que a Nina real faz: escrevendo, chamando a equipe, ou acompanhando", () => {
+  it("a faixa Ciranda ao vivo mostra o que a Ciranda real faz: escrevendo, chamando a equipe, ou acompanhando", () => {
     vi.useFakeTimers({ now: AGORA, shouldAdvanceTime: true });
-    montar({ extra: <Nina /> });
-    // no exemplo, a Nina está escrevendo para o Fernando (no banco: a rodada rodando)
-    expect(screen.getByTitle(/^Nina ao vivo: Escrevendo para Fernando Castro$/)).toBeInTheDocument();
+    montar({ extra: <Ciranda /> });
+    // no exemplo, a Ciranda está escrevendo para o Fernando (no banco: a rodada rodando)
+    expect(screen.getByTitle(/^Ciranda ao vivo: Escrevendo para Fernando Castro$/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "fernando para" }));
-    expect(screen.getByTitle(/^Nina ao vivo: Acompanhando \d+ conversas?$/)).toBeInTheDocument();
+    expect(screen.getByTitle(/^Ciranda ao vivo: Acompanhando \d+ conversas?$/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "nina passa ana" }));
-    expect(screen.getByTitle(/^Nina ao vivo: Chamou a equipe para Ana Clara Souza$/)).toBeInTheDocument();
+    expect(screen.getByTitle(/^Ciranda ao vivo: Chamou a equipe para Ana Clara Souza$/)).toBeInTheDocument();
     // a frase do que ela acabou de fazer sai sozinha depois de uns segundos
     act(() => vi.advanceTimersByTime(21_000));
-    expect(screen.getByTitle(/^Nina ao vivo: Acompanhando/)).toBeInTheDocument();
+    expect(screen.getByTitle(/^Ciranda ao vivo: Acompanhando/)).toBeInTheDocument();
   });
 
   it("abrir o Kanban grava o 'visto' da pessoa: na próxima vez, 'Desde que você saiu' conta dali (decisão 13)", async () => {
@@ -598,7 +598,7 @@ describe("Kanban 2: a Nina real move (decisão 5)", () => {
     vi.useFakeTimers({ now: AGORA, shouldAdvanceTime: true });
     montar();
     fireEvent.click(screen.getByRole("button", { name: /^Desde que você saiu: \d+ novidades?$/ }));
-    fireEvent.click(within(screen.getByRole("dialog", { name: "O que a Nina fez por você" })).getByRole("button", { name: "Marcar como visto" }));
+    fireEvent.click(within(screen.getByRole("dialog", { name: "O que a Ciranda fez por você" })).getByRole("button", { name: "Marcar como visto" }));
     await waitFor(() => expect(screen.getByRole("button", { name: "Desde que você saiu" })).toBeInTheDocument());
   });
 
@@ -606,7 +606,7 @@ describe("Kanban 2: a Nina real move (decisão 5)", () => {
     vi.useFakeTimers({ now: AGORA, shouldAdvanceTime: true });
     montar();
     fireEvent.click(screen.getByRole("button", { name: /^Desde que você saiu/ }));
-    fireEvent.click(within(screen.getByRole("dialog", { name: "O que a Nina fez por você" })).getByRole("button", { name: "Rever no quadro" }));
+    fireEvent.click(within(screen.getByRole("dialog", { name: "O que a Ciranda fez por você" })).getByRole("button", { name: "Rever no quadro" }));
     const regua = screen.getByRole("region", { name: "Linha do tempo desde que você saiu" });
     // o foco vai para o tocar e pausar (e não para a faixa inteira)
     act(() => vi.advanceTimersByTime(100));
@@ -615,12 +615,12 @@ describe("Kanban 2: a Nina real move (decisão 5)", () => {
     expect(screen.queryByRole("region", { name: "Linha do tempo desde que você saiu" })).not.toBeInTheDocument();
   });
 
-  it("'Desde que você saiu' conta o que a Nina fez e o 'Rever no quadro' volta o quadro no tempo", () => {
+  it("'Desde que você saiu' conta o que a Ciranda fez e o 'Rever no quadro' volta o quadro no tempo", () => {
     vi.useFakeTimers({ now: AGORA, shouldAdvanceTime: true });
     montar();
     const botao = screen.getByRole("button", { name: /^Desde que você saiu: \d+ novidades?$/ });
     fireEvent.click(botao);
-    const caixa = screen.getByRole("dialog", { name: "O que a Nina fez por você" });
+    const caixa = screen.getByRole("dialog", { name: "O que a Ciranda fez por você" });
     expect(within(caixa).getByText("Desde as 08:12, quando você saiu")).toBeInTheDocument();
     expect(within(caixa).getByText(/Passou Rafael Albuquerque para a equipe/)).toBeInTheDocument();
     // ao abrir, o foco vai para "Rever no quadro" (como no protótipo)
@@ -720,7 +720,7 @@ describe("Kanban 2: o endereço ?contato= (o 'Ver no Kanban' dos Contatos)", () 
     fireEvent.click(screen.getByRole("button", { name: /^Filtrar conversas/ }));
     fireEvent.click(within(screen.getByRole("menu", { name: "Filtrar conversas" })).getByRole("menuitemradio", { name: /Aguardando humano/ }));
     expect(screen.queryByRole("article", { name: /^Ana Clara Souza/ })).not.toBeInTheDocument();
-    // a Ana está com a Nina: pelo endereço, a gaveta abre mesmo fora do filtro
+    // a Ana está com a Ciranda: pelo endereço, a gaveta abre mesmo fora do filtro
     trocar(idContato("ana"));
     expect(screen.getByTestId("gaveta")).toHaveAttribute("data-contato", idContato("ana"));
     fireEvent.click(screen.getByRole("button", { name: "fechar gaveta" }));

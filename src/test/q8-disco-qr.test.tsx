@@ -255,10 +255,10 @@ describe("PassoQr: o cartão", () => {
       estado: QR,
       variante: "cartao",
       idTitulo: "cfg-qr-titulo",
-      aviso: "Um celular de outro número leu o QR code, e a Nina desconectou ele.",
+      aviso: "Um celular de outro número leu o QR code, e a Ciranda desconectou ele.",
     });
     const aviso = screen.getByRole("alert");
-    expect(aviso).toHaveTextContent("Um celular de outro número leu o QR code, e a Nina desconectou ele.");
+    expect(aviso).toHaveTextContent("Um celular de outro número leu o QR code, e a Ciranda desconectou ele.");
     const img = screen.getByRole("img", { name: TEXTOS_QR.alt });
     expect(aviso.compareDocumentPosition(img) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });

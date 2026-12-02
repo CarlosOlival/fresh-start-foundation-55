@@ -1,4 +1,4 @@
-// Gera os pacotes das funções da Nina na edge (spec, §6.1) a partir de
+// Gera os pacotes das funções da Ciranda na edge (spec, §6.1) a partir de
 // src/edge, com o esbuild fixo do lock (bun.lock):
 //   npm run edge:gerar   escreve supabase/functions/nina-{whatsapp,worker,ligacoes}/{index.ts,pacote.js}
 //                        e o manifesto src/edge/pacotes.json, e apaga o que sobrar nessas pastas;
@@ -210,7 +210,7 @@ export function conferir(saida, arquivos) {
     problemas.push(
       extra.gerenciado
         ? `sobrando: ${extra.rel}`
-        : `sobrando: ${extra.rel} (fora das três funções da Nina: apague à mão ou acrescente em scripts/edge/gerar.mjs)`,
+        : `sobrando: ${extra.rel} (fora das três funções da Ciranda: apague à mão ou acrescente em scripts/edge/gerar.mjs)`,
     );
   }
   return problemas;

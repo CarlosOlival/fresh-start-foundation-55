@@ -325,7 +325,7 @@ describe("o token próprio da instância", () => {
 });
 
 describe("a chave que fica guardada", () => {
-  it("instância criada pela Nina (o token próprio abre): guarda o token, não a chave global", async () => {
+  it("instância criada pela Ciranda (o token próprio abre): guarda o token, não a chave global", async () => {
     const token = await tokenDaInstanciaEvolution(SERVIDOR, "nina");
     const { fetch, chamadas } = fetchFalso(ABERTA);
     const c = await camposParaGuardarEvolution(CAMPOS, { fetch });
@@ -393,7 +393,7 @@ describe("salvar a conexão da Evolution (Conectar depois do QR)", () => {
     dubles.gravarConexao.mockResolvedValue({ id: "c0ffee00-0000-4000-8000-0000000000aa" });
   });
 
-  it("nome vazio, instância criada pela Nina: grava id_externo 'nina' e o token próprio no lugar da global", async () => {
+  it("nome vazio, instância criada pela Ciranda: grava id_externo 'nina' e o token próprio no lugar da global", async () => {
     const token = await tokenDaInstanciaEvolution(SERVIDOR, "nina");
     // validação (aberta), o número (fetchInstances) e a conferência do token próprio (abre)
     const { fetch } = fetchFalso(ABERTA, SEM_DONO, ABERTA);

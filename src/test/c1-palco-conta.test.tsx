@@ -116,7 +116,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe("ladoDoDisco (o tamanho da Nina gigante)", () => {
+describe("ladoDoDisco (o tamanho da Ciranda gigante)", () => {
   const zero = { larguraRef: 0, alturaRef: 0 };
 
   it("no computador, 86% da altura, mas nunca menos que a diagonal do cartão + 96", () => {
@@ -269,7 +269,7 @@ describe("PalcoConta", () => {
       expect(voo.pousar).toHaveBeenCalledWith({ x: 148, y: 98, tamanho: 96 }, "carregando", { metamorfose: true });
       expect(voo.legenda).toHaveBeenCalledWith(legenda);
       // Com voo, o carregando é o do VooNina: o palco não desenha o dele.
-      expect(screen.queryByRole("img", { name: "Nina, carregando" })).toBeNull();
+      expect(screen.queryByRole("img", { name: "Ciranda, carregando" })).toBeNull();
     });
 
     it("sem voo: mostra o carregando do palco no centro da janela quando a medida vem vazia", async () => {
@@ -286,7 +286,7 @@ describe("PalcoConta", () => {
       expect(resultado).toBe(true);
       expect(fase()).toBe("fim");
       expect(voo.pousar).not.toHaveBeenCalled();
-      const carregando = screen.getByRole("img", { name: "Nina, carregando" });
+      const carregando = screen.getByRole("img", { name: "Ciranda, carregando" });
       expect(carregando).toHaveAttribute("data-estado", "carregando");
       // O jsdom mede tudo com largura 0: cai no centro da janela (1024 × 768).
       expect(carregando.style.left).toBe(`${window.innerWidth / 2}px`);
@@ -315,7 +315,7 @@ describe("PalcoConta", () => {
         const quadros = contracao?.quadros as Keyframe[];
         expect(quadros[1]?.["transform"]).toMatch(/^translate\(500\.0px, /);
         // A medida vazia também cai no meio da página.
-        expect(screen.getByRole("img", { name: "Nina, carregando" }).style.left).toBe("500px");
+        expect(screen.getByRole("img", { name: "Ciranda, carregando" }).style.left).toBe("500px");
       } finally {
         Reflect.deleteProperty(document.documentElement, "clientWidth");
       }
@@ -340,7 +340,7 @@ describe("PalcoConta", () => {
         const contracao = waapi.doAlvo(disco()).find((a) => a.opcoes.duration === 860);
         const quadros = contracao?.quadros as Keyframe[];
         expect(quadros[1]?.["transform"]).toMatch(/^translate\(712\.5px, /);
-        expect(screen.getByRole("img", { name: "Nina, carregando" }).style.left).toBe("712.5px");
+        expect(screen.getByRole("img", { name: "Ciranda, carregando" }).style.left).toBe("712.5px");
       } finally {
         Reflect.deleteProperty(document.documentElement, "clientWidth");
       }

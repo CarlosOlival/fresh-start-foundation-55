@@ -165,7 +165,7 @@ describe("casca da plataforma: topo e menu", () => {
 
     const menu = screen.getByRole("navigation", { name: "Áreas da plataforma" });
     const atendimento = within(menu).getByRole("list", { name: "Atendimento" });
-    const suaNina = within(menu).getByRole("list", { name: "Sua Nina" });
+    const suaNina = within(menu).getByRole("list", { name: "Sua Ciranda" });
     expect(within(atendimento).getAllByRole("link").map((a) => a.getAttribute("aria-label"))).toEqual([
       "Chat",
       "Ligações",
@@ -535,11 +535,11 @@ describe("casca da plataforma: topo e menu", () => {
 });
 
 describe("tour", () => {
-  it("aparece sozinho na 1ª visita depois do onboarding, passa pelas 10 paradas e termina no botão da Nina", async () => {
+  it("aparece sozinho na 1ª visita depois do onboarding, passa pelas 10 paradas e termina no botão da Ciranda", async () => {
     onboardingConcluido();
     const router = montar("/app/chat");
 
-    const regiao = await screen.findByRole("region", { name: "Tour da Nina" });
+    const regiao = await screen.findByRole("region", { name: "Tour da Ciranda" });
     expect(window.sessionStorage.getItem(CHAVE_TOUR_VISTO)).toBe("1");
     await passar(1300);
     expect(within(regiao).getByText("1 de 10")).toBeInTheDocument();
@@ -562,8 +562,8 @@ describe("tour", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Começar a usar" }));
     await passar(1000);
-    expect(screen.queryByRole("region", { name: "Tour da Nina" })).not.toBeInTheDocument();
-    const gatilho = screen.getByRole("button", { name: "Fale com a Nina (ela tem novidade)" });
+    expect(screen.queryByRole("region", { name: "Tour da Ciranda" })).not.toBeInTheDocument();
+    const gatilho = screen.getByRole("button", { name: "Fale com a Ciranda (ela tem novidade)" });
     expect(gatilho).toHaveAttribute("data-nina-gatilho");
     expect(document.activeElement).toBe(gatilho);
     expect(screen.getAllByRole("button", { name: "Ver o tour de novo" }).length).toBeGreaterThan(0);
@@ -572,7 +572,7 @@ describe("tour", () => {
   it("clicar num item do menu durante o tour vai para a parada daquela área", async () => {
     onboardingConcluido();
     const router = montar("/app/chat");
-    const regiao = await screen.findByRole("region", { name: "Tour da Nina" });
+    const regiao = await screen.findByRole("region", { name: "Tour da Ciranda" });
     await passar(1300);
     fireEvent.click(screen.getByRole("link", { name: "Dashboard" }));
     await passar(900);
@@ -586,21 +586,21 @@ describe("tour", () => {
     montar();
     await screen.findByRole("heading", { level: 1, name: "Chat" });
     await passar(1300);
-    expect(screen.queryByRole("region", { name: "Tour da Nina" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Tour da Ciranda" })).not.toBeInTheDocument();
     fireEvent.click(screen.getAllByRole("button", { name: "Ver o tour de novo" })[0]!);
     await passar(1300);
-    expect(screen.getByRole("region", { name: "Tour da Nina" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Tour da Ciranda" })).toBeInTheDocument();
   });
 
-  it("Pular tour leva a Nina para o canto", async () => {
+  it("Pular tour leva a Ciranda para o canto", async () => {
     onboardingConcluido();
     montar();
-    await screen.findByRole("region", { name: "Tour da Nina" });
+    await screen.findByRole("region", { name: "Tour da Ciranda" });
     await passar(1300);
     fireEvent.click(screen.getByRole("button", { name: "Pular tour" }));
     await passar(1000);
-    expect(screen.queryByRole("region", { name: "Tour da Nina" })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Fale com a Nina/ })).toHaveFocus();
+    expect(screen.queryByRole("region", { name: "Tour da Ciranda" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Fale com a Ciranda/ })).toHaveFocus();
   });
 });
 
@@ -608,7 +608,7 @@ describe("tour: o Voltar", () => {
   async function abrirTour() {
     onboardingConcluido();
     const router = montar("/app/chat");
-    const regiao = await screen.findByRole("region", { name: "Tour da Nina" });
+    const regiao = await screen.findByRole("region", { name: "Tour da Ciranda" });
     await passar(1300);
     return { router, regiao };
   }
@@ -677,7 +677,7 @@ describe("tour: o Voltar", () => {
     // no voo, o balão que sai ainda mostra o "Começar a usar": acionar não encerra o tour
     fireEvent.click(screen.getByRole("button", { name: "Começar a usar" }));
     await passar(900);
-    expect(screen.getByRole("region", { name: "Tour da Nina" })).toBe(regiao);
+    expect(screen.getByRole("region", { name: "Tour da Ciranda" })).toBe(regiao);
     expect(within(regiao).getByText("9 de 10")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/app/configuracao");
     expect(document.activeElement).toBe(voltar());
@@ -718,7 +718,7 @@ describe("tour: o Voltar", () => {
     try {
       onboardingConcluido();
       const router = montar("/app/chat");
-      const regiao = await screen.findByRole("region", { name: "Tour da Nina" });
+      const regiao = await screen.findByRole("region", { name: "Tour da Ciranda" });
       await passar(200);
       expect(within(regiao).getByText("1 de 10")).toBeInTheDocument();
       await avancar(3, 200);
@@ -750,7 +750,7 @@ describe("tour: o Voltar", () => {
   });
 });
 
-describe("Fale com a Nina", () => {
+describe("Fale com a Ciranda", () => {
   async function abrirPainel() {
     window.sessionStorage.setItem(CHAVE_TOUR_VISTO, "1");
     onboardingConcluido({
@@ -758,9 +758,9 @@ describe("Fale com a Nina", () => {
     });
     const router = montar("/app/chat");
     await screen.findByRole("heading", { level: 1, name: "Chat" });
-    fireEvent.click(screen.getByRole("button", { name: "Fale com a Nina" }));
+    fireEvent.click(screen.getByRole("button", { name: "Fale com a Ciranda" }));
     await passar(700);
-    const painel = screen.getByRole("dialog", { name: "Fale com a Nina" });
+    const painel = screen.getByRole("dialog", { name: "Fale com a Ciranda" });
     return { router, painel };
   }
 
@@ -778,16 +778,16 @@ describe("Fale com a Nina", () => {
     );
     expect(within(painel).queryByRole("button", { name: "Pause o atendimento até amanhã" })).toBeNull();
     expect(document.activeElement).toBe(chips[0]);
-    expect(screen.queryByRole("button", { name: /^Fale com a Nina/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Fale com a Ciranda/ })).not.toBeInTheDocument();
   });
 
-  it("um atalho faz a Nina responder com frase fixa e um botão que abre a área certa", async () => {
+  it("um atalho faz a Ciranda responder com frase fixa e um botão que abre a área certa", async () => {
     const { router, painel } = await abrirPainel();
     fireEvent.click(within(painel).getByRole("button", { name: "Como estão meus leads hoje?" }));
     await passar(3000);
     const log = within(painel).getByRole("log");
     expect(within(log).getByText("Como estão meus leads hoje?")).toBeInTheDocument();
-    // com os leads de exemplo nas telas, a Nina não diz mais que "nenhum lead chegou": manda para o Kanban
+    // com os leads de exemplo nas telas, a Ciranda não diz mais que "nenhum lead chegou": manda para o Kanban
     expect(within(log).getByText(/Os seus leads estão no Kanban/)).toBeInTheDocument();
     expect(within(log).getByText(/Os números do atendimento estão no Dashboard\./)).toBeInTheDocument();
     expect(within(log).queryByText(/ainda está vazio/)).toBeNull();
@@ -809,7 +809,7 @@ describe("Fale com a Nina", () => {
     expect(within(painel).getByRole("button", { name: "Abrir o Contexto" })).toBeInTheDocument();
   });
 
-  it("enquanto a Nina responde, o foco fica no painel (os atalhos saem da tela)", async () => {
+  it("enquanto a Ciranda responde, o foco fica no painel (os atalhos saem da tela)", async () => {
     const { painel } = await abrirPainel();
     fireEvent.click(within(painel).getByRole("button", { name: "Como estão meus leads hoje?" }));
     await passar(100);
@@ -821,15 +821,15 @@ describe("Fale com a Nina", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("reabrir o painel enquanto a Nina ainda responde põe o foco no painel", async () => {
+  it("reabrir o painel enquanto a Ciranda ainda responde põe o foco no painel", async () => {
     const { painel } = await abrirPainel();
     fireEvent.click(within(painel).getByRole("button", { name: "Como estão meus leads hoje?" }));
     await passar(100);
     fireEvent.keyDown(painel, { key: "Escape" });
     await passar(450);
-    fireEvent.click(screen.getByRole("button", { name: /^Fale com a Nina/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Fale com a Ciranda/ }));
     await passar(200);
-    expect(document.activeElement).toBe(screen.getByRole("dialog", { name: "Fale com a Nina" }));
+    expect(document.activeElement).toBe(screen.getByRole("dialog", { name: "Fale com a Ciranda" }));
   });
 
   it("Fechar o chat fecha como o minimizar e guarda as mensagens ao reabrir", async () => {
@@ -839,10 +839,10 @@ describe("Fale com a Nina", () => {
     fireEvent.click(within(painel).getByRole("button", { name: "Fechar o chat" }));
     await passar(500);
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(document.activeElement).toBe(screen.getByRole("button", { name: /^Fale com a Nina/ }));
-    fireEvent.click(screen.getByRole("button", { name: /^Fale com a Nina/ }));
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: /^Fale com a Ciranda/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Fale com a Ciranda/ }));
     await passar(700);
-    const log = within(screen.getByRole("dialog", { name: "Fale com a Nina" })).getByRole("log");
+    const log = within(screen.getByRole("dialog", { name: "Fale com a Ciranda" })).getByRole("log");
     expect(within(log).getByText("Como estão meus leads hoje?")).toBeInTheDocument();
     expect(within(log).getByText(/Os seus leads estão no Kanban/)).toBeInTheDocument();
   });
@@ -852,7 +852,7 @@ describe("Fale com a Nina", () => {
     fireEvent.keyDown(painel, { key: "Escape" });
     await passar(500);
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Fale com a Nina" }));
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Fale com a Ciranda" }));
   });
 });
 
@@ -863,7 +863,7 @@ describe("chegada vinda do preparo (E6)", () => {
     medir.ponto = { x: 42, y: 858, tamanho: 52 };
     montar("/app/chat");
 
-    const plataforma = await screen.findByRole("region", { name: "Plataforma da Nina" });
+    const plataforma = await screen.findByRole("region", { name: "Plataforma da Ciranda" });
     expect(plataforma.className).toMatch(/rev0/);
     await passar(10);
     // o guia é medido só depois de trazido para a vista e de a rolagem parar (decisão 5b)
@@ -884,7 +884,7 @@ describe("chegada vinda do preparo (E6)", () => {
     window.sessionStorage.setItem(CHAVE_TOUR_VISTO, "1");
     onboardingConcluido();
     montar();
-    const plataforma = await screen.findByRole("region", { name: "Plataforma da Nina" });
+    const plataforma = await screen.findByRole("region", { name: "Plataforma da Ciranda" });
     expect(plataforma.className).not.toMatch(/rev0|revAbre/);
     expect(voo.voar).not.toHaveBeenCalled();
   });
@@ -922,11 +922,11 @@ describe("o atendente, sem a Configuração (decisão de 30/10)", () => {
     expect(within(menu).getByRole("link", { name: "Configuração" })).toBeInTheDocument();
   });
 
-  it("na casca, o painel da Nina mostra ao atendente as sugestões e os atalhos sem a Configuração", async () => {
+  it("na casca, o painel da Ciranda mostra ao atendente as sugestões e os atalhos sem a Configuração", async () => {
     await comoAtendente();
-    fireEvent.click(screen.getByRole("button", { name: "Fale com a Nina" }));
+    fireEvent.click(screen.getByRole("button", { name: "Fale com a Ciranda" }));
     await passar(700);
-    const painel = screen.getByRole("dialog", { name: "Fale com a Nina" });
+    const painel = screen.getByRole("dialog", { name: "Fale com a Ciranda" });
     const chips = within(within(painel).getByRole("group", { name: "Sugestões" })).getAllByRole("button");
     const textos = chips.map((b) => b.textContent);
     expect(textos).toContain("Como estão meus leads hoje?");
@@ -934,11 +934,11 @@ describe("o atendente, sem a Configuração (decisão de 30/10)", () => {
     expect(textos).not.toContain("Configurar o cérebro");
     // a resposta de cada sugestão do atendente nunca leva à Configuração
     for (let i = 0; i < chips.length; i += 1) {
-      const chip = within(within(screen.getByRole("dialog", { name: "Fale com a Nina" })).getByRole("group", { name: "Sugestões" })).getAllByRole("button")[i]!;
+      const chip = within(within(screen.getByRole("dialog", { name: "Fale com a Ciranda" })).getByRole("group", { name: "Sugestões" })).getAllByRole("button")[i]!;
       fireEvent.click(chip);
       await passar(3000);
     }
-    const log = within(screen.getByRole("dialog", { name: "Fale com a Nina" })).getByRole("log");
+    const log = within(screen.getByRole("dialog", { name: "Fale com a Ciranda" })).getByRole("log");
     expect(within(log).queryByRole("button", { name: "Abrir a Configuração" })).toBeNull();
   });
 
@@ -946,7 +946,7 @@ describe("o atendente, sem a Configuração (decisão de 30/10)", () => {
     await comoAtendente();
     fireEvent.click(screen.getAllByRole("button", { name: "Ver o tour de novo" })[0]!);
     await passar(1300);
-    const regiao = screen.getByRole("region", { name: "Tour da Nina" });
+    const regiao = screen.getByRole("region", { name: "Tour da Ciranda" });
     expect(within(regiao).getByText("1 de 9")).toBeInTheDocument();
     expect(within(regiao).getByText(/nestas sete áreas/)).toBeInTheDocument();
   });
@@ -955,7 +955,7 @@ describe("o atendente, sem a Configuração (decisão de 30/10)", () => {
     const router = await comoAtendente();
     fireEvent.click(screen.getAllByRole("button", { name: "Ver o tour de novo" })[0]!);
     await passar(1300);
-    const regiao = screen.getByRole("region", { name: "Tour da Nina" });
+    const regiao = screen.getByRole("region", { name: "Tour da Ciranda" });
     for (let i = 0; i < 8; i++) {
       fireEvent.click(screen.getByRole("button", { name: "Próximo" }));
       await passar(900);
@@ -974,7 +974,7 @@ describe("o atendente, sem a Configuração (decisão de 30/10)", () => {
   it("trocar o papel no meio do tour leva a rota junto com a parada", async () => {
     onboardingConcluido();
     const router = montar("/app/chat", COM_PAPEL);
-    const regiao = await screen.findByRole("region", { name: "Tour da Nina" });
+    const regiao = await screen.findByRole("region", { name: "Tour da Ciranda" });
     await passar(1300);
     // o admin para na Configuração (9 de 10)
     for (let i = 0; i < 8; i++) {
@@ -1003,19 +1003,19 @@ describe("o atendente, sem a Configuração (decisão de 30/10)", () => {
     onboardingConcluido();
     montar("/app/chat", COM_PAPEL);
     await screen.findByRole("heading", { level: 1, name: "Chat" });
-    fireEvent.click(screen.getByRole("button", { name: "Fale com a Nina" }));
+    fireEvent.click(screen.getByRole("button", { name: "Fale com a Ciranda" }));
     await passar(700);
-    const painel = screen.getByRole("dialog", { name: "Fale com a Nina" });
+    const painel = screen.getByRole("dialog", { name: "Fale com a Ciranda" });
     fireEvent.click(within(painel).getByRole("button", { name: "Como estão meus leads hoje?" }));
     await passar(3000);
     expect(within(within(painel).getByRole("log")).getByText(/Os seus leads estão no Kanban/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "virar atendente" }));
     await passar(100);
-    expect(screen.queryByRole("dialog", { name: "Fale com a Nina" })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /^Fale com a Nina/ }));
+    expect(screen.queryByRole("dialog", { name: "Fale com a Ciranda" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /^Fale com a Ciranda/ }));
     await passar(700);
-    const log2 = within(screen.getByRole("dialog", { name: "Fale com a Nina" })).getByRole("log");
+    const log2 = within(screen.getByRole("dialog", { name: "Fale com a Ciranda" })).getByRole("log");
     expect(within(log2).queryByText("Como estão meus leads hoje?")).toBeNull();
     expect(within(log2).queryByText(/Os seus leads estão no Kanban/)).toBeNull();
   });
@@ -1025,16 +1025,16 @@ describe("o atendente, sem a Configuração (decisão de 30/10)", () => {
     onboardingConcluido();
     montar("/app/chat", COM_PAPEL);
     await screen.findByRole("heading", { level: 1, name: "Chat" });
-    fireEvent.click(screen.getByRole("button", { name: "Fale com a Nina" }));
+    fireEvent.click(screen.getByRole("button", { name: "Fale com a Ciranda" }));
     await passar(700);
-    const painel = screen.getByRole("dialog", { name: "Fale com a Nina" });
+    const painel = screen.getByRole("dialog", { name: "Fale com a Ciranda" });
     fireEvent.click(within(painel).getByRole("button", { name: "Como estão meus leads hoje?" }));
     await passar(100);
     fireEvent.click(screen.getByRole("button", { name: "virar atendente" }));
     await passar(3000);
-    fireEvent.click(screen.getByRole("button", { name: /^Fale com a Nina/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Fale com a Ciranda/ }));
     await passar(700);
-    const log = within(screen.getByRole("dialog", { name: "Fale com a Nina" })).getByRole("log");
+    const log = within(screen.getByRole("dialog", { name: "Fale com a Ciranda" })).getByRole("log");
     expect(within(log).queryByText(/Os seus leads estão no Kanban/)).toBeNull();
   });
 
@@ -1055,7 +1055,7 @@ describe("o atendente, sem a Configuração (decisão de 30/10)", () => {
     expect(areaVisivelPara("ligacoes", "atendente")).toBe(true);
   });
 
-  it("os atalhos da Nina não levam o atendente à Configuração", () => {
+  it("os atalhos da Ciranda não levam o atendente à Configuração", () => {
     expect(atalhosDoPapel("atendente").map((a) => a.pergunta)).toEqual([
       "Como estão meus leads hoje?",
       "Quero te ensinar algo novo sobre a empresa",

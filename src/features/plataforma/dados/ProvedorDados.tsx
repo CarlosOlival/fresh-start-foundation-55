@@ -281,7 +281,7 @@ export function criarAcoesBanco(
   return {
     // O `assumiu` sai do estado da conversa logo antes do insert (envio.ts, assumePorEnvio), como o
     // gatilho decide o evento "assumiu" com `por_envio`: true quando a mensagem tira a conversa da
-    // Nina, da espera ou do celular; false quando ela já estava com alguém da equipe.
+    // Ciranda, da espera ou do celular; false quando ela já estava com alguém da equipe.
     enviarMensagem: (conversaId, m: NovaMensagemDados) => executar("enviarMensagem", () => enviador.enviar(conversaId, m)),
 
     // Como o reducer e o assumir_conversa (que só grava o evento quando a conversa muda de mãos): a
@@ -297,7 +297,7 @@ export function criarAcoesBanco(
         return jaEraMinha ? { ok: true } : { ok: true, assumiu: true };
       }),
 
-    // Deu certo, pede um toque no motor sem esperar (spec-motor-acordado): a Nina responde já, e
+    // Deu certo, pede um toque no motor sem esperar (spec-motor-acordado): a Ciranda responde já, e
     // não só na próxima mensagem do lead.
     devolverParaNina: (conversaId) =>
       executar("devolverParaNina", async () => {

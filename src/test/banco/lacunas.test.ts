@@ -1,6 +1,6 @@
 // @vitest-environment node
 // Lacunas da mensageria (spec, 2.1 e 2.4): o gatilho da bolha da
-// Nina que falha no envio, mensagens.reenvios, desistir_midia, os limites novos do
+// Ciranda que falha no envio, mensagens.reenvios, desistir_midia, os limites novos do
 // contexto_salvar, o insert direto fechado em contexto_versoes e o envio_falhou no Dashboard.
 // O L1 e o L2 já são migrations (0016_nina_lacunas_enums e 0017_nina_lacunas_funcoes). Com uma
 // parte só, o teste "montagem" falha dizendo qual falta. O gatilho mensagens_envio_falhou vai num
@@ -98,7 +98,7 @@ async function vencer(t: Banco, conversa: string) {
 
 const pegarRodadas = (t: Banco) => t.como("service_role", null, (q) => q("select * from public.pegar_rodadas(10)"));
 
-/** Conversa com uma rodada da Nina concluída e as bolhas na fila, já vencidas. Devolve os ids das bolhas. */
+/** Conversa com uma rodada da Ciranda concluída e as bolhas na fila, já vencidas. Devolve os ids das bolhas. */
 async function comBolhasDaNina(t: Banco, b: Preparo, textos: string[], tel = TEL) {
   const e = await entrada(t, b.cx, msg(), tel);
   await vencer(t, e.conversa_id);
@@ -118,7 +118,7 @@ async function comBolhasDaNina(t: Banco, b: Preparo, textos: string[], tel = TEL
     "select id from public.mensagens where conversa_id = $1 and origem = 'nina' order by ordem",
     [e.conversa_id],
   );
-  t.igual(bolhas.length, textos.length, "bolhas da Nina na fila");
+  t.igual(bolhas.length, textos.length, "bolhas da Ciranda na fila");
   return { conversa: e.conversa_id, bolhas: bolhas.map((x: { id: string }) => x.id) as string[] };
 }
 
@@ -322,7 +322,7 @@ describe("banco: lacunas da mensageria", { timeout: TEMPO_TESTE }, () => {
   const t = usarBanco(base);
 
   // ------------------------------------------------- gatilho mensagens_envio_falhou (L3)
-  describe.skipIf(!temL3)("bolha da Nina que falha de vez vai para a equipe", () => {
+  describe.skipIf(!temL3)("bolha da Ciranda que falha de vez vai para a equipe", () => {
     it("pelo falhar_envio definitivo", async () => {
       const b = await preparar(t);
       const x = await comBolhasDaNina(t, b, ["Olá!"]);
@@ -341,7 +341,7 @@ describe("banco: lacunas da mensageria", { timeout: TEMPO_TESTE }, () => {
         await pegarAte(t, id);
         await falharEnvio(t, id, "http_429", false);
         t.igual((await statusDe(t, id)).s, "na_fila", `tentativa ${i} volta para a fila`);
-        t.igual((await conversa(t, x.conversa)).modo, "nina", `tentativa ${i}: conversa continua com a Nina`);
+        t.igual((await conversa(t, x.conversa)).modo, "nina", `tentativa ${i}: conversa continua com a Ciranda`);
         await t.sql("update public.mensagens set enviar_apos = now() - interval '1 second' where id = $1", [id]);
       }
       await pegarAte(t, id);
@@ -416,10 +416,10 @@ describe("banco: lacunas da mensageria", { timeout: TEMPO_TESTE }, () => {
       t.ok((await conversa(t, x.conversa)).responder_apos instanceof Date, "responder_apos armado antes da falha");
       await falharEnvio(t, id, "numero_invalido", true);
       await conferirPassou(t, x.conversa, id);
-      t.igual((await pegarRodadas(t)).length, 0, "a Nina não responde o lead depois da falha");
+      t.igual((await pegarRodadas(t)).length, 0, "a Ciranda não responde o lead depois da falha");
     });
 
-    it("a Nina para nela: a bolha seguinte, ainda na fila, é cancelada e não sai", async () => {
+    it("a Ciranda para nela: a bolha seguinte, ainda na fila, é cancelada e não sai", async () => {
       const b = await preparar(t);
       const x = await comBolhasDaNina(t, b, ["Olá!", "Tudo bem?"]);
       const [b1, b2] = x.bolhas as [string, string];
@@ -431,7 +431,7 @@ describe("banco: lacunas da mensageria", { timeout: TEMPO_TESTE }, () => {
       t.igual(await t.como("service_role", null, (q) => q("select id from public.pegar_envios(10)")), [], "nada sai");
     });
 
-    it("a Nina para nela também quando a falha vem do próprio pegar_envios", async () => {
+    it("a Ciranda para nela também quando a falha vem do próprio pegar_envios", async () => {
       const b = await preparar(t);
       const x = await comBolhasDaNina(t, b, ["Olá!", "Tudo bem?"]);
       const [b1, b2] = x.bolhas as [string, string];
@@ -448,7 +448,7 @@ describe("banco: lacunas da mensageria", { timeout: TEMPO_TESTE }, () => {
       await conferirPassou(t, x.conversa, b1);
     });
 
-    it("a Nina para só na conversa da bolha que falhou: a fila de outra conversa segue", async () => {
+    it("a Ciranda para só na conversa da bolha que falhou: a fila de outra conversa segue", async () => {
       const b = await preparar(t);
       const x = await comBolhasDaNina(t, b, ["Olá!", "Tudo bem?"]);
       const y = await comBolhasDaNina(t, b, ["Oi!", "Como vai?"], "5511900000002");
@@ -462,7 +462,7 @@ describe("banco: lacunas da mensageria", { timeout: TEMPO_TESTE }, () => {
       await conferirPassou(t, x.conversa, x1);
       t.igual((await statusDe(t, y2)).s, "na_fila", "2ª bolha da outra conversa continua na fila");
       const c = await conversa(t, y.conversa);
-      t.igual([c.modo, c.motivo_humano], ["nina", null], "a outra conversa continua com a Nina");
+      t.igual([c.modo, c.motivo_humano], ["nina", null], "a outra conversa continua com a Ciranda");
       t.igual(await passagens(t, y.conversa), [], "sem evento na outra conversa");
       await t.como("service_role", null, (q) =>
         q("select public.concluir_envio($1, 'ext-outra-1', null)", [y1]),
@@ -477,12 +477,12 @@ describe("banco: lacunas da mensageria", { timeout: TEMPO_TESTE }, () => {
       );
     });
 
-    it("a Nina para nela: a rodada que já roda na conversa é cancelada e a despedida dela não sai", async () => {
+    it("a Ciranda para nela: a rodada que já roda na conversa é cancelada e a despedida dela não sai", async () => {
       const b = await preparar(t);
       const x = await comBolhasDaNina(t, b, ["Olá!"]);
       const id = x.bolhas[0]!;
       await pegarAte(t, id);
-      // o lead escreve de novo com a bolha ainda no envio, e a Nina já começa a responder (R2)
+      // o lead escreve de novo com a bolha ainda no envio, e a Ciranda já começa a responder (R2)
       const e2 = await entrada(t, b.cx, msg());
       await vencer(t, x.conversa);
       const rs = await pegarRodadas(t);
@@ -540,7 +540,7 @@ describe("banco: lacunas da mensageria", { timeout: TEMPO_TESTE }, () => {
       await t.como("service_role", null, (q) => q("select public.concluir_envio($1, 'ext-atrasado', null)", [id]));
       t.igual(await statusDe(t, id), { s: "falhou", erro: "numero_invalido" });
       const c = await conversa(t, x.conversa);
-      t.igual([c.modo, c.motivo_humano], ["nina", null], "continua com a Nina");
+      t.igual([c.modo, c.motivo_humano], ["nina", null], "continua com a Ciranda");
       t.igual(
         await passagens(t, x.conversa),
         [
@@ -555,7 +555,7 @@ describe("banco: lacunas da mensageria", { timeout: TEMPO_TESTE }, () => {
       const b = await preparar(t);
       const e = await entrada(t, b.cx, msg());
       const id = await humanoTela(t, b.uAtend, e.conversa_id);
-      // volta a conversa para a Nina à mão, para provar que o gatilho olha a origem
+      // volta a conversa para a Ciranda à mão, para provar que o gatilho olha a origem
       await t.sql(
         "update public.conversas set modo = 'nina', motivo_humano = null, aguardando_humano_desde = null where id = $1",
         [e.conversa_id],
@@ -567,7 +567,7 @@ describe("banco: lacunas da mensageria", { timeout: TEMPO_TESTE }, () => {
       t.igual(await passagens(t, e.conversa_id), antes, "sem evento novo");
     });
 
-    it.each(CAMINHOS)("bolha da Nina com a conversa fora do modo nina fica como está (%s)", async (caminho) => {
+    it.each(CAMINHOS)("bolha da Ciranda com a conversa fora do modo nina fica como está (%s)", async (caminho) => {
       const b = await preparar(t);
       const x = await comBolhasDaNina(t, b, ["Olá!"]);
       const id = x.bolhas[0]!;
@@ -670,7 +670,7 @@ describe("banco: lacunas da mensageria", { timeout: TEMPO_TESTE }, () => {
       t.igual(lido, [{ reenvios: 0 }]);
     });
 
-    it("a bolha da Nina que falhou continua sem Tentar de novo", async () => {
+    it("a bolha da Ciranda que falhou continua sem Tentar de novo", async () => {
       const b = await preparar(t);
       const x = await comBolhasDaNina(t, b, ["Olá!"]);
       const id = x.bolhas[0]!;
@@ -830,11 +830,11 @@ describe("banco: lacunas da mensageria", { timeout: TEMPO_TESTE }, () => {
 
   // ------------------------------------------------- dashboard_periodo
   describe("dashboard_periodo", () => {
-    it("conta envio_falhou como falha, não como a Nina decidiu", async () => {
+    it("conta envio_falhou como falha, não como a Ciranda decidiu", async () => {
       const b = await preparar(t);
       const x = await comBolhasDaNina(t, b, ["Olá!"]);
       // A passagem do envio_falhou gravada direto (o gatilho que a cria é do L3, com teste
-      // próprio), mais uma falha antiga e duas decisões da Nina, na mesma janela.
+      // próprio), mais uma falha antiga e duas decisões da Ciranda, na mesma janela.
       await t.sql(
         `insert into public.conversa_eventos (conversa_id, tipo, motivo)
          values ($1, 'passou', 'envio_falhou'), ($1, 'passou', 'erro_provedor'),

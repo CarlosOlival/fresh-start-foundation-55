@@ -9,7 +9,7 @@
 --      estrangeira da outra. Quem pode rodar depois de uma inserção na mesma transação passa a
 --      pedir a conversa com for no key update (não espera a chave estrangeira e continua exclusivo
 --      entre quem escreve na conversa): o gatilho mensagens_apos_inserir; o mensagens_apos_atualizar
---      (a mensagem da equipe cancela as bolhas da Nina na fila); a modo_teste_registrar_entradas (o
+--      (a mensagem da equipe cancela as bolhas da Ciranda na fila); a modo_teste_registrar_entradas (o
 --      gatilho mensagens_sem_resposta a chama depois de inserir a entrada de quem está fora do
 --      teste). E a entrada do lead (registrar_entrada) trava o contato com for no key update: a
 --      equipe, que atualiza a conversa duas vezes na mesma transação, confere de novo a chave
@@ -460,7 +460,7 @@ begin
                     and (not cx.oficial
                          or (c.ultima_do_lead_em is not null
                              and c.ultima_do_lead_em + interval '24 hours' > now())))
-      -- novo (uma Nina por vez): com ligação em andamento dentro do teto, a conversa espera
+      -- novo (uma Ciranda por vez): com ligação em andamento dentro do teto, a conversa espera
       and not exists (select 1 from public.ligacoes l
                       where l.conversa_id = c.id and l.status = 'em_andamento'
                         and public.ligacao_teto(l.iniciada_em, l.agente_id) > now())

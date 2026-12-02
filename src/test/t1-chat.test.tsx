@@ -187,7 +187,7 @@ describe("a página", () => {
       botao.focus();
       fireEvent.click(botao);
       const gaveta = screen.getByRole("dialog", { name: /^Ficha de / });
-      expect(within(gaveta).getByText("O que a Nina já descobriu")).toBeInTheDocument();
+      expect(within(gaveta).getByText("O que a Ciranda já descobriu")).toBeInTheDocument();
       // não é modal: sem aria-modal, sem véu, sem portal (fica dentro da torre) e a página não trava
       expect(gaveta).not.toHaveAttribute("aria-modal");
       expect(gaveta).toHaveAttribute("data-ancorada");
@@ -332,7 +332,7 @@ describe("a lista", () => {
 
     const e = criarEstadoInicial(AGORA);
     const recentes = conversasPorRecencia(e);
-    // a ordem por recência mistura quem espera com quem está com a Nina (não há mais blocos)
+    // a ordem por recência mistura quem espera com quem está com a Ciranda (não há mais blocos)
     expect(new Set(recentes.slice(0, 4).map((c) => estaAguardando(c))).size).toBe(2);
     expect(ordemDaLista(e)).toEqual(recentes.map((c) => c.id));
     const nomes = recentes.map((c) => e.contatos.find((x) => x.id === c.contato_id)!.nome!);
@@ -351,8 +351,8 @@ describe("a lista", () => {
       expect(within(b).queryByTestId("avatar-selo")).toBeNull();
       // a situação continua no nome acessível, mas não aparece na linha
       const visivel = b.textContent ?? "";
-      expect(visivel).not.toMatch(/Nina atendendo|Com você|Aguardando alguém|A Nina pediu ajuda|Pelo celular/);
-      expect(b.getAttribute("aria-label")).toMatch(/Nina atendendo|Com você|Aguardando alguém|Respondida pelo celular/);
+      expect(visivel).not.toMatch(/Ciranda atendendo|Com você|Aguardando alguém|A Ciranda pediu ajuda|Pelo celular/);
+      expect(b.getAttribute("aria-label")).toMatch(/Ciranda atendendo|Com você|Aguardando alguém|Respondida pelo celular/);
       // nome e prévia (as 2 linhas)
       const c = e.conversas.find((x) => x.id === idConversa(lead))!;
       expect(visivel).toContain(nomeDe(lead));
@@ -400,7 +400,7 @@ describe("a lista", () => {
       "Não lidas",
       "Comigo",
       "Com a equipe",
-      "Com a Nina",
+      "Com a Ciranda",
     ]);
     expect(itens.map((i) => Number(/\d+$/.exec(i.textContent ?? "")?.[0]))).toEqual([total, aguardando, naoLidas, comigo, equipe, nina]);
     // "Precisam de você" no tom de atenção, porque passa de 0
@@ -619,7 +619,7 @@ describe("a ficha do lead", () => {
     return within(screen.getByRole("complementary"));
   }
 
-  it("sem o bloco do topo (foto e nome): o cabeçalho 'Ficha do lead', o resumo da Nina e o atendimento enxuto", () => {
+  it("sem o bloco do topo (foto e nome): o cabeçalho 'Ficha do lead', o resumo da Ciranda e o atendimento enxuto", () => {
     const f = abrirRicardo();
     const e = criarEstadoInicial(AGORA);
     const c = e.contatos.find((x) => x.id === idContato("ricardo"))!;
@@ -627,7 +627,7 @@ describe("a ficha do lead", () => {
     // os títulos guiam o leitor de tela: o h2 da ficha e um h3 por parte, sem regiões aninhadas
     expect(f.getByRole("heading", { level: 2, name: "Ficha do lead" })).toBeInTheDocument();
     expect(f.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual([
-      "O que a Nina já descobriu",
+      "O que a Ciranda já descobriu",
       "Atendimento",
       "Etapa no funil",
       "Contato",
@@ -639,16 +639,16 @@ describe("a ficha do lead", () => {
     expect(f.queryByRole("heading", { name: c.nome! })).toBeNull();
     expect(ficha.querySelector("[data-tamanho]")).toBeNull();
     expect(f.queryByText(/^No WhatsApp:/)).toBeNull();
-    expect(f.getByText("O que a Nina já descobriu")).toBeInTheDocument();
+    expect(f.getByText("O que a Ciranda já descobriu")).toBeInTheDocument();
     expect(f.getByText(c.resumo_nina!)).toBeInTheDocument();
     // "Situação do atendimento" virou "Atendimento", sem quem atende, motivo nem espera
     expect(f.queryByText("Situação do atendimento")).toBeNull();
     expect(f.getByText("Atendimento")).toBeInTheDocument();
-    for (const saiu of ["Quem atende", "Situação", "Por que saiu da Nina", "Aguardando desde"]) {
+    for (const saiu of ["Quem atende", "Situação", "Por que saiu da Ciranda", "Aguardando desde"]) {
       expect(f.queryByText(saiu)).toBeNull();
     }
     expect(f.getByText("Primeira mensagem")).toBeInTheDocument();
-    expect(f.queryByText("Devolvida à Nina")).toBeNull();
+    expect(f.queryByText("Devolvida à Ciranda")).toBeNull();
     // a seção Contato na ordem nova
     const rotulos = Array.from(ficha.querySelectorAll<HTMLElement>("[class*='fcCampoRot']")).map((r) =>
       r.firstChild!.textContent!.trim(),
@@ -692,14 +692,14 @@ describe("a ficha do lead", () => {
     expect(f.getByText("Contato")).toBeInTheDocument();
   });
 
-  it("'Devolvida à Nina' aparece só com a conversa devolvida e com a Nina", () => {
+  it("'Devolvida à Ciranda' aparece só com a conversa devolvida e com a Ciranda", () => {
     const inicial = comConversas((c) =>
       c.id === idConversa("ricardo")
         ? { ...c, modo: "nina", motivo_humano: null, aguardando_humano_desde: null, devolvida_em: "2026-10-30T17:30:00.000Z" }
         : c,
     );
     const f = abrirRicardo({ inicial });
-    expect(f.getByText("Devolvida à Nina").nextElementSibling).toHaveTextContent("hoje, 14:30");
+    expect(f.getByText("Devolvida à Ciranda").nextElementSibling).toHaveTextContent("hoje, 14:30");
   });
 
   it("editar o nome: vazio não salva; salvar troca na ficha e na lista", async () => {

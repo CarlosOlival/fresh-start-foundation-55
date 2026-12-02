@@ -45,7 +45,7 @@ import {
 export const ID_CHAVE_VOZ = "chave-elevenlabs";
 /** Tamanho mínimo da chave para liberar "Validar chave" (o mesmo do Cérebro). */
 const CHAVE_MINIMA = 8;
-/** Do pouso da Nina sobre o check até a etapa avançar (P6 da spec da voz). */
+/** Do pouso da Ciranda sobre o check até a etapa avançar (P6 da spec da voz). */
 const POUSO_MS = 240;
 /** A chegada do despertar: o voo até a mira dura 900 ms, o cartão nasce 180 ms depois e leva 780 ms. */
 const VOO_MS = 900;
@@ -91,7 +91,7 @@ function corrigirDoErro(codigo: CodigoErroVoz | null): string {
 
 function avisoDoErro(codigo: CodigoErroVoz | null): string {
   if (codigo && ERROS_DE_CHAVE.includes(codigo)) return "Cole uma chave nova e valide de novo.";
-  if (codigo === "sem_acesso") return "Só o admin pode configurar a Nina.";
+  if (codigo === "sem_acesso") return "Só o admin pode configurar a Ciranda.";
   return "Valide de novo em instantes.";
 }
 
@@ -101,7 +101,7 @@ function avisoDoErro(codigo: CodigoErroVoz | null): string {
  * servidor, com `finalidade: "voz"` e o modelo vazio, que se escolhe na feature de uso). Do sucesso
  * fica só o `ultimos4`; a chave fica só no `<input>` (não controlado) e o estado guarda o tamanho.
  * A voz é opcional: "Fazer depois" segue sem gravar. O cartão nasce do símbolo que veio do
- * despertar; no "Próximo", a Nina pousa sobre o check e a conversa a leva ao avatar.
+ * despertar; no "Próximo", a Ciranda pousa sobre o check e a conversa a leva ao avatar.
  *
  * No "Chave aceita" aparece a lista das vozes da conta (spec do uso da voz, P17 e C4). Escolher só
  * marca a voz (as setas também escolhem, e gravar a cada seta seria uma gravação por voz); o
@@ -243,7 +243,7 @@ export function EtapaVoz({ avancar }: PropsEtapa) {
   /* ---------- anúncios ---------- */
   useEffect(() => {
     if (fase === "verificando") anunciar("Validando a chave da ElevenLabs…");
-    else if (fase === "ok" && ultimos4) anunciar("Chave aceita. A voz da Nina está conectada.");
+    else if (fase === "ok" && ultimos4) anunciar("Chave aceita. A voz da Ciranda está conectada.");
     else if (fase === "erro" && erro) anunciar(`${estadoDoErro(erro.codigo)}. ${erro.titulo}`);
   }, [anunciar, erro, fase, ultimos4]);
 
@@ -380,7 +380,7 @@ export function EtapaVoz({ avancar }: PropsEtapa) {
     );
   };
 
-  // a Nina aparece sobre o check e fica em trânsito; a conversa a leva ao avatar
+  // a Ciranda aparece sobre o check e fica em trânsito; a conversa a leva ao avatar
   const voar = () => {
     if (saiuRef.current) return;
     saiuRef.current = true;
@@ -426,7 +426,7 @@ export function EtapaVoz({ avancar }: PropsEtapa) {
       ok={
         <BlocoOk
           estado="Chave aceita"
-          titulo="A voz da Nina está conectada."
+          titulo="A voz da Ciranda está conectada."
           mono={false}
           detalhe={
             <>
@@ -442,7 +442,7 @@ export function EtapaVoz({ avancar }: PropsEtapa) {
           extra={
             <div className={cx(s.okExtra, s.sobe, s.d3)} role="group" aria-labelledby="voz-lista-titulo">
               <p id="voz-lista-titulo" className={s.okExtraTitulo}>
-                Escolha a voz da Nina
+                Escolha a voz da Ciranda
               </p>
               {erroVoz && <AvisoErro titulo={erroVoz.titulo} texto={erroVoz.texto} />}
               {erroVoz?.semSessao && (
@@ -460,7 +460,7 @@ export function EtapaVoz({ avancar }: PropsEtapa) {
                 aoRecarregar={lista.recarregar}
                 ocupada={gravando}
                 desligado={saindo}
-                rotulo="Voz da Nina"
+                rotulo="Voz da Ciranda"
                 idBase="voz-opcao"
               />
             </div>
@@ -489,9 +489,9 @@ export function EtapaVoz({ avancar }: PropsEtapa) {
   return (
     <CartaoLista
       etapa="voz"
-      topo={<p className={s.olho}>A voz da Nina</p>}
+      topo={<p className={s.olho}>A voz da Ciranda</p>}
       titulo="Conecte a ElevenLabs"
-      subtitulo="Com ela, a Nina escuta os áudios dos leads e responde por áudio. Dá para trocar depois na Configuração."
+      subtitulo="Com ela, a Ciranda escuta os áudios dos leads e responde por áudio. Dá para trocar depois na Configuração."
       fase={fase}
       validando={validando}
       entrada={entrada}

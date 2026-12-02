@@ -201,7 +201,7 @@ function MetricasDaEtapa({ c, funil, admin }: { c: ColunaFunil; funil: Funil; ad
     });
     itens.push({ rotulo: "Tempo na etapa", valor: e.tempoMedianoH === null ? "ninguém saiu ainda" : tempoEtapa(e.tempoMedianoH) });
   }
-  if (admin && e.custoUsd !== undefined) itens.push({ rotulo: "Custo da Nina", valor: dinheiro(e.custoUsd) });
+  if (admin && e.custoUsd !== undefined) itens.push({ rotulo: "Custo da Ciranda", valor: dinheiro(e.custoUsd) });
   return (
     <>
       {itens.map((it, k) => (
@@ -299,10 +299,10 @@ function ComoContamosFunil() {
   );
 }
 
-/* ---------- o "Pergunte à Nina" ---------- */
+/* ---------- o "Pergunte à Ciranda" ---------- */
 
 /**
- * O "Pergunte à Nina" (spec 5.4): 3 perguntas sugeridas; ao escolher, a resposta montada pela fundação
+ * O "Pergunte à Ciranda" (spec 5.4): 3 perguntas sugeridas; ao escolher, a resposta montada pela fundação
  * a partir dos números aparece numa nota quieta (sem balão nem digitação). Com `titulo`, o rótulo vira
  * o h2 de um bloco próprio (o do fim dos capítulos, no palco). A região que anuncia a resposta fica
  * sempre na árvore (vazia e sem caixa enquanto não há resposta), para o leitor de tela anunciar.
@@ -324,7 +324,7 @@ export function Pergunte({
     <div className={cx(s.dvbPergunte, className)} data-titulo={titulo || undefined}>
       <Rotulo className={s.dvbPergunteRotulo} id={`${base}-rotulo`}>
         <NinaSimbolo decorativo estado="acordada" tamanho={titulo ? 18 : 14} />
-        Pergunte à Nina sobre o funil
+        Pergunte à Ciranda sobre o funil
       </Rotulo>
       <div className={s.dvbPergunteOpcoes} role="group" aria-labelledby={`${base}-rotulo`}>
         {perguntas.map((q, i) => (
@@ -343,7 +343,7 @@ export function Pergunte({
       <div id={`${base}-resposta`} className={s.dvbResposta} aria-live="polite">
         {resposta ? (
           <p className={s.dvbRespostaTexto}>
-            <SoLeitor>A Nina responde: </SoLeitor>
+            <SoLeitor>A Ciranda responde: </SoLeitor>
             {resposta.resposta}
           </p>
         ) : null}
@@ -397,7 +397,7 @@ function FundosDosChips() {
   );
 }
 
-/** A coluna na faixa da final: as 3 primeiras ficam antes da Nina, as 3 últimas depois dela. */
+/** A coluna na faixa da final: as 3 primeiras ficam antes da Ciranda, as 3 últimas depois dela. */
 export const DEPOIS_DA_NINA = 3;
 
 const VARIAVEIS_COLUNA = (i: number): CSSProperties =>
@@ -473,7 +473,7 @@ export function FunilPalco({ painel, colunas, carregando, idTitulo, aoIr, fase }
     >
       <FundosDosChips />
 
-      {/* a Nina no centro da faixa (o desenho; o botão de verdade é o da faixa real, na troca) */}
+      {/* a Ciranda no centro da faixa (o desenho; o botão de verdade é o da faixa real, na troca) */}
       {vazio ? null : (
         <span className={s.dvbFpNina} aria-hidden="true">
           <NinaSimbolo decorativo estado={painel.estadoNina} tamanho={40} />

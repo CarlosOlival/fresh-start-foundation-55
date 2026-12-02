@@ -205,12 +205,12 @@ function bancoPadrao(): Banco {
       conversa("d0000000-0000-4000-8000-000000000003", "f0000000-0000-4000-8000-000000000003", {
         aguardando_humano_desde: "2026-11-02T14:50:00.000Z",
       }),
-      // a Nina passou: sem "Estava com"
+      // a Ciranda passou: sem "Estava com"
       conversa("d0000000-0000-4000-8000-000000000004", "f0000000-0000-4000-8000-000000000004", {
         aguardando_humano_desde: "2026-11-02T14:40:00.000Z",
         motivo_humano: "nina_passou",
       }),
-      // com a Nina: fora da Equipe
+      // com a Ciranda: fora da Equipe
       conversa("d0000000-0000-4000-8000-000000000005", "f0000000-0000-4000-8000-000000000005", { modo: "nina" }),
     ],
     contatos: [
@@ -416,7 +416,7 @@ describe("TelaEquipe no banco", () => {
     expect(itens[1]!.textContent).toContain("Patrícia");
     expect(itens[1]!.textContent).toContain("Estava com Luis");
     expect(itens[0]!.textContent).not.toContain("Estava com");
-    expect(itens[0]!.textContent).toContain("A Nina pediu ajuda");
+    expect(itens[0]!.textContent).toContain("A Ciranda pediu ajuda");
 
     const ana = cartao("Ana");
     expect(within(ana).getAllByRole("link").map((l) => l.getAttribute("aria-label"))).toEqual([

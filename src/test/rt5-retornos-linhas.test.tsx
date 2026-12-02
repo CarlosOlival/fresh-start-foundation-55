@@ -56,13 +56,13 @@ const CV = idConversa("juliana");
 
 const estadoBase = () => criarEstadoInicial(new Date(AGORA_TESTE));
 
-/** As mensagens de texto da Nina na conversa da Juliana, da mais antiga para a mais nova. */
+/** As mensagens de texto da Ciranda na conversa da Juliana, da mais antiga para a mais nova. */
 const bolhasDaNina = (e: EstadoBase): Mensagem[] =>
   e.mensagens
     .filter((m) => m.conversa_id === CV && m.origem === "nina" && m.tipo === "texto" && m.texto)
     .sort((a, b) => Date.parse(a.momento) - Date.parse(b.momento));
 
-/** O estado com os retornos postos e, se pedido, a rodada gravada nas bolhas da Nina. */
+/** O estado com os retornos postos e, se pedido, a rodada gravada nas bolhas da Ciranda. */
 function comRetornos(rs: RetornoDados[], rodadas: Record<string, string> = {}) {
   return (e: EstadoBase): EstadoBase =>
     ({
@@ -130,11 +130,11 @@ describe.each<[string, Tela]>([
     expect(bolhasDaNina(estadoBase()).length).toBeGreaterThan(0);
   });
 
-  it("o retorno marcado vira a linha 'A Nina marcou um retorno para qui, 19/11, às 09:00', com a hora em que ela marcou", () => {
+  it("o retorno marcado vira a linha 'A Ciranda marcou um retorno para qui, 19/11, às 09:00', com a hora em que ela marcou", () => {
     montar(tela, comRetornos([retornoDeTeste()]));
-    const l = linha("A Nina marcou um retorno")!;
+    const l = linha("A Ciranda marcou um retorno")!;
     expect(l).toBeDefined();
-    expect(l.textContent).toContain("A Nina marcou um retorno para qui, 19/11, às 09:00");
+    expect(l.textContent).toContain("A Ciranda marcou um retorno para qui, 19/11, às 09:00");
     expect(l.textContent).toContain("16:09");
     expect(within(l).getByText("qui, 19/11, às 09:00").tagName).toBe("B");
   });
@@ -158,7 +158,7 @@ describe.each<[string, Tela]>([
       expira_em: emBrasilia("2026-11-19", "17:00"),
     });
     montar(tela, comRetornos([velho, novo]));
-    expect(linha("A Nina remarcou o retorno para qui, 19/11, às 14:00")).toBeDefined();
+    expect(linha("A Ciranda remarcou o retorno para qui, 19/11, às 14:00")).toBeDefined();
     expect(linha("cancelou o retorno")).toBeUndefined();
   });
 
@@ -194,7 +194,7 @@ describe.each<[string, Tela]>([
         }),
       ]),
     );
-    expect(linha("Retorno combinado: a Nina voltou a falar com o lead")).toBeDefined();
+    expect(linha("Retorno combinado: a Ciranda voltou a falar com o lead")).toBeDefined();
     expect(
       linha("dispensou o retorno de qui, 19/11, às 09:00: O assunto já estava resolvido"),
     ).toBeDefined();
@@ -216,7 +216,7 @@ describe.each<[string, Tela]>([
     ).toHaveLength(1);
   });
 
-  it("'A Nina marcou' fica logo depois da bolha da Nina da rodada, mesmo com a hora do fato antes dela", () => {
+  it("'A Ciranda marcou' fica logo depois da bolha da Ciranda da rodada, mesmo com a hora do fato antes dela", () => {
     const nina = bolhasDaNina(estadoBase());
     const ultima = nina[nina.length - 1]!;
     const marcado = new Date(Date.parse(ultima.momento) - 10_000).toISOString();
@@ -230,11 +230,11 @@ describe.each<[string, Tela]>([
       ),
     );
     const b = bolha(ultima.texto!);
-    const l = linha("A Nina marcou um retorno")!;
+    const l = linha("A Ciranda marcou um retorno")!;
     expect(posicao(l)).toBe(posicao(b) + 1);
   });
 
-  it("'Retorno combinado' fica logo antes da 1ª bolha da Nina da rodada", () => {
+  it("'Retorno combinado' fica logo antes da 1ª bolha da Ciranda da rodada", () => {
     const nina = bolhasDaNina(estadoBase());
     const alvo = nina[nina.length - 1]!;
     const fato = new Date(Date.parse(alvo.momento) + 2_000).toISOString();
@@ -267,7 +267,7 @@ describe.each<[string, Tela]>([
     montar(tela, comRetornos([retornoDeTeste()]));
     const nina = bolhasDaNina(estadoBase());
     expect(within(log()).getByText(nina[0]!.texto!)).toBeInTheDocument();
-    expect(linha("A Nina marcou um retorno")).toBeUndefined();
+    expect(linha("A Ciranda marcou um retorno")).toBeUndefined();
   });
 });
 
@@ -299,7 +299,7 @@ describe("a aba Conversa enquanto lê os retornos", () => {
     expect(
       within(log()).getByRole("status", { name: "Carregando as mensagens" }),
     ).toBeInTheDocument();
-    expect(linha("A Nina marcou um retorno")).toBeUndefined();
+    expect(linha("A Ciranda marcou um retorno")).toBeUndefined();
     const nina = bolhasDaNina(estadoBase());
     expect(within(log()).queryByText(nina[0]!.texto!)).toBeNull();
     await act(async () => {});
@@ -312,7 +312,7 @@ describe("a aba Conversa enquanto lê os retornos", () => {
     act(() => void vi.advanceTimersByTime(ESPERA_RETORNOS_MS));
     expect(within(log()).queryByRole("status", { name: "Carregando as mensagens" })).toBeNull();
     expect(within(log()).getByText(bolhasDaNina(estadoBase())[0]!.texto!)).toBeInTheDocument();
-    expect(linha("A Nina marcou um retorno")).toBeUndefined();
+    expect(linha("A Ciranda marcou um retorno")).toBeUndefined();
   });
 
   it("as linhas que chegam tarde não tiram a mensagem do 'Ver na conversa' do lugar, e só com o foco ainda nela", () => {
@@ -346,7 +346,7 @@ describe("a aba Conversa enquanto lê os retornos", () => {
       expect(n).toBeGreaterThan(0);
       fake.retornos = chegou;
       act(() => a.reler());
-      expect(linha("A Nina marcou um retorno")).toBeDefined();
+      expect(linha("A Ciranda marcou um retorno")).toBeDefined();
       expect(rolagens.length).toBe(n + 1);
       expect(rolagens.at(-1)).toMatchObject({ behavior: "auto" });
       expect(document.activeElement).toBe(el);
@@ -357,7 +357,7 @@ describe("a aba Conversa enquanto lê os retornos", () => {
       const m = rolagens.length;
       fake.retornos = chegou;
       act(() => b.reler());
-      expect(linha("A Nina marcou um retorno")).toBeDefined();
+      expect(linha("A Ciranda marcou um retorno")).toBeDefined();
       expect(rolagens.length).toBe(m);
     } finally {
       Element.prototype.scrollBy = antes;
@@ -373,6 +373,6 @@ describe("a aba Conversa enquanto lê os retornos", () => {
     } satisfies Leitura<RetornoDados[]>;
     montar("aba", comRetornos([retornoDeTeste()]));
     expect(within(log()).queryByRole("status", { name: "Carregando as mensagens" })).toBeNull();
-    expect(linha("A Nina marcou um retorno")).toBeDefined();
+    expect(linha("A Ciranda marcou um retorno")).toBeDefined();
   });
 });

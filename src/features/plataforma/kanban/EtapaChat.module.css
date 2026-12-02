@@ -129,7 +129,7 @@
 
 /* No celular (abaixo de 900 px, quando o componente marca `data-tela-cheia`), o `.foco` do protótipo:
    a etapa cobre a tela por cima da barra do quadro (o que sobra dele, sem z-index), e embaixo do
-   botão da Nina (9) e do dock (10), que ficam por cima dela como no protótipo (.foco 25, menu 30,
+   botão da Ciranda (9) e do dock (10), que ficam por cima dela como no protótipo (.foco 25, menu 30,
    botão 32); a gaveta do lead (--via-z-modal), as caixas de confirmação e os avisos do quadro (55 e
    58) também ficam por cima. Os dois estão na raiz do empilhamento (nem o .plat nem o .platMain criam
    contexto no celular), e esta seção vai para o body: os números se comparam direto. O 7 fica ainda

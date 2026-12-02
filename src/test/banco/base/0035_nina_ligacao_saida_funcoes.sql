@@ -1,9 +1,9 @@
--- nina_ligacao_saida_funcoes (17/11/2026): a Nina liga para o lead pelo WhatsApp
+-- nina_ligacao_saida_funcoes (17/11/2026): a Ciranda liga para o lead pelo WhatsApp
 -- (docs/spec-ligacao-saida.md, seções 2 e 4).
 -- - ligacao_iniciar_saida: registra a ligação de saída antes de chamar a ElevenLabs (ela não chama
 --   o webhook de início na saída). Trava por contato, recusa com ligação em andamento na conversa
 --   e aplica o limite por contato em 24 h contando as duas direções. Grava a mensagem do tipo
---   'ligacao' como a da entrada (assim a Nina de texto espera a ligação e manda depois o que a voz
+--   'ligacao' como a da entrada (assim a Ciranda de texto espera a ligação e manda depois o que a voz
 --   combinou, como na recebida), mas desfaz o que a entrada mudou na conversa e que não vale para
 --   uma ligação feita pela empresa: nao_lidas, ultima_do_lead_em (a janela de 24 h só abre se o
 --   lead atender) e aguardando_humano_desde. A conversa não muda de mãos. O id_externo nasce
@@ -103,7 +103,7 @@ begin
           'ligacao:' || v_ext, p_momento)
   returning id into v_msg;
 
-  -- a ligação feita pela empresa não é fala do lead: só a mensagem e a espera da Nina ficam
+  -- a ligação feita pela empresa não é fala do lead: só a mensagem e a espera da Ciranda ficam
   update public.conversas c
      set nao_lidas = v_conv.nao_lidas,
          ultima_do_lead_em = v_conv.ultima_do_lead_em,

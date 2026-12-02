@@ -34,7 +34,7 @@ interface PropsCartao {
 }
 
 /**
- * O conteúdo do cartão do login. O cartão em si (o fundo branco, a sombra, a Nina gigante atrás)
+ * O conteúdo do cartão do login. O cartão em si (o fundo branco, a sombra, a Ciranda gigante atrás)
  * é do `PalcoConta`, que fica na rota de layout: aqui só a tela, em coluna. O cabeçalho é o bloco 0
  * da entrada; os campos (o `Campo` já marca), o botão (`data-bloco="2"`) e o rodapé
  * (`data-bloco="3"`) vêm nos `children`.
@@ -46,7 +46,7 @@ export function CartaoConta({ idTitulo, titulo, subtitulo, anuncio = "", refTitu
         {anuncio}
       </p>
       <div className={s.cab} data-bloco="0">
-        <p className={s.nome}>Nina</p>
+        <p className={s.nome}>Ciranda</p>
         <h1 id={idTitulo} ref={refTitulo} tabIndex={-1} className={s.titulo}>
           {titulo}
         </h1>

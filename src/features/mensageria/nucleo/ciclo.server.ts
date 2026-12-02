@@ -3,7 +3,7 @@
 // resposta, e a rota segue rodando até ~50 s. Por isso a rota roda rodarLaco({ inicioEm }), com orçamento de 45 s contado do
 // início do pedido, que repete a passada (rodarCiclo) enquanto houver tempo, cada uma com o
 // prazo absoluto que sobra (fimEm).
-// Ordem de uma passada: eventos pendentes (só na 1ª passada), mídias (5), rodadas da Nina (em 3
+// Ordem de uma passada: eventos pendentes (só na 1ª passada), mídias (5), rodadas da Ciranda (em 3
 // vagas), envios (20). A limpeza de eventos_webhook com mais de 30 dias é do relógio do banco
 // (manutencao_nina), não do motor. O prazo é conferido entre itens. Nenhuma rodada
 // começa com menos de 20 s até o fim (35 s com documento na versão do Contexto em uso, para dar
@@ -680,7 +680,7 @@ async function copiarMidia(
     // tempo) devolve a mídia para nova tentativa, enquanto houver: a rodada espera a mídia
     // pendente. Na última tentativa, conclui sem texto.
     // O modo teste (spec, seção 7): o áudio de quem está fora da lista não é
-    // transcrito (a Nina não vai responder; só custo). A mídia é copiada e aparece no Chat. Sem
+    // transcrito (a Ciranda não vai responder; só custo). A mídia é copiada e aparece no Chat. Sem
     // conseguir ler o modo, transcreve, como sempre
     const transcreve = m.tipo === "audio" && (await ninaAtende(m.conversa_id)) !== false;
     if (transcreve) {

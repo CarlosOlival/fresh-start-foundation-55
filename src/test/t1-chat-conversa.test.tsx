@@ -68,8 +68,8 @@ function montar(
 const bastao = () => screen.getByRole("group", { name: "Quem conduz a conversa" });
 /** Os 2 botões do bastão, na ordem da tela (o 1º é o de quem atende). */
 const botoesBastao = () => within(bastao()).getAllByRole("button");
-// O nome acessível começa pelo rótulo que se vê (WCAG 2.5.3): "Nina atendendo" ou "Devolver à Nina".
-const NOME_NINA = /^(Nina atendendo|Devolver à Nina)/;
+// O nome acessível começa pelo rótulo que se vê (WCAG 2.5.3): "Ciranda atendendo" ou "Devolver à Ciranda".
+const NOME_NINA = /^(Ciranda atendendo|Devolver à Ciranda)/;
 const ladoNina = () => botoesBastao().find((b) => NOME_NINA.test(b.getAttribute("aria-label") ?? ""))!;
 const ladoPessoa = () => botoesBastao().find((b) => !NOME_NINA.test(b.getAttribute("aria-label") ?? ""))!;
 /** A faixa sobre a caixa: a caixa marca data-com-faixa quando há uma. */
@@ -125,8 +125,8 @@ describe("Conversa: cabeçalho", () => {
     // quem atende está no bastão; sob o nome ficam a empresa e a etapa
     expect(estadoCab()).toHaveTextContent(comeca(`${empresaDe("fernando")} · `));
     expect(ladoNina()).toBeDisabled();
-    expect(ladoNina()).toHaveAccessibleName("Nina atendendo. Esta conversa está com a Nina");
-    expect(ladoPessoa()).toHaveAccessibleName("Assumir conversa. A Nina sai dela");
+    expect(ladoNina()).toHaveAccessibleName("Ciranda atendendo. Esta conversa está com a Ciranda");
+    expect(ladoPessoa()).toHaveAccessibleName("Assumir conversa. A Ciranda sai dela");
 
     // rótulo fixo: o estado vai só no aria-expanded (sem anunciar duas vezes)
     const ficha = screen.getByRole("button", { name: "Ficha do lead" });
@@ -141,8 +141,8 @@ describe("Conversa: cabeçalho", () => {
     expect(estadoCab()).toHaveAttribute("data-tom", "espera");
     expect(bastao()).toHaveAttribute("data-estado", "espera");
     expect(ladoPessoa()).toHaveAccessibleName(/^Assumir conversa\. Ela espera atendimento há /);
-    // a linha de passagem da Nina para a equipe, com o motivo curto
-    expect(within(log()).getByText("A Nina pediu ajuda")).toBeInTheDocument();
+    // a linha de passagem da Ciranda para a equipe, com o motivo curto
+    expect(within(log()).getByText("A Ciranda pediu ajuda")).toBeInTheDocument();
   });
 
   it("linha de estado: âmbar até 10 min e data-longa a partir de 10 min", () => {
@@ -189,7 +189,7 @@ describe("Conversa: cabeçalho", () => {
       ["ricardo", "espera", "acao", "Assumir"],
       ["patricia", "outro", "acao", "Com Marina"],
       ["carlos", "celular", "acao", "Assumir"],
-      ["fernando", "nina", "estado", "Com a Nina"],
+      ["fernando", "nina", "estado", "Com a Ciranda"],
       ["sergio", "voce", "estado", "Com você"],
     ];
     for (const [lead, tom, frente, curto] of casos) {
@@ -220,21 +220,21 @@ describe("Conversa: cabeçalho", () => {
     expect(etapa).toHaveTextContent(/^· .+/);
   });
 
-  it("'Nina digitando…' aparece quando o estado diz", () => {
+  it("'Ciranda digitando…' aparece quando o estado diz", () => {
     montar("fernando");
-    expect(within(log()).getByText("A Nina está digitando")).toBeInTheDocument();
+    expect(within(log()).getByText("A Ciranda está digitando")).toBeInTheDocument();
   });
 });
 
 describe("Conversa: o bastão", () => {
   it("a ordem dos 2 botões: na frente (o 1º do grupo) fica quem atende, em cada estado", () => {
     const casos: [lead: string, estado: string, nomes: [string, string]][] = [
-      ["fernando", "nina", ["Nina atendendo. Esta conversa está com a Nina", "Assumir conversa. A Nina sai dela"]],
-      ["sergio", "humano", ["Você atendendo. Esta conversa está com você", "Devolver à Nina. Ela volta a atender esta conversa"]],
-      ["patricia", "humano", ["Com Marina · Assumir de Marina. A conversa passa para você", "Devolver à Nina. Ela volta a atender esta conversa"]],
+      ["fernando", "nina", ["Ciranda atendendo. Esta conversa está com a Ciranda", "Assumir conversa. A Ciranda sai dela"]],
+      ["sergio", "humano", ["Você atendendo. Esta conversa está com você", "Devolver à Ciranda. Ela volta a atender esta conversa"]],
+      ["patricia", "humano", ["Com Marina · Assumir de Marina. A conversa passa para você", "Devolver à Ciranda. Ela volta a atender esta conversa"]],
       ["carlos", "celular", [
         "Assumir pela plataforma. A conversa foi respondida pelo celular da empresa",
-        "Devolver à Nina. Ela volta a atender esta conversa",
+        "Devolver à Ciranda. Ela volta a atender esta conversa",
       ]],
     ];
     for (const [lead, estado, [frente, tras]] of casos) {
@@ -254,7 +254,7 @@ describe("Conversa: o bastão", () => {
     const [b1, b2] = botoesBastao();
     expect(b1).toHaveAccessibleName(/^Assumir conversa\. Ela espera atendimento há /);
     expect(b1).toHaveAttribute("data-tom", "espera");
-    expect(b2).toHaveAccessibleName("Devolver à Nina. Ela volta a atender esta conversa");
+    expect(b2).toHaveAccessibleName("Devolver à Ciranda. Ela volta a atender esta conversa");
   });
 
   it("assumir e devolver trocam os 2 botões de lugar", () => {
@@ -265,7 +265,7 @@ describe("Conversa: o bastão", () => {
     expect(botoesBastao()[0]).toHaveAccessibleName("Você atendendo. Esta conversa está com você");
     fireEvent.click(ladoNina());
     expect(botoesBastao()[0]).toBe(ladoNina());
-    expect(botoesBastao()[0]).toHaveAccessibleName("Nina atendendo. Esta conversa está com a Nina");
+    expect(botoesBastao()[0]).toHaveAccessibleName("Ciranda atendendo. Esta conversa está com a Ciranda");
   });
 
   it("a troca anima o deslocamento com element.animate; com 'reduzir movimento', não anima", () => {
@@ -370,27 +370,27 @@ describe("Conversa: o bastão", () => {
     expect(estadoCab().querySelector("svg.lucide-clock")).not.toBeNull();
   });
 
-  it("devolver: a Nina volta e entra a passagem 'Você devolveu para a Nina'", async () => {
+  it("devolver: a Ciranda volta e entra a passagem 'Você devolveu para a Ciranda'", async () => {
     montar("patricia");
     fireEvent.click(ladoNina());
 
     expect(bastao()).toHaveAttribute("data-estado", "nina");
     expect(ladoNina()).toBeDisabled();
-    expect(within(log()).getByText("Você devolveu para a Nina")).toBeInTheDocument();
+    expect(within(log()).getByText("Você devolveu para a Ciranda")).toBeInTheDocument();
     // na passagem, quem devolveu aparece como "VC" (como na lista), não pelas iniciais do nome
-    expect(within(log()).getByText("Você devolveu para a Nina").closest('[role="note"]')).toHaveTextContent(/^VC/);
-    expect(fraseDa(passagem("Você devolveu para a Nina")!)).toMatch(
-      /^Você devolveu para a Nina às \d{2}:\d{2}\. A Nina voltou a atender\.$/,
+    expect(within(log()).getByText("Você devolveu para a Ciranda").closest('[role="note"]')).toHaveTextContent(/^VC/);
+    expect(fraseDa(passagem("Você devolveu para a Ciranda")!)).toMatch(
+      /^Você devolveu para a Ciranda às \d{2}:\d{2}\. A Ciranda voltou a atender\.$/,
     );
-    expect(await screen.findByText("A Nina voltou a atender Patrícia.")).toHaveAttribute("role", "status");
-    // com a Nina: nenhuma faixa
+    expect(await screen.findByText("A Ciranda voltou a atender Patrícia.")).toHaveAttribute("role", "status");
+    // com a Ciranda: nenhuma faixa
     expect(temFaixa()).toBe(false);
   });
 
   it("devolver uma conversa parada por falha pede confirmação (Esc cancela)", () => {
     montar("juliana");
     fireEvent.click(ladoNina());
-    const dlg = screen.getByRole("alertdialog", { name: "Devolver para a Nina mesmo assim?" });
+    const dlg = screen.getByRole("alertdialog", { name: "Devolver para a Ciranda mesmo assim?" });
     expect(dlg).toHaveAccessibleDescription(/sem crédito/);
     expect(dlg).toHaveFocus();
     fireEvent.keyDown(dlg, { key: "Escape" });
@@ -405,7 +405,7 @@ describe("Conversa: o bastão", () => {
 });
 
 describe("Conversa: responder", () => {
-  it("responder sem assumir: a mensagem sai, a Nina sai, entra a passagem e o leitor de tela ouve", async () => {
+  it("responder sem assumir: a mensagem sai, a Ciranda sai, entra a passagem e o leitor de tela ouve", async () => {
     montar("fernando");
     expect(temFaixa()).toBe(false);
 
@@ -416,14 +416,14 @@ describe("Conversa: responder", () => {
     expect(ladoPessoa()).toHaveAccessibleName("Você atendendo. Esta conversa está com você");
     expect(within(log()).getByText("Você assumiu a conversa")).toBeInTheDocument();
     expect(fraseDa(passagem("Você assumiu a conversa")!)).toMatch(
-      /^Você assumiu a conversa às \d{2}:\d{2}\. Ao enviar uma mensagem\. A Nina saiu da conversa\.$/,
+      /^Você assumiu a conversa às \d{2}:\d{2}\. Ao enviar uma mensagem\. A Ciranda saiu da conversa\.$/,
     );
     // sem a faixa verde com "Ok": quem avisa é a passagem e o role="status"
     expect(await screen.findByText("Você assumiu a conversa.")).toHaveAttribute("role", "status");
     expect(screen.queryByRole("button", { name: "Ok" })).not.toBeInTheDocument();
     expect(temFaixa()).toBe(false);
-    // a Nina parou de digitar
-    expect(within(log()).queryByText("A Nina está digitando")).not.toBeInTheDocument();
+    // a Ciranda parou de digitar
+    expect(within(log()).queryByText("A Ciranda está digitando")).not.toBeInTheDocument();
   });
 
   it("responder numa conversa que já é sua não repete o aviso", () => {
@@ -448,7 +448,7 @@ describe("Conversa: responder", () => {
     });
     expect(screen.getByText(/^Janela de 24 h fechada/)).toBeInTheDocument();
     expect(campo()).toBeDisabled();
-    // o bastão segue com a Nina
+    // o bastão segue com a Ciranda
     expect(bastao()).toHaveAttribute("data-estado", "nina");
   });
 
@@ -526,7 +526,7 @@ describe("Conversa: responder", () => {
 });
 
 describe("Conversa: a faixa sobre a caixa", () => {
-  it("só com outra pessoa atendendo e com a Nina parada por falha", () => {
+  it("só com outra pessoa atendendo e com a Ciranda parada por falha", () => {
     montar("patricia");
     expect(temFaixa()).toBe(true);
     expect(
@@ -536,11 +536,11 @@ describe("Conversa: a faixa sobre a caixa", () => {
 
     montar("juliana");
     expect(temFaixa()).toBe(true);
-    expect(screen.getByText("Sem crédito de IA: a Nina parou. Ao responder, você assume.")).toBeInTheDocument();
+    expect(screen.getByText("Sem crédito de IA: a Ciranda parou. Ao responder, você assume.")).toBeInTheDocument();
   });
 
   it.each([
-    ["com a Nina", "fernando"],
+    ["com a Ciranda", "fernando"],
     ["esperando sem falha", "ricardo"],
     ["no celular", "carlos"],
     ["com você", "sergio"],
@@ -553,13 +553,13 @@ describe("Conversa: a faixa sobre a caixa", () => {
 describe("Conversa: a passagem", () => {
   it("sem cartão: uma linha com a rota, o texto curto e a hora; role=note com a frase inteira", () => {
     montar("ricardo");
-    const nota = passagem("A Nina passou para um humano")!;
+    const nota = passagem("A Ciranda passou para um humano")!;
     // a frase está no conteúdo do note (só para o leitor de tela), não num aria-label; o que se vê fica escondido dele
     expect(nota).not.toHaveAttribute("aria-label");
-    expect(within(nota).getByText(/^A Nina passou para um humano às /)).not.toHaveAttribute("aria-hidden");
+    expect(within(nota).getByText(/^A Ciranda passou para um humano às /)).not.toHaveAttribute("aria-hidden");
     expect(nota.querySelector("svg.lucide-arrow-right")).not.toBeNull();
-    expect(fraseDa(nota)).toMatch(/^A Nina passou para um humano às \d{2}:\d{2}\. Motivo: a Nina decidiu passar\.$/);
-    expect(visivelDa(nota)).toMatch(/^A Nina pediu ajuda· \d{2}:\d{2}$/);
+    expect(fraseDa(nota)).toMatch(/^A Ciranda passou para um humano às \d{2}:\d{2}\. Motivo: a Ciranda decidiu passar\.$/);
+    expect(visivelDa(nota)).toMatch(/^A Ciranda pediu ajuda· \d{2}:\d{2}$/);
     expect(nota).not.toHaveAttribute("data-tom");
     // a rota é decorativa; a hora vai em mono
     expect(nota.querySelector('[aria-hidden="true"]')).not.toBeNull();
@@ -569,7 +569,7 @@ describe("Conversa: a passagem", () => {
 
   it("na falha da IA, o texto curto vem em vermelho (data-tom='falha')", () => {
     montar("juliana");
-    const nota = passagem("A Nina passou para um humano")!;
+    const nota = passagem("A Ciranda passou para um humano")!;
     expect(nota).toHaveAttribute("data-tom", "falha");
     expect(visivelDa(nota)).toMatch(/^Sem crédito de IA/);
     expect(fraseDa(nota)).toMatch(/Motivo: acabou o crédito da chave de IA\.$/);
@@ -599,7 +599,7 @@ describe("Conversa: a caixa de escrever ocupa a largura da coluna", () => {
 });
 
 describe("Conversa: o texto da caixa vazia e a bolinha da equipe (fundação da rodada 2)", () => {
-  it("com a Nina, esperando sem falha e no celular, a caixa vazia avisa que enviar troca de mãos", () => {
+  it("com a Ciranda, esperando sem falha e no celular, a caixa vazia avisa que enviar troca de mãos", () => {
     for (const lead of ["fernando", "ricardo", "carlos"]) {
       const { unmount } = montar(lead);
       expect(campo().getAttribute("placeholder")).toMatch(/^Escreva para \S+ · você assume ao enviar$/);
@@ -801,8 +801,8 @@ describe("integração com a TelaChat", () => {
     montarTela(1440);
     const nome = nomeNaTela("ricardo");
     fireEvent.click(linhaDe(nome));
-    // a ficha segue aberta, com o resumo da Nina
-    expect(within(screen.getByRole("complementary")).getByText("O que a Nina já descobriu")).toBeInTheDocument();
+    // a ficha segue aberta, com o resumo da Ciranda
+    expect(within(screen.getByRole("complementary")).getByText("O que a Ciranda já descobriu")).toBeInTheDocument();
     expect(linhaDe(nome).getAttribute("aria-label")).not.toMatch(/Com você/);
 
     fireEvent.click(ladoPessoa());
@@ -986,7 +986,7 @@ describe("integração com a TelaChat", () => {
     const nina = ladoNina();
     act(() => nina.focus());
     fireEvent.click(nina);
-    const dlg = screen.getByRole("alertdialog", { name: "Devolver para a Nina mesmo assim?" });
+    const dlg = screen.getByRole("alertdialog", { name: "Devolver para a Ciranda mesmo assim?" });
     // fora da coluna da conversa: o véu cobre o app inteiro
     expect(dlg.closest("[data-chat-lista]")).toBeNull();
     expect(log().contains(dlg)).toBe(false);
@@ -1004,8 +1004,8 @@ describe("integração com a TelaChat", () => {
     act(() => {
       vi.advanceTimersByTime(100);
     });
-    expect(screen.getByText(/^A Nina voltou a atender /)).toHaveAttribute("role", "status");
-    expect(within(log()).getByText("Você devolveu para a Nina")).toBeInTheDocument();
+    expect(screen.getByText(/^A Ciranda voltou a atender /)).toHaveAttribute("role", "status");
+    expect(within(log()).getByText("Você devolveu para a Ciranda")).toBeInTheDocument();
   });
 
   it("celular: abrir leva o foco ao voltar, sem o selo Exemplo, e voltar devolve o foco à linha", () => {
@@ -1098,7 +1098,7 @@ describe("Conversa: o bastão não desfaz a escolha num duplo clique", () => {
 
 describe("Conversa: o anúncio do leitor de tela", () => {
   it("dois 'Tentar de novo' seguidos: o anúncio é apagado e regravado, para ser lido de novo", async () => {
-    // Decisão 8: só a mensagem da equipe pela tela tem "Tentar de novo"; as da Nina viram da equipe aqui.
+    // Decisão 8: só a mensagem da equipe pela tela tem "Tentar de novo"; as da Ciranda viram da equipe aqui.
     montar("ricardo", {
       ajustar: (e) => ({
         ...e,
@@ -1137,23 +1137,23 @@ describe("Conversa: o anúncio do leitor de tela", () => {
   });
 });
 
-describe("Conversa: o 'digitando' na linha da Nina", () => {
+describe("Conversa: o 'digitando' na linha da Ciranda", () => {
   const digitando = () => {
-    const bolha = within(log()).getByText("A Nina está digitando").parentElement!;
+    const bolha = within(log()).getByText("A Ciranda está digitando").parentElement!;
     return { bolha, linha: bolha.parentElement! };
   };
 
-  it("sem o nome em cima: a bolinha da Nina à direita quando a última mensagem não é dela", () => {
+  it("sem o nome em cima: a bolinha da Ciranda à direita quando a última mensagem não é dela", () => {
     montar("fernando");
     const { linha } = digitando();
-    // nada visível além dos pontos: o nome "Nina" e o "digitando…" saíram
-    expect(linha.textContent).toBe("A Nina está digitando");
+    // nada visível além dos pontos: o nome "Ciranda" e o "digitando…" saíram
+    expect(linha.textContent).toBe("A Ciranda está digitando");
     expect(linha.querySelector("[class*='cvDigitaQuem']")).not.toBeNull();
     expect(linha.querySelector("[class*='cvDigitaEsp']")).toBeNull();
     expect(linha).not.toHaveAttribute("data-agrupada");
   });
 
-  it("continuando o grupo da Nina (a última mensagem é dela), fica só o espaço da bolinha", () => {
+  it("continuando o grupo da Ciranda (a última mensagem é dela), fica só o espaço da bolinha", () => {
     montar("fernando", {
       ajustar: (e) => {
         const minhas = e.mensagens.filter((m) => m.conversa_id === idConversa("fernando"));
@@ -1255,13 +1255,13 @@ describe("Conversa: com a caixa bloqueada, o foco depois de assumir e devolver n
     await waitFor(() => expect(document.activeElement).toBe(reconectar()));
   });
 
-  it("janela de 24 h fechada: depois de assumir, o 'Devolver à Nina'; depois de devolver, o 'Assumir'", async () => {
+  it("janela de 24 h fechada: depois de assumir, o 'Devolver à Ciranda'; depois de devolver, o 'Assumir'", async () => {
     montar("fernando", { ajustar: janelaFechada });
     expect(campo()).toBeDisabled();
     fireEvent.click(ladoPessoa());
     await waitFor(() => expect(document.activeElement).toBe(ladoNina()));
     expect(ladoNina()).toBeEnabled();
-    expect(ladoNina()).toHaveAccessibleName(/^Devolver à Nina/);
+    expect(ladoNina()).toHaveAccessibleName(/^Devolver à Ciranda/);
     fireEvent.click(ladoNina());
     await waitFor(() => expect(document.activeElement).toBe(ladoPessoa()));
     expect(ladoPessoa()).toBeEnabled();
@@ -1284,7 +1284,7 @@ describe("integração com a TelaChat (revisão da rodada 2)", () => {
     const espia = espionarAnimacao();
     try {
       montarTela(1440);
-      // a 1ª aberta (Aline) está com a Nina; o Thiago espera (a pessoa na frente)
+      // a 1ª aberta (Aline) está com a Ciranda; o Thiago espera (a pessoa na frente)
       fireEvent.click(linhaDe(nomeNaTela("thiago")));
       expect(bastao()).toHaveAttribute("data-estado", "espera");
       fireEvent.click(linhaDe(nomeNaTela("aline")));
@@ -1307,7 +1307,7 @@ describe("integração com a TelaChat (revisão da rodada 2)", () => {
 
   it("o anúncio de assumir é apagado ao trocar de conversa e volta a ser lido na seguinte", async () => {
     montarTela(1440);
-    const frase = "Você assumiu a conversa. A Nina saiu desta conversa e só volta se alguém devolver.";
+    const frase = "Você assumiu a conversa. A Ciranda saiu desta conversa e só volta se alguém devolver.";
     fireEvent.click(linhaDe(nomeNaTela("fernando")));
     fireEvent.click(ladoPessoa());
     await esperarAcoes();

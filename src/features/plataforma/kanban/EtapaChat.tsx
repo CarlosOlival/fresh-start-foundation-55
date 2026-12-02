@@ -24,7 +24,7 @@ import gaveta from "./GavetaLead.module.css";
 // conversas da etapa à esquerda, com a linha compacta do Chat; do outro lado, a conversa e o lead
 // encaixados, como na tela de Chat. As setas trocam de etapa e "Voltar ao quadro" (ou Esc) sai.
 // No celular (abaixo de 900 px), como no `.foco` do protótipo, a etapa cobre a tela por cima da moldura
-// (vai para o `body` pelo NoCorpo), com as mesmas setas, mas fica embaixo do dock e do botão da Nina, que
+// (vai para o `body` pelo NoCorpo), com as mesmas setas, mas fica embaixo do dock e do botão da Ciranda, que
 // continuam valendo (decisão de 02/11/2026): por isso não é janela modal. A conversa abre na gaveta do
 // lead, em tela cheia, por cima de tudo.
 
@@ -132,7 +132,7 @@ export function EtapaChat({ etapaId, aoVoltar, aoTrocarEtapa, mostrar }: Props) 
   }, [estreita, aberto]);
 
   // Em tela cheia, com o foco fora da etapa (no body ou no dock, por exemplo), o Esc ainda sai. O Tab
-  // segue a ordem da página: a etapa não prende o foco, porque o dock e o botão da Nina ficam por cima.
+  // segue a ordem da página: a etapa não prende o foco, porque o dock e o botão da Ciranda ficam por cima.
   // Com o foco dentro, quem cuida é o `tecla`; com a gaveta aberta, é ela (e o Esc não pode fechar a
   // etapa por baixo dela).
   useEffect(() => {
@@ -144,7 +144,7 @@ export function EtapaChat({ etapaId, aoVoltar, aoTrocarEtapa, mostrar }: Props) 
       if (alvo && raiz.contains(alvo)) return;
       // Outro diálogo ou menu aberto por cima cuida das próprias teclas.
       if (alvo instanceof Element && alvo.closest('[role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"]')) return;
-      // Uma janela modal aberta fora da etapa (o painel da Nina, aberto pelo botão por cima dela) com o
+      // Uma janela modal aberta fora da etapa (o painel da Ciranda, aberto pelo botão por cima dela) com o
       // foco perdido no body: o Esc é dela, que só ouve o próprio teclado; a etapa por baixo fica.
       const modais = document.querySelectorAll('[aria-modal="true"]');
       if (Array.from(modais).some((m) => !raiz.contains(m))) return;
@@ -188,7 +188,7 @@ export function EtapaChat({ etapaId, aoVoltar, aoTrocarEtapa, mostrar }: Props) 
       className={s.ecRaiz}
       aria-labelledby={idTitulo}
       onKeyDown={tecla}
-      // Em tela cheia, a etapa é uma região comum (o dock e o botão da Nina, por cima, seguem
+      // Em tela cheia, a etapa é uma região comum (o dock e o botão da Ciranda, por cima, seguem
       // alcançáveis): o toque num espaço vazio deixa o foco nela, e o Esc dali continua valendo.
       {...(estreita ? { "data-tela-cheia": "", tabIndex: -1 } : {})}
     >

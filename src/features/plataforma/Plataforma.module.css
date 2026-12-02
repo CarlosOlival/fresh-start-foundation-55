@@ -1,5 +1,5 @@
 /* =============================================================================
-   6 · Plataforma (abre a partir do canto da Nina, E6): o `.plat`, `.lado`, `.item`, o
+   6 · Plataforma (abre a partir do canto da Ciranda, E6): o `.plat`, `.lado`, `.item`, o
    tour (`.moldura`, `.guia`, `.balao`) e o botão do canto (`.gatilho`) do F-Final.dc.html.
    Curvas do F trocadas pelos tokens: --e-trav → --sb-ease-travessia, --e-out → --via-ease-out,
    --e-snap → --via-ease-snap, --e-mola → --via-ease-spring. Sem a barra do onboarding aqui:
@@ -48,7 +48,7 @@
   background: linear-gradient(to right, var(--sb-branco) 240px, var(--sb-canvas) 240px);
 }
 
-/* fechada: só o círculo do canto, onde a Nina pousa */
+/* fechada: só o círculo do canto, onde a Ciranda pousa */
 .rev0 {
   clip-path: circle(30px at 42px calc(100% - 42px));
 }
@@ -652,7 +652,7 @@
   box-shadow: var(--sb-anel);
 }
 
-/* em casa (o canto), a bolinha tem o tamanho do botão da Nina: 44 × 1,1818 = 52 */
+/* em casa (o canto), a bolinha tem o tamanho do botão da Ciranda: 44 × 1,1818 = 52 */
 .casa .guiaPonto {
   transform: scale(1.1818);
 }
@@ -776,7 +776,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- o botão da Nina: só o símbolo, no canto inferior esquerdo ----------
+/* ---------- o botão da Ciranda: só o símbolo, no canto inferior esquerdo ----------
    Sem animação de entrada: o botão sempre substitui o guia ou o painel no mesmo ponto. */
 
 .gatilho {
@@ -1129,7 +1129,7 @@
   }
 
   /* A44: some enquanto a lista desce. Com foco de teclado, aparece: o Tab nunca cai num botão invisível.
-     Só a opacidade muda: o voo da Nina (Dashboard e Contexto) mede este botão, e um deslocamento aqui o
+     Só a opacidade muda: o voo da Ciranda (Dashboard e Contexto) mede este botão, e um deslocamento aqui o
      faria pousar fora do lugar. */
   .gatilho[data-escondido]:not(:focus-visible) {
     opacity: 0;
@@ -1153,7 +1153,7 @@
   }
 }
 
-/* No celular a bolinha do tour tem 52 px, como o botão da Nina. */
+/* No celular a bolinha do tour tem 52 px, como o botão da Ciranda. */
 @media (max-width: 899px) {
   .guiaPonto > [data-estado] {
     width: 100% !important;

@@ -1,5 +1,5 @@
 -- =====================================================================
--- Nina nova: estrutura do banco (01)
+-- Ciranda nova: estrutura do banco (01)
 -- Enums, tabelas, índices, RLS, permissões, eh_membro/eh_admin,
 -- colunas cifradas, gatilhos e realtime. O bucket 'midias' fica no 05.
 -- Contrato: docs/spec-banco-nina.md. Sem BEGIN/COMMIT.
@@ -179,8 +179,8 @@ create table public.conversas (
   ultima_mensagem_preview text,
   ultima_do_lead_em timestamptz,
   nao_lidas integer not null default 0 check (nao_lidas >= 0),
-  -- Desvio da spec: última vez que alguém clicou em "Devolver para a Nina". Zera a
-  -- contagem de tentativas da rodada (decisão 7: depois de devolver, a Nina volta a
+  -- Desvio da spec: última vez que alguém clicou em "Devolver para a Ciranda". Zera a
+  -- contagem de tentativas da rodada (decisão 7: depois de devolver, a Ciranda volta a
   -- ter 2 novas tentativas em erro passageiro).
   devolvida_em timestamptz,
   criado_em timestamptz not null default now(),
@@ -272,7 +272,7 @@ create table public.mensagens (
   enviar_apos timestamptz,
   autor_membro_id uuid references public.membros (id),
   -- sem "on delete": a rodada só some junto com a conversa (cascata), e
-  -- "set null" quebraria o check de que mensagem da Nina tem rodada.
+  -- "set null" quebraria o check de que mensagem da Ciranda tem rodada.
   rodada_id uuid references public.rodadas (id),
   ordem integer,
   editada boolean not null default false,

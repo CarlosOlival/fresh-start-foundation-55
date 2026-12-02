@@ -12,11 +12,11 @@ const cssNina = readFileSync(
 );
 
 const ROTULO_ESPERADO: Record<EstadoNina, string> = {
-  dormindo: "Nina, em repouso",
-  carregando: "Nina, carregando",
-  check: "Nina, tudo certo",
-  acordada: "Nina",
-  fala: "Nina, falando",
+  dormindo: "Ciranda, em repouso",
+  carregando: "Ciranda, carregando",
+  check: "Ciranda, tudo certo",
+  acordada: "Ciranda",
+  fala: "Ciranda, falando",
 };
 
 describe("NinaSimbolo", () => {
@@ -51,10 +51,10 @@ describe("NinaSimbolo", () => {
 
   it("marca o digitando só no estado fala", () => {
     const { rerender } = render(<NinaSimbolo estado="fala" digitando />);
-    expect(screen.getByRole("img", { name: "Nina, digitando" })).toHaveAttribute("data-digitando");
+    expect(screen.getByRole("img", { name: "Ciranda, digitando" })).toHaveAttribute("data-digitando");
 
     rerender(<NinaSimbolo estado="acordada" digitando />);
-    expect(screen.getByRole("img", { name: "Nina" })).not.toHaveAttribute("data-digitando");
+    expect(screen.getByRole("img", { name: "Ciranda" })).not.toHaveAttribute("data-digitando");
   });
 
   it("aceita rótulo próprio e vira decoração quando o nome já está escrito ao lado", () => {
@@ -68,7 +68,7 @@ describe("NinaSimbolo", () => {
 
   it("rótulo vazio cai no nome do estado, sem imagem sem nome", () => {
     render(<NinaSimbolo estado="carregando" rotulo="" />);
-    expect(screen.getByRole("img", { name: "Nina, carregando" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Ciranda, carregando" })).toBeInTheDocument();
   });
 
   it("usa 40px quando não recebe tamanho", () => {

@@ -80,8 +80,8 @@ const s = estilos as Classes<
 >;
 
 // A coluna 3 do Chat: a ficha do lead. De cima para baixo (rodada 2, sem a foto e o nome no topo: o nome
-// já está no cabeçalho da conversa): o que a Nina já descobriu, em destaque; o atendimento (primeira
-// mensagem, devolução à Nina e, só para o admin, o custo de IA); a etapa numa linha, com a barra e
+// já está no cabeçalho da conversa): o que a Ciranda já descobriu, em destaque; o atendimento (primeira
+// mensagem, devolução à Ciranda e, só para o admin, o custo de IA); a etapa numa linha, com a barra e
 // "Mover para…"; o contato (nome editável, nome no WhatsApp, telefone, empresa e e-mail); as
 // observações; o histórico de etapas; e as ações (Ver no Kanban e, só para o admin, Apagar contato).
 // Lê e muda pela camada de dados (useDados e dados/conversa.ts): o contato, a etapa, o histórico e,
@@ -130,9 +130,9 @@ function comQuebraNoArroba(email: string): ReactNode {
 }
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** Quem moveu, do ponto de vista de quem olha: "pela Nina", "pelo sistema", "por você", "por Marina". */
+/** Quem moveu, do ponto de vista de quem olha: "pela Ciranda", "pelo sistema", "por você", "por Marina". */
 function quemMoveu(estado: { membros: Membro[]; eu: Membro }, h: HistoricoEtapa): string {
-  if (h.ator === "nina") return "pela Nina";
+  if (h.ator === "nina") return "pela Ciranda";
   if (h.ator === "sistema") return "pelo sistema";
   if (h.membro_id === estado.eu.id) return "por você";
   return `por ${nomeDoMembro(estado, h.membro_id) || "alguém da equipe"}`;
@@ -339,10 +339,10 @@ export function Ficha({ conversaId, modo, aoFechar, aoApagado, avisar, agora, cl
     linhas.push({ rot: "Primeira mensagem", valor: `${dataCurta(p, true)} às ${horaCurta(p)}` });
   }
   if (conversa.devolvida_em && conversa.modo === "nina") {
-    linhas.push({ rot: "Devolvida à Nina", valor: quandoCurto(conversa.devolvida_em, agora) });
+    linhas.push({ rot: "Devolvida à Ciranda", valor: quandoCurto(conversa.devolvida_em, agora) });
   }
   if (admin) {
-    // custo_das_conversas soma as respostas da Nina, as transcrições e a fala; a conversa sem gasto vem com 0.
+    // custo_das_conversas soma as respostas da Ciranda, as transcrições e a fala; a conversa sem gasto vem com 0.
     const custo = custoL.dados?.[conversa.id];
     linhas.push({
       rot: "Custo de IA",
@@ -482,12 +482,12 @@ export function Ficha({ conversaId, modo, aoFechar, aoApagado, avisar, agora, cl
         <div className={s.fcResumo}>
           <div className={s.fcRnCab}>
             <NinaSimbolo tamanho={36} decorativo />
-            <h3 className={s.fcRnTit}>O que a Nina já descobriu</h3>
+            <h3 className={s.fcRnTit}>O que a Ciranda já descobriu</h3>
           </div>
           {contato.resumo_nina?.trim() ? (
             <p className={s.fcRnTexto}>{contato.resumo_nina}</p>
           ) : (
-            <p className={cx(s.fcRnTexto, s.fcRnVazio)}>A Nina ainda não resumiu esta conversa.</p>
+            <p className={cx(s.fcRnTexto, s.fcRnVazio)}>A Ciranda ainda não resumiu esta conversa.</p>
           )}
         </div>
 

@@ -1,5 +1,5 @@
 // @vitest-environment node
-// A Nina consultora: o banco (spec, seções 6 e 9). Os 3 envios ao agente do
+// A Ciranda consultora: o banco (spec, seções 6 e 9). Os 3 envios ao agente do
 // Lovable, em ordem: nina_consultora_enums (o tipo de custo 'consultora'), nina_consultora_tabela
 // (consultora_perguntas, as reservas do teto diário) e nina_consultora_funcoes (o teto, a reserva,
 // o registro do custo, o uso do dia e a dashboard_custo com a linha da consultora). Aplicados em
@@ -865,7 +865,7 @@ const CUSTO = "select public.dashboard_custo($1, $2) as r";
 const PERIODO = "select public.dashboard_periodo($1, $2, $3) as r";
 
 /**
- * Os dados do teste do custo: um lead com 1ª mensagem no período, a Nina respondendo (rodada e
+ * Os dados do teste do custo: um lead com 1ª mensagem no período, a Ciranda respondendo (rodada e
  * mensagem), chamadas de resposta, transcrição, onboarding e fala. Devolve o período.
  */
 async function dadosDoCusto(q: (texto: string, params?: unknown[]) => Promise<Linha[]>) {
@@ -950,7 +950,7 @@ describe("banco: consultora (Dashboard)", { timeout: TEMPO_TESTE }, () => {
     );
     t.igual(soma, centavos(c.total), "Σ porTipo = total");
     t.igual(centavos(c.porTipo.resposta), centavos(antes.porTipo.resposta), "a resposta não muda");
-    t.igual(c.conversasComNina, antes.conversasComNina, "as conversas com a Nina não mudam");
+    t.igual(c.conversasComNina, antes.conversasComNina, "as conversas com a Ciranda não mudam");
     t.igual(c.porConversaUsd, antes.porConversaUsd, "o custo por conversa não muda");
     t.igual(c.foraDaCoorteUsd, antes.foraDaCoorteUsd, "o fora da coorte não muda");
     t.igual(c.semPreco, antes.semPreco);

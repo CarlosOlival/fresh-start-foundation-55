@@ -40,7 +40,7 @@
 //   /api/public/ligacoes/... a uma origem gravada). Nada vem do pedido: a prévia ativa como o
 //   endereço publicado. O estado antigo (a origem gravada, sem o marcador) fica como está.
 // - Os agentes de voz (spec, L2 e 2.2): a ativação cria a linha do agente
-//   "Nina" (AGENTE_PADRAO, atende, sem voz própria: usa a do cartão Voz e acompanha a troca, L37)
+//   "Ciranda" (AGENTE_PADRAO, atende, sem voz própria: usa a do cartão Voz e acompanha a troca, L37)
 //   se ainda não há nenhuma; numa reativação,
 //   reaproveita as linhas. O agente que atende é criado na ElevenLabs no passo do agente, a partir
 //   da linha, com os limites da conta e o Contexto inteiro (L14); o id dele fica em
@@ -717,7 +717,7 @@ export async function estadoLigacoesLogica(ctx: ContextoUsuario): Promise<Result
 }
 
 /**
- * A verificação (seção 21): os requisitos da Nina e, na Meta, o token, o limite, a saúde do número
+ * A verificação (seção 21): os requisitos da Ciranda e, na Meta, o token, o limite, a saúde do número
  * e o SIP livre; na ElevenLabs, se a chave cria agentes. Só lê: nada é criado em lugar nenhum.
  * Sem a conexão da Meta, os itens da Meta ficam "nao_conferido"; sem a chave, o da ElevenLabs.
  */
@@ -817,7 +817,7 @@ export async function ativarLigacoesLogica(
   }
   const { requisitos } = leitura;
 
-  // 1. a verificação (seção 21), antes de criar qualquer coisa: os requisitos da Nina; na Meta, o
+  // 1. a verificação (seção 21), antes de criar qualquer coisa: os requisitos da Ciranda; na Meta, o
   // token, o limite de 2.000, a saúde do número e nenhum outro servidor SIP (D19); na ElevenLabs,
   // a chave enxerga os agentes. Reprovada, devolve a falha do primeiro item, com a lista.
   const chave = requisitos.chaveVoz ? await chaveDaVoz() : null;
@@ -846,7 +846,7 @@ export async function ativarLigacoesLogica(
   const urls = callbacksGravados({ origem: "", viaEdge: true }, ref, conexao.id);
   if (!urls) return msgLigacoes.semEnderecoDasLigacoes();
 
-  // os agentes de voz: a linha do "Nina" nasce aqui (L2); numa reativação, as linhas ficam
+  // os agentes de voz: a linha do "Ciranda" nasce aqui (L2); numa reativação, as linhas ficam
   let atende: LinhaAgente;
   try {
     atende = await garantirAgenteQueAtende(membroId);
@@ -1157,7 +1157,7 @@ export async function ativarLigacoesLogica(
 }
 
 /**
- * O agente que atende as ligações (L2, L3): sem nenhuma linha, nasce o "Nina" com os padrões, sem
+ * O agente que atende as ligações (L2, L3): sem nenhuma linha, nasce o "Ciranda" com os padrões, sem
  * voz própria (a do cartão Voz, que ele acompanha quando a voz do cartão muda, L37); com linhas e
  * nenhuma atendendo, a mais antiga passa a atender. Lança se o banco falhar.
  */

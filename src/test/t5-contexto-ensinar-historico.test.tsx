@@ -76,7 +76,7 @@ describe("Ensinar algo novo", () => {
     expect(balao.textContent).toContain("Eu descubro em qual campo entra");
     const caixa = document.getElementById("ens-in") as HTMLTextAreaElement;
     expect(caixa.placeholder).toBe("Ex.: Abrimos aos sábados");
-    expect((screen.getByRole("button", { name: "Mandar para a Nina" }) as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByRole("button", { name: "Mandar para a Ciranda" }) as HTMLButtonElement).disabled).toBe(true);
   });
 
   it('"atendemos sábado das 9h" vai para Horário, que fica "nao_salvo"', () => {
@@ -97,8 +97,8 @@ describe("Ensinar algo novo", () => {
 
   it('uma pergunta ("…?") vira a pergunta livre nova e oferece abri-la', () => {
     const { aoDescobrir, aoAbrirAlvo } = montarEnsinar();
-    escrever("A Nina pode mandar áudio?");
-    expect(lerContexto().rascunhos["livre-novo"]?.pergunta).toBe("A Nina pode mandar áudio?");
+    escrever("A Ciranda pode mandar áudio?");
+    expect(lerContexto().rascunhos["livre-novo"]?.pergunta).toBe("A Ciranda pode mandar áudio?");
     expect(aoDescobrir).toHaveBeenCalledWith("livre-novo");
     expect(document.getElementById("ctx-ens")!.textContent).toContain("Virou uma pergunta livre nova");
     fireEvent.click(screen.getByRole("button", { name: "Abrir a pergunta nova" }));
@@ -236,7 +236,7 @@ describe("Histórico de versões", () => {
     expect(aoFechar).toHaveBeenCalledTimes(1);
     const faixa = container.querySelector<HTMLElement>('[aria-label="Versão antiga"]')!;
     expect(faixa.textContent).toContain("Você está vendo a versão 4, de 27/10, 15:12");
-    expect(faixa.textContent).toContain("Só leitura. A Nina continua usando a versão 6.");
+    expect(faixa.textContent).toContain("Só leitura. A Ciranda continua usando a versão 6.");
     // a v4 fica "Na tela" e a atual oferece voltar
     expect(versao(gaveta, 4).textContent).toContain("Na tela");
     fireEvent.click(within(versao(gaveta, 6)).getByText("Voltar para a atual"));

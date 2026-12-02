@@ -15,7 +15,7 @@ type Props = {
 };
 
 /**
- * Raiz de toda tela da Nina. Marca `data-identidade="subido"`: é só dentro dele que a
+ * Raiz de toda tela da Ciranda. Marca `data-identidade="subido"`: é só dentro dele que a
  * Poppins, a tinta e a coreografia de entrada valem (o resto do app segue no shadcn).
  * Não tem padding: a calha é do layout que contém a tela.
  */

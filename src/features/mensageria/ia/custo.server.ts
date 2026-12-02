@@ -1,5 +1,5 @@
 // Custo da IA em ia_chamadas (spec da mensageria, premissa "Custo"). Uma linha por passo da
-// resposta, uma por transcrição e uma por fala (a voz da Nina, spec).
+// resposta, uma por transcrição e uma por fala (a voz da Ciranda, spec).
 // - OpenRouter: o valor que ela devolve (custo_origem = provedor).
 // - Anthropic e OpenAI: a linha de ia_precos vigente hoje (São Paulo), na faixa do tamanho do
 //   prompt (custo_origem = tabela).
@@ -181,7 +181,7 @@ export function custoDeAudio(
 }
 
 /**
- * Custo da fala (a voz da Nina, ElevenLabs) pela tabela: por_mil_caracteres × caracteres / 1000.
+ * Custo da fala (a voz da Ciranda, ElevenLabs) pela tabela: por_mil_caracteres × caracteres / 1000.
  * Sem linha vigente, sem_preco; com a linha sem por_mil_caracteres, sem_preco com o preco_id.
  */
 export function custoDeFala(precos: LinhaPreco[], caracteres: number, hoje?: string): Custo {

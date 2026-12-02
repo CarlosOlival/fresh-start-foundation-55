@@ -1,4 +1,4 @@
-// Trabalho que continua depois da resposta (medido na Nina vitrine em 13/11/2026): na Cloudflare, uma
+// Trabalho que continua depois da resposta (medido na Ciranda vitrine em 13/11/2026): na Cloudflare, uma
 // promessa solta é cortada quando a resposta sai; com o ctx.waitUntil da requisição, ela segue até
 // terminar (até 30 s depois da resposta). O src/server.ts guarda o ctx de cada requisição num
 // AsyncLocalStorage (o mesmo mecanismo que o TanStack Start usa para o evento da requisição), e

@@ -1,6 +1,6 @@
 // O que fica guardado numa conexão da Evolution (spec-qr-whatsapp, seção 7). O nome efetivo da
 // instância ("nina" quando vazio) e a chave: o token próprio quando a instância foi criada pela
-// Nina (a chave global não fica guardada), ou a chave que a pessoa colou, como antes.
+// Ciranda (a chave global não fica guardada), ou a chave que a pessoa colou, como antes.
 import { baseEvolution, nomeInstancia, requisicaoEvolution, type ErroConexao } from "../../../servidor/conexao";
 import { abrirPrazo, FalhaDeRede, pedir, TempoEsgotado, type OpcoesValidacao } from "../../../servidor/http";
 import { tokenDaInstanciaEvolution } from "../../nucleo/token-evolution.server";
@@ -14,8 +14,8 @@ const NAO_CONFERIU =
 
 /**
  * A chave colada só fica numa recusa definitiva do token próprio (401 ou 403: a instância não é
- * da Nina). Na dúvida (rede, tempo, 5xx, 429), nada é salvo: guardar a colada ali poderia deixar a
- * chave global numa instância que a Nina criou (decisão 2 da seção 7).
+ * da Ciranda). Na dúvida (rede, tempo, 5xx, 429), nada é salvo: guardar a colada ali poderia deixar a
+ * chave global numa instância que a Ciranda criou (decisão 2 da seção 7).
  */
 export async function camposParaGuardarEvolution(
   campos: Record<string, string>,
@@ -34,7 +34,7 @@ export async function camposParaGuardarEvolution(
     return { ok: true, campos: resultado };
   }
   if (token === colada) return { ok: true, campos: resultado };
-  // o token próprio só abre a instância que a Nina criou com ele
+  // o token próprio só abre a instância que a Ciranda criou com ele
   const req = requisicaoEvolution(base, { serverUrl: base.base, instanceName: nome, apiKey: token });
   const prazo = abrirPrazo(opcoes.prazoMs);
   try {

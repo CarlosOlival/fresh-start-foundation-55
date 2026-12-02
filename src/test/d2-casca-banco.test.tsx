@@ -410,12 +410,12 @@ describe("casca ligada ao banco", () => {
 });
 
 describe("o aviso do atendente enquanto o onboarding não terminou (decisão 2)", () => {
-  it("o atendente vê 'O admin ainda está configurando a Nina.' com onboarding_concluido_em nulo", async () => {
+  it("o atendente vê 'O admin ainda está configurando a Ciranda.' com onboarding_concluido_em nulo", async () => {
     const p = preparar({ membro: membro("atendente"), concluidoEm: null });
     montar(p);
     await screen.findByRole("heading", { level: 1, name: "Chat" });
     expect(await screen.findByText(AVISO_ONBOARDING_ABERTO)).toBeInTheDocument();
-    expect(AVISO_ONBOARDING_ABERTO).toBe("O admin ainda está configurando a Nina.");
+    expect(AVISO_ONBOARDING_ABERTO).toBe("O admin ainda está configurando a Ciranda.");
     // o atendente leu a configuração (policy configuracao_membro_le)
     expect(p.f.consultas.some((c) => c.tabela === "configuracao")).toBe(true);
   });
@@ -433,7 +433,7 @@ describe("o aviso do atendente enquanto o onboarding não terminou (decisão 2)"
     const router = montar(p, { comOnboarding: true });
     await screen.findByRole("heading", { level: 1, name: "Chat" });
     expect(await screen.findByText(AVISO_ONBOARDING_ADMIN)).toBeInTheDocument();
-    expect(AVISO_ONBOARDING_ADMIN).toBe("O onboarding ainda não foi concluído: a Nina não atende.");
+    expect(AVISO_ONBOARDING_ADMIN).toBe("O onboarding ainda não foi concluído: a Ciranda não atende.");
     // o texto do atendente não aparece para o admin
     expect(screen.queryByText(AVISO_ONBOARDING_ABERTO)).toBeNull();
     const botao = screen.getByRole("link", { name: "Concluir o onboarding" });
@@ -472,7 +472,7 @@ describe("o tour uma vez por pessoa", () => {
     expect(TOUR_POR_PESSOA).toBe(true);
     const p = preparar({ membro: membro("atendente") });
     montar(p, { tourPorPessoa: "padrao" });
-    expect(await screen.findByRole("region", { name: "Tour da Nina" })).toBeInTheDocument();
+    expect(await screen.findByRole("region", { name: "Tour da Ciranda" })).toBeInTheDocument();
     await waitFor(() => expect(p.f.rpcs).toContainEqual({ nome: "marcar_visto", args: { p_onde: "tour" } }));
   });
 
@@ -480,7 +480,7 @@ describe("o tour uma vez por pessoa", () => {
     const p = preparar({ membro: membro("atendente", { vistos: { tour: "2026-11-01T12:00:00.000Z" } }) });
     montar(p, { tourPorPessoa: "padrao" });
     await screen.findByRole("heading", { level: 1, name: "Chat" });
-    expect(screen.queryByRole("region", { name: "Tour da Nina" })).toBeNull();
+    expect(screen.queryByRole("region", { name: "Tour da Ciranda" })).toBeNull();
     expect(p.f.rpcs.some((r) => r.nome === "marcar_visto")).toBe(false);
   });
 
@@ -488,14 +488,14 @@ describe("o tour uma vez por pessoa", () => {
     const p = preparar({ membro: membro("atendente") });
     window.sessionStorage.clear();
     montar(p, { tourPorPessoa: true });
-    expect(await screen.findByRole("region", { name: "Tour da Nina" })).toBeInTheDocument();
+    expect(await screen.findByRole("region", { name: "Tour da Ciranda" })).toBeInTheDocument();
   });
 
   it("por pessoa: quem já viu (vistos.tour) não vê de novo", async () => {
     const p = preparar({ membro: membro("admin", { vistos: { tour: "2026-11-01T12:00:00.000Z" } }) });
     montar(p, { tourPorPessoa: true });
     await screen.findByRole("heading", { level: 1, name: "Chat" });
-    expect(screen.queryByRole("region", { name: "Tour da Nina" })).toBeNull();
+    expect(screen.queryByRole("region", { name: "Tour da Ciranda" })).toBeNull();
     expect(screen.getAllByRole("button", { name: "Ver o tour de novo" }).length).toBeGreaterThan(0);
     expect(p.f.rpcs.some((r) => r.nome === "marcar_visto")).toBe(false);
   });

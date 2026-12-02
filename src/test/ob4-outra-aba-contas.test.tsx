@@ -63,7 +63,7 @@ const etapaFalsa = vi.hoisted(() => (titulo: string) => {
   };
 });
 vi.mock("@/features/onboarding/conexao", () => ({ EtapaConexao: etapaFalsa("WhatsApp") }));
-vi.mock("@/features/onboarding/despertar", () => ({ EtapaDespertar: etapaFalsa("Nina") }));
+vi.mock("@/features/onboarding/despertar", () => ({ EtapaDespertar: etapaFalsa("Ciranda") }));
 vi.mock("@/features/onboarding/voz", () => ({ EtapaVoz: etapaFalsa("Voz") }));
 vi.mock("@/features/onboarding/conversa", () => ({ EtapaConversa: etapaFalsa("Conversa") }));
 vi.mock("@/features/onboarding/preparando", () => ({ EtapaPreparando: etapaFalsa("Preparo") }));
@@ -194,7 +194,7 @@ async function abaComOpenRouter() {
   listaChegando();
   assumirProgresso("u1");
   const tela = abrir("u1", SO_CONEXAO);
-  await titulo("Escolha o cérebro da Nina");
+  await titulo("Escolha o cérebro da Ciranda");
   fireEvent.click(motor("OpenRouter"));
   await waitFor(() =>
     expect(lerEstadoOnboarding().cerebro).toMatchObject({ provedor: "openrouter", modelo: null }),
@@ -363,7 +363,7 @@ describe("S5: a leitura da sessão falha ao abrir (modo banco)", () => {
       // a u1 no meio da conversa, nesta aba
       assumirProgresso("u1");
       let tela = abrir("u1", COM_CEREBRO);
-      await titulo("Nina");
+      await titulo("Ciranda");
       const h = renderHook(() => useOnboarding());
       agir();
       act(() => h.result.current.irPara("conversa"));
@@ -404,7 +404,7 @@ describe("uma cópia por conta", () => {
     // a u1 responde numa aba
     assumirProgresso("u1");
     let tela = abrir("u1", COM_CEREBRO);
-    await titulo("Nina");
+    await titulo("Ciranda");
     let h = renderHook(() => useOnboarding());
     agir();
     act(() => h.result.current.irPara("conversa"));
@@ -416,7 +416,7 @@ describe("uma cópia por conta", () => {
     irParaAba();
     assumirProgresso("u2");
     tela = abrir("u2", COM_CEREBRO);
-    await titulo("Nina");
+    await titulo("Ciranda");
     h = renderHook(() => useOnboarding());
     agir();
     act(() => h.result.current.irPara("conversa"));
@@ -437,7 +437,7 @@ describe("uma cópia por conta", () => {
     // a u2 responde numa aba
     assumirProgresso("u2");
     let tela = abrir("u2", COM_CEREBRO);
-    await titulo("Nina");
+    await titulo("Ciranda");
     let h = renderHook(() => useOnboarding());
     agir();
     act(() => h.result.current.irPara("conversa"));
@@ -449,7 +449,7 @@ describe("uma cópia por conta", () => {
     irParaAba();
     assumirProgresso("u1");
     tela = abrir("u1", COM_CEREBRO);
-    await titulo("Nina");
+    await titulo("Ciranda");
     h = renderHook(() => useOnboarding());
     agir();
     act(() => h.result.current.irPara("conversa"));
@@ -472,7 +472,7 @@ describe("S1 (a 1ª revisão): outra conta entra em outra aba", () => {
   async function responderNaAba(dono: string, resposta: string) {
     assumirProgresso(dono);
     const tela = abrir(dono, COM_CEREBRO);
-    await titulo("Nina");
+    await titulo("Ciranda");
     const hook = renderHook(() => useOnboarding());
     agir();
     act(() => hook.result.current.irPara("conversa"));
@@ -511,7 +511,7 @@ describe("S1 (a 1ª revisão): outra conta entra em outra aba", () => {
     // aba A recarregada: a sessão (do navegador) já é a da u2
     irParaAba(abaA);
     abrir("u2", COM_CEREBRO);
-    expect(await titulo("Nina")).toBeInTheDocument();
+    expect(await titulo("Ciranda")).toBeInTheDocument();
     expect(JSON.stringify(lerEstadoOnboarding())).not.toMatch(/segredo/i);
     expect(window.sessionStorage.getItem(CHAVE_DONO_ONBOARDING)).toBe("u2");
   });

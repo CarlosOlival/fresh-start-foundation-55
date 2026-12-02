@@ -44,7 +44,7 @@ import type { ConfiguracaoDados, Leitura, Resultado, VersaoContextoBanco } from 
 //   quem sai no meio recomeçar dali (decisão 14d);
 // - salvarConexao e salvarChaveIA: as funções de servidor da mensageria (só admin). A falha da
 //   chamada (rede, sessão) sobe como rejeição, como nos validadores, para a tela saber dizer qual foi;
-// - listarVozes e escolherVoz: a lista de vozes da conta da ElevenLabs e a voz da Nina (spec do uso
+// - listarVozes e escolherVoz: a lista de vozes da conta da ElevenLabs e a voz da Ciranda (spec do uso
 //   da voz, C4), do mesmo jeito;
 // - usarChaveElevenLabs: a cópia, no servidor, da chave da voz para a escuta (spec da escuta com a
 //   ElevenLabs, E4 e P8), do mesmo jeito;
@@ -52,7 +52,7 @@ import type { ConfiguracaoDados, Leitura, Resultado, VersaoContextoBanco } from 
 // - ligarModoTeste: a rpc modo_teste_definir(true), o "Começar em modo teste" (spec,
 //   seção 12): a tela chama antes do concluir, e só conclui se ela der certo;
 // - concluir: a rpc concluir_onboarding (pode repetir sem efeito); deu certo, pede um toque no
-//   motor sem esperar (spec-motor-acordado), para a Nina começar a atender já;
+//   motor sem esperar (spec-motor-acordado), para a Ciranda começar a atender já;
 // - transcreverResposta: a resposta falada da conversa (o microfone da caixa). O servidor transcreve
 //   com a chave que transcreve áudio e devolve o texto; nada é gravado (só o custo, na chave do
 //   cliente). Sem ela, a conversa não mostra o microfone.
@@ -86,7 +86,7 @@ export interface GravadoOnboarding {
   /** A chave de voz ativa (a da ElevenLabs). */
   voz: { ultimos4: string } | null;
   /**
-   * Já há uma voz escolhida para a Nina (configuracao.voz_id). Sem o campo (o modo de teste, ou a
+   * Já há uma voz escolhida para a Ciranda (configuracao.voz_id). Sem o campo (o modo de teste, ou a
    * configuração ainda não lida), o despertar segue como antes: com a chave de voz, direto à conversa.
    */
   vozEscolhida?: boolean;
@@ -101,7 +101,7 @@ export interface GravadoOnboarding {
    * (o modo de teste), vale o `cerebro`.
    */
   respostaTranscreve?: boolean;
-  /** O Contexto atual (a versão de maior id, a mesma que a Nina usa). */
+  /** O Contexto atual (a versão de maior id, a mesma que a Ciranda usa). */
   contexto: { id: number; respostas: RespostasGravadas } | null;
 }
 
@@ -121,7 +121,7 @@ export interface ServidorOnboarding {
   pedirQr: (entrada: EntradaQr) => Promise<ResultadoPedirQr>;
   /** As vozes da conta da chave de voz guardada e a voz escolhida hoje. Não grava. */
   listarVozes: () => Promise<ResultadoListarVozes>;
-  /** Confere a voz na ElevenLabs e a grava como a voz da Nina (configuracao). */
+  /** Confere a voz na ElevenLabs e a grava como a voz da Ciranda (configuracao). */
   escolherVoz: (entrada: EntradaEscolherVoz) => Promise<ResultadoEscolherVoz>;
   /** Tira o celular da instância ("Desconectar e ler de novo", mensageria/qr.functions). Não grava. */
   desconectarCelular: (entrada: EntradaDesconectarCelular) => Promise<ResultadoDesconectarCelularConexao>;
@@ -245,7 +245,7 @@ export function respostaTranscreveGravada(chaves: readonly ChaveIA[] | null | un
 }
 
 /**
- * Se esta Nina tem uma chave que transcreve áudio, na ordem do servidor (transcrever.server): a da
+ * Se esta Ciranda tem uma chave que transcreve áudio, na ordem do servidor (transcrever.server): a da
  * escuta ou a da voz (`escuta`), ou a do cérebro, se for OpenAI ou OpenRouter (mesmo sem crédito).
  * Sem ela (só a Anthropic e a voz pulada), a conversa não oferece o microfone.
  */
@@ -357,7 +357,7 @@ export function criarAcoesOnboardingBanco({ cliente, queryClient, base, aoGravar
         atual ? { ...atual, onboarding_concluido_em: data } : atual,
       );
       void queryClient.invalidateQueries({ queryKey: CHAVES.configuracao });
-      // a Nina já pode atender: o toque sai sem esperar (um toque que falha é aceito, decisão 2)
+      // a Ciranda já pode atender: o toque sai sem esperar (um toque que falha é aceito, decisão 2)
       if (acordarMotor) {
         try {
           void Promise.resolve(acordarMotor()).catch(() => {});

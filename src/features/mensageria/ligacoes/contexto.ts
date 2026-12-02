@@ -1,8 +1,8 @@
 // As variáveis dinâmicas que o início da ligação devolve à ElevenLabs (spec, 2.4
 // e D9): a saudação, o Contexto atual em texto corrido (só quando o agente está atrás dele, L14 da
-// spec) e o que a Nina já sabe do lead. Puro: as
+// spec) e o que a Ciranda já sabe do lead. Puro: as
 // leituras do banco ficam em banco.server.ts (lerContextoDaLigacao e lerLeadDaLigacao).
-// O que veio do lead (nome, resumo, mensagens) passa por neutralizar, como no histórico da Nina
+// O que veio do lead (nome, resumo, mensagens) passa por neutralizar, como no histórico da Ciranda
 // de texto: não abre bloco do sistema nem finge "[equipe]".
 import {
   CAMPOS_CONTEXTO,
@@ -22,7 +22,7 @@ const MAX_FALA = 500;
 const MAX_NOME = 40;
 const MAX_RESUMO = 1_000;
 
-export const SAUDACAO_GENERICA = "Oi! Aqui é a Nina. Como posso te ajudar?";
+export const SAUDACAO_GENERICA = "Oi! Aqui é a Ciranda. Como posso te ajudar?";
 
 function limpo(v: unknown): string {
   return typeof v === "string" ? v.trim() : "";
@@ -41,10 +41,10 @@ export function primeiroNome(nome: string | null | undefined): string | null {
   return so.length > MAX_NOME ? so.slice(0, MAX_NOME) : so;
 }
 
-/** "Oi, <primeiro nome>! Aqui é a Nina. Como posso te ajudar?", ou a genérica sem nome. */
+/** "Oi, <primeiro nome>! Aqui é a Ciranda. Como posso te ajudar?", ou a genérica sem nome. */
 export function saudacaoDaLigacao(nome: string | null | undefined): string {
   const p = primeiroNome(nome);
-  return p ? `Oi, ${p}! Aqui é a Nina. Como posso te ajudar?` : SAUDACAO_GENERICA;
+  return p ? `Oi, ${p}! Aqui é a Ciranda. Como posso te ajudar?` : SAUDACAO_GENERICA;
 }
 
 /** O marcador do nome no modelo de saudação do agente ({nome}, sem diferença de caixa). */
@@ -58,7 +58,7 @@ const MARCADOR_NOME = String.raw`\{\s*nome\s*\}`;
  */
 /**
  * O aviso no chat da ligação de entrada que não completou: sem ele, a pessoa ligava, a ligação não
- * completava e nada mais acontecia. Sem o nome da empresa nem da Nina: vale para qualquer cópia.
+ * completava e nada mais acontecia. Sem o nome da empresa nem da Ciranda: vale para qualquer cópia.
  */
 export function textoDoAvisoDeFalha(nome: string | null | undefined): string {
   const p = primeiroNome(nome);
@@ -127,7 +127,7 @@ export function agenteAtrasDoContexto(
   return Date.parse(sincronizadoEm) < Date.parse(contextoCriadoEm);
 }
 
-export type FalaDoLead = { quem: "Lead" | "Nina" | "Equipe"; texto: string };
+export type FalaDoLead = { quem: "Lead" | "Ciranda" | "Equipe"; texto: string };
 
 export type DadosDoLead = {
   nome: string | null;
@@ -141,7 +141,7 @@ function umaLinha(texto: string): string {
   return neutralizar(texto.replace(/\s+/g, " ").trim());
 }
 
-/** O que a Nina já sabe do lead: nome, etapa, resumo e as últimas mensagens. */
+/** O que a Ciranda já sabe do lead: nome, etapa, resumo e as últimas mensagens. */
 export function textoDoLead(d: DadosDoLead): string {
   const linhas = [
     `Nome: ${cortar(umaLinha(d.nome ?? ""), 120) || "(não informado)"}`,

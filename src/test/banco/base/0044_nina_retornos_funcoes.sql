@@ -1,5 +1,5 @@
 -- nina_retornos_funcoes (envio 3 de 6 dos retornos, 18/11/2026; docs/spec-retornos.md).
--- As funções dos retornos da Nina que o servidor, a tela, o fim da rodada e o relógio chamam.
+-- As funções dos retornos da Ciranda que o servidor, a tela, o fim da rodada e o relógio chamam.
 -- Todas novas e inertes: só o servidor novo as alcança. Nenhuma função que existe hoje muda; a
 -- concluir_rodada e a falhar_rodada (que chamam as três do fim da rodada) são recriadas no
 -- nina_retornos_rodada.
@@ -10,7 +10,7 @@
 --   nunca derrubam a faixa 0.
 -- - nina_retorno_da_rodada(p_rodada): lê o retorno da rodada, sem gravar e sem travar (com
 --   vencido: a hora marcada já passou; na rodada comum, nunca o de prazo vencido).
--- - nina_marcar_retorno e nina_cancelar_retorno: as ferramentas da Nina (só em rodada com fala do
+-- - nina_marcar_retorno e nina_cancelar_retorno: as ferramentas da Ciranda (só em rodada com fala do
 --   lead).
 -- Chamada só pela tela (cliente logado; o grant ao service_role segue o das outras RPCs da equipe,
 -- mas sem membro ela recusa com sem_acesso):
@@ -34,7 +34,7 @@
 -- das bolhas do nina_retornos_rodada, a pegar_rodadas_com_retornos só faz a faixa 0, a
 -- nina_marcar_retorno recusa (retornos_desligados), a lembrete_ao_concluir não arma (só apaga o
 -- pendente), a motor_pendencias_com_retornos devolve só a de hoje e a relogio_retornos não acorda
--- o worker pelo item pronto (só pelo preso). O servidor novo publicado antes desses dois envios age como o de hoje, e a Nina não
+-- o worker pelo item pronto (só pelo preso). O servidor novo publicado antes desses dois envios age como o de hoje, e a Ciranda não
 -- promete retorno que não sairia (até a 1ª preparar_copia() nova: até ~1 h).
 -- Usam as leituras e as regras do nina_retornos_regras: rodada_tem_fala_do_lead, retorno_instante,
 -- lembrete_vence_em, lembrete_expira_em, whatsapp_conectado_desde, retornos_no_ar,
@@ -82,7 +82,7 @@ begin
      or to_regprocedure('public.rodada_rodando(uuid)') is null
      or to_regprocedure('public.membro_atual()') is null then
     raise exception using message = 'falta_a_base_0037',
-      hint = 'Este banco precisa das funções do motor (base 0020, 0032) e da uma Nina por vez (base 0031).';
+      hint = 'Este banco precisa das funções do motor (base 0020, 0032) e da uma Ciranda por vez (base 0031).';
   end if;
   if to_regprocedure('public.rodada_tem_fala_do_lead(uuid)') is null
      or to_regprocedure('public.retorno_instante(date, time without time zone)') is null
@@ -144,11 +144,11 @@ revoke execute on function public.retornos_ligados() from public, anon, authenti
 -- O lembrete no fim de toda rodada (a concluir_rodada a chama protegida, com a rodada e a conversa
 -- travadas). Com o servidor antigo só o passo de apagar roda, e não acha nada.
 -- 1. Rodada de lembrete nunca arma outro lembrete.
--- 2 e 3. O lead falou nesta rodada, ou a Nina escreveu de novo: o silêncio que o lembrete contava
+-- 2 e 3. O lead falou nesta rodada, ou a Ciranda escreveu de novo: o silêncio que o lembrete contava
 --    acabou ou recomeçou, e o pendente é apagado (também com os retornos desligados).
 -- 4 a 12. Arma só com bolha na fila e os retornos ligados (retornos_ligados: desligados, o lembrete
 --    não sairia), o último responder aceito com espera_resposta = 'sim', o ajuste ligado, a
---    conversa com a Nina e não armada, sem entrada solta do lead desde o começo da rodada (a
+--    conversa com a Ciranda e não armada, sem entrada solta do lead desde o começo da rodada (a
 --    resposta ao pedido de permissão, que não arma a conversa: qualquer mensagem do lead conta),
 --    a etapa aberta, nenhum retorno aberto (o da própria rodada
 --    já está saindo), um lembrete só por silêncio (o que a equipe cancelou também conta, mesmo
@@ -219,7 +219,7 @@ begin
     return;
   end if;
 
-  -- 7. a conversa (já travada pela concluir_rodada): com a Nina, não armada e sem entrada solta
+  -- 7. a conversa (já travada pela concluir_rodada): com a Ciranda, não armada e sem entrada solta
   -- desde o começo da rodada (a resposta ao pedido de permissão, que não arma a conversa)
   select * into v_c from public.conversas c where c.id = v_r.conversa_id;
   if not found or v_c.modo is distinct from 'nina' or v_c.responder_apos is not null
@@ -281,14 +281,14 @@ revoke execute on function public.lembrete_ao_concluir(uuid, public.mensagem_sta
 -- (saindo, como o gatilho das bolhas faz). A rodada sem IA (p_passos = 0: a bolha fixa do áudio)
 -- nunca deixa o retorno preso a ela.
 -- O primeiro caso que vale:
--- 1. cancelada, ou sem bolha com a conversa fora da Nina: com a equipe (o retorno levado antes da
+-- 1. cancelada, ou sem bolha com a conversa fora da Ciranda: com a equipe (o retorno levado antes da
 --    hora, ou com a conversa na janela do eco duplicado, volta a pendente: quem decide é a
 --    varredura A, que espera a janela, ou a faixa 1);
 -- 2. janela_fechada no insert (só na rodada pura): 24 h;
 -- 3. sem_conexao_ativa no insert (só na pura): o retorno volta em 30 s; o lembrete, desconectado;
 -- 4. descarte (o lead escreveu durante a rodada pura): o retorno volta; o lembrete, dispensado;
--- 5. sem IA (p_passos = 0): o retorno volta em 30 s; o lembrete, a Nina não conseguiu;
--- 6. mista sem bolha: o retorno volta (a Nina respondeu ao lead e não tratou dele);
+-- 5. sem IA (p_passos = 0): o retorno volta em 30 s; o lembrete, a Ciranda não conseguiu;
+-- 6. mista sem bolha: o retorno volta (a Ciranda respondeu ao lead e não tratou dele);
 -- 7. com bolha: saindo (as bolhas decidem depois);
 -- 8. resto (a IA leu e não escreveu): dispensado, com o porquê do último sem_resposta aceito.
 create or replace function public.retorno_ao_concluir(
@@ -325,7 +325,7 @@ begin
          and rt.status = 'nao_enviado';
     elsif p_status = 'na_fila' and v_bolhas > 0 then
       -- o pendente, ou o que a varredura A fechou com a equipe enquanto o eco segurava a conversa
-      -- (o eco era da própria Nina: a equipe não assumiu)
+      -- (o eco era da própria Ciranda: a equipe não assumiu)
       perform 1 from public.rodadas rd
         join public.retornos rt on rt.id = rd.retorno_id
        where rd.id = p_rodada and rt.tipo = 'retorno' and rt.rodada_id is null
@@ -343,7 +343,7 @@ begin
     return;                                  -- a varredura ou um cancelamento já o fechou
   end if;
 
-  -- a conversa e a janela do eco duplicado (a mesma do passo A da retornos_varrer: saiu da Nina só
+  -- a conversa e a janela do eco duplicado (a mesma do passo A da retornos_varrer: saiu da Ciranda só
   -- pelo celular, sem responsável, com uma mensagem do celular de menos de 60 s)
   select c.modo,
          c.motivo_humano is not distinct from 'humano_celular' and c.responsavel_id is null
@@ -451,7 +451,7 @@ revoke execute on function public.retorno_ao_concluir(uuid, public.mensagem_stat
 -- O retorno ou o lembrete da rodada que falhou (a falhar_rodada a chama protegida, só para rodada
 -- com retorno_id; a limpeza de presas da pegar_rodadas de hoje também passa por ela).
 -- Lembrete: uma tentativa só, nunca à equipe. Retorno: a regra de hoje (passageira até a 3ª
--- tentativa volta em 30 s; senão a Nina não conseguiu); com a conversa fora da Nina, com a equipe.
+-- tentativa volta em 30 s; senão a Ciranda não conseguiu); com a conversa fora da Ciranda, com a equipe.
 -- O retorno levado antes da hora (na mista) volta a pendente nos dois casos.
 create or replace function public.retorno_ao_falhar(
   p_rodada uuid, p_passageiro boolean, p_tentativa smallint, p_modo public.conversa_modo)
@@ -523,7 +523,7 @@ revoke execute on function public.retorno_ao_falhar(uuid, boolean, smallint, pub
 -- equipe, solto ou ainda nela; com a rodada de fato assumida pela equipe, as bolhas nascem
 -- canceladas e só se perde a chamada de IA); senão nulo. Rodada sem retorno_id: o retorno pendente da conversa ainda dentro do
 -- prazo (expira_em no futuro; da_rodada: false), ou nulo. Nos dois, vencido: a hora marcada já
--- passou (vence_em <= now()), para a Nina saber. Nunca devolve lembrete pendente. Aceita a rodada
+-- passou (vence_em <= now()), para a Ciranda saber. Nunca devolve lembrete pendente. Aceita a rodada
 -- rodando ou cancelada (o mesmo par da concluir_rodada): a cancelada pelo Assumir ou pelo eco do
 -- celular pode reviver (base 0006, concluir_envio), e quem decide o retorno é o fim dela.
 create or replace function public.nina_retorno_da_rodada(p_rodada uuid)
@@ -578,7 +578,7 @@ $$;
 revoke execute on function public.nina_retorno_da_rodada(uuid) from public, anon, authenticated;
 grant execute on function public.nina_retorno_da_rodada(uuid) to service_role;
 
--- A ferramenta marcar_retorno da Nina. Trava a conversa e depois a rodada (a ordem do Assumir, base
+-- A ferramenta marcar_retorno da Ciranda. Trava a conversa e depois a rodada (a ordem do Assumir, base
 -- 0006: sem impasse com ele nem com a mensagem da equipe). Só em rodada com fala do lead (D9). A
 -- data e a hora são de Brasília. A mesma hora do retorno pendente dentro do prazo, ou do levado
 -- por esta rodada com a hora já vencida, não grava nada (igual), mesmo que essa hora já tenha
@@ -685,10 +685,10 @@ $$;
 revoke execute on function public.nina_marcar_retorno(uuid, date, time, text) from public, anon, authenticated;
 grant execute on function public.nina_marcar_retorno(uuid, date, time, text) to service_role;
 
--- A ferramenta cancelar_retorno da Nina. Trava a conversa e depois a rodada (a ordem do Assumir).
+-- A ferramenta cancelar_retorno da Ciranda. Trava a conversa e depois a rodada (a ordem do Assumir).
 -- Só em rodada com fala do lead (D9). Cancela o retorno pendente da conversa e também o que esta
 -- rodada leva (a mista), com o porquê dela em nota_fim. Na mista, cancela só o levado; o pendente
--- que esta rodada acabou de marcar fica (o lead remarcou: a Nina marca o novo e cancela o antigo,
+-- que esta rodada acabou de marcar fica (o lead remarcou: a Ciranda marca o novo e cancela o antigo,
 -- em qualquer ordem). Fora da mista, cancela o pendente, mesmo o que esta rodada marcou.
 create or replace function public.nina_cancelar_retorno(p_rodada uuid, p_motivo text)
 returns jsonb
@@ -783,7 +783,7 @@ $$;
 revoke execute on function public.cancelar_retorno(uuid) from public, anon;
 grant execute on function public.cancelar_retorno(uuid) to authenticated, service_role;
 
--- "A Nina está atrasada" com os retornos (D8): a motor_pendencias de hoje (com a checagem de acesso
+-- "A Ciranda está atrasada" com os retornos (D8): a motor_pendencias de hoje (com a checagem de acesso
 -- dela) mais o retorno combinado pronto. O lembrete nunca conta. O retorno futuro não entra em
 -- proximo_em (só a nova tentativa dos 30 s). Em vencido_desde só entra o retorno pronto há menos de
 -- 10 min (o retorno velho na fila não esconde do bastão o lead que escreveu agora); em
@@ -1014,7 +1014,7 @@ grant execute on function public.pegar_rodadas_com_retornos(integer, integer) to
 --    retornos desligados (retornos_ligados), o item pronto não acorda ninguém: a irmã não o pegaria.
 -- 3. Acorda também, por fora da regra do item pronto, quando há item preso que só uma passada do
 --    worker resolve: a rodada de retorno ou de lembrete rodando há mais de 5 min (o corte da
---    limpeza de presas da pegar_rodadas) ou a bolha da Nina de um retorno ou lembrete saindo
+--    limpeza de presas da pegar_rodadas) ou a bolha da Ciranda de um retorno ou lembrete saindo
 --    parada na fila há mais de 1 min (ou enviando há mais de 2 min, o corte da pegar_envios), com
 --    o WhatsApp conectado e dentro do prazo (expira_em). Sem essas duas travas, a bolha que não
 --    pode sair viraria um toque por minuto sem fim; depois do prazo, a varredura G e o

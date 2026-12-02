@@ -199,7 +199,7 @@ describe("o diálogo do Desconectar lembra do webhook no painel", () => {
   it("Meta: 'Tire também o webhook no painel da Meta.'", async () => {
     montar("meta");
     const dlg = await abrirDialogo();
-    expect(dlg).toHaveTextContent("A Nina para de receber e de responder mensagens no");
+    expect(dlg).toHaveTextContent("A Ciranda para de receber e de responder mensagens no");
     expect(dlg).toHaveTextContent("Tire também o webhook no painel da Meta.");
   });
 
@@ -248,7 +248,7 @@ describe("o que a tela mostra depois do Desconectar", () => {
     await confirmar();
     expect(
       avisoRapido(
-        "WhatsApp desconectado. A Nina parou de atender. Tire também o webhook no painel da Z-API.",
+        "WhatsApp desconectado. A Ciranda parou de atender. Tire também o webhook no painel da Z-API.",
       ),
     ).not.toBeNull();
   });
@@ -258,7 +258,7 @@ describe("o que a tela mostra depois do Desconectar", () => {
     await confirmar();
     expect(
       avisoRapido(
-        "WhatsApp desconectado. A Nina parou de atender. Tire também o webhook no painel da Meta.",
+        "WhatsApp desconectado. A Ciranda parou de atender. Tire também o webhook no painel da Meta.",
       ),
     ).not.toBeNull();
   });
@@ -266,12 +266,12 @@ describe("o que a tela mostra depois do Desconectar", () => {
   it("sem aviso (o webhook foi desligado): o texto de sempre", async () => {
     montar("evolution");
     await confirmar();
-    expect(avisoRapido("WhatsApp desconectado. A Nina parou de atender.")).not.toBeNull();
+    expect(avisoRapido("WhatsApp desconectado. A Ciranda parou de atender.")).not.toBeNull();
   });
 
   it("o webhook desligado e a conexão não: o texto do servidor manda desconectar de novo", async () => {
     const mensagem =
-      "O webhook já foi desligado no provedor, mas a conexão não. Desconecte de novo para terminar: até lá, a Nina não recebe mensagens.";
+      "O webhook já foi desligado no provedor, mas a conexão não. Desconecte de novo para terminar: até lá, a Ciranda não recebe mensagens.";
     montar("evolution", { ok: false, erro: "erro_ao_gravar", mensagem });
     await confirmar();
     expect(avisoRapido(mensagem)).not.toBeNull();

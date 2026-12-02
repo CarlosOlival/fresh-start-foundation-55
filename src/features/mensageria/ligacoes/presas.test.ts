@@ -1,5 +1,5 @@
 // @vitest-environment node
-// A ligação presa em "em andamento" (presas.server.ts; trazido da Nina vitrine em 17/11/2026).
+// A ligação presa em "em andamento" (presas.server.ts; trazido da Ciranda vitrine em 17/11/2026).
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const banco = vi.hoisted(() => ({

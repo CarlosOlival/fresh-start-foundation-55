@@ -208,7 +208,7 @@
 }
 
 /* O par (recebidas × enviadas), no dicionário de cores da página: as recebidas (o cliente) no cinza
-   tracejado, as enviadas (a Nina e a equipe) no azul cheio; diferem também na luminosidade e no traço. */
+   tracejado, as enviadas (a Ciranda e a equipe) no azul cheio; diferem também na luminosidade e no traço. */
 .dvbLinha[data-par] .dvbLinhaTraco[data-tom='forte'] {
   stroke: var(--sb-tinta-3);
   stroke-dasharray: 3 3;
@@ -261,7 +261,7 @@
   border-radius: var(--sb-r-pilula);
 }
 
-/* Um dicionário só de cores na página: o azul é a Nina (e quem avançou), o navy é a equipe, o verde é
+/* Um dicionário só de cores na página: o azul é a Ciranda (e quem avançou), o navy é a equipe, o verde é
    o Ganho, o cinza claro é quem saiu (perdidos sólidos, sem resposta na hachura, os mesmos do funil).
    Os tons que precisam ser distinguidos diferem também na luminosidade. */
 .dvbParte[data-tom='nina'] {
@@ -290,7 +290,7 @@
   box-shadow: inset 0 0 0 1px var(--sb-linha-forte);
 }
 
-/* O custo por tipo: as respostas são da Nina (o azul); a transcrição de áudio, o azul claro. */
+/* O custo por tipo: as respostas são da Ciranda (o azul); a transcrição de áudio, o azul claro. */
 .dvbParte[data-tom='resposta'] {
   background: var(--sb-azul);
 }

@@ -203,7 +203,7 @@ describe("contadores", () => {
     });
   }
 
-  it("'Precisam de você' inclui a falha (Juliana, sem crédito) e a Nina que pediu ajuda (Ricardo)", () => {
+  it("'Precisam de você' inclui a falha (Juliana, sem crédito) e a Ciranda que pediu ajuda (Ricardo)", () => {
     const estado = estadoDoExemplo();
     const precisam = ids(linhasDaTabela(estado, filtros({ recorte: "precisam" }), AGORA));
     expect(precisam).toContain(idContato("juliana"));
@@ -236,16 +236,16 @@ describe("quemAtende", () => {
     expect(de("patricia")).toMatchObject({ tipo: "membro", nome: "Marina", membroId: IDS.marina });
     expect(de("patricia", estadoDoExemplo(IDS.marina))).toMatchObject({ tipo: "membro", nome: "Você" });
     expect(de("carlos")).toMatchObject({ tipo: "celular", nome: "Celular da empresa", membroId: null });
-    // o Fernando: a Nina está digitando agora
-    expect(de("fernando")).toMatchObject({ tipo: "nina", nome: "A Nina", aoVivo: true });
-    // o Marcos está em Perdido: a Nina não está ao vivo
+    // o Fernando: a Ciranda está digitando agora
+    expect(de("fernando")).toMatchObject({ tipo: "nina", nome: "A Ciranda", aoVivo: true });
+    // o Marcos está em Perdido: a Ciranda não está ao vivo
     expect(de("marcos")).toMatchObject({ tipo: "nina", aoVivo: false });
   });
 
-  it("sem conversa: a Nina, sem ao vivo", () => {
+  it("sem conversa: a Ciranda, sem ao vivo", () => {
     expect(quemAtende(estado, undefined, AGORA)).toEqual({
       tipo: "nina",
-      nome: "A Nina",
+      nome: "A Ciranda",
       membroId: null,
       esperaDesde: null,
       aoVivo: false,
@@ -373,7 +373,7 @@ describe("linha da tabela", () => {
 describe("acontecimentos", () => {
   const estado = estadoDoExemplo();
 
-  it("Juliana: criado, 1ª mensagem, a Nina move e a Nina para por falta de crédito", () => {
+  it("Juliana: criado, 1ª mensagem, a Ciranda move e a Ciranda para por falta de crédito", () => {
     const lista = acontecimentos(estado, idContato("juliana"));
     expect(lista.map((a) => [a.tipo, a.grupo])).toEqual([
       ["criado", "etapas"],
@@ -390,7 +390,7 @@ describe("acontecimentos", () => {
       mensagemId: "msg-juliana-1",
     });
     expect(etapa).toMatchObject({
-      titulo: "A Nina moveu para Em qualificação",
+      titulo: "A Ciranda moveu para Em qualificação",
       descricao: "De Novo para Em qualificação",
       quem: { tipo: "nina" },
       etapaId: IDS.etapa.em_qualificacao,
@@ -412,26 +412,26 @@ describe("acontecimentos", () => {
       "midia", // áudio, 18:05
       "midia", // foto da fachada, 18:09
       "etapa", // Qualificado, 18:11
-      "midia", // PDF da Nina, 18:12
+      "midia", // PDF da Ciranda, 18:12
       "passou", // hoje, 14:32
     ]);
     const midias = lista.filter((a) => a.tipo === "midia");
     expect(midias.map((m) => m.titulo)).toEqual([
       "Ricardo mandou um áudio",
       "Ricardo mandou uma imagem",
-      "A Nina mandou um documento",
+      "A Ciranda mandou um documento",
     ]);
     expect(midias[0]?.descricao).toContain("É um prédio só, de três andares");
     expect(midias[0]?.etapaId).toBe(IDS.etapa.em_qualificacao);
     expect(midias[1]?.descricao).toBe("fachada-frente.jpg");
     expect(midias[2]).toMatchObject({ descricao: "obras-comerciais.pdf", quem: { tipo: "nina" }, etapaId: IDS.etapa.qualificado });
     expect(midias.every((m) => m.grupo === "mensagens" && !!m.mensagemId)).toBe(true);
-    expect(lista.at(-1)).toMatchObject({ titulo: "A Nina passou para a equipe", descricao: "Motivo: a Nina decidiu passar." });
+    expect(lista.at(-1)).toMatchObject({ titulo: "A Ciranda passou para a equipe", descricao: "Motivo: a Ciranda decidiu passar." });
   });
 
   it("passagens: assumiu, devolveu e celular, com quem visto por quem olha", () => {
-    // Os "assumiu" reais do exemplo: o da Beatriz (você, ontem às 10:02, vindo da Nina) e o da
-    // Patrícia (Marina, ontem às 16:30, vindo da Nina). O caso "estava com outra pessoa" e
+    // Os "assumiu" reais do exemplo: o da Beatriz (você, ontem às 10:02, vindo da Ciranda) e o da
+    // Patrícia (Marina, ontem às 16:30, vindo da Ciranda). O caso "estava com outra pessoa" e
     // "respondeu pela tela" o exemplo não tem: esse vai num evento montado à mão.
     const base = estadoDoExemplo();
     const passagem: EventoPassagem = {
@@ -453,7 +453,7 @@ describe("acontecimentos", () => {
     expect(patriciaReal[0]).toMatchObject({
       id: "assumiu-ev-patricia-1",
       titulo: "Marina assumiu a conversa",
-      descricao: "A Nina saiu da conversa.",
+      descricao: "A Ciranda saiu da conversa.",
       quem: { tipo: "membro", nome: "Marina" },
       em: "2026-10-29T19:30:00.000Z",
     });
@@ -466,13 +466,13 @@ describe("acontecimentos", () => {
     expect(beatriz.find((a) => a.tipo === "assumiu")).toMatchObject({
       id: "assumiu-ev-beatriz-1",
       titulo: "Você assumiu a conversa",
-      descricao: "A Nina saiu da conversa.",
+      descricao: "A Ciranda saiu da conversa.",
       grupo: "atendimento",
       quem: { tipo: "membro", nome: "Você" },
       etapaId: IDS.etapa.em_negociacao,
     });
     expect(beatriz.find((a) => a.tipo === "devolveu")).toMatchObject({
-      titulo: "Você devolveu para a Nina",
+      titulo: "Você devolveu para a Ciranda",
       grupo: "atendimento",
       etapaId: IDS.etapa.ganho,
     });
@@ -546,8 +546,8 @@ describe("midiasDoContato", () => {
     expect(lista[0]?.tamanho).toBeGreaterThan(0);
   });
 
-  it("autor: Nina e o membro visto por quem olha", () => {
-    expect(midiasDoContato(estado, idContato("ricardo")).map((m) => m.autor)).toEqual(["Ricardo", "Ricardo", "Nina"]);
+  it("autor: Ciranda e o membro visto por quem olha", () => {
+    expect(midiasDoContato(estado, idContato("ricardo")).map((m) => m.autor)).toEqual(["Ricardo", "Ricardo", "Ciranda"]);
     expect(midiasDoContato(estado, idContato("patricia")).map((m) => m.autor)).toEqual(["Patrícia", "Marina"]);
     expect(midiasDoContato(estadoDoExemplo(IDS.marina), idContato("patricia")).at(-1)?.autor).toBe("Você");
   });

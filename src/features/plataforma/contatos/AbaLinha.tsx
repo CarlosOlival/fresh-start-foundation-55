@@ -70,14 +70,14 @@ export const ICONE_ACONTECIMENTO: Readonly<Record<Acontecimento["tipo"], Compone
   midia: Paperclip,
 };
 
-/** O primeiro nome do contato, para as frases ("A Nina ainda não escreveu um resumo de Juliana."). */
+/** O primeiro nome do contato, para as frases ("A Ciranda ainda não escreveu um resumo de Juliana."). */
 export function primeiroNomeDe(contato: Contato | undefined): string {
   if (!contato) return "este contato";
   return nomeDoContato(contato).trim().split(/\s+/)[0] || "este contato";
 }
 
 /**
- * Quem fez: o símbolo da Nina, as iniciais da pessoa (membro ou lead), o ícone do celular ou da
+ * Quem fez: o símbolo da Ciranda, as iniciais da pessoa (membro ou lead), o ícone do celular ou da
  * engrenagem ("Sistema"). O nome fica sempre numa linha, com reticências.
  */
 export function QuemFez({ quem }: { quem: Acontecimento["quem"] }) {

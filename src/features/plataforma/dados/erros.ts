@@ -17,7 +17,7 @@ import type { Erro } from "./tipos";
  */
 export const CODIGOS_DO_BANCO: Readonly<Record<string, Erro>> = {
   // novos do pacote do banco (migrations 0006 a 0009)
-  etapa_travada: "sem_permissao", // só a Nina recebe; se chegar à tela, é uma recusa de permissão
+  etapa_travada: "sem_permissao", // só a Ciranda recebe; se chegar à tela, é uma recusa de permissão
   nao_reenviavel: "nao_reenviavel",
   proprio_membro: "proprio_membro",
   contexto_mudou: "contexto_mudou",

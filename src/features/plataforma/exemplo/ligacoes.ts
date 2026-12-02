@@ -23,7 +23,7 @@ import type { AcaoExemplo, EstadoBase } from "./tipos";
  */
 export const VERSAO_AGENTE_EXEMPLO = 2;
 
-/** O id do agente "Nina" que a ativação cria (e o do exemplo). */
+/** O id do agente "Ciranda" que a ativação cria (e o do exemplo). */
 export const ID_AGENTE_NINA = "ag-nina";
 
 /** O id do agente Ativo do exemplo ("Vendas – retorno", spec). */
@@ -51,7 +51,7 @@ const recusa = (
 });
 const igual = (estado: EstadoBase): Reduzido => ({ estado, resultado: { ok: true } });
 
-/** O agente "Nina" que nasce na ativação (L2): segue as regras da Nina de texto, com a voz escolhida. */
+/** O agente "Ciranda" que nasce na ativação (L2): segue as regras da Ciranda de texto, com a voz escolhida. */
 export function agenteNina(
   estado: Pick<EstadoBase, "configuracao">,
   agora: string,
@@ -60,8 +60,8 @@ export function agenteNina(
   const cfg = estado.configuracao;
   return {
     id: ID_AGENTE_NINA,
-    nome: "Nina",
-    // a Nina da ativação nasce Receptiva (A1 de spec)
+    nome: "Ciranda",
+    // a Ciranda da ativação nasce Receptiva (A1 de spec)
     uso: "receber",
     objetivo: "vendas",
     instrucoes: "",
@@ -80,7 +80,7 @@ export function agenteNina(
   };
 }
 
-/** Sem agente nenhum, cria o "Nina", que atende. Com algum, nada muda. */
+/** Sem agente nenhum, cria o "Ciranda", que atende. Com algum, nada muda. */
 export function comAgenteNina(estado: EstadoBase, agora: string): EstadoBase {
   if ((estado.ligacaoAgentes ?? []).length > 0) return estado;
   return { ...estado, ligacaoAgentes: [agenteNina(estado, agora)] };

@@ -71,10 +71,10 @@ function montar(ui: React.ReactElement, inicial?: EstadoBase, papel: Papel = "ad
 
 afterEach(cleanup);
 
-describe("AbaResumo: o resumo da Nina", () => {
+describe("AbaResumo: o resumo da Ciranda", () => {
   it("corta o resumo longo e abre e fecha com 'Ler o resumo inteiro' e 'Mostrar menos'", () => {
     montar(<AbaResumo {...props()} />, estadoCom(JULIANA, (c) => ({ ...c, resumo_nina: RESUMO_LONGO })));
-    expect(screen.getByRole("heading", { level: 2, name: "O resumo da Nina" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "O resumo da Ciranda" })).toBeTruthy();
     expect(screen.getByText(RESUMO_LONGO)).toBeTruthy();
     const ler = screen.getByRole("button", { name: "Ler o resumo inteiro" });
     expect(ler.getAttribute("aria-expanded")).toBe("false");
@@ -96,8 +96,8 @@ describe("AbaResumo: o resumo da Nina", () => {
       <AbaResumo {...props()} />,
       estadoCom(JULIANA, (c) => ({ ...c, resumo_nina: null, fatosNina: [] })),
     );
-    expect(screen.getByText("A Nina ainda não escreveu um resumo de Juliana.")).toBeTruthy();
-    expect(screen.getByText("A Nina ainda não anotou nenhum fato sobre Juliana.")).toBeTruthy();
+    expect(screen.getByText("A Ciranda ainda não escreveu um resumo de Juliana.")).toBeTruthy();
+    expect(screen.getByText("A Ciranda ainda não anotou nenhum fato sobre Juliana.")).toBeTruthy();
     expect(screen.queryByRole("term")).toBeNull();
   });
 
@@ -109,7 +109,7 @@ describe("AbaResumo: o resumo da Nina", () => {
         return resto as Contato;
       }),
     );
-    expect(screen.getByText("A Nina ainda não anotou nenhum fato sobre Juliana.")).toBeTruthy();
+    expect(screen.getByText("A Ciranda ainda não anotou nenhum fato sobre Juliana.")).toBeTruthy();
   });
 });
 
@@ -126,7 +126,7 @@ describe("AbaResumo: os fatos", () => {
     montar(<AbaResumo {...p} />, inicial);
 
     const lista = document.querySelector("dl");
-    expect(lista?.getAttribute("aria-label")).toBe("O que a Nina anotou sobre Juliana");
+    expect(lista?.getAttribute("aria-label")).toBe("O que a Ciranda anotou sobre Juliana");
     const termos = screen.getAllByRole("term").map((t) => t.textContent);
     expect(termos).toEqual(["Interesse", "Orçamento"]);
     const valores = screen.getAllByRole("definition");
@@ -135,7 +135,7 @@ describe("AbaResumo: os fatos", () => {
 
     // só o fato com mensagem tem o "ver"
     expect(within(valores[1]!).queryByRole("button")).toBeNull();
-    const ver = within(valores[0]!).getByRole("button", { name: /Ver na conversa onde a Nina anotou: Interesse/ });
+    const ver = within(valores[0]!).getByRole("button", { name: /Ver na conversa onde a Ciranda anotou: Interesse/ });
     expect(ver.textContent).toBe("ver");
     fireEvent.click(ver);
     expect(p.verNaConversa).toHaveBeenCalledWith(msg);

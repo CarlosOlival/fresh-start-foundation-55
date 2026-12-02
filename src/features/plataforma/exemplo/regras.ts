@@ -19,7 +19,7 @@ const HORA_MS = 3_600_000;
 /** Horas sem resposta do lead para o card esfriar (Kanban 2). */
 const ESFRIA_H = 24;
 
-/** As falhas que tiram a Nina da conversa (o "sino" de falha, diferente do "a Nina pediu ajuda"). */
+/** As falhas que tiram a Ciranda da conversa (o "sino" de falha, diferente do "a Ciranda pediu ajuda"). */
 export const MOTIVOS_FALHA: readonly MotivoHumano[] = [
   "chave_invalida",
   "sem_credito",
@@ -32,11 +32,11 @@ export const MOTIVOS_FALHA: readonly MotivoHumano[] = [
 /**
  * A situação da conversa, nos mesmos nomes do selo do avatar (`AvatarLead`), com a regra do banco
  * (0002: quem espera é quem tem `aguardando_humano_desde`):
- * - `nina`: a Nina atende;
+ * - `nina`: a Ciranda atende;
  * - `membro`: uma pessoa assumiu (o responsável);
  * - `celular`: com a empresa, sem responsável e sem ninguém esperando (o celular respondeu);
- * - `falha`: a Nina saiu por uma falha (chave, crédito, áudio, limite, provedor) e ninguém assumiu;
- * - `aguardando`: a Nina passou para a equipe e ninguém assumiu.
+ * - `falha`: a Ciranda saiu por uma falha (chave, crédito, áudio, limite, provedor) e ninguém assumiu;
+ * - `aguardando`: a Ciranda passou para a equipe e ninguém assumiu.
  * O nome não é `situacaoDe` para não colidir com o de `comum/LinhaConversa`, que monta o texto da linha.
  */
 export type SituacaoConversa = "nina" | "aguardando" | "falha" | "membro" | "celular";
@@ -50,7 +50,7 @@ export function seloDaConversa(
   return c.motivo_humano && MOTIVOS_FALHA.includes(c.motivo_humano) ? "falha" : "aguardando";
 }
 
-/** Esperando alguém da equipe (Nina passou ou falhou, sem responsável). */
+/** Esperando alguém da equipe (Ciranda passou ou falhou, sem responsável). */
 export function estaAguardando(
   conversa: Pick<Conversa, "modo" | "responsavel_id" | "motivo_humano" | "aguardando_humano_desde">,
 ): boolean {
@@ -128,8 +128,8 @@ export function estaEsfriando(estado: Pick<EstadoBase, "etapas" | "contatos">, c
 }
 
 /**
- * "Ativa agora" (Kanban 2): a conversa está com a Nina, numa etapa aberta, e a Nina está digitando
- * ou houve troca (do lead ou da Nina) nos últimos 5 minutos. Mensagem cancelada ou que falhou não conta.
+ * "Ativa agora" (Kanban 2): a conversa está com a Ciranda, numa etapa aberta, e a Ciranda está digitando
+ * ou houve troca (do lead ou da Ciranda) nos últimos 5 minutos. Mensagem cancelada ou que falhou não conta.
  */
 export function ninaAtivaAgora(
   estado: Pick<EstadoBase, "mensagens" | "digitando" | "conversas" | "etapas" | "contatos">,
@@ -146,7 +146,7 @@ export function ninaAtivaAgora(
     (m) =>
       m.conversa_id === conversaId &&
       (m.origem === "nina" || m.origem === "lead") &&
-      // o pedido de permissão para ligar e a resposta do lead não são a Nina conversando
+      // o pedido de permissão para ligar e a resposta do lead não são a Ciranda conversando
       m.tipo !== "permissao_ligacao" &&
       m.status !== "cancelada" &&
       m.status !== "falhou" &&

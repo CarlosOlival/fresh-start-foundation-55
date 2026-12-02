@@ -196,7 +196,7 @@ update public.contexto_versoes cv
   ) n
  where n.id = cv.id;
 
--- A versão atual é a de maior id, a mesma regra da Nina (pegar_rodadas e o
+-- A versão atual é a de maior id, a mesma regra da Ciranda (pegar_rodadas e o
 -- servidor, mensageria/ia/responder.server.ts). O numero só mostra a ordem na
 -- tela: uma gravação direta (a que a 0000 ainda permite ao admin) tira o id antes
 -- da trava deste gatilho, e duas ao mesmo tempo podem sair com id e numero em

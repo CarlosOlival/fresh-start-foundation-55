@@ -26,16 +26,16 @@ interface Props {
   aoMudarModo?: ((modo: ModoVoz) => void) | undefined;
   /** O modo que está sendo gravado agora: ele aparece marcado e o grupo não aceita outra escolha. */
   salvandoModo?: ModoVoz | null | undefined;
-  /** Remove a chave da ElevenLabs (a Nina responde em texto; a escolha da voz fica guardada). */
+  /** Remove a chave da ElevenLabs (a Ciranda responde em texto; a escolha da voz fica guardada). */
   aoRemover?: (() => void) | undefined;
   removendo?: boolean | undefined;
 }
 
 /**
- * 4 · Voz da Nina: "Não configurada" com "Conectar a ElevenLabs", ou a chave terminada em XXXX, a
+ * 4 · Voz da Ciranda: "Não configurada" com "Conectar a ElevenLabs", ou a chave terminada em XXXX, a
  * última validação e a voz escolhida; o grupo "Responder em áudio" (3 opções que salvam ao
  * escolher); o motivo de a resposta sair em texto; e Escolher a voz, Remover e Trocar a chave.
- * Entra no fio da Saúde como "Fala" (P13), sem nunca parar a Nina: a falha da fala vira texto.
+ * Entra no fio da Saúde como "Fala" (P13), sem nunca parar a Ciranda: a falha da fala vira texto.
  */
 export function CartaoVoz({
   admin,
@@ -54,13 +54,13 @@ export function CartaoVoz({
   const comChave = voz.conhecida && !!voz.chave;
   const ativa = voz.chave?.status === "ativa";
   const titulo = !voz.conhecida
-    ? "Voz da Nina"
+    ? "Voz da Ciranda"
     : comChave
       ? ativa
         ? `Conectada, com ${artigoNome(PROVEDOR_VOZ)}`
         : `Com ${artigoNome(PROVEDOR_VOZ)}`
       : "Não configurada";
-  // a situação da chave; com ela ativa, o que ainda falta para a Nina falar
+  // a situação da chave; com ela ativa, o que ainda falta para a Ciranda falar
   const estado = !voz.conhecida
     ? "Só quem administra vê"
     : !comChave
@@ -111,7 +111,7 @@ export function CartaoVoz({
         )}
         <div className={c.cfBlkTitulo}>
           <p className={c.cfMeta} id="cfg-m-voz">
-            Voz da Nina
+            Voz da Ciranda
           </p>
           <h2 id="cfg-h-voz" tabIndex={-1} className={c.cfBlkH}>
             {titulo}
@@ -132,9 +132,9 @@ export function CartaoVoz({
           {/* o que falta: a chave da ElevenLabs (o microfone já está no cabeçalho) */}
           <LogoTile logo={PROVEDOR_VOZ.logo} alt={PROVEDOR_VOZ.nome} />
           <div className={c.cfVazioTxt}>
-            <h3 className={c.cfHCartao}>A Nina ainda não tem voz</h3>
+            <h3 className={c.cfHCartao}>A Ciranda ainda não tem voz</h3>
             <p className={c.cfApoio}>
-              Com a ElevenLabs, a Nina responde por áudio e, sem outra chave que transcreva, também escuta os áudios dos
+              Com a ElevenLabs, a Ciranda responde por áudio e, sem outra chave que transcreva, também escuta os áudios dos
               leads. Cole uma chave para deixar tudo pronto.
             </p>
             {admin ? (

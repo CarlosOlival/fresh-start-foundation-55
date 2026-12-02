@@ -285,7 +285,7 @@ export function Secao({
                 : novo
                   ? "acrescentar uma pergunta e a resposta"
                   : sit === "sabe"
-                    ? "a Nina sabe"
+                    ? "a Ciranda sabe"
                     : "ainda vazio";
             const k = ids.indexOf(a) + 1;
             const rotulo = ehChaveCampo(a) || novo ? nome : `Pergunta livre ${k}: ${nome}`;

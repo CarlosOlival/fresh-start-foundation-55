@@ -55,7 +55,7 @@ vi.mock("@tanstack/react-router", async (original) => ({
 const AGORA = new Date("2026-10-30T17:45:00.000Z");
 
 const AVISO_ENVIO =
-  "A mensagem da Nina pode não ter chegado ao lead. Confira no WhatsApp antes de devolver. Se o problema for a conexão do WhatsApp, a Nina volta a falhar até alguém resolver na Configuração.";
+  "A mensagem da Ciranda pode não ter chegado ao lead. Confira no WhatsApp antes de devolver. Se o problema for a conexão do WhatsApp, a Ciranda volta a falhar até alguém resolver na Configuração.";
 const TEXTO_TETO = "O Contexto já tem 50 perguntas livres. Apague uma para criar outra.";
 
 beforeEach(() => {
@@ -125,11 +125,11 @@ describe("envio_falhou", () => {
       </Dados>,
     );
     const bastao = screen.getByRole("group", { name: "Quem conduz a conversa" });
-    fireEvent.click(within(bastao).getByRole("button", { name: /^Devolver à Nina/ }));
-    const dlg = screen.getByRole("alertdialog", { name: "Devolver para a Nina mesmo assim?" });
+    fireEvent.click(within(bastao).getByRole("button", { name: /^Devolver à Ciranda/ }));
+    const dlg = screen.getByRole("alertdialog", { name: "Devolver para a Ciranda mesmo assim?" });
     expect(dlg).toHaveAccessibleDescription(AVISO_ENVIO);
     // a faixa sobre a caixa usa o motivo curto
-    expect(screen.getByText("Mensagem não entregue: a Nina parou. Ao responder, você assume.")).toBeInTheDocument();
+    expect(screen.getByText("Mensagem não entregue: a Ciranda parou. Ao responder, você assume.")).toBeInTheDocument();
   });
 
   it('Gaveta do Kanban: o mesmo aviso no "Devolver mesmo assim?"', () => {
@@ -151,8 +151,8 @@ describe("envio_falhou", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "Abrir" }));
     const g = screen.getByRole("dialog", { name: "Conversa com Juliana Prado" });
-    fireEvent.click(within(g).getByRole("button", { name: /^Devolver à Nina/ }));
-    const d = screen.getByRole("alertdialog", { name: "Devolver para a Nina mesmo assim?" });
+    fireEvent.click(within(g).getByRole("button", { name: /^Devolver à Ciranda/ }));
+    const d = screen.getByRole("alertdialog", { name: "Devolver para a Ciranda mesmo assim?" });
     expect(d).toHaveAccessibleDescription(AVISO_ENVIO);
   });
 });
@@ -425,14 +425,14 @@ const avisoFraco = () => document.querySelector("[data-aviso-fraco]");
 
 describe("o aviso de campo fraco (decisão 7)", () => {
   it("avisoCamposFracos junta os rótulos na ordem da tela, por vírgula", () => {
-    expect(avisoCamposFracos(["preco", "diferenciais"])).toBe("A Nina sabe pouco sobre: Preço, Diferenciais");
+    expect(avisoCamposFracos(["preco", "diferenciais"])).toBe("A Ciranda sabe pouco sobre: Preço, Diferenciais");
     expect(avisoCamposFracos([])).toBeNull();
   });
 
   it("aparece no cabeçalho com os rótulos dos fracos, na ordem da tela", () => {
     reiniciarContexto({ jaEntrou: true, versoes: comCampos(["diferenciais", "preco"]) });
     montarTela();
-    expect(avisoFraco()).toHaveTextContent(/^A Nina sabe pouco sobre: Preço, Diferenciais$/);
+    expect(avisoFraco()).toHaveTextContent(/^A Ciranda sabe pouco sobre: Preço, Diferenciais$/);
     // discreto: um parágrafo no cabeçalho, sem botão nem região de alerta
     expect(avisoFraco()!.tagName).toBe("P");
     expect(avisoFraco()).not.toHaveAttribute("role");
@@ -450,7 +450,7 @@ describe("o aviso de campo fraco (decisão 7)", () => {
     reiniciarContexto({ jaEntrou: true, versoes: comCampos([]) });
     montarTela();
     expect(avisoFraco()).toBeNull();
-    expect(screen.queryByText(/A Nina sabe pouco sobre/)).toBeNull();
+    expect(screen.queryByText(/A Ciranda sabe pouco sobre/)).toBeNull();
   });
 
   it("Horário, Preço e Tom de voz curtos não entram; vazios, sim; os outros 5 curtos continuam (decisão 12)", () => {
@@ -458,18 +458,18 @@ describe("o aviso de campo fraco (decisão 7)", () => {
     const campos = { ...v6!.campos, horario: "24h", preco: "R$ 97", tom_voz: "Informal" };
     reiniciarContexto({ jaEntrou: true, versoes: [{ ...v6!, campos }, ...resto] });
     const r = montarTela();
-    expect(avisoFraco()).toHaveTextContent(/^A Nina sabe pouco sobre: Diferenciais$/);
+    expect(avisoFraco()).toHaveTextContent(/^A Ciranda sabe pouco sobre: Diferenciais$/);
     r.unmount();
 
     reiniciarContexto({ jaEntrou: true, versoes: comCampos(["preco", "tom_voz", "horario"]) });
     montarTela();
-    expect(avisoFraco()).toHaveTextContent(/^A Nina sabe pouco sobre: Preço, Tom de voz, Horário$/);
+    expect(avisoFraco()).toHaveTextContent(/^A Ciranda sabe pouco sobre: Preço, Tom de voz, Horário$/);
   });
 
   it("olha a versão salva atual, não o rascunho", () => {
     reiniciarContexto({ jaEntrou: true, versoes: comCampos(["preco"]), rascunhos: { preco: { base: 6, texto: "um preço bem explicado, com várias letras" } } });
     montarTela();
-    expect(avisoFraco()).toHaveTextContent(/^A Nina sabe pouco sobre: Preço$/);
+    expect(avisoFraco()).toHaveTextContent(/^A Ciranda sabe pouco sobre: Preço$/);
   });
 
   it("não aparece enquanto carrega", () => {
@@ -495,6 +495,6 @@ describe("o aviso de campo fraco (decisão 7)", () => {
     await act(async () => {
       montarTela(fonteSimulada(comCampos(["preco", "diferenciais"]), {}));
     });
-    expect(avisoFraco()).toHaveTextContent(/^A Nina sabe pouco sobre: Preço, Diferenciais$/);
+    expect(avisoFraco()).toHaveTextContent(/^A Ciranda sabe pouco sobre: Preço, Diferenciais$/);
   });
 });

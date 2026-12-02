@@ -181,7 +181,7 @@
 }
 
 /* Com a nota (faixa dupla, D1), o corte de 2 linhas sai: no celular o título já ocupa as 2 linhas e a
-   nota, a única coisa que diz que a Nina não envia com a conversa fora dela, ficaria abaixo do corte. */
+   nota, a única coisa que diz que a Ciranda não envia com a conversa fora dela, ficaria abaixo do corte. */
 .ceRetTxt:has(> .ceRetNota) {
   display: block;
   -webkit-line-clamp: unset;

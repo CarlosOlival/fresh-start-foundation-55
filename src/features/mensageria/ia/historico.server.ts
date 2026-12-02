@@ -1,5 +1,5 @@
-// Histórico que a Nina lê: as últimas 30 mensagens da conversa, sem as canceladas e sem as
-// apagadas, em ordem de momento. Lead = user; Nina e equipe = assistant (equipe marcada com
+// Histórico que a Ciranda lê: as últimas 30 mensagens da conversa, sem as canceladas e sem as
+// apagadas, em ordem de momento. Lead = user; Ciranda e equipe = assistant (equipe marcada com
 // "[equipe]"). Raciocínio de rodadas antigas nunca entra: o histórico sai só das mensagens.
 // O texto do lead passa por neutralizar (não abre bloco do sistema nem finge "[equipe]").
 import type { ModelMessage } from "ai";
@@ -109,7 +109,7 @@ async function rodadasSeguintes(conversaId: string, rodada: RodadaDoHistorico): 
  * que já estavam no banco: a solta chegou depois do começo desta e é da rodada seguinte, mesmo com o
  * momento de antes (o webhook atrasado). Na rodada pura, que não liga nada, entram também as soltas
  * de antes dela (pelo criado_em, o relógio do banco): a resposta ao pedido de permissão (que não arma
- * a Nina) e as do tempo com a equipe que ela já respondeu.
+ * a Ciranda) e as do tempo com a equipe que ela já respondeu.
  */
 function filtroDoVinculo(rodada: RodadaDoHistorico, seguintes: string[]): string {
   const ligadas = seguintes.length
@@ -123,11 +123,11 @@ function filtroDoVinculo(rodada: RodadaDoHistorico, seguintes: string[]): string
 
 /**
  * As entradas desta rodada que esperam resposta: as que vêm, na ordem do banco (o momento e, no
- * empate, o criado_em), depois da última saída de fora da Nina (a equipe, pelo app ou pelo celular),
+ * empate, o criado_em), depois da última saída de fora da Ciranda (a equipe, pelo app ou pelo celular),
  * até LIMITE_HISTORICO (as mais novas), sem as canceladas e sem as apagadas. O espaço delas no
  * histórico é reservado antes do limite (carregarHistorico). O corte vem antes da reserva, na mesma
  * leitura (as entradas desta rodada e as saídas da equipe, da mais nova para a mais velha, até a
- * primeira saída): a conversa devolvida à Nina traz para a rodada nova todas as entradas do tempo
+ * primeira saída): a conversa devolvida à Ciranda traz para a rodada nova todas as entradas do tempo
  * com a equipe, e as que a equipe já respondeu são histórico. Reservadas, elas ocupavam as vagas,
  * tiravam do prompt a resposta da equipe e iam todas para o fim, como se fossem a fala nova
  * (6ª reconferência do Sol 6.2, achado 1). É o mesmo corte de entradasDaRodadaPorUltimo.
@@ -302,9 +302,9 @@ async function comFalaPendente(
 /**
  * As entradas desta rodada vão para o fim do histórico, na ordem delas. A que chega enquanto a
  * rodada anterior roda tem o momento anterior à resposta daquela rodada: pela ordem do momento, o
- * histórico terminava na Nina, ganhava o "[sem mensagem nova do lead]", e a Nina escrevia ao lead
- * que não havia mensagem nova (na Nina vitrine, 29 mensagens em 21 conversas, 13 a 15/11/2026).
- * Nada desta rodada foi respondido ainda: o que a Nina mandou depois delas responde a outra coisa.
+ * histórico terminava na Ciranda, ganhava o "[sem mensagem nova do lead]", e a Ciranda escrevia ao lead
+ * que não havia mensagem nova (na Ciranda vitrine, 29 mensagens em 21 conversas, 13 a 15/11/2026).
+ * Nada desta rodada foi respondido ainda: o que a Ciranda mandou depois delas responde a outra coisa.
  * Na retomada, a fala pendente (de uma rodada anterior, `falaPendenteId`) vai junto, mesmo antes do
  * corte (o banco já conferiu que nenhuma saída veio depois dela), e antes das entradas desta rodada,
  * qualquer que seja o momento: ela é a fala a responder, e a resposta ao pedido de permissão, o
@@ -318,8 +318,8 @@ export function entradasDaRodadaPorUltimo<
   T extends Pick<MensagemHistorico, "id" | "direcao" | "rodada_id" | "origem"> &
     Partial<Pick<MensagemHistorico, "tipo">>,
 >(linhas: T[], rodadaId: string, falaPendenteId?: string | null): T[] {
-  // só as que vêm depois da última resposta de fora da Nina (a equipe, pelo app ou pelo celular):
-  // as anteriores a ela a equipe já respondeu (a conversa devolvida à Nina traz para a rodada nova
+  // só as que vêm depois da última resposta de fora da Ciranda (a equipe, pelo app ou pelo celular):
+  // as anteriores a ela a equipe já respondeu (a conversa devolvida à Ciranda traz para a rodada nova
   // todas as entradas soltas do tempo com a equipe) e ficam no lugar delas
   let corte = -1;
   linhas.forEach((m, i) => {
@@ -342,7 +342,7 @@ export function entradasDaRodadaPorUltimo<
 }
 
 /**
- * As mensagens do tipo "ligacao" ganham o resumo e as falas da linha de `ligacoes` (L16): a Nina de
+ * As mensagens do tipo "ligacao" ganham o resumo e as falas da linha de `ligacoes` (L16): a Ciranda de
  * texto continua sabendo o que foi dito na ligação (D3). Uma ida ao banco, só quando há ligação.
  */
 async function comLigacoes<T extends MensagemHistorico>(linhas: T[]): Promise<T[]> {
@@ -431,7 +431,7 @@ function marcadorDaLigacaoNova(m: MensagemHistorico, limpar: Limpeza): string {
   const falas = cortarComecoEFim(
     (m.ligacao?.transcricao ?? [])
       .filter((f) => f && typeof f.texto === "string" && f.texto.trim())
-      .map((f) => `${f.papel === "nina" ? "Nina" : "Lead"}: ${f.texto.trim()}`)
+      .map((f) => `${f.papel === "nina" ? "Ciranda" : "Lead"}: ${f.texto.trim()}`)
       .join("\n"),
     // a ligação desta rodada com as falas longas; as outras, no teto de sempre (custo de cada rodada)
     m.ligacao?.daRodada ? MAX_TRANSCRICAO_LIGACAO : MAX_TRANSCRICAO_HISTORICO,
@@ -532,7 +532,7 @@ async function partesDoLead(
         return partes;
       }
     } catch {
-      // sem a imagem, a Nina vê o marcador
+      // sem a imagem, a Ciranda vê o marcador
     }
   }
   const texto = marcadorDe(m, neutralizar);
@@ -540,7 +540,7 @@ async function partesDoLead(
 }
 
 function textoDaEquipe(m: MensagemHistorico): string {
-  // o áudio da Nina (a voz dela) entra como o texto falado, sem "[áudio]": o marcador descreve
+  // o áudio da Ciranda (a voz dela) entra como o texto falado, sem "[áudio]": o marcador descreve
   // o que o lead mandou (spec, P6). O áudio da equipe continua com o marcador.
   if (m.origem === "nina" && m.tipo === "audio") return (m.transcricao ?? "").trim();
   const texto = marcadorDe(m);
@@ -569,7 +569,7 @@ export type OpcoesHistorico = {
   dadosContato?: string;
   /**
    * O aviso que fecha o histórico da rodada pura (MARCADOR_RETORNO, MARCADOR_LEMBRETE). Sem ele,
-   * o histórico que termina na Nina fecha com "[sem mensagem nova do lead]", como sempre. Com ele,
+   * o histórico que termina na Ciranda fecha com "[sem mensagem nova do lead]", como sempre. Com ele,
    * o aviso entra sempre no fim, também quando o histórico já termina no lead (as instruções da
    * rodada dizem que o histórico termina com o aviso do sistema).
    */
@@ -579,7 +579,7 @@ export type OpcoesHistorico = {
 /**
  * Monta as mensagens do modelo. Mensagens seguidas do mesmo lado viram uma só (com várias
  * partes). A conversa sempre começa e termina com o lead, para nenhum provedor tratar a última
- * fala da Nina como começo de resposta. Os dados do contato vão no fim (e não nas instruções
+ * fala da Ciranda como começo de resposta. Os dados do contato vão no fim (e não nas instruções
  * nem no começo), para o começo do pedido ficar igual entre rodadas e aproveitar o cache.
  */
 export async function montarHistorico(

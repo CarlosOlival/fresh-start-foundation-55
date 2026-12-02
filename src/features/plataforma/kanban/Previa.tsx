@@ -29,7 +29,7 @@ export function posicaoDaPrevia(card: DOMRect, janela: { largura: number; altura
   return { x, y };
 }
 
-/** De que lado a bolha fica: o pedido de permissão para ligar é da equipe, mesmo gravado como da Nina. */
+/** De que lado a bolha fica: o pedido de permissão para ligar é da equipe, mesmo gravado como da Ciranda. */
 export function deQuem(m: Pick<Mensagem, "origem" | "tipo">): "lead" | "nina" | "equipe" {
   const origem = origemVisivel(m);
   return origem === "lead" ? "lead" : origem === "nina" ? "nina" : "equipe";

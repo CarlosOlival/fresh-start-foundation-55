@@ -129,7 +129,7 @@
   height: 100%;
 }
 
-/* As cores do símbolo da Nina vêm daqui, como na MarcaNina do Layout. */
+/* As cores do símbolo da Ciranda vêm daqui, como na MarcaNina do Layout. */
 .alSeloNina circle {
   fill: var(--sb-navy);
 }

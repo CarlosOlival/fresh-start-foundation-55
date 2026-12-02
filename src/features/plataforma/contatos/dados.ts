@@ -59,11 +59,11 @@ export function normalizarBusca(texto: string): string {
 
 /* ---------- quem atende ---------- */
 
-const SEM_CONVERSA: QuemAtende = { tipo: "nina", nome: "A Nina", membroId: null, esperaDesde: null, aoVivo: false };
+const SEM_CONVERSA: QuemAtende = { tipo: "nina", nome: "A Ciranda", membroId: null, esperaDesde: null, aoVivo: false };
 
 /**
  * Quem está com o contato, na regra do selo (seloDaConversa). Sem conversa (o contato ainda não
- * escreveu), conta como a Nina, sem "ao vivo".
+ * escreveu), conta como a Ciranda, sem "ao vivo".
  */
 export function quemAtende(estado: EstadoContatos, conversa: Conversa | undefined, agora: Instante): QuemAtende {
   if (!conversa) return { ...SEM_CONVERSA };
@@ -71,7 +71,7 @@ export function quemAtende(estado: EstadoContatos, conversa: Conversa | undefine
   const base = { tipo, membroId: null, esperaDesde: conversa.aguardando_humano_desde, aoVivo: false };
   switch (tipo) {
     case "nina":
-      return { ...base, nome: "A Nina", aoVivo: ninaAtivaAgora(estado, conversa.id, comoData(agora)) };
+      return { ...base, nome: "A Ciranda", aoVivo: ninaAtivaAgora(estado, conversa.id, comoData(agora)) };
     case "membro":
       return { ...base, nome: nomeDoMembro(estado, conversa.responsavel_id), membroId: conversa.responsavel_id };
     case "celular":
@@ -101,7 +101,7 @@ function noRecorte(
     case "todos":
       return true;
     case "precisam":
-      // inclui quem a Nina deixou por falha (estaAguardando cobre "aguardando" e "falha")
+      // inclui quem a Ciranda deixou por falha (estaAguardando cobre "aguardando" e "falha")
       return !!conversa && estaAguardando(conversa);
     case "novos_hoje":
       return !!contato.primeira_mensagem_em && mesmoDia(contato.primeira_mensagem_em, agora);
@@ -259,7 +259,7 @@ function autorDaMensagem(
       return { quem: { tipo: "lead", nome }, sujeito: nome };
     }
     case "nina":
-      return { quem: { tipo: "nina", nome: "Nina" }, sujeito: "A Nina" };
+      return { quem: { tipo: "nina", nome: "Ciranda" }, sujeito: "A Ciranda" };
     case "humano_tela": {
       const nome = nomeDoMembro(estado, m.autor_membro_id) || "Alguém da equipe";
       return { quem: { tipo: "membro", nome }, sujeito: nome };
@@ -269,9 +269,9 @@ function autorDaMensagem(
   }
 }
 
-/** Quem mudou a etapa: a Nina, o membro (visto por quem olha) ou o sistema. */
+/** Quem mudou a etapa: a Ciranda, o membro (visto por quem olha) ou o sistema. */
 function autorDoHistorico(estado: EstadoContatos, h: HistoricoEtapa): { quem: Acontecimento["quem"]; sujeito: string } {
-  if (h.ator === "nina") return { quem: { tipo: "nina", nome: "Nina" }, sujeito: "A Nina" };
+  if (h.ator === "nina") return { quem: { tipo: "nina", nome: "Ciranda" }, sujeito: "A Ciranda" };
   if (h.ator === "membro") {
     const nome = nomeDoMembro(estado, h.membro_id) || "Alguém da equipe";
     return { quem: { tipo: "membro", nome }, sujeito: nome };
@@ -300,19 +300,19 @@ function daPassagem(
     case "passou":
       if (ehFalha(ev.motivo))
         return {
-          titulo: "A Nina parou por um problema",
+          titulo: "A Ciranda parou por um problema",
           descricao: `${maiuscula(MOTIVO_LONGO[ev.motivo!])}. Não foi decisão dela: a conversa espera alguém da equipe.`,
-          quem: { tipo: "nina", nome: "Nina" },
+          quem: { tipo: "nina", nome: "Ciranda" },
         };
       return {
-        titulo: "A Nina passou para a equipe",
+        titulo: "A Ciranda passou para a equipe",
         descricao: ev.motivo ? `Motivo: ${MOTIVO_LONGO[ev.motivo]}.` : null,
-        quem: { tipo: "nina", nome: "Nina" },
+        quem: { tipo: "nina", nome: "Ciranda" },
       };
     case "assumiu": {
       const origem =
         ev.de === "nina"
-          ? "A Nina saiu da conversa."
+          ? "A Ciranda saiu da conversa."
           : ev.de === "espera"
             ? "A conversa estava esperando a equipe."
             : ev.de === "outro"
@@ -325,14 +325,14 @@ function daPassagem(
     }
     case "devolveu":
       return {
-        titulo: `${membro} devolveu para a Nina`,
-        descricao: "A Nina voltou a atender a conversa.",
+        titulo: `${membro} devolveu para a Ciranda`,
+        descricao: "A Ciranda voltou a atender a conversa.",
         quem: { tipo: "membro", nome: membro },
       };
     case "celular":
       return {
         titulo: "Respondida pelo celular da empresa",
-        descricao: `${maiuscula(MOTIVO_LONGO.humano_celular)}, e a Nina saiu da conversa.`,
+        descricao: `${maiuscula(MOTIVO_LONGO.humano_celular)}, e a Ciranda saiu da conversa.`,
         quem: { tipo: "celular", nome: "Celular da empresa" },
       };
   }
@@ -340,7 +340,7 @@ function daPassagem(
 
 /**
  * No mesmo instante, a ordem conta a história: o contato nasce, chega a 1ª mensagem, depois o resto
- * e por último a mudança de etapa (a Nina move depois de ler). O histórico grava o minuto cheio e a
+ * e por último a mudança de etapa (a Ciranda move depois de ler). O histórico grava o minuto cheio e a
  * mensagem do mesmo minuto cai no mesmo instante, daí o peso.
  */
 const PESO: Record<Acontecimento["tipo"], number> = {
@@ -522,7 +522,7 @@ function ehObjeto(x: unknown): x is Readonly<Record<string, unknown>> {
 
 const textoCheio = (x: unknown): x is string => typeof x === "string" && x.trim() !== "";
 
-/** Os fatos que a Nina anotou. Sem o extra, ou com item de formato errado: o item fica de fora. */
+/** Os fatos que a Ciranda anotou. Sem o extra, ou com item de formato errado: o item fica de fora. */
 export function fatosDoContato(contato: Contato): readonly FatoNina[] {
   const bruto = extraDoContato(contato, "fatosNina");
   if (!Array.isArray(bruto)) return [];
@@ -538,7 +538,7 @@ export function fatosDoContato(contato: Contato): readonly FatoNina[] {
 }
 
 /**
- * Quando a Nina atualizou o resumo (`contatos.resumo_nina_em`, gravado junto com o resumo pelo
+ * Quando a Ciranda atualizou o resumo (`contatos.resumo_nina_em`, gravado junto com o resumo pelo
  * nina_atualizar_contato). O exemplo não guarda: `null`, e o "Atualizado" não aparece.
  */
 export function resumoAtualizadoEm(contato: Contato): string | null {
@@ -546,7 +546,7 @@ export function resumoAtualizadoEm(contato: Contato): string | null {
   return textoCheio(bruto) && Number.isFinite(Date.parse(bruto)) ? bruto : null;
 }
 
-/** A sugestão de próximo passo da Nina. Sem o extra, ou com formato errado: `null`. */
+/** A sugestão de próximo passo da Ciranda. Sem o extra, ou com formato errado: `null`. */
 export function proximoPassoDoContato(contato: Contato): ProximoPasso | null {
   const bruto = extraDoContato(contato, "proximoPasso");
   if (!ehObjeto(bruto)) return null;
@@ -578,8 +578,8 @@ export function periodoDeEntrada(entrada: PeriodoEntrada, agora: Instante): { de
 
 /**
  * O "ao vivo" de uma linha do banco, sem as mensagens: a regra de `ninaAtivaAgora` pelas datas da
- * conversa. Com a Nina, numa etapa aberta, e o lead ou a Nina falou nos últimos 5 minutos
- * (`ultima_do_lead_em` e `ultima_da_nina_em`, que o banco grava quando a mensagem da Nina sai).
+ * conversa. Com a Ciranda, numa etapa aberta, e o lead ou a Ciranda falou nos últimos 5 minutos
+ * (`ultima_do_lead_em` e `ultima_da_nina_em`, que o banco grava quando a mensagem da Ciranda sai).
  */
 export function aoVivoNaLinha(
   conversa: Pick<ConversaDaLinhaBanco, "modo" | "ultima_do_lead_em" | "ultima_da_nina_em">,
@@ -607,7 +607,7 @@ export function quemAtendeNaLinha(
   const base = { tipo, membroId: null, esperaDesde: conversa.aguardando_humano_desde, aoVivo: false };
   switch (tipo) {
     case "nina":
-      return { ...base, nome: "A Nina", aoVivo: aoVivoNaLinha(conversa, estado.etapas.find((e) => e.id === etapaId), agora) };
+      return { ...base, nome: "A Ciranda", aoVivo: aoVivoNaLinha(conversa, estado.etapas.find((e) => e.id === etapaId), agora) };
     case "membro":
       return { ...base, nome: nomeDoMembro(estado, conversa.responsavel_id), membroId: conversa.responsavel_id };
     case "celular":

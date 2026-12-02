@@ -27,7 +27,7 @@ async function conexaoMeta(t: Banco): Promise<string> {
   return id;
 }
 
-async function agente(t: Banco, nome = "Nina", atende = true): Promise<string> {
+async function agente(t: Banco, nome = "Ciranda", atende = true): Promise<string> {
   const [{ id }] = await t.sql(
     `insert into public.ligacao_agentes (nome, atende) values ($1, $2) returning id`,
     [nome, atende],
@@ -245,7 +245,7 @@ describe.skipIf(!temEstrutura)("banco: a tela de Ligações", { timeout: TEMPO_T
       ["humano", "nina_passou", true, null],
     );
 
-    // a equipe devolve para a Nina; o pós-chamada chega e não passa de novo
+    // a equipe devolve para a Ciranda; o pós-chamada chega e não passa de novo
     await t.sql(
       `update public.conversas set modo = 'nina', motivo_humano = null, aguardando_humano_desde = null where id = $1`,
       [r.conversa_id],

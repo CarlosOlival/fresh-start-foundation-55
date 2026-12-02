@@ -1,5 +1,5 @@
 /* =========================================================
-   O mapa do Contexto (Contexto 6, .ctx-mapa): a Nina no centro, "Sobre a oferta" e "Como
+   O mapa do Contexto (Contexto 6, .ctx-mapa): a Ciranda no centro, "Sobre a oferta" e "Como
    conversar" à esquerda, "Perguntas livres" à direita, e as curvas dos hubs dos discos até o
    círculo do ícone de cada item.
 
@@ -42,7 +42,7 @@
   }
 }
 
-/* ---------- a camada da Nina: a pilha, a legenda e o balão ---------- */
+/* ---------- a camada da Ciranda: a pilha, a legenda e o balão ---------- */
 .nina {
   position: absolute;
   inset: 0;
@@ -87,7 +87,7 @@
   visibility: hidden;
 }
 
-/* "Conhecimento da Nina" e a versão, embaixo da pilha. A caixa vai de uma borda à outra do mapa e
+/* "Conhecimento da Ciranda" e a versão, embaixo da pilha. A caixa vai de uma borda à outra do mapa e
    centraliza o conteúdo (a pilha fica no meio do mapa). Não use `translate` para centralizar aqui: a
    regra tem `transform` (a entrada), e o CSS servido perde o `translate` quando os dois estão juntos. */
 .leg {
@@ -316,7 +316,7 @@
 }
 
 /* ---------- o círculo do ícone: o contorno conta a situação ----------
-   contorno azul (a Nina sabe), cinza tracejado (ainda vazio) ou anel azul claro (não salvo) */
+   contorno azul (a Ciranda sabe), cinza tracejado (ainda vazio) ou anel azul claro (não salvo) */
 .ico {
   position: relative;
   display: grid;
@@ -372,7 +372,7 @@
   animation: ctx-ico-liga 0.7s var(--via-ease-out) var(--chega, 0ms) backwards;
 }
 
-/* ---------- a linha de cada campo: o nome e o ícone na ponta virada para a Nina ---------- */
+/* ---------- a linha de cada campo: o nome e o ícone na ponta virada para a Ciranda ---------- */
 .linhas {
   display: flex;
   flex-direction: column;
@@ -707,7 +707,7 @@
 }
 
 /* =========================================================
-   Celular (a prop `estreita`): a Nina pequena no alto, com a legenda ao lado, e os 3 grupos em
+   Celular (a prop `estreita`): a Ciranda pequena no alto, com a legenda ao lado, e os 3 grupos em
    coluna, sem curvas. O ícone vai para a esquerda da linha.
    ========================================================= */
 .mapa[data-estreita] {
