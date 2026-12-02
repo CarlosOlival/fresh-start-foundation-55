@@ -7,6 +7,7 @@ import { Aviso, Botao, BotaoIcone, BotaoLink, Esqueleto } from "@/components/sub
 import { cx, type Classes } from "@/components/subido/cx";
 import { iniciais as iniciaisDoNome } from "@/components/subido/iniciais";
 import { NinaSimbolo } from "@/components/nina/NinaSimbolo";
+import logoCresceu from "@/assets/cresceu-logo.png.asset.json";
 import {
   DURACAO_VOO_LONGO_MS,
   esperarElemento,
@@ -153,14 +154,9 @@ function Icone({ d, className }: { d: string; className?: string }) {
   );
 }
 
-/** A marca: o símbolo da Nina em SVG (a arte-mestre do F, `.nina-svg`). */
-function MarcaNina({ tamanho = 28 }: { tamanho?: number }) {
-  return (
-    <svg className={s.marca} width={tamanho} height={tamanho} viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="24" cy="24" r="24" />
-      <path d="M24 13a11 11 0 1 1 0 22H13V24a11 11 0 0 1 11-11z" />
-    </svg>
-  );
+/** A marca: o logotipo da Cresceu. */
+function MarcaNina({ tamanho = 36 }: { tamanho?: number }) {
+  return <img className={s.marca} src={logoCresceu.url} width={tamanho} height={tamanho} alt="" aria-hidden="true" style={{ borderRadius: 6, objectFit: "contain" }} />;
 }
 
 type Revelacao = "0" | "abre" | "ok";
