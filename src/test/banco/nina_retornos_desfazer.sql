@@ -6,7 +6,7 @@
 -- Só se a volta atrás leve não bastar, e só DEPOIS de ela estar publicada: o commit de revert do
 -- código na main, publicado, com o servidor antigo (o que não conhece retornos) no ar. Vai como um
 -- envio novo ao agente do Lovable, com OK do Davi. Com o código novo no ar, este arquivo não serve
--- e a trava recusa: a Ciranda continuaria marcando retornos que nunca sairiam.
+-- e a trava recusa: a Nina continuaria marcando retornos que nunca sairiam.
 -- Ordem: depois do nina_retornos_rodada (em produção, depois dos 6 envios dos retornos); a trava
 -- recusa antes dele. Quando vai ao agente do Lovable: só depois de a volta atrás leve estar
 -- publicada (ver "Quando aplicar", abaixo), com OK do Davi.
@@ -23,7 +23,7 @@
 --      equipe na hora marcada vira "não enviado"; o resto, 3 h depois da hora ("passou do prazo");
 --      o lembrete pendente some ou expira; o que estava numa rodada ou saindo fecha pelas bolhas;
 --   6. nina_marcar_retorno recusa (retornos_desligados) depois das checagens da rodada: se o código
---      novo for republicado sem reaplicar o nina_retornos_funcoes e o nina_retornos_rodada, a Ciranda
+--      novo for republicado sem reaplicar o nina_retornos_funcoes e o nina_retornos_rodada, a Nina
 --      não marca retorno novo que não sairia. A proteção é parcial: a nina_retorno_da_rodada (que
 --      não volta) continua mostrando a ela o retorno pendente de antes, que só fecha pela varredura
 --      (com a equipe na hora ou 3 h depois). Por isso o código novo só volta depois do refazer
@@ -56,7 +56,7 @@
 -- esquecido) nenhuma trava pega, porque o envio que faltou não roda. Nesse meio-termo os retornos
 -- ficam desligados: a retornos_ligados (nina_retornos_funcoes) confere o conteúdo do
 -- nina_retornos_rodada (a função do gatilho das bolhas que recalcula pelas bolhas, o gatilho ligado
--- e a concluir_rodada que fecha o retorno), e não só o nome, então a irmã só faz a faixa 0, a Ciranda
+-- e a concluir_rodada que fecha o retorno), e não só o nome, então a irmã só faz a faixa 0, a Nina
 -- não marca (retornos_desligados) e o lembrete não arma até o nina_retornos_rodada voltar. Mesmo
 -- assim, antes de publicar, conferir por SELECT puro (query_database):
 --   select p.proname, md5(p.prosrc) from pg_catalog.pg_proc p join pg_catalog.pg_namespace n on
@@ -429,9 +429,9 @@ $$;
 revoke execute on function public.relogio_retornos() from public, anon, authenticated, service_role;
 
 -- ---------------------------------------------------------------------
--- 6. A ferramenta marcar_retorno da Ciranda recusa (retornos_desligados), depois das mesmas
+-- 6. A ferramenta marcar_retorno da Nina recusa (retornos_desligados), depois das mesmas
 -- checagens da rodada: se o código novo voltar ao ar sem reaplicar o nina_retornos_funcoes e o
--- nina_retornos_rodada, a Ciranda não confirma ao lead um retorno que nunca sairia. Mesma assinatura,
+-- nina_retornos_rodada, a Nina não confirma ao lead um retorno que nunca sairia. Mesma assinatura,
 -- mesmo retorno, mesmos grants.
 -- ---------------------------------------------------------------------
 create or replace function public.nina_marcar_retorno(
@@ -466,7 +466,7 @@ revoke execute on function public.nina_marcar_retorno(uuid, date, time, text) fr
 grant execute on function public.nina_marcar_retorno(uuid, date, time, text) to service_role;
 
 -- ---------------------------------------------------------------------
--- 7. "A Ciranda está atrasada" volta a ser só a motor_pendencias de hoje, com a mesma trava de acesso:
+-- 7. "A Nina está atrasada" volta a ser só a motor_pendencias de hoje, com a mesma trava de acesso:
 -- o retorno que nunca vai sair não acende o atraso nem prende o worker num laço. Mesma assinatura,
 -- mesmo retorno, mesmos grants.
 -- ---------------------------------------------------------------------

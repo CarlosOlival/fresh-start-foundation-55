@@ -64,12 +64,12 @@ alter table public.configuracao
     constraint configuracao_ligacoes_por_contato check (ligacoes_por_contato between 1 and 100);
 
 -- ---------------------------------------------------------------------
--- ligacao_agentes: os agentes de voz. Na ativação nasce o "Ciranda", que segue o Contexto; o admin
+-- ligacao_agentes: os agentes de voz. Na ativação nasce o "Nina", que segue o Contexto; o admin
 -- muda e cria outros. Um só atende as ligações (atende = true). id_externo é o id do agente na
 -- ElevenLabs (nulo enquanto não existe lá: antes de ativar ou depois de desativar). versao_config
 -- é a versão da configuração do código aplicada lá (a tela oferece atualizar quando o código
 -- tem uma mais nova).
---   regras_equipe nulo = passa para a equipe pelas regras do Contexto (as mesmas da Ciranda de texto).
+--   regras_equipe nulo = passa para a equipe pelas regras do Contexto (as mesmas da Nina de texto).
 -- Gravada só pelo servidor; a tela lê.
 -- ---------------------------------------------------------------------
 create table if not exists public.ligacao_agentes (
@@ -83,7 +83,7 @@ create table if not exists public.ligacao_agentes (
   voz_id text constraint ligacao_agentes_voz_id check (voz_id is null or voz_id ~ '^[A-Za-z0-9_-]{1,64}$'),
   voz_nome text constraint ligacao_agentes_voz_nome check (voz_nome is null or char_length(voz_nome) <= 120),
   perfil public.ligacao_perfil not null default 'recomendado',
-  saudacao text not null default 'Oi, {nome}! Aqui é a Ciranda. Como posso te ajudar?'
+  saudacao text not null default 'Oi, {nome}! Aqui é a Nina. Como posso te ajudar?'
     constraint ligacao_agentes_saudacao check (char_length(btrim(saudacao)) between 1 and 300),
   duracao_max_s integer not null default 600
     constraint ligacao_agentes_duracao check (duracao_max_s between 180 and 1800),
@@ -113,7 +113,7 @@ create unique index if not exists ligacao_agentes_um_atende on public.ligacao_ag
 
 -- ---------------------------------------------------------------------
 -- ligacoes: o histórico. Cada ligação tem a sua mensagem na conversa (tipo 'ligacao',
--- mensagem_id), que põe a ligação na linha do tempo, na prévia da lista e no histórico da Ciranda
+-- mensagem_id), que põe a ligação na linha do tempo, na prévia da lista e no histórico da Nina
 -- de texto; os dados dela (status, duração, resumo, transcrição) moram aqui. id_externo é o id da
 -- conversa na ElevenLabs. transcricao: [{ "papel": "lead"|"nina", "texto": "...", "segundos": n }].
 -- Gravada só pelas funções do envio 3 (service_role); a tela lê.

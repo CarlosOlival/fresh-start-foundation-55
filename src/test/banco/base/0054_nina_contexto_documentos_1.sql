@@ -43,7 +43,7 @@ alter table public.contexto_versoes
 
 -- ---------------------------------------------------------------------
 -- Storage: bucket privado 'contexto' ({documento_id}, sem pasta).
--- Todo membro lê (o atendente também baixa o que a Ciranda sabe); só o admin grava.
+-- Todo membro lê (o atendente também baixa o que a Nina sabe); só o admin grava.
 -- Sem regra de apagar nem de trocar: o arquivo fica para as versões antigas.
 -- ---------------------------------------------------------------------
 drop policy if exists contexto_membro_le on storage.objects;

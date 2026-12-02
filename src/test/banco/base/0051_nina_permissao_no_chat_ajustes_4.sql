@@ -204,7 +204,7 @@ begin
                     and (not cx.oficial
                          or (c.ultima_do_lead_em is not null
                              and c.ultima_do_lead_em + interval '24 hours' > now())))
-      -- novo (uma Ciranda por vez): com ligação em andamento dentro do teto, a conversa espera
+      -- novo (uma Nina por vez): com ligação em andamento dentro do teto, a conversa espera
       and not exists (select 1 from public.ligacoes l
                       where l.conversa_id = c.id and l.status = 'em_andamento'
                         and public.ligacao_teto(l.iniciada_em, l.agente_id) > now())
@@ -421,7 +421,7 @@ grant execute on function public.pegar_rodadas_com_retornos(integer, integer) to
 -- chat, v13)": o toque pelo evento do webhook pronto para o worker (a resposta e o status do
 -- pedido que a ligacao_permissao_confirmar devolve à fila não ficam parados sem outro
 -- acontecimento). Mesma assinatura e grants. O job nina-retornos que a chama a cada minuto só
--- existe com motor.relogio_versao >= 1 (a preparar_copia da base 0047): na Ciranda nova e nas cópias
+-- existe com motor.relogio_versao >= 1 (a preparar_copia da base 0047): na Nina nova e nas cópias
 -- preparadas.
 -- ---------------------------------------------------------------------
 create or replace function public.relogio_retornos()

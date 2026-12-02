@@ -29,7 +29,7 @@
 --   - conversas = conversas com 1 mensagem do lead ou 1 que saiu na janela;
 --   - passados para a equipe = eventos 'passou' de conversa_eventos na janela
 --     (9a). Falha = motivo chave_invalida, sem_credito, audio_sem_transcricao,
---     limite_passos ou erro_provedor; o resto é "a Ciranda decidiu". Só existem
+--     limite_passos ou erro_provedor; o resto é "a Nina decidiu". Só existem
 --     daqui em diante (as conversas antigas não têm evento);
 --   - autonomia = conversas da janela sem mensagem humana (tela ou celular, não
 --     cancelada) e sem passagem na janela ('passou' ou 'assumiu': assumir pelo
@@ -71,7 +71,7 @@ $$;
 revoke execute on function public.dashboard_etapa_em(uuid, timestamptz) from public, anon, authenticated, service_role;
 
 -- ---------------------------------------------------------------------
--- Ajudante: o custo das respostas da Ciranda para os leads da coorte, por etapa
+-- Ajudante: o custo das respostas da Nina para os leads da coorte, por etapa
 -- em que o lead estava na hora da chamada. A conversa da chamada é
 -- coalesce(ia_chamadas.conversa_id, rodadas.conversa_id). Usado pelo funil
 -- (custo por etapa) e pelo custo (foraDaCoorteUsd), para as duas contas
@@ -163,7 +163,7 @@ begin
      group by x.conversa_id
   ),
   passou as (
-    -- passagem: a Ciranda passou ou alguém assumiu (pelo botão ou mandando mensagem)
+    -- passagem: a Nina passou ou alguém assumiu (pelo botão ou mandando mensagem)
     select distinct e.conversa_id
       from public.conversa_eventos e
      where e.tipo in ('passou', 'assumiu') and e.criado_em >= p_de and e.criado_em < p_ate
@@ -202,7 +202,7 @@ begin
   v_conversas := (v_msg ->> 'conversas')::bigint;
   v_autonomas := (v_msg ->> 'conversasAutonomas')::bigint;
 
-  -- 2. Respostas da Ciranda: por rodada, a 1ª bolha que saiu (na janela) menos a
+  -- 2. Respostas da Nina: por rodada, a 1ª bolha que saiu (na janela) menos a
   --    última mensagem do lead que a rodada leu (ou, sem ela, a última do lead
   --    antes da bolha). Mediana, p90 (posição mais próxima) e a mediana por dia.
   with bolhas as (
@@ -342,7 +342,7 @@ grant execute on function public.dashboard_periodo(timestamptz, timestamptz, tim
 --   = os que estão no Ganho naquele instante.
 --   tempoMedianoH = mediana, em horas, da 1ª passagem pela etapa de quem já saiu.
 --   movimentos = quem fez o movimento que primeiro levou o lead para depois de X
---   (ator nina = a Ciranda; membro ou sistema = a equipe).
+--   (ator nina = a Nina; membro ou sistema = a equipe).
 --   mensagens, custo e passados por etapa = os da janela, pela etapa em que o
 --   lead estava na hora. entradasPorDia = a 1ª entrada na etapa, por dia.
 --   cicloMedianoDias = mediana, em dias, da 1ª mensagem até a 1ª entrada no
@@ -559,7 +559,7 @@ grant execute on function public.dashboard_funil(timestamptz, timestamptz, times
 --    conversasComNina, porConversaUsd, foraDaCoorteUsd}
 -- total = todas as chamadas com preço, inclusive o onboarding (9d), que vem
 -- numa linha própria em porTipo. porConversaUsd = custo de resposta ÷ conversas
--- em que uma mensagem da Ciranda saiu na janela (null sem nenhuma).
+-- em que uma mensagem da Nina saiu na janela (null sem nenhuma).
 -- foraDaCoorteUsd = o custo de resposta que não entra no custo por etapa do
 -- funil (leads de fora da coorte, contatos apagados, tempo em Perdido ou em
 -- etapa arquivada): Σ custoUsd das etapas + foraDaCoorteUsd = porTipo.resposta.
@@ -637,7 +637,7 @@ grant execute on function public.dashboard_custo(timestamptz, timestamptz) to au
 --     motivo no meio (a rodada cancelada não conta). quantidade = as rodadas
 --     que falharam; conversasAfetadas = as conversas com evento 'passou' do
 --     mesmo motivo entre o início e o fim;
---   - envio: mensagens de saída da Ciranda ou da tela que ficaram 'falhou' (pelo
+--   - envio: mensagens de saída da Nina ou da tela que ficaram 'falhou' (pelo
 --     status_em), seguidas = sem nenhum envio que saiu no meio;
 --   - midia: mídias recebidas (midia_ref_externa) que ficaram 'falhou' (pelo
 --     momento da mensagem), seguidas = sem nenhuma copiada no meio;
@@ -721,7 +721,7 @@ begin
     from runs x
    where x.inicio >= p_de;
 
-  -- 2. Envios que falharam (Ciranda e tela; o celular não passa pelo nosso envio).
+  -- 2. Envios que falharam (Nina e tela; o celular não passa pelo nosso envio).
   select max(m.momento) into v_corte
     from public.mensagens m
    where m.direcao = 'saida' and m.origem in ('nina', 'humano_tela')
@@ -852,7 +852,7 @@ grant execute on function public.dashboard_problemas(timestamptz, timestamptz) t
 --   - comQuem: nina = modo nina; membros = modo humano com responsável;
 --     celular = modo humano, sem responsável e sem espera;
 --   - ninaAtiva = modo nina, etapa aberta, e uma rodada rodando (o "digitando")
---     ou uma mensagem do lead ou da Ciranda (não cancelada nem falhou) nos últimos
+--     ou uma mensagem do lead ou da Nina (não cancelada nem falhou) nos últimos
 --     5 min; digitando = o contato da rodada rodando mais recente;
 --   - kanban e porEtapa = as etapas não arquivadas, na ordem;
 --   - esfriando = não aguardando, etapa aberta, a última mensagem é da empresa e

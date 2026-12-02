@@ -97,12 +97,12 @@ begin
                  when v_conv.aguardando_humano_desde is null then 'celular'
                  else 'espera' end;
     if new.origem = 'humano_tela' and v_de <> 'outro' then
-      -- Mandar pela tela tira a conversa da Ciranda, da espera ou do celular (com outra
+      -- Mandar pela tela tira a conversa da Nina, da espera ou do celular (com outra
       -- pessoa, o responsável continua quem estava: não é assumir).
       insert into public.conversa_eventos (conversa_id, tipo, membro_id, de, por_envio)
       values (new.conversa_id, 'assumiu', new.autor_membro_id, v_de, true);
     elsif new.origem = 'humano_celular' and v_de in ('nina', 'espera') then
-      -- O celular tirou a conversa da Ciranda ou da espera (já no celular ou com uma
+      -- O celular tirou a conversa da Nina ou da espera (já no celular ou com uma
       -- pessoa, não muda de mãos: sem evento).
       insert into public.conversa_eventos (conversa_id, tipo, de)
       values (new.conversa_id, 'celular', v_de);
@@ -186,7 +186,7 @@ revoke execute on function public.tg_mensagens_apos_inserir() from public, anon,
 --   prévia e ultima_mensagem_em pela mais recente que vale (mesma regra e mesmo
 --   texto do insert). Conversa ainda sem ultima_mensagem_id (de antes deste
 --   pacote, ou cuja última foi apagada de vez) também é refeita.
--- - ultima_da_nina_em: a hora (momento) em que uma resposta da Ciranda saiu
+-- - ultima_da_nina_em: a hora (momento) em que uma resposta da Nina saiu
 --   (passou a enviada, entregue ou lida).
 -- ---------------------------------------------------------------------
 create or replace function public.tg_mensagens_apos_atualizar()
@@ -320,7 +320,7 @@ begin
   if v_msg is null then
     -- Apagamento de mensagem que nunca foi gravada (enviada antes da conexao, ou a
     -- original ainda em nova tentativa): nao cria contato, conversa nem mensagem
-    -- (nao arma a Ciranda nem conta lead novo).
+    -- (nao arma a Nina nem conta lead novo).
     if coalesce((p_msg ->> 'apagada')::boolean, false) then
       return query select null::uuid, null::uuid, false;
       return;
@@ -566,7 +566,7 @@ $$;
 revoke execute on function public.falhar_rodada(uuid, public.motivo_humano, boolean) from public, anon, authenticated;
 grant execute on function public.falhar_rodada(uuid, public.motivo_humano, boolean) to service_role;
 
--- novo (decisão 2): enquanto o onboarding não foi concluído, a Ciranda não atende
+-- novo (decisão 2): enquanto o onboarding não foi concluído, a Nina não atende
 -- (devolve vazio; as mensagens que chegam ficam armadas e são respondidas depois).
 -- A limpeza das rodadas presas roda antes, como sempre.
 create or replace function public.pegar_rodadas(p_limite int)
@@ -667,12 +667,12 @@ revoke execute on function public.pegar_rodadas(int) from public, anon, authenti
 grant execute on function public.pegar_rodadas(int) to service_role;
 
 -- ---------------------------------------------------------------------
--- Ferramentas da Ciranda (recriadas, 0002; só com a rodada rodando).
+-- Ferramentas da Nina (recriadas, 0002; só com a rodada rodando).
 -- ---------------------------------------------------------------------
 
 -- novo (decisão 3): etapa_travada quando o lead está em Ganho ou Perdido, ou
 -- quando o último movimento dele foi de uma pessoa e a conversa não foi devolvida
--- para a Ciranda depois disso. Mover para a etapa em que ele já está não faz nada
+-- para a Nina depois disso. Mover para a etapa em que ele já está não faz nada
 -- (nem dá erro). O motivo do movimento fica na entrada da ferramenta, em
 -- rodadas.ferramentas (spec, premissas).
 create or replace function public.nina_mover_etapa(p_rodada uuid, p_etapa uuid)
@@ -734,7 +734,7 @@ $$;
 revoke execute on function public.nina_mover_etapa(uuid, uuid) from public, anon, authenticated;
 grant execute on function public.nina_mover_etapa(uuid, uuid) to service_role;
 
--- novo: quando a conversa passa de fato (estava com a Ciranda), a rodada fica com
+-- novo: quando a conversa passa de fato (estava com a Nina), a rodada fica com
 -- foi_para_equipe e a conversa ganha o evento "passou" (nina_passou).
 create or replace function public.nina_passar_para_humano(p_rodada uuid)
 returns void
@@ -1089,7 +1089,7 @@ revoke execute on function public.assumir_conversa(uuid) from public, anon;
 grant execute on function public.assumir_conversa(uuid) to authenticated, service_role;
 
 -- novo: grava o evento "devolveu" (membro_id = quem devolveu) quando a conversa
--- estava com a equipe. Devolver o que já está com a Ciranda não grava evento.
+-- estava com a equipe. Devolver o que já está com a Nina não grava evento.
 create or replace function public.devolver_para_nina(p_conversa uuid)
 returns void
 language plpgsql

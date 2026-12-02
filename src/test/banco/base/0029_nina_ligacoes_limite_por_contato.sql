@@ -25,7 +25,7 @@ $$;
 -- ligacao_iniciar: a ligação começou (o webhook de início da ElevenLabs). Idempotente pelo
 -- id_externo. Antes de criar, o limite por contato em 24 h (configuracao.ligacoes_por_contato),
 -- só para quem já é contato, contando as atendidas e as em curso, com a trava do contato.
--- Só entrada nesta versão: a mensagem de saída da Ciranda exige rodada (mensagens_nina_rodada).
+-- Só entrada nesta versão: a mensagem de saída da Nina exige rodada (mensagens_nina_rodada).
 -- ---------------------------------------------------------------------
 create or replace function public.ligacao_iniciar(
   p_conexao uuid,

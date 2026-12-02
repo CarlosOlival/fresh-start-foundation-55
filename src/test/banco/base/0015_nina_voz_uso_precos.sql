@@ -1,4 +1,4 @@
--- Preços da ElevenLabs (voz da Ciranda), da página de preços da API conferida em 02/11/2026
+-- Preços da ElevenLabs (voz da Nina), da página de preços da API conferida em 02/11/2026
 -- (https://elevenlabs.io/pricing/api): iguais em todos os planos e cobrados em dólar. Os planos
 -- pagos incluem caracteres e horas por mês, então o gasto real pode ficar abaixo deste preço de
 -- lista. Dado inicial: pode rodar duas vezes sem duplicar.

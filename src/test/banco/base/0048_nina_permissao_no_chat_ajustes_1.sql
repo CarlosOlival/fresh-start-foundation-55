@@ -5,7 +5,7 @@
 -- para a equipe) e 3 funções: tg_mensagens_apos_inserir (a resposta ao pedido não abre o lote e
 -- conta no nao_lidas_permissao; a rodada administrativa não corta o lote), marcar_lida (zera as
 -- duas não lidas) e dashboard_agora (as não lidas do Dashboard sem a resposta; o pedido e a
--- resposta não são a Ciranda conversando nem esfriam o lead).
+-- resposta não são a Nina conversando nem esfriam o lead).
 -- É a v13 do 3º envio (nina_permissao_no_chat_ajustes, 23/11/2026, aprovada pelo Sol 6.2) em 6
 -- partes, cada uma numa mensagem ao agente do Lovable. Os blocos das funções (o comentário, o corpo,
 -- o revoke e o grant), o das colunas e o do gatilho são os da v13, byte a byte; só o cabeçalho e a
@@ -322,7 +322,7 @@ begin
         from public.mensagens m
         where m.conversa_id = new.conversa_id and m.direcao = 'entrada' and m.rodada_id is null
           -- novo (permissão no chat, v4): a resposta ao pedido de permissão para ligar não é a 1ª
-          -- do lote (ela não arma a Ciranda): solta e antiga, ela puxava o teto para o passado, e a
+          -- do lote (ela não arma a Nina): solta e antiga, ela puxava o teto para o passado, e a
           -- fala seguinte do lead não renovava os 8 s
           and m.tipo <> 'permissao_ligacao'
           -- novo (permissão no chat, v5): a rodada mais recente que não é administrativa (a que o
@@ -364,12 +364,12 @@ begin
                  when v_conv.aguardando_humano_desde is null then 'celular'
                  else 'espera' end;
     if new.origem = 'humano_tela' and v_de <> 'outro' then
-      -- Mandar pela tela tira a conversa da Ciranda, da espera ou do celular (com outra
+      -- Mandar pela tela tira a conversa da Nina, da espera ou do celular (com outra
       -- pessoa, o responsável continua quem estava: não é assumir).
       insert into public.conversa_eventos (conversa_id, tipo, membro_id, de, por_envio)
       values (new.conversa_id, 'assumiu', new.autor_membro_id, v_de, true);
     elsif new.origem = 'humano_celular' and v_de in ('nina', 'espera') then
-      -- O celular tirou a conversa da Ciranda ou da espera (já no celular ou com uma
+      -- O celular tirou a conversa da Nina ou da espera (já no celular ou com uma
       -- pessoa, não muda de mãos: sem evento).
       insert into public.conversa_eventos (conversa_id, tipo, de)
       values (new.conversa_id, 'celular', v_de);
@@ -476,7 +476,7 @@ grant execute on function public.marcar_lida(uuid) to authenticated, service_rol
 
 -- ---------------------------------------------------------------------
 -- dashboard_agora (texto da base 0008). Acréscimos marcados "novo (permissão no chat)": o pedido e
--- a resposta não são a Ciranda conversando agora; e (v3) o "esfriando" sai da última mensagem de
+-- a resposta não são a Nina conversando agora; e (v3) o "esfriando" sai da última mensagem de
 -- conversa e as não lidas do Dashboard não contam a resposta ao pedido (o chat continua contando).
 -- v4: as não lidas pelo nao_lidas_permissao, gravado junto com o nao_lidas sob a trava da conversa
 -- (sem recontar pelo criado_em); e o "esfriando" sem as mensagens apagadas.
@@ -501,7 +501,7 @@ begin
     select max(m.momento) into v_ultima_nina
       from public.mensagens m
      where m.origem = 'nina' and m.status in ('enviada', 'entregue', 'lida')
-       -- novo (permissão no chat): o pedido de permissão para ligar não é resposta da Ciranda
+       -- novo (permissão no chat): o pedido de permissão para ligar não é resposta da Nina
        and m.tipo <> 'permissao_ligacao';
   end if;
 
@@ -530,7 +530,7 @@ begin
         or exists (select 1 from public.mensagens m
                     where m.conversa_id = a.id
                       and m.origem in ('nina', 'lead')
-                      -- novo (permissão no chat): o pedido e a resposta não são a Ciranda conversando
+                      -- novo (permissão no chat): o pedido e a resposta não são a Nina conversando
                       and m.tipo <> 'permissao_ligacao'
                       and m.status not in ('cancelada', 'falhou')
                       and m.momento >= now() - interval '5 minutes')

@@ -1,5 +1,5 @@
 -- 02-dados-iniciais.sql
--- Dados iniciais da Ciranda nova: etapas do funil, linha unica de configuracao e
+-- Dados iniciais da Nina nova: etapas do funil, linha unica de configuracao e
 -- tabela de precos da IA. Depende so do 01-estrutura.sql.
 --
 -- Pode rodar duas vezes sem duplicar: todo insert usa "on conflict (colunas)
@@ -11,7 +11,7 @@
 -- ---------------------------------------------------------------------------
 -- 1. Etapas do funil (spec, decisao 4)
 -- cor fica nula: a tela escolhe. Todo lead novo entra na etapa aberta de menor
--- ordem (Novo). A Ciranda so pode mover para Em qualificacao, Qualificado e Perdido.
+-- ordem (Novo). A Nina so pode mover para Em qualificacao, Qualificado e Perdido.
 -- ---------------------------------------------------------------------------
 insert into public.etapas (chave, nome, ordem, tipo, nina_pode_mover) values
   ('novo',           'Novo',            10, 'aberta', false),

@@ -72,7 +72,7 @@ declare
 begin
   if to_regprocedure('public.manutencao_nina()') is null then
     raise exception using message = 'falta_a_base_0037',
-      hint = 'Este banco precisa do relógio da Ciranda (manutencao_nina, base 0030).';
+      hint = 'Este banco precisa do relógio da Nina (manutencao_nina, base 0030).';
   end if;
   if not exists (select 1 from information_schema.columns
                   where table_schema = 'public' and table_name = 'motor'

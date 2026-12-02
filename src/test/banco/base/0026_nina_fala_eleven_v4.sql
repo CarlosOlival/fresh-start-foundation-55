@@ -1,5 +1,5 @@
 -- nina_fala_eleven_v4 (envio único, 13/11/2026; docs/spec-voz-uso.md, D4).
--- A fala da Ciranda (o áudio que ela manda no chat) passa do Multilingual v2 para o Eleven v4, o
+-- A fala da Nina (o áudio que ela manda no chat) passa do Multilingual v2 para o Eleven v4, o
 -- modelo mais emotivo da ElevenLabs e da mesma família da voz das ligações. Este envio só traz o
 -- preço do modelo novo, para o Dashboard mostrar o custo da fala: US$ 0,08 por 1.000 caracteres,
 -- igual ao do v2 (https://elevenlabs.io/pricing/api, conferida em 13/11/2026). O preço do v2 fica,

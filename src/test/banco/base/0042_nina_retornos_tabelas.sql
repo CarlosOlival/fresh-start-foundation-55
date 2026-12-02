@@ -1,5 +1,5 @@
 -- nina_retornos_tabelas (envio 1 de 6 dos retornos, 18/11/2026; docs/spec-retornos.md).
--- Os retornos da Ciranda: a Ciranda marca o retorno que combinou com o lead e, quando espera a resposta
+-- Os retornos da Nina: a Nina marca o retorno que combinou com o lead e, quando espera a resposta
 -- dele, arma um lembrete automático. Este envio cria a estrutura:
 -- - retorno_tipo e retorno_status: os dois tipos novos (tipo NOVO, não valor novo num enum que já
 --   existe, então podem ser usados neste mesmo envio).
@@ -73,7 +73,7 @@ create table if not exists public.retornos (
   expira_em timestamptz not null,
   -- nova tentativa não antes de (só depois de uma falha passageira)
   tentar_apos timestamptz,
-  -- o assunto do retorno, na frase da Ciranda (o lembrete não tem)
+  -- o assunto do retorno, na frase da Nina (o lembrete não tem)
   motivo text,
   marcado_em timestamptz not null default now(),
   rodada_origem_id uuid,
@@ -116,7 +116,7 @@ create or replace trigger retornos_atualizado before update on public.retornos
   for each row execute function public.tg_tocar_atualizado_em();
 
 -- No máximo um retorno pendente e um lembrete pendente por conversa. 'em_rodada' e 'saindo' ficam
--- de fora de propósito: a Ciranda pode marcar o próximo retorno enquanto o atual sai.
+-- de fora de propósito: a Nina pode marcar o próximo retorno enquanto o atual sai.
 create unique index if not exists retornos_um_retorno on public.retornos (conversa_id)
   where tipo = 'retorno' and status = 'pendente';
 create unique index if not exists retornos_um_lembrete on public.retornos (conversa_id)

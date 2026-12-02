@@ -1,6 +1,6 @@
--- nina_consultora_enums (envio 1 de 3 da Ciranda consultora, 27/11/2026; docs/spec-consultora.md,
+-- nina_consultora_enums (envio 1 de 3 da Nina consultora, 27/11/2026; docs/spec-consultora.md,
 -- seção 9). O tipo de custo novo da IA: chamada_tipo ganha 'consultora', a conversa do painel
--- "Fale com a Ciranda" na plataforma, paga com a chave do cérebro do cliente. Ele fica fora do custo
+-- "Fale com a Nina" na plataforma, paga com a chave do cérebro do cliente. Ele fica fora do custo
 -- por conversa do Dashboard e dentro do total (o nina_consultora_funcoes recria a dashboard_custo).
 -- Sozinho de propósito: o valor novo só pode ser usado depois que a transação que o criou termina
 -- (CLAUDE.md, item 12).

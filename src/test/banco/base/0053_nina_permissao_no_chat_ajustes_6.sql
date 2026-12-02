@@ -2,7 +2,7 @@
 -- resposta e o rearme. Recria a devolver_para_nina (o pedido e a resposta não contam como a última
 -- saída e a última entrada); cria a ligacao_permissao_responder_destino (a resposta casa só com o
 -- pedido que tem o wamid citado; cada resposta é uma mensagem do chat, e o pedido segue a decisão
--- mais recente; não arma a Ciranda, não mexe na janela de 24 h nem no "Precisam de você", conta como
+-- mais recente; não arma a Nina, não mexe na janela de 24 h nem no "Precisam de você", conta como
 -- não lida e apaga o lembrete pendente); recria a ligacao_permissao_responder (a resposta é a da
 -- responder_destino, sem o wamid da resposta) e a concluir_envio (no eco duplicado, o rearme não
 -- corta na rodada administrativa, e a resposta ao pedido não arma).
@@ -349,7 +349,7 @@ begin
     return 1;
   end if;
 
-  -- o de antes: a resposta ao pedido não arma a Ciranda de texto, não abre a janela de 24 h (não
+  -- o de antes: a resposta ao pedido não arma a Nina de texto, não abre a janela de 24 h (não
   -- está confirmado que a Meta a abre) e não põe a conversa em "Precisam de você"
   -- (novo (permissão no chat): o ultima_do_lead_em e o aguardando_humano_desde, além do responder_apos).
   -- v10: a conversa já está travada; vale para cada resposta
@@ -547,7 +547,7 @@ begin
                              where e.conversa_id = c.id and e.direcao = 'entrada'
                                and e.rodada_id is null
                                -- novo (permissão no chat, v6): a resposta ao pedido de
-                               -- permissão para ligar não arma a Ciranda (o gatilho de
+                               -- permissão para ligar não arma a Nina (o gatilho de
                                -- inserção e o devolver_para_nina também não a contam)
                                and e.tipo <> 'permissao_ligacao'
                                and e.criado_em > coalesce(

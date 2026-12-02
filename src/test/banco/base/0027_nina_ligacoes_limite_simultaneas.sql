@@ -1,6 +1,6 @@
 -- nina_ligacoes_limite_simultaneas (17/11/2026): o limite de ligações simultâneas da conta passa
 -- de 1..20 para 1..200. Quem atende lançamentos tem picos de dezenas de ligações ao mesmo tempo
--- (na Ciranda vitrine, com o teto em 2, a ElevenLabs recusou 27 ligações em 13 e 14/11/2026). O
+-- (na Nina vitrine, com o teto em 2, a ElevenLabs recusou 27 ligações em 13 e 14/11/2026). O
 -- padrão (2) não muda: só o teto do que o admin pode escolher na tela.
 -- Depende de: nina_ligacoes_tabelas (base 0023), que criou a coluna e a constraint.
 -- Ordem: sozinho. Só afrouxa a regra; pode rodar duas vezes. Sem BEGIN/COMMIT.

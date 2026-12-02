@@ -1,4 +1,4 @@
--- nina_consultora_tabela (envio 2 de 3 da Ciranda consultora, 27/11/2026; docs/spec-consultora.md,
+-- nina_consultora_tabela (envio 2 de 3 da Nina consultora, 27/11/2026; docs/spec-consultora.md,
 -- seções 6 e 9). A tabela consultora_perguntas: cada pergunta livre à consultora reserva uma vaga
 -- no teto diário da instalação ANTES de o servidor chamar o provedor de IA, e o servidor registra
 -- depois o resultado e o uso. Guarda só contagens e carimbos: nenhum texto da pergunta nem da

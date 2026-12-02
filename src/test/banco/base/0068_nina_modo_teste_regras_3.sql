@@ -1,8 +1,8 @@
 -- nina_modo_teste_regras_3 (parte 3 de 5 do 4º envio do modo teste, 27/11/2026: as ligações e o pedido de permissão).
--- A trava do modo teste no banco (docs/spec-modo-teste.md, seções 2 e 3): com o modo ligado, a Ciranda
+-- A trava do modo teste no banco (docs/spec-modo-teste.md, seções 2 e 3): com o modo ligado, a Nina
 -- não manda nada automático a quem está fora da lista. A trava consultiva do modo teste (a chave
 -- hashtextextended('nina_modo_teste', 0)): a troca de estado (as funções do admin e a
--- modo_teste_fechar, do nina_modo_teste_funcoes) pega a exclusiva; quem produz uma bolha da Ciranda na
+-- modo_teste_fechar, do nina_modo_teste_funcoes) pega a exclusiva; quem produz uma bolha da Nina na
 -- fila, decide uma saída automática ou trava linhas que a troca também trava pega a compartilhada
 -- como primeira instrução, antes de qualquer linha, e só depois lê o modo e a lista.
 -- O 4º envio vai em 5 partes, cada uma numa mensagem ao agente do Lovable, em ordem: 1. a fila e as
@@ -338,7 +338,7 @@ begin
     return;
   end if;
 
-  -- novo (modo teste): ligado, a Ciranda não liga para quem está fora do teste (nada é gravado)
+  -- novo (modo teste): ligado, a Nina não liga para quem está fora do teste (nada é gravado)
   if not public.nina_atende(p_conversa) then
     return query select null::uuid, null::text, false, 'fora_do_teste'::text;
     return;
@@ -415,7 +415,7 @@ begin
           'ligacao:' || v_ext, p_momento)
   returning id into v_msg;
 
-  -- a ligação feita pela empresa não é fala do lead: só a mensagem e a espera da Ciranda ficam
+  -- a ligação feita pela empresa não é fala do lead: só a mensagem e a espera da Nina ficam
   update public.conversas c
      set nao_lidas = v_conv.nao_lidas,
          ultima_do_lead_em = v_conv.ultima_do_lead_em,
@@ -530,7 +530,7 @@ begin
 
   -- a mensagem do pedido: de saída e já enviada (o gatilho não a põe na fila nem confere a janela);
   -- origem 'nina' não muda o modo da conversa; o status da Meta casa pelo id_gateway. A mensagem da
-  -- Ciranda exige rodada (mensagens_nina_rodada): uma rodada já concluída, sem passos, como a do aviso
+  -- Nina exige rodada (mensagens_nina_rodada): uma rodada já concluída, sem passos, como a do aviso
   -- de ligação não completada (base 0028). É uma rodada administrativa (sem passos, sem retorno e sem
   -- entrada do lead): a tentativa da pegar_rodadas e da pegar_rodadas_com_retornos, a pilha andando
   -- da relogio_retornos e o pedido de texto do áudio (no servidor) não a contam
@@ -604,7 +604,7 @@ begin
     return null;
   end if;
   -- novo (permissão no chat, v5): a resposta ao pedido de permissão para ligar não é o lead
-  -- escrevendo (a Ciranda não responde a ela: com ela, o lead ficava sem o aviso e sem resposta)
+  -- escrevendo (a Nina não responde a ela: com ela, o lead ficava sem o aviso e sem resposta)
   if exists (select 1 from public.mensagens m
               where m.conversa_id = v_c.id and m.direcao = 'entrada' and m.tipo <> 'ligacao'
                 and m.tipo <> 'permissao_ligacao'
@@ -616,7 +616,7 @@ begin
   v_conexao := coalesce(v_conexao, v_c.conexao_id);
 
   begin
-    -- a rodada só dá a rodada que a mensagem da Ciranda exige; nada a rodar
+    -- a rodada só dá a rodada que a mensagem da Nina exige; nada a rodar
     insert into public.rodadas (conversa_id, status, contexto_versao_id, provedor, modelo,
                                 passos, tentativa, passou_humano, iniciada_em, terminada_em)
     values (v_c.id, 'concluida', (select max(cv.id) from public.contexto_versoes cv), null, null,

@@ -1,6 +1,6 @@
 -- nina_retornos_rodada (envio 4 de 6 dos retornos, 18/11/2026; docs/spec-retornos.md).
 -- O fim da rodada passa a fechar o retorno ou o lembrete que a rodada levou e a armar o lembrete
--- automático, e um gatilho novo acompanha as bolhas da Ciranda até elas saírem:
+-- automático, e um gatilho novo acompanha as bolhas da Nina até elas saírem:
 --   1. concluir_rodada recriada (texto da base 0014, mesma assinatura, mesmo retorno, mesmos
 --      grants);
 --   2. falhar_rodada recriada (texto da base 0006, mesma assinatura, mesmo retorno, mesmos grants);
@@ -92,12 +92,12 @@ $$;
 
 -- ---------------------------------------------------------------------
 -- 1. concluir_rodada: o texto da base 0014, com as mudanças marcadas "novo (retornos)".
--- Cada item de p_respostas continua como na 0014: {"texto": "..."} ou o áudio da Ciranda
+-- Cada item de p_respostas continua como na 0014: {"texto": "..."} ou o áudio da Nina
 -- ({"tipo": "audio", "id", "transcricao", "midia_caminho", "midia_mime", "midia_tamanho",
 -- "midia_duracao_s"}). O que entra, só para a rodada com retorno_id:
 --   - mista = a rodada leu entrada do lead (a faixa 0 levou o retorno junto); pura = nenhuma
 --     entrada (as faixas 1 e 2, de retorno ou de lembrete);
---   - o descarte: a rodada pura em que o lead escreveu enquanto a Ciranda escrevia (a conversa ficou
+--   - o descarte: a rodada pura em que o lead escreveu enquanto a Nina escrevia (a conversa ficou
 --     armada) não grava bolha. O retorno volta e a faixa 0 o leva junto da resposta ao lead, numa
 --     mensagem só (caso 8); o lembrete vira dispensado. Na rodada pura do lembrete, também quando o
 --     lead escreveu ou respondeu ao pedido de permissão durante ela (a entrada solta desde a âncora
@@ -366,7 +366,7 @@ revoke execute on function public.falhar_rodada(uuid, public.motivo_humano, bool
 grant execute on function public.falhar_rodada(uuid, public.motivo_humano, boolean) to service_role;
 
 -- ---------------------------------------------------------------------
--- 3. O gatilho das bolhas (novo (retornos)). Quando uma bolha da Ciranda de uma rodada com
+-- 3. O gatilho das bolhas (novo (retornos)). Quando uma bolha da Nina de uma rodada com
 -- retorno_id muda de classe (na fila, saiu, falhou, cancelada), o retorno ou o lembrete da rodada
 -- é recalculado pelas bolhas (retorno_pelas_bolhas, do nina_retornos_regras): alguma saiu →
 -- enviado; nenhuma saiu e alguma falhou → não enviado (o WhatsApp recusou o envio); e de volta, se
@@ -417,7 +417,7 @@ begin
        and exists (select 1 from public.rodadas rd
                     where rd.id = new.rodada_id and coalesce(rd.passos, 0) > 0) then
       -- o pendente, ou o que a varredura A fechou com a equipe na hora enquanto o eco segurava a
-      -- conversa (o eco era da própria Ciranda: a equipe não assumiu)
+      -- conversa (o eco era da própria Nina: a equipe não assumiu)
       perform 1 from public.retornos rt
        where rt.id = v_ret and rt.tipo = 'retorno' and rt.rodada_id is null
          and (rt.status = 'pendente'

@@ -9,7 +9,7 @@
 --      estrangeira da outra. Quem pode rodar depois de uma inserção na mesma transação passa a
 --      pedir a conversa com for no key update (não espera a chave estrangeira e continua exclusivo
 --      entre quem escreve na conversa): o gatilho mensagens_apos_inserir; o mensagens_apos_atualizar
---      (a mensagem da equipe cancela as bolhas da Ciranda na fila); a modo_teste_registrar_entradas (o
+--      (a mensagem da equipe cancela as bolhas da Nina na fila); a modo_teste_registrar_entradas (o
 --      gatilho mensagens_sem_resposta a chama depois de inserir a entrada de quem está fora do
 --      teste). E a entrada do lead (registrar_entrada) trava o contato com for no key update: a
 --      equipe, que atualiza a conversa duas vezes na mesma transação, confere de novo a chave
@@ -97,7 +97,7 @@ declare
   v_canceladas integer;
 begin
   -- novo (travas da conversa): no key update, e nao for update. Quem insere a mensagem (a entrada
-  -- do lead, a equipe, a Ciranda) ja segura a conversa pela chave estrangeira (key share) quando este
+  -- do lead, a equipe, a Nina) ja segura a conversa pela chave estrangeira (key share) quando este
   -- gatilho roda; o for update esperava a chave estrangeira da outra, e as duas se esperavam
   -- (deadlock). O no key update nao espera a chave estrangeira e continua exclusivo entre quem
   -- escreve na conversa.
@@ -144,7 +144,7 @@ begin
         from public.mensagens m
         where m.conversa_id = new.conversa_id and m.direcao = 'entrada' and m.rodada_id is null
           -- novo (permissão no chat, v4): a resposta ao pedido de permissão para ligar não é a 1ª
-          -- do lote (ela não arma a Ciranda): solta e antiga, ela puxava o teto para o passado, e a
+          -- do lote (ela não arma a Nina): solta e antiga, ela puxava o teto para o passado, e a
           -- fala seguinte do lead não renovava os 8 s
           and m.tipo <> 'permissao_ligacao'
           -- novo (permissão no chat, v5): a rodada mais recente que não é administrativa (a que o
@@ -186,12 +186,12 @@ begin
                  when v_conv.aguardando_humano_desde is null then 'celular'
                  else 'espera' end;
     if new.origem = 'humano_tela' and v_de <> 'outro' then
-      -- Mandar pela tela tira a conversa da Ciranda, da espera ou do celular (com outra
+      -- Mandar pela tela tira a conversa da Nina, da espera ou do celular (com outra
       -- pessoa, o responsável continua quem estava: não é assumir).
       insert into public.conversa_eventos (conversa_id, tipo, membro_id, de, por_envio)
       values (new.conversa_id, 'assumiu', new.autor_membro_id, v_de, true);
     elsif new.origem = 'humano_celular' and v_de in ('nina', 'espera') then
-      -- O celular tirou a conversa da Ciranda ou da espera (já no celular ou com uma
+      -- O celular tirou a conversa da Nina ou da espera (já no celular ou com uma
       -- pessoa, não muda de mãos: sem evento).
       insert into public.conversa_eventos (conversa_id, tipo, de)
       values (new.conversa_id, 'celular', v_de);
@@ -316,7 +316,7 @@ begin
   -- quando vai refazer: a troca de status comum (pegar_envios, atualizar_status)
   -- continua sem trava na conversa.
   -- novo (travas da conversa): no key update, como o gatilho de inserir. A mensagem da equipe
-  -- cancela as bolhas da Ciranda na fila (este gatilho roda na mesma transacao, que ja segura a
+  -- cancela as bolhas da Nina na fila (este gatilho roda na mesma transacao, que ja segura a
   -- conversa com no key update e a chave estrangeira); pedir for update aqui esperava a chave
   -- estrangeira de outra insercao na conversa, que esperava esta (deadlock).
   perform 1 from public.conversas c where c.id = new.conversa_id for no key update;
@@ -453,7 +453,7 @@ begin
   if v_msg is null then
     -- Apagamento de mensagem que nunca foi gravada (enviada antes da conexao, ou a
     -- original ainda em nova tentativa): nao cria contato, conversa nem mensagem
-    -- (nao arma a Ciranda nem conta lead novo).
+    -- (nao arma a Nina nem conta lead novo).
     if coalesce((p_msg ->> 'apagada')::boolean, false) then
       return query select null::uuid, null::uuid, false;
       return;

@@ -1,8 +1,8 @@
 -- nina_modo_teste_regras_4 (parte 4 de 5 do 4º envio do modo teste, 27/11/2026: os produtores da fila e a equipe).
--- A trava do modo teste no banco (docs/spec-modo-teste.md, seções 2 e 3): com o modo ligado, a Ciranda
+-- A trava do modo teste no banco (docs/spec-modo-teste.md, seções 2 e 3): com o modo ligado, a Nina
 -- não manda nada automático a quem está fora da lista. A trava consultiva do modo teste (a chave
 -- hashtextextended('nina_modo_teste', 0)): a troca de estado (as funções do admin e a
--- modo_teste_fechar, do nina_modo_teste_funcoes) pega a exclusiva; quem produz uma bolha da Ciranda na
+-- modo_teste_fechar, do nina_modo_teste_funcoes) pega a exclusiva; quem produz uma bolha da Nina na
 -- fila, decide uma saída automática ou trava linhas que a troca também trava pega a compartilhada
 -- como primeira instrução, antes de qualquer linha, e só depois lê o modo e a lista.
 -- O 4º envio vai em 5 partes, cada uma numa mensagem ao agente do Lovable, em ordem: 1. a fila e as
@@ -133,7 +133,7 @@ end;
 $$;
 
 -- ---------------------------------------------------------------------
--- concluir_envio (texto da base 0053), produtora: no eco duplicado, devolve à fila as bolhas da Ciranda
+-- concluir_envio (texto da base 0053), produtora: no eco duplicado, devolve à fila as bolhas da Nina
 -- que a duplicata cancelou. Acréscimo marcado "novo (modo teste)": a trava compartilhada no começo.
 -- Mesma assinatura e grants.
 -- ---------------------------------------------------------------------
@@ -254,7 +254,7 @@ begin
                              where e.conversa_id = c.id and e.direcao = 'entrada'
                                and e.rodada_id is null
                                -- novo (permissão no chat, v6): a resposta ao pedido de
-                               -- permissão para ligar não arma a Ciranda (o gatilho de
+                               -- permissão para ligar não arma a Nina (o gatilho de
                                -- inserção e o devolver_para_nina também não a contam)
                                and e.tipo <> 'permissao_ligacao'
                                and e.criado_em > coalesce(
@@ -358,7 +358,7 @@ grant execute on function public.falhar_envio(uuid, text, boolean) to service_ro
 
 -- ---------------------------------------------------------------------
 -- tg_mensagens_envio_falhou (texto da base 0018; o gatilho mensagens_envio_falhou, da base 0048,
--- não muda): a passagem automática para a equipe quando uma bolha da Ciranda fica em 'falhou'.
+-- não muda): a passagem automática para a equipe quando uma bolha da Nina fica em 'falhou'.
 -- Acréscimo marcado "novo (modo teste)" (S3 da revisão da fase B): com o modo ligado e o contato
 -- fora da lista, a conversa não passa para a equipe. É a bolha reservada antes de o modo ligar (já
 -- 'enviando': a troca de estado só cancela as que estão na fila) que falha depois, por qualquer
@@ -366,7 +366,7 @@ grant execute on function public.falhar_envio(uuid, text, boolean) to service_ro
 -- conexao_inativa, parte 1) e atualizar_status (falha_no_gateway, parte 5). Os três pegam a trava
 -- compartilhada como primeira instrução: o modo e a lista lidos aqui não mudam até o fim da
 -- transação. A bolha fica 'falhou' (ela não saiu: o chat mostra a falha), a conversa continua com a
--- Ciranda, que não atende quem está fora, e nenhum evento 'passou' é gravado. Com o modo desligado, ou
+-- Nina, que não atende quem está fora, e nenhum evento 'passou' é gravado. Com o modo desligado, ou
 -- com o contato na lista, o mesmo de antes. Mesma assinatura e grants.
 -- ---------------------------------------------------------------------
 create or replace function public.tg_mensagens_envio_falhou()
@@ -379,7 +379,7 @@ declare
   v_modo public.conversa_modo;
 begin
   -- novo (modo teste): com o modo ligado, quem esta fora da lista nao passa para a equipe sozinho
-  -- (a bolha da Ciranda reservada antes de o modo ligar, que falha depois). Quem grava 'falhou' ja
+  -- (a bolha da Nina reservada antes de o modo ligar, que falha depois). Quem grava 'falhou' ja
   -- segura a trava compartilhada do modo teste: o modo e a lista nao mudam ate o fim da transacao.
   -- A bolha fica 'falhou' (ela nao saiu), e a conversa fica como esta
   if not public.nina_atende(new.conversa_id) then
@@ -399,7 +399,7 @@ begin
          responder_apos = null
    where c.id = new.conversa_id;
 
-  -- a Ciranda para nela: as outras bolhas dela na fila não saem
+  -- a Nina para nela: as outras bolhas dela na fila não saem
   update public.mensagens m
      set status = 'cancelada', status_em = now()
    where m.id in (select f.id
@@ -408,7 +408,7 @@ begin
                      and f.origem = 'nina' and f.status = 'na_fila'
                      for update skip locked);
 
-  -- a Ciranda para nela: a rodada que ainda roda nessa conversa é cancelada e solta as entradas
+  -- a Nina para nela: a rodada que ainda roda nessa conversa é cancelada e solta as entradas
   with canceladas as (
     update public.rodadas r
        set status = 'cancelada', terminada_em = now()
@@ -521,7 +521,7 @@ grant execute on function public.assumir_conversa(uuid) to authenticated, servic
 -- ---------------------------------------------------------------------
 -- registrar_saida_celular (texto da base 0006), a mensagem que a equipe manda pelo celular. Acréscimo
 -- marcado "novo (modo teste)": a trava compartilhada do modo teste como primeira instrução: a
--- mensagem humana passa a conversa para a equipe e cancela as bolhas e a rodada da Ciranda (conversa,
+-- mensagem humana passa a conversa para a equipe e cancela as bolhas e a rodada da Nina (conversa,
 -- depois bolhas e rodada: a ordem inversa da troca de estado). Mesma assinatura e grants.
 -- ---------------------------------------------------------------------
 create or replace function public.registrar_saida_celular(p_conexao uuid, p_ids jsonb, p_msg jsonb)

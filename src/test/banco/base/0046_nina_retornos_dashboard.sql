@@ -1,5 +1,5 @@
 -- nina_retornos_dashboard (envio 5 de 6 dos retornos, 18/11/2026; docs/spec-retornos.md).
--- O tempo de resposta da Ciranda no Dashboard deixa de contar as rodadas de retorno e de lembrete em
+-- O tempo de resposta da Nina no Dashboard deixa de contar as rodadas de retorno e de lembrete em
 -- que o lead não falou: a mensagem do retorno combinado para "amanhã às 9h" não é uma resposta de
 -- 17 h, e o lembrete automático não é resposta a nada. A rodada que levou o retorno junto da fala do
 -- lead (o lead escreveu perto da hora marcada) continua contando: é resposta de verdade. As bolhas
@@ -120,7 +120,7 @@ begin
      group by x.conversa_id
   ),
   passou as (
-    -- passagem: a Ciranda passou ou alguém assumiu (pelo botão ou mandando mensagem)
+    -- passagem: a Nina passou ou alguém assumiu (pelo botão ou mandando mensagem)
     select distinct e.conversa_id
       from public.conversa_eventos e
      where e.tipo in ('passou', 'assumiu') and e.criado_em >= p_de and e.criado_em < p_ate
@@ -159,7 +159,7 @@ begin
   v_conversas := (v_msg ->> 'conversas')::bigint;
   v_autonomas := (v_msg ->> 'conversasAutonomas')::bigint;
 
-  -- 2. Respostas da Ciranda: por rodada, a 1ª bolha que saiu (na janela) menos a
+  -- 2. Respostas da Nina: por rodada, a 1ª bolha que saiu (na janela) menos a
   --    última mensagem do lead que a rodada leu (ou, sem ela, a última do lead
   --    antes da bolha). Mediana, p90 (posição mais próxima) e a mediana por dia.
   with bolhas as (

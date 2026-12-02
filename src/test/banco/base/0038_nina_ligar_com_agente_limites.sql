@@ -138,7 +138,7 @@ begin
           'ligacao:' || v_ext, p_momento)
   returning id into v_msg;
 
-  -- a ligação feita pela empresa não é fala do lead: só a mensagem e a espera da Ciranda ficam
+  -- a ligação feita pela empresa não é fala do lead: só a mensagem e a espera da Nina ficam
   update public.conversas c
      set nao_lidas = v_conv.nao_lidas,
          ultima_do_lead_em = v_conv.ultima_do_lead_em,

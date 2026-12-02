@@ -1,5 +1,5 @@
 -- nina_retornos_regras (envio 2 de 6 dos retornos, 18/11/2026; docs/spec-retornos.md).
--- As leituras e as regras dos retornos da Ciranda: 11 funções novas, todas internas (execute só do
+-- As leituras e as regras dos retornos da Nina: 11 funções novas, todas internas (execute só do
 -- dono) e inertes. Nenhuma tem grant para o servidor nem para a tela: quem as chama são as funções
 -- do nina_retornos_funcoes, as do nina_retornos_rodada e as do próprio envio. Com o servidor
 -- publicado hoje, nada chega a elas. Nenhuma função que existe hoje muda.
@@ -23,7 +23,7 @@
 --   pegar_rodadas_com_retornos e a relogio_retornos (nina_retornos_funcoes);
 -- - retornos_no_ar(): o último worker que rodou conhece retornos. Quem chama: a relogio_retornos
 --   (nina_retornos_funcoes) e a trava da volta atrás pesada (nina_retornos_desfazer);
--- - retorno_conversa_livre(p_conversa): a Ciranda pode ir agora a esta conversa. Quem chama: a
+-- - retorno_conversa_livre(p_conversa): a Nina pode ir agora a esta conversa. Quem chama: a
 --   retornos_prontos;
 -- - retornos_prontos(): a regra única do "pode sair". Quem chama: a pegar_rodadas_com_retornos, a
 --   relogio_retornos e a motor_pendencias_com_retornos (nina_retornos_funcoes).
@@ -76,7 +76,7 @@ begin
      or to_regprocedure('public.rodada_rodando(uuid)') is null
      or to_regprocedure('public.membro_atual()') is null then
     raise exception using message = 'falta_a_base_0037',
-      hint = 'Este banco precisa das funções do motor (base 0020, 0032) e da uma Ciranda por vez (base 0031).';
+      hint = 'Este banco precisa das funções do motor (base 0020, 0032) e da uma Nina por vez (base 0031).';
   end if;
 end;
 $$;
@@ -205,7 +205,7 @@ as $$
 $$;
 revoke execute on function public.retornos_no_ar() from public, anon, authenticated, service_role;
 
--- A Ciranda pode ir agora a esta conversa por um retorno ou um lembrete. É o espelho das travas da
+-- A Nina pode ir agora a esta conversa por um retorno ou um lembrete. É o espelho das travas da
 -- pegar_rodadas (base 0031), mais: conversa não armada (a armada é da faixa 0, que leva o retorno
 -- junto), nenhum retorno em_rodada (o órfão espera a varredura) e o WhatsApp conectado (D2).
 create or replace function public.retorno_conversa_livre(p_conversa uuid)
@@ -325,7 +325,7 @@ revoke execute on function public.retornos_prontos() from public, anon, authenti
 -- O "saiu ou não saiu" pelas bolhas da rodada que levou o retorno ou o lembrete. O chamador segura
 -- a trava do retorno; a da conversa, esta função toma (nowait) só antes de devolver o retorno a
 -- pendente. Só grava se o estado, o motivo ou a hora do envio mudou. Todas canceladas:
--- não enviado, com a equipe (a conversa saiu da Ciranda ou a equipe escreveu desde o começo da
+-- não enviado, com a equipe (a conversa saiu da Nina ou a equipe escreveu desde o começo da
 -- rodada) ou desconectado (o Desconectar ou o Trocar de WhatsApp cancelou as bolhas na fila). O
 -- retorno saindo volta pela retorno_volta antes da hora, com qualquer motivo (A1), e depois da hora
 -- quando o motivo seria desconectado (caso 12: até 3 h depois da hora, sai; a retorno_volta decide
@@ -443,7 +443,7 @@ revoke execute on function public.retorno_pelas_bolhas(uuid) from public, anon, 
 
 -- O único caminho de volta a pendente (um pendente por conversa). O chamador segura a conversa e o
 -- retorno. Só o retorno em_rodada passa por aqui; o lembrete nunca volta.
--- 1. Se a Ciranda já marcou outro nesta conversa, este é cancelado e o novo fica como a remarcação.
+-- 1. Se a Nina já marcou outro nesta conversa, este é cancelado e o novo fica como a remarcação.
 -- 2. Senão, passado o prazo, não enviado: desconectado (o WhatsApp fora agora ou caído depois da
 --    hora, como na varredura C) ou passou do prazo.
 -- 3. Senão, pendente de novo, não antes de p_quando.
@@ -509,10 +509,10 @@ revoke execute on function public.retorno_volta(uuid, timestamptz, uuid) from pu
 -- quantas linhas mudou. Cada item de cada passo roda num bloco protegido: a linha que estoura deixa
 -- um aviso (retornos_varrer_item_falhou, com o passo, o id e o erro), não entra na contagem e não
 -- derruba os outros itens nem a passada seguinte (a trava pulada continua pulada, sem aviso).
--- A. Retorno vencido com a conversa fora da Ciranda: não enviado, com a equipe (na hora). Menos a
---    conversa que saiu da Ciranda só pelo celular, sem responsável, com uma mensagem do celular de
+-- A. Retorno vencido com a conversa fora da Nina: não enviado, com a equipe (na hora). Menos a
+--    conversa que saiu da Nina só pelo celular, sem responsável, com uma mensagem do celular de
 --    menos de 60 s: é a janela do eco duplicado (base 0006, concluir_envio), em que a cópia da
---    própria mensagem da Ciranda ainda pode devolver a conversa. Espera; a mensagem de verdade do
+--    própria mensagem da Nina ainda pode devolver a conversa. Espera; a mensagem de verdade do
 --    celular fecha o retorno na 1ª passada depois dos 60 s. A conversa assumida pela tela ou com
 --    responsável fecha na hora.
 -- B. Retorno vencido na conexão oficial com a janela de 24 h fechada: não enviado, 24 h.
@@ -520,9 +520,9 @@ revoke execute on function public.retorno_volta(uuid, timestamptz, uuid) from pu
 --    depois da hora) ou passou do prazo.
 -- D. Lembrete pendente que perdeu o sentido: apagado. Sem esperar a hora: ajuste desligado,
 --    conversa devolvida depois de armar ou a pergunta da rodada que o armou cancelada pelo
---    Desconectar ou pelo Trocar de WhatsApp (nenhuma bolha da Ciranda dessa rodada sem cancelar, sem
+--    Desconectar ou pelo Trocar de WhatsApp (nenhuma bolha da Nina dessa rodada sem cancelar, sem
 --    falhar e sem apagar), menos a pergunta cancelada há menos de 2 min (a janela do eco
---    duplicado). Perto da hora (5 min): conversa fora da Ciranda (menos a janela do eco duplicado,
+--    duplicado). Perto da hora (5 min): conversa fora da Nina (menos a janela do eco duplicado,
 --    como no passo A), o lead falou (a última do lead depois de armar, ou a entrada solta que a
 --    retornos_prontos olha), etapa fechada ou retorno aberto.
 -- E. Lembrete expirado (desconectado ou passou do prazo) ou com a janela oficial fechada (24 h),
@@ -531,12 +531,12 @@ revoke execute on function public.retorno_volta(uuid, timestamptz, uuid) from pu
 --    canceladas antes da hora, ou pelo Desconectar depois dela: o retorno volta), menos a bolha
 --    fixa do áudio (rodada sem IA, passos = 0), que nunca é o retorno: aí vale o caso sem bolha,
 --    com a volta em 30 s, e o fechado sai da rodada (o caso 5 da retorno_ao_concluir); sem bolha e fora
---    da Ciranda, com a equipe (o retorno levado antes da hora, ou com a conversa na janela do eco
+--    da Nina, com a equipe (o retorno levado antes da hora, ou com a conversa na janela do eco
 --    duplicado, como no passo A, volta a pendente: o passo A espera a janela); sem bolha numa rodada
 --    cancelada (a equipe atropelou a rodada e já devolveu), a regra do fim da rodada cancelada
 --    (retorno_ao_concluir, caso 1): o retorno levado antes da hora volta, e depois da hora, com a
 --    equipe; sem bolha numa rodada concluída pela IA sem a fala do lead, dispensado; senão o
---    retorno volta e o lembrete vira não enviado (a Ciranda não conseguiu).
+--    retorno volta e o lembrete vira não enviado (a Nina não conseguiu).
 -- G. Saindo: as bolhas decidem (todas canceladas antes da hora, ou pelo Desconectar depois dela:
 --    o retorno volta); ainda saindo depois do prazo com o WhatsApp fora, nenhuma bolha em envio
 --    há menos de 2 min e nenhuma bolha já saiu: desconectado.
@@ -572,7 +572,7 @@ begin
      where rt.tipo = 'retorno' and rt.status = 'pendente' and rt.vence_em <= now()
        and c.modo <> 'nina'
        -- a janela do eco duplicado (base 0006, concluir_envio: 60 s): a cópia da própria mensagem
-       -- da Ciranda, vinda do celular, ainda pode devolver a conversa; espera
+       -- da Nina, vinda do celular, ainda pode devolver a conversa; espera
        and not (c.motivo_humano is not distinct from 'humano_celular' and c.responsavel_id is null
                 and exists (select 1 from public.mensagens h
                              where h.conversa_id = c.id and h.origem = 'humano_celular'

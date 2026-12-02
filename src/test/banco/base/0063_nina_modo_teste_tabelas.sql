@@ -14,7 +14,7 @@
 --   chave gerada) ou um contato (contato_id, para quem só tem BSUID ou @lid: o "Incluir no teste"
 --   da conversa). Uma chave e um contato não se repetem. O membro lê; ninguém grava pela tela (só
 --   as funções do nina_modo_teste_funcoes, security definer, que conferem o admin).
--- - retornos_nao_enviado_motivo: o check ganha 'fora_do_teste' (o retorno ou o lembrete que a Ciranda
+-- - retornos_nao_enviado_motivo: o check ganha 'fora_do_teste' (o retorno ou o lembrete que a Nina
 --   não mandou porque, na hora, o contato estava fora do teste). Os 6 motivos de antes continuam.
 -- Depende de: nina_modo_teste_enums e da base até a 0058 (nina_edge_motor). Ordem: 2º envio do
 -- modo teste, depois do nina_modo_teste_enums e antes do nina_modo_teste_funcoes. O types.ts muda
@@ -79,7 +79,7 @@ alter table public.configuracao drop constraint if exists configuracao_modo_test
 alter table public.configuracao
   add constraint configuracao_modo_teste_desde check (modo_teste = (modo_teste_desde is not null));
 comment on column public.configuracao.modo_teste is
-  'Modo teste: ligado, a Ciranda só atende os contatos da lista numeros_teste (docs/spec-modo-teste.md). Gravado só pela modo_teste_definir.';
+  'Modo teste: ligado, a Nina só atende os contatos da lista numeros_teste (docs/spec-modo-teste.md). Gravado só pela modo_teste_definir.';
 
 -- ---------------------------------------------------------------------
 -- A chave do número. Só dígitos; brasileiro válido = 55 + DDD + 8 últimos dígitos; o resto, exato.

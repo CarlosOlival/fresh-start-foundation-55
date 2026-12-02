@@ -13,5 +13,5 @@ alter type public.auditoria_acao add value if not exists 'convite_cancelado';
 alter type public.auditoria_acao add value if not exists 'membro_entrou';
 alter type public.auditoria_acao add value if not exists 'ritmo_alterado';
 
--- Eventos da conversa (passagens entre a Ciranda, a fila e as pessoas).
+-- Eventos da conversa (passagens entre a Nina, a fila e as pessoas).
 create type public.conversa_evento_tipo as enum ('passou', 'assumiu', 'devolveu', 'celular', 'voltou_para_fila');

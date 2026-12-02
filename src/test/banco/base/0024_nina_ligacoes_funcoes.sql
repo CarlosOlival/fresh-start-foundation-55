@@ -42,7 +42,7 @@ $$;
 -- Antes de criar, o limite por contato em 24 h (configuracao.ligacoes_por_contato), só para quem
 -- já é contato. A mensagem entra pela registrar_entrada (cria contato e conversa na 1ª vez),
 -- com o tipo 'ligacao' e o rótulo "Ligação em andamento".
--- Só entrada nesta versão: a mensagem de saída da Ciranda exige rodada (mensagens_nina_rodada).
+-- Só entrada nesta versão: a mensagem de saída da Nina exige rodada (mensagens_nina_rodada).
 -- ---------------------------------------------------------------------
 create or replace function public.ligacao_iniciar(
   p_conexao uuid,
@@ -194,7 +194,7 @@ $$;
 -- pós-chamada que achou a ferramenta no transcript. Uma vez por ligação (passou_equipe): se a
 -- equipe já devolveu a conversa, o pós-chamada não passa de novo. Faz o mesmo que a
 -- nina_passar_para_humano (0006), sem rodada: modo humano, motivo nina_passou, entra em
--- "Precisam de você" e grava o evento 'passou' (só quando a conversa estava com a Ciranda).
+-- "Precisam de você" e grava o evento 'passou' (só quando a conversa estava com a Nina).
 -- Devolve true quando a conversa mudou de mãos agora.
 -- ---------------------------------------------------------------------
 create or replace function public.ligacao_passar_para_equipe(p_ligacao uuid)

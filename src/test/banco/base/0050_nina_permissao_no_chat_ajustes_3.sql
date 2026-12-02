@@ -250,7 +250,7 @@ begin
     from runs x
    where x.inicio >= p_de;
 
-  -- 2. Envios que falharam (Ciranda e tela; o celular não passa pelo nosso envio).
+  -- 2. Envios que falharam (Nina e tela; o celular não passa pelo nosso envio).
   select max(m.momento) into v_corte
     from public.mensagens m
    where m.direcao = 'saida' and m.origem in ('nina', 'humano_tela')
@@ -428,7 +428,7 @@ begin
     return null;
   end if;
   -- novo (permissão no chat, v5): a resposta ao pedido de permissão para ligar não é o lead
-  -- escrevendo (a Ciranda não responde a ela: com ela, o lead ficava sem o aviso e sem resposta)
+  -- escrevendo (a Nina não responde a ela: com ela, o lead ficava sem o aviso e sem resposta)
   if exists (select 1 from public.mensagens m
               where m.conversa_id = v_c.id and m.direcao = 'entrada' and m.tipo <> 'ligacao'
                 and m.tipo <> 'permissao_ligacao'
@@ -440,7 +440,7 @@ begin
   v_conexao := coalesce(v_conexao, v_c.conexao_id);
 
   begin
-    -- a rodada só dá a rodada que a mensagem da Ciranda exige; nada a rodar
+    -- a rodada só dá a rodada que a mensagem da Nina exige; nada a rodar
     insert into public.rodadas (conversa_id, status, contexto_versao_id, provedor, modelo,
                                 passos, tentativa, passou_humano, iniciada_em, terminada_em)
     values (v_c.id, 'concluida', (select max(cv.id) from public.contexto_versoes cv), null, null,
