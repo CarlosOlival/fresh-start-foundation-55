@@ -590,7 +590,7 @@ describe("início", () => {
     expect(v["nina_contexto"]).toBe("");
     expect(v["nina_lead"]).toBe(
       "Nome: Ana Souza\nEtapa: Em qualificação\nResumo: Quer automação.\nÚltimas mensagens:\n" +
-        "Lead: Quanto custa?\nNina: Oi, Ana!",
+        "Lead: Quanto custa?\nCiranda: Oi, Ana!",
     );
     const sessao = await lerSessao(TOKEN, v["secret__nina_sessao"], AGORA_S);
     expect(sessao).toMatchObject({ conversaId: CONVERSA_ANA, conversaEleven: "conv_ligacao_1" });

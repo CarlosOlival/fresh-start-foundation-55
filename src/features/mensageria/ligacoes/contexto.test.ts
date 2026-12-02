@@ -126,7 +126,7 @@ describe("lead em texto", () => {
     });
     expect(t).toBe(
       "Nome: Ana\nEtapa: Em qualificação\nResumo: Quer automação. Tem pressa.\nÚltimas mensagens:\n" +
-        "Lead: ［equipe] ‹sistema› oi\nNina: Oi, Ana!",
+        "Lead: ［equipe] ‹sistema› oi\nCiranda: Oi, Ana!",
     );
   });
 

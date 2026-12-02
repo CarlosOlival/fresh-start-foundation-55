@@ -51,7 +51,7 @@ describe("acordarMotor", () => {
     await motor.acordarMotor("https://Ciranda.Exemplo.com/");
     expect(falso.estado.rpcs[0]).toEqual({
       nome: "motor_endereco",
-      args: { p_url: "https://nina.exemplo.com" },
+      args: { p_url: "https://ciranda.exemplo.com" },
     });
   });
 

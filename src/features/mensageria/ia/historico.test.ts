@@ -821,8 +821,8 @@ describe("marcadorDe: registro de ligação (spec, 2.7)", () => {
 
   it("resumo e transcrição", () => {
     expect(
-      marcadorDe(ligacao("[ligação] concluída (192 s)\nQuer o preço.", "Lead: Oi\nNina: Olá")),
-    ).toBe("[ligação] concluída (192 s)\nQuer o preço.\nTranscrição:\nLead: Oi\nNina: Olá");
+      marcadorDe(ligacao("[ligação] concluída (192 s)\nQuer o preço.", "Lead: Oi\nCiranda: Olá")),
+    ).toBe("[ligação] concluída (192 s)\nQuer o preço.\nTranscrição:\nLead: Oi\nCiranda: Olá");
     expect(marcadorDe(ligacao("[ligação] em andamento"))).toBe("[ligação] em andamento");
     expect(marcadorDe(ligacao("[ligação] não completada"))).toBe("[ligação] não completada");
   });
@@ -888,7 +888,7 @@ describe("a ligação da tela de Ligações (tipo ligacao, spec, L16)", () => {
       ligacao: { resumo: "Ana quer o preço.", transcricao: FALAS },
     } as unknown as Parameters<typeof marcadorDe>[0];
     expect(marcadorDe(m)).toBe(
-      "[ligação] 2 min 54 s\nAna quer o preço.\nTranscrição:\nNina: Oi, Ana!\nLead: Quanto custa?",
+      "[ligação] 2 min 54 s\nAna quer o preço.\nTranscrição:\nCiranda: Oi, Ana!\nLead: Quanto custa?",
     );
     const andamento = msg("lig2", 3, {
       tipo: "ligacao",

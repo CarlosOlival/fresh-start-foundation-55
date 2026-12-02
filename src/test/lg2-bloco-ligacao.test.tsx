@@ -44,7 +44,7 @@ const minAtras = (m: number) => new Date(AGORA.getTime() - m * 60_000).toISOStri
 
 const CONCLUIDA = "[ligação] concluída (192 s)\nO lead quer saber o preço do plano anual.";
 const TRANSCRICAO =
-  "Lead: Oi, queria saber do plano anual.\nNina: Claro! Posso te passar para a equipe.";
+  "Lead: Oi, queria saber do plano anual.\nCiranda: Claro! Posso te passar para a equipe.";
 
 function msg(campos: Partial<MensagemBolha> = {}): MensagemBolha {
   return {
@@ -179,7 +179,7 @@ describe("O título do registro na prévia", () => {
   });
 
   it("a transcrição em falas: linha sem quem fica inteira, linhas vazias saem", () => {
-    expect(falasDaTranscricao("Lead: oi\n\nNina: olá\ncontinuação")).toEqual([
+    expect(falasDaTranscricao("Lead: oi\n\nCiranda: olá\ncontinuação")).toEqual([
       { quem: "Lead", fala: "oi" },
       { quem: "Ciranda", fala: "olá" },
       { quem: "", fala: "continuação" },

@@ -126,7 +126,7 @@ describe("banco: o registro da ligação (D7)", { timeout: TEMPO_TESTE }, () => 
       q(`update public.mensagens set texto = $2, transcricao = $3 where id = $1 returning id`, [
         r.mensagem_id,
         "[ligação] concluída (192 s)\nQuer o preço.",
-        "Lead: oi\nNina: Oi!",
+        "Lead: oi\nCiranda: Oi!",
       ]),
     );
     const [c3] = await t.sql(`select responder_apos from public.conversas where id = $1`, [
@@ -138,7 +138,7 @@ describe("banco: o registro da ligação (D7)", { timeout: TEMPO_TESTE }, () => 
     ]);
     t.igual(
       m3,
-      { texto: "[ligação] concluída (192 s)\nQuer o preço.", transcricao: "Lead: oi\nNina: Oi!" },
+      { texto: "[ligação] concluída (192 s)\nQuer o preço.", transcricao: "Lead: oi\nCiranda: Oi!" },
       "o texto e a transcrição gravados",
     );
   });
