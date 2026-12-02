@@ -244,7 +244,7 @@ export async function gravarElegibilidade(
   }
   const r = await supabaseAdmin
     .from("conexoes")
-    .update({ parametros: { ...parametros, [CHAVE_ELEGIBILIDADE]: e } as Json })
+    .update({ parametros: { ...parametros, [CHAVE_ELEGIBILIDADE]: e } as NonNullable<Json> })
     .eq("id", versao.id)
     .eq("ativa", true)
     .eq("status", "conectada")

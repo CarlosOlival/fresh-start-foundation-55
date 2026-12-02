@@ -67,7 +67,7 @@ export async function gravarPermissaoPedido(
     if (!novo) return { ok: true, gravada: atual, mudou: false };
     const r = await supabaseAdmin
       .from("conexoes")
-      .update({ parametros: { ...parametros, [CHAVE_PERMISSAO]: novo } as Json })
+      .update({ parametros: { ...parametros, [CHAVE_PERMISSAO]: novo } as NonNullable<Json> })
       .eq("id", conexaoId)
       .eq("status", "conectada")
       .eq("ativa", true)

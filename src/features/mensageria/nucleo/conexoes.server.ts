@@ -309,7 +309,7 @@ export async function confirmarGerados(
     else delete parametros[PARAMETRO_GERADOS_PENDENTES];
     const r = await supabaseAdmin
       .from("conexoes")
-      .update({ parametros: parametros as Json })
+      .update({ parametros: parametros as NonNullable<Json> })
       .eq("id", id)
       .eq("atualizado_em", lida.data.atualizado_em)
       .select("id");
@@ -401,8 +401,8 @@ export async function gravarConexao(
         .from("conexoes")
         .update({
           ...campos,
-          parametros: junta.parametros as Json,
-          segredos: junta.segredos as Json,
+          parametros: junta.parametros as NonNullable<Json>,
+          segredos: junta.segredos as NonNullable<Json>,
         })
         .eq("id", id)
         .eq("atualizado_em", base.atualizado_em)
@@ -431,8 +431,8 @@ export async function gravarConexao(
         .from("conexoes")
         .insert({
           ...campos,
-          parametros: junta.parametros as Json,
-          segredos: junta.segredos as Json,
+          parametros: junta.parametros as NonNullable<Json>,
+          segredos: junta.segredos as NonNullable<Json>,
           id,
           gateway: nova.gateway,
           id_externo: nova.id_externo,

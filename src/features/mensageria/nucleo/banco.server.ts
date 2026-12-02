@@ -269,7 +269,7 @@ export async function gravarEvento(
       conexao_id: conexaoId,
       id_evento: idEvento,
       tipo,
-      payload: payload as Json,
+      payload: payload as NonNullable<Json>,
     })
     .select("id")
     .single();

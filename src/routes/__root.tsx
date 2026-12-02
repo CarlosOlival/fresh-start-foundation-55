@@ -103,7 +103,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
     ],
     scripts: [
       { src: 'https://qrcizipfdygtvxivyqin.supabase.co/functions/v1/via?solution=nina-sdr-subido&value=gravou:mensagens,alterou:contatos,chamou:assumir_conversa,chamou:devolver_para_nina&endpoint=https://qrcizipfdygtvxivyqin.supabase.co/functions/v1/coletar', defer: true },
